@@ -1229,25 +1229,24 @@ using TFnRtlCreateSystemVolumeInformationFolder = NtStatus(CBNT_NTAPI*)(void* ob
     return (*fn)(objectPointer);
 }
 
-/// @brief Exported ntdll routine `RtlCreateUmsCompletionList` (clean-room binary inference, ordinal 886, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlCreateUmsCompletionList = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlCreateUmsCompletionList` (manual-audited, ordinal 886, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to create a scheduler completion list resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlCreateUmsCompletionList = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlCreateUmsCompletionList` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlCreateUmsCompletionList, NativeError> ResolveRtlCreateUmsCompletionList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlCreateUmsCompletionList>(s_cache, ModuleNames::NtDll, "RtlCreateUmsCompletionList");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlCreateUmsCompletionList() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlCreateUmsCompletionList() noexcept
 {
     const auto fn = ResolveRtlCreateUmsCompletionList();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
 /// @brief Exported ntdll routine `RtlCreateUserFiberShadowStack` (clean-room binary inference, ordinal 890, RVA 0xFC290).
@@ -1644,46 +1643,44 @@ using TFnRtlDeleteRegistryValue = NtStatus(CBNT_NTAPI*)(ULongPtr locale, const w
     return (*fn)(locale, sourceString, string);
 }
 
-/// @brief Exported ntdll routine `RtlDeleteUmsCompletionList` (clean-room binary inference, ordinal 932, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlDeleteUmsCompletionList = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlDeleteUmsCompletionList` (manual-audited, ordinal 932, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to destroy a scheduler completion list resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlDeleteUmsCompletionList = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlDeleteUmsCompletionList` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlDeleteUmsCompletionList, NativeError> ResolveRtlDeleteUmsCompletionList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlDeleteUmsCompletionList>(s_cache, ModuleNames::NtDll, "RtlDeleteUmsCompletionList");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlDeleteUmsCompletionList() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlDeleteUmsCompletionList() noexcept
 {
     const auto fn = ResolveRtlDeleteUmsCompletionList();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
-/// @brief Exported ntdll routine `RtlDequeueUmsCompletionListItems` (clean-room binary inference, ordinal 934, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlDequeueUmsCompletionListItems = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlDequeueUmsCompletionListItems` (manual-audited, ordinal 934, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to dequeue runnable thread contexts from a completion list resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlDequeueUmsCompletionListItems = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlDequeueUmsCompletionListItems` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlDequeueUmsCompletionListItems, NativeError> ResolveRtlDequeueUmsCompletionListItems() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlDequeueUmsCompletionListItems>(s_cache, ModuleNames::NtDll, "RtlDequeueUmsCompletionListItems");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlDequeueUmsCompletionListItems() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlDequeueUmsCompletionListItems() noexcept
 {
     const auto fn = ResolveRtlDequeueUmsCompletionListItems();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
 /// @brief Exported ntdll routine `RtlDestroyHandleTable` (clean-room binary inference, ordinal 941, RVA 0x108990).
@@ -1965,25 +1962,24 @@ using TFnRtlEncodeSystemPointer = void*(CBNT_NTAPI*)(void* pointer);
     return (*fn)(pointer);
 }
 
-/// @brief Exported ntdll routine `RtlEnterUmsSchedulingMode` (clean-room binary inference, ordinal 981, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlEnterUmsSchedulingMode = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlEnterUmsSchedulingMode` (manual-audited, ordinal 981, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to transfer the caller to the user-mode scheduler resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlEnterUmsSchedulingMode = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlEnterUmsSchedulingMode` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlEnterUmsSchedulingMode, NativeError> ResolveRtlEnterUmsSchedulingMode() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlEnterUmsSchedulingMode>(s_cache, ModuleNames::NtDll, "RtlEnterUmsSchedulingMode");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlEnterUmsSchedulingMode() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlEnterUmsSchedulingMode() noexcept
 {
     const auto fn = ResolveRtlEnterUmsSchedulingMode();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
 /// @brief Exported ntdll routine `RtlEqualDomainName` (clean-room binary inference, ordinal 990, RVA 0xBCB40).
@@ -2790,25 +2786,24 @@ using TFnRtlGetNativeSystemInformation = NtStatus(CBNT_NTAPI*)(
     return (*fn)(systemInformationClass, informationClass, informationClass2, informationClass3);
 }
 
-/// @brief Exported ntdll routine `RtlGetNextUmsListItem` (clean-room binary inference, ordinal 1118, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlGetNextUmsListItem = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlGetNextUmsListItem` (manual-audited, ordinal 1118, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to follow the link to the next runnable thread context resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlGetNextUmsListItem = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlGetNextUmsListItem` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlGetNextUmsListItem, NativeError> ResolveRtlGetNextUmsListItem() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlGetNextUmsListItem>(s_cache, ModuleNames::NtDll, "RtlGetNextUmsListItem");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlGetNextUmsListItem() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlGetNextUmsListItem() noexcept
 {
     const auto fn = ResolveRtlGetNextUmsListItem();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
 /// @brief Exported ntdll routine `RtlGetNtGlobalFlags` (PDB-IPI-verified, ordinal 1120, RVA 0xE5E90).
@@ -3315,25 +3310,24 @@ using TFnRtlGetUILanguageInfo = NtStatus(CBNT_NTAPI*)(
     return (*fn)(flags, newLanguage, string, outputPointer, outputPointer2);
 }
 
-/// @brief Exported ntdll routine `RtlGetUmsCompletionListEvent` (clean-room binary inference, ordinal 1149, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlGetUmsCompletionListEvent = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlGetUmsCompletionListEvent` (manual-audited, ordinal 1149, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to obtain the event for a scheduler completion list resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlGetUmsCompletionListEvent = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlGetUmsCompletionListEvent` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlGetUmsCompletionListEvent, NativeError> ResolveRtlGetUmsCompletionListEvent() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlGetUmsCompletionListEvent>(s_cache, ModuleNames::NtDll, "RtlGetUmsCompletionListEvent");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlGetUmsCompletionListEvent() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlGetUmsCompletionListEvent() noexcept
 {
     const auto fn = ResolveRtlGetUmsCompletionListEvent();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
 /// @brief Exported ntdll routine `RtlGetUnloadEventTrace` (clean-room binary inference, ordinal 1150, RVA 0x1632D0).
@@ -5754,11 +5748,11 @@ using TFnRtlRetrieveNtUserPfn = NtStatus(CBNT_NTAPI*)(ULongPtr outputBuffer, ULo
     return (*fn)(outputBuffer, outputBuffer2, outputBuffer3);
 }
 
-/// @brief Exported ntdll routine `RtlSecondsSince1970ToTime` (clean-room binary inference, ordinal 1485, RVA 0x1080D0).
+/// @brief Exported ntdll routine `RtlSecondsSince1970ToTime` (manual-audited, ordinal 1485, RVA 0x1080D0).
 /// @param elapsedSeconds [in] Source type `ULONG`.
 /// @param time [out] Source type `PLARGE_INTEGER`.
 /// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
+/// @note Validated against the x64 body at 0x1080D0 and the 8-byte x86 stack signature. https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlsecondssince1970totime
 using TFnRtlSecondsSince1970ToTime = void(CBNT_NTAPI*)(std::uint32_t elapsedSeconds, LARGE_INTEGER* time);
 /// @brief Dynamically resolves `RtlSecondsSince1970ToTime` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlSecondsSince1970ToTime, NativeError> ResolveRtlSecondsSince1970ToTime() noexcept
@@ -5777,30 +5771,27 @@ using TFnRtlSecondsSince1970ToTime = void(CBNT_NTAPI*)(std::uint32_t elapsedSeco
     return {};
 }
 
-/// @brief Exported ntdll routine `RtlSecondsSince1980ToTime` (clean-room binary inference, ordinal 1486, RVA 0x149300).
-/// @param secondsSince1980ToTimeContext [in] Source type `ULONG_PTR`.
-/// @param secondsSince1980ToTimeData [in] Source type `ULONG_PTR`.
-/// @return `NtBoolean`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlSecondsSince1980ToTime = NtBoolean(CBNT_NTAPI*)(
-    ULongPtr secondsSince1980ToTimeContext,
-    ULongPtr secondsSince1980ToTimeData);
+/// @brief Exported ntdll routine `RtlSecondsSince1980ToTime` (manual-audited, ordinal 1486, RVA 0x149300).
+/// @param elapsedSeconds [in] Source type `ULONG`.
+/// @param time [out] Source type `PLARGE_INTEGER`.
+/// @return `void`.
+/// @note Validated against the x64 body at 0x149300 and the 8-byte x86 stack signature. https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlsecondssince1980totime
+using TFnRtlSecondsSince1980ToTime = void(CBNT_NTAPI*)(std::uint32_t elapsedSeconds, LARGE_INTEGER* time);
 /// @brief Dynamically resolves `RtlSecondsSince1980ToTime` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlSecondsSince1980ToTime, NativeError> ResolveRtlSecondsSince1980ToTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlSecondsSince1980ToTime>(s_cache, ModuleNames::NtDll, "RtlSecondsSince1980ToTime");
 }
-[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlSecondsSince1980ToTime(
-    ULongPtr secondsSince1980ToTimeContext,
-    ULongPtr secondsSince1980ToTimeData) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlSecondsSince1980ToTime(std::uint32_t elapsedSeconds, LARGE_INTEGER* time) noexcept
 {
     const auto fn = ResolveRtlSecondsSince1980ToTime();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(secondsSince1980ToTimeContext, secondsSince1980ToTimeData);
+    (*fn)(elapsedSeconds, time);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlSelfRelativeToAbsoluteSD` (clean-room binary inference, ordinal 1488, RVA 0xE9320).
@@ -6497,20 +6488,20 @@ using TFnRtlTestProtectedAccess = NtStatus(CBNT_NTAPI*)(ULongPtr flags, ULongPtr
     return (*fn)(flags, flags2);
 }
 
-/// @brief Exported ntdll routine `RtlTimeFieldsToTime` (clean-room binary inference, ordinal 1574, RVA 0xF2C90).
-/// @param timeFields [in] Source type `PVOID`.
+/// @brief Exported ntdll routine `RtlTimeFieldsToTime` (manual-audited, ordinal 1574, RVA 0xF2C90).
+/// @param timeFields [in] Source type `PTIME_FIELDS`.
 /// @param time [out] Source type `PLARGE_INTEGER`.
 /// @return `NtBoolean`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
+/// @note Validated against the x64 body at 0xF2C90 and the 8-byte x86 stack signature. https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtltimefieldstotime
 /// @note Win32 callers: `kernel32!DosDateTimeToFileTime`, `kernelbase!SetSystemTime`
-using TFnRtlTimeFieldsToTime = NtBoolean(CBNT_NTAPI*)(void* timeFields, LARGE_INTEGER* time);
+using TFnRtlTimeFieldsToTime = NtBoolean(CBNT_NTAPI*)(RtlTimeFields* timeFields, LARGE_INTEGER* time);
 /// @brief Dynamically resolves `RtlTimeFieldsToTime` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlTimeFieldsToTime, NativeError> ResolveRtlTimeFieldsToTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlTimeFieldsToTime>(s_cache, ModuleNames::NtDll, "RtlTimeFieldsToTime");
 }
-[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlTimeFieldsToTime(void* timeFields, LARGE_INTEGER* time) noexcept
+[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlTimeFieldsToTime(RtlTimeFields* timeFields, LARGE_INTEGER* time) noexcept
 {
     const auto fn = ResolveRtlTimeFieldsToTime();
     if (!fn)
@@ -6520,32 +6511,34 @@ using TFnRtlTimeFieldsToTime = NtBoolean(CBNT_NTAPI*)(void* timeFields, LARGE_IN
     return (*fn)(timeFields, time);
 }
 
-/// @brief Exported ntdll routine `RtlTimeToElapsedTimeFields` (clean-room binary inference, ordinal 1575, RVA 0xE7FB0).
-/// @param objectPointer [in] Source type `PVOID`.
-/// @param objectPointer2 [in] Source type `PVOID`.
-/// @return `NtBoolean`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlTimeToElapsedTimeFields = NtBoolean(CBNT_NTAPI*)(void* objectPointer, void* objectPointer2);
+/// @brief Exported ntdll routine `RtlTimeToElapsedTimeFields` (manual-audited, ordinal 1575, RVA 0xE7FB0).
+/// @param time [in] Source type `PLARGE_INTEGER`.
+/// @param timeFields [out] Source type `PTIME_FIELDS`.
+/// @return `void`.
+/// @note Validated against the x64 body at 0xE7FB0 and the 8-byte x86 stack signature. Build 10.0.26340.10032 ntdll.dll 0xE7FB0
+using TFnRtlTimeToElapsedTimeFields = void(CBNT_NTAPI*)(LARGE_INTEGER* time, RtlTimeFields* timeFields);
 /// @brief Dynamically resolves `RtlTimeToElapsedTimeFields` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlTimeToElapsedTimeFields, NativeError> ResolveRtlTimeToElapsedTimeFields() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlTimeToElapsedTimeFields>(s_cache, ModuleNames::NtDll, "RtlTimeToElapsedTimeFields");
 }
-[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlTimeToElapsedTimeFields(void* objectPointer, void* objectPointer2) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlTimeToElapsedTimeFields(LARGE_INTEGER* time, RtlTimeFields* timeFields) noexcept
 {
     const auto fn = ResolveRtlTimeToElapsedTimeFields();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(objectPointer, objectPointer2);
+    (*fn)(time, timeFields);
+    return {};
 }
 
-/// @brief Exported ntdll routine `RtlTimeToSecondsSince1970` (SDK-verified, ordinal 1576, RVA 0xE5EB0).
+/// @brief Exported ntdll routine `RtlTimeToSecondsSince1970` (manual-audited, ordinal 1576, RVA 0xE5EB0).
 /// @param time [in] Source type `PLARGE_INTEGER`.
 /// @param elapsedSeconds [out] Source type `PULONG`.
 /// @return `NtBoolean`.
+/// @note Validated against the x64 body at 0xE5EB0 and the 8-byte x86 stack signature. https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtltimetosecondssince1970
 using TFnRtlTimeToSecondsSince1970 = NtBoolean(CBNT_NTAPI*)(LARGE_INTEGER* time, std::uint32_t* elapsedSeconds);
 /// @brief Dynamically resolves `RtlTimeToSecondsSince1970` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlTimeToSecondsSince1970, NativeError> ResolveRtlTimeToSecondsSince1970() noexcept
@@ -6563,49 +6556,50 @@ using TFnRtlTimeToSecondsSince1970 = NtBoolean(CBNT_NTAPI*)(LARGE_INTEGER* time,
     return (*fn)(time, elapsedSeconds);
 }
 
-/// @brief Exported ntdll routine `RtlTimeToSecondsSince1980` (clean-room binary inference, ordinal 1577, RVA 0xD7BE0).
-/// @param timeToSecondsSince1980Data [in] Source type `ULONG_PTR`.
-/// @param unusedArg2 [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `RtlTimeToSecondsSince1980` (manual-audited, ordinal 1577, RVA 0xD7BE0).
+/// @param time [in] Source type `PLARGE_INTEGER`.
+/// @param elapsedSeconds [out] Source type `PULONG`.
 /// @return `NtBoolean`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlTimeToSecondsSince1980 = NtBoolean(CBNT_NTAPI*)(ULongPtr timeToSecondsSince1980Data, ULongPtr unusedArg2);
+/// @note Validated against the x64 body at 0xD7BE0 and the 8-byte x86 stack signature. https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtltimetosecondssince1980
+using TFnRtlTimeToSecondsSince1980 = NtBoolean(CBNT_NTAPI*)(LARGE_INTEGER* time, std::uint32_t* elapsedSeconds);
 /// @brief Dynamically resolves `RtlTimeToSecondsSince1980` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlTimeToSecondsSince1980, NativeError> ResolveRtlTimeToSecondsSince1980() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlTimeToSecondsSince1980>(s_cache, ModuleNames::NtDll, "RtlTimeToSecondsSince1980");
 }
-[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlTimeToSecondsSince1980(ULongPtr timeToSecondsSince1980Data, ULongPtr unusedArg2) noexcept
+[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlTimeToSecondsSince1980(LARGE_INTEGER* time, std::uint32_t* elapsedSeconds) noexcept
 {
     const auto fn = ResolveRtlTimeToSecondsSince1980();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(timeToSecondsSince1980Data, unusedArg2);
+    return (*fn)(time, elapsedSeconds);
 }
 
-/// @brief Exported ntdll routine `RtlTimeToTimeFields` (clean-room binary inference, ordinal 1578, RVA 0xEC7B0).
-/// @param localFileTime [in] Source type `const void*`.
-/// @param timeFields [in,out] Source type `PVOID`.
-/// @return `NtBoolean`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
+/// @brief Exported ntdll routine `RtlTimeToTimeFields` (manual-audited, ordinal 1578, RVA 0xEC7B0).
+/// @param time [in] Source type `PLARGE_INTEGER`.
+/// @param timeFields [out] Source type `PTIME_FIELDS`.
+/// @return `void`.
+/// @note Validated against the x64 body at 0xEC7B0 and the 8-byte x86 stack signature. https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtltimetotimefields
 /// @note Win32 callers: `kernel32!FileTimeToDosDateTime`, `kernelbase!GetSystemTime`, `kernelbase!SystemTimeToTzSpecificLocalTime`
-using TFnRtlTimeToTimeFields = NtBoolean(CBNT_NTAPI*)(const void* localFileTime, void* timeFields);
+using TFnRtlTimeToTimeFields = void(CBNT_NTAPI*)(LARGE_INTEGER* time, RtlTimeFields* timeFields);
 /// @brief Dynamically resolves `RtlTimeToTimeFields` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlTimeToTimeFields, NativeError> ResolveRtlTimeToTimeFields() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlTimeToTimeFields>(s_cache, ModuleNames::NtDll, "RtlTimeToTimeFields");
 }
-[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlTimeToTimeFields(const void* localFileTime, void* timeFields) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlTimeToTimeFields(LARGE_INTEGER* time, RtlTimeFields* timeFields) noexcept
 {
     const auto fn = ResolveRtlTimeToTimeFields();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(localFileTime, timeFields);
+    (*fn)(time, timeFields);
+    return {};
 }
 
 /// @brief Exported ntdll routine `RtlTraceDatabaseAdd` (clean-room binary inference, ordinal 1582, RVA 0x14D710).

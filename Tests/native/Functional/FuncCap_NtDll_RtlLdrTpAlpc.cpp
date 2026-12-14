@@ -148,12 +148,12 @@ TEST(Func_CapNtDll, DataExportsBitMapCorrelationVectorSecurityAndStrings)
 
     SID_IDENTIFIER_AUTHORITY worldAuth = SECURITY_WORLD_SID_AUTHORITY;
     void* worldSid = nullptr;
-    CbNt::Testing::ExpectPtrNull(InvokeRtlAllocateAndInitializeSid(&worldAuth, 1U, SECURITY_WORLD_RID, 0U, 0U, 0U, 0U, 0U, 0U, 0U, &worldSid), "InvokeRtlAllocateAndInitializeSid");
+    CbNt::Testing::ExpectNtOk(InvokeRtlAllocateAndInitializeSid(&worldAuth, 1U, SECURITY_WORLD_RID, 0U, 0U, 0U, 0U, 0U, 0U, 0U, &worldSid), "InvokeRtlAllocateAndInitializeSid");
     ASSERT_NE(worldSid, nullptr);
     EXPECT_NE(InvokeRtlEqualPrefixSid(worldSid, worldSid).value_or(0), 0);
-    EXPECT_TRUE(InvokeRtlSubAuthorityCountSid(worldSid).has_value());
-    EXPECT_TRUE(InvokeRtlSubAuthoritySid(worldSid, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlIdentifierAuthoritySid(worldSid).has_value());
+    EXPECT_EQ(static_cast<const void*>(InvokeRtlSubAuthorityCountSid(worldSid).value()), ::GetSidSubAuthorityCount(worldSid));
+    EXPECT_EQ(static_cast<const void*>(InvokeRtlSubAuthoritySid(worldSid, 0U).value()), ::GetSidSubAuthority(worldSid, 0U));
+    EXPECT_EQ(static_cast<const void*>(InvokeRtlIdentifierAuthoritySid(worldSid).value()), ::GetSidIdentifierAuthority(worldSid));
 
     std::array<std::uint8_t, 256> aclBuf{};
     ASSERT_NE(::InitializeAcl(std::bit_cast<PACL>(aclBuf.data()), static_cast<DWORD>(aclBuf.size()), ACL_REVISION), 0);
@@ -196,7 +196,7 @@ TEST(Func_CapNtDll, DataExportsBitMapCorrelationVectorSecurityAndStrings)
     std::array<std::uint8_t, 512> srSd{};
     std::uint32_t srLen = static_cast<std::uint32_t>(srSd.size());
     EXPECT_EQ(InvokeRtlMakeSelfRelativeSD(sdBuf.data(), std::bit_cast<std::uint32_t*>(srSd.data()), &srLen).value_or(-1), 0);
-    EXPECT_EQ(InvokeRtlFreeSid(worldSid).value_or(-1), 0);
+    CbNt::Testing::ExpectPtrNull(InvokeRtlFreeSid(worldSid), "RtlFreeSid");
 
     // E. UTF-8 / OEM / DuplicateUnicodeString / StringFromGUIDEx / IPv4Ex / IPv6Ex / Time / Context / Stack / Path / Pointer / Perf / Version / Heap / WNF
     AnsiString u8{};
@@ -372,7 +372,7 @@ TEST(Func_CapNtDll, LdrEtwAlpcCsrApiSetDbgAndChildVectoredHandlers)
     std::size_t reqAttrSz = 0U;
     EXPECT_EQ(InvokeAlpcInitializeMessageAttribute(0x80000000U, std::bit_cast<std::uint32_t*>(attrBuf.data()), attrBuf.size(), &reqAttrSz).value_or(-1), 0);
     EXPECT_NE(InvokeAlpcGetMessageAttribute(std::bit_cast<ULongPtr>(attrBuf.data()), 0x80000000U).value_or(nullptr), nullptr);
-    CbNt::Testing::ExpectValEq(InvokeDbgPrint("", nullptr), 0ULL, "InvokeDbgPrint");
+    CbNt::Testing::ExpectValEq(InvokeDbgPrint(""), 0ULL, "InvokeDbgPrint");
 
     // E. Child-isolated Vectored Exception & Continue Handlers
     const auto rVeh = RunSelfChildProbe("cap_nt_veh_vch", 15000U);

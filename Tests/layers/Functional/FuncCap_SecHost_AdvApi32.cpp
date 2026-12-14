@@ -351,8 +351,8 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
     void* transNames = nullptr;
     if (SH::InvokeLsaLookupSids(hPol, 1U, sidList, &refDoms, &transNames).value_or(-1) >= 0)
     {
-        if (refDoms != nullptr) CbNt::Testing::ExpectVoidAbiCall(SH::InvokeLsaFreeMemory(refDoms), "InvokeLsaFreeMemory");
-        if (transNames != nullptr) CbNt::Testing::ExpectVoidAbiCall(SH::InvokeLsaFreeMemory(transNames), "InvokeLsaFreeMemory");
+        if (refDoms != nullptr) CbNt::Testing::ExpectValEq(SH::InvokeLsaFreeMemory(refDoms), 0, "InvokeLsaFreeMemory");
+        if (transNames != nullptr) CbNt::Testing::ExpectValEq(SH::InvokeLsaFreeMemory(transNames), 0, "InvokeLsaFreeMemory");
     }
     wchar_t evName[] = L"Everyone";
     LocalLsaUnicodeString luName{ static_cast<std::uint16_t>(8U * sizeof(wchar_t)), static_cast<std::uint16_t>(9U * sizeof(wchar_t)), evName };
@@ -360,8 +360,8 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
     void* transSids = nullptr;
     if (SH::InvokeLsaLookupNames2(hPol, 0U, 1U, &luName, &refDoms, &transSids).value_or(-1) >= 0)
     {
-        if (refDoms != nullptr) CbNt::Testing::ExpectVoidAbiCall(SH::InvokeLsaFreeMemory(refDoms), "InvokeLsaFreeMemory");
-        if (transSids != nullptr) CbNt::Testing::ExpectVoidAbiCall(SH::InvokeLsaFreeMemory(transSids), "InvokeLsaFreeMemory");
+        if (refDoms != nullptr) CbNt::Testing::ExpectValEq(SH::InvokeLsaFreeMemory(refDoms), 0, "InvokeLsaFreeMemory");
+        if (transSids != nullptr) CbNt::Testing::ExpectValEq(SH::InvokeLsaFreeMemory(transSids), 0, "InvokeLsaFreeMemory");
     }
     EXPECT_EQ(SH::InvokeLsaClose(hPol).value_or(-1), 0);
 

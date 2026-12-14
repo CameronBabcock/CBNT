@@ -117,6 +117,7 @@ struct CrossBuildDriftEntry
 struct LayerAccountingCounters
 {
     std::atomic<std::uint32_t> passedLive{ 0U };
+    std::atomic<std::uint32_t> verifiedLookupOnly{ 0U };
     std::atomic<std::uint32_t> skippedAbiOnly{ 0U };
     std::atomic<std::uint32_t> skippedNewerBuild{ 0U };
     std::atomic<std::uint32_t> skippedCrossBuildDrift{ 0U };

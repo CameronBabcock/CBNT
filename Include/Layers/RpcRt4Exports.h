@@ -4,9 +4,11 @@
 /// @file RpcRt4Exports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for rpcrt4.dll.
 /// @note Microsoft RPC runtime (NDR marshaling, ALPC/TCP bindings, UUIDs).
-///       Total exports: 557 | Typed wrappers: 549/549 (100.0%: 549 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 530 | Data: 8 | Untyped: 0 | Forwarded: 3 | Undocumented: 557 | Added in 26340: 0.
+///       Total exports: 557 | Typed wrappers: 549/549 (100.0%: 549 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 530 | Data: 8 | Untyped: 0 | Forwarded: 3 | Undocumented: 548 | Added in 26340: 0.
 
 #include "LayerCommon.h"
+
+#include <rpc.h>
 
 #include <array>
 #include <cstddef>
@@ -27,7 +29,7 @@ inline constexpr std::size_t kDataExportCount = 8U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 3U;
-inline constexpr std::size_t kUndocumentedCount = 557U;
+inline constexpr std::size_t kUndocumentedCount = 548U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 557U> kExports{{
@@ -429,7 +431,7 @@ inline constexpr std::array<ExportDescriptor, 557U> kExports{{
     ExportDescriptor{ "RpcBindingToStringBindingA", 1400U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcBindingToStringBindingW", 1401U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcBindingUnbind", 1402U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcBindingVectorFree", 1403U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcBindingVectorFree", 1403U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcCancelThread", 1404U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcCancelThreadEx", 1405U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcCertGeneratePrincipalNameA", 1406U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
@@ -495,19 +497,19 @@ inline constexpr std::array<ExportDescriptor, 557U> kExports{{
     ExportDescriptor{ "RpcRevertToSelfEx", 1465U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "RpcServerCompleteSecurityCallback", 1466U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerInqBindingHandle", 1467U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcServerInqBindings", 1468U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcServerInqBindingsEx", 1469U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcServerInqBindings", 1468U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcServerInqBindingsEx", 1469U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerInqCallAttributesA", 1470U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerInqCallAttributesW", 1471U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerInqDefaultPrincNameA", 1472U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerInqDefaultPrincNameW", 1473U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerInqIf", 1474U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "RpcServerInterfaceGroupActivate", 1475U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcServerInterfaceGroupClose", 1476U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "RpcServerInterfaceGroupCreateA", 1477U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "RpcServerInterfaceGroupCreateW", 1478U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "RpcServerInterfaceGroupDeactivate", 1479U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
-    ExportDescriptor{ "RpcServerInterfaceGroupInqBindings", 1480U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcServerInterfaceGroupActivate", 1475U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcServerInterfaceGroupClose", 1476U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "RpcServerInterfaceGroupCreateA", 1477U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "RpcServerInterfaceGroupCreateW", 1478U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "RpcServerInterfaceGroupDeactivate", 1479U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
+    ExportDescriptor{ "RpcServerInterfaceGroupInqBindings", 1480U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "RpcServerListen", 1481U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "RpcServerRegisterAuthInfoA", 1482U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "RpcServerRegisterAuthInfoW", 1483U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
@@ -7084,14 +7086,14 @@ using TFnRpcBindingUnbind = std::int32_t(CBNT_WINAPI*)(void* binding);
     }
     return (*fn)(binding);
 }
-/// @brief Dynamic wrapper for `RpcBindingVectorFree` (ord=1403 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRpcBindingVectorFree = std::int32_t(CBNT_WINAPI*)(void** bindingVector);
+/// @brief Releases an RPC binding vector and its member binding handles, then clears the caller's pointer. (ord=1403 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B)
+using TFnRpcBindingVectorFree = RPC_STATUS(CBNT_WINAPI*)(RPC_BINDING_VECTOR** bindingVector);
 [[nodiscard]] inline std::expected<TFnRpcBindingVectorFree, LoadError> ResolveRpcBindingVectorFree() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcBindingVectorFree>(s_cache, ModuleName, "RpcBindingVectorFree");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcBindingVectorFree(void** bindingVector) noexcept
+[[nodiscard]] inline std::expected<RPC_STATUS, LoadError> InvokeRpcBindingVectorFree(RPC_BINDING_VECTOR** bindingVector) noexcept
 {
     const auto fn = ResolveRpcBindingVectorFree();
     if (!fn)
@@ -8142,14 +8144,14 @@ using TFnRpcServerInqBindingHandle = std::int32_t(CBNT_WINAPI*)(void* binding);
     }
     return (*fn)(binding);
 }
-/// @brief Dynamic wrapper for `RpcServerInqBindings` (ord=1468 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRpcServerInqBindings = std::int32_t(CBNT_WINAPI*)(void** bindingVector);
+/// @brief Collects the binding handles on which the current RPC server can receive calls. (ord=1468 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B)
+using TFnRpcServerInqBindings = RPC_STATUS(CBNT_WINAPI*)(RPC_BINDING_VECTOR** bindingVector);
 [[nodiscard]] inline std::expected<TFnRpcServerInqBindings, LoadError> ResolveRpcServerInqBindings() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcServerInqBindings>(s_cache, ModuleName, "RpcServerInqBindings");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInqBindings(void** bindingVector) noexcept
+[[nodiscard]] inline std::expected<RPC_STATUS, LoadError> InvokeRpcServerInqBindings(RPC_BINDING_VECTOR** bindingVector) noexcept
 {
     const auto fn = ResolveRpcServerInqBindings();
     if (!fn)
@@ -8158,14 +8160,14 @@ using TFnRpcServerInqBindings = std::int32_t(CBNT_WINAPI*)(void** bindingVector)
     }
     return (*fn)(bindingVector);
 }
-/// @brief Dynamic wrapper for `RpcServerInqBindingsEx` (ord=1469 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRpcServerInqBindingsEx = std::int32_t(CBNT_WINAPI*)(void* securityDescriptor, void** bindingVector);
+/// @brief Collects the binding handles on which the current RPC server can receive calls. An optional security descriptor restricts the query. (ord=1469 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B)
+using TFnRpcServerInqBindingsEx = RPC_STATUS(CBNT_WINAPI*)(void* securityDescriptor, RPC_BINDING_VECTOR** bindingVector);
 [[nodiscard]] inline std::expected<TFnRpcServerInqBindingsEx, LoadError> ResolveRpcServerInqBindingsEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcServerInqBindingsEx>(s_cache, ModuleName, "RpcServerInqBindingsEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInqBindingsEx(void* securityDescriptor, void** bindingVector) noexcept
+[[nodiscard]] inline std::expected<RPC_STATUS, LoadError> InvokeRpcServerInqBindingsEx(void* securityDescriptor, RPC_BINDING_VECTOR** bindingVector) noexcept
 {
     const auto fn = ResolveRpcServerInqBindingsEx();
     if (!fn)
@@ -8254,14 +8256,14 @@ using TFnRpcServerInqIf = std::int32_t(CBNT_WINAPI*)(void* ifSpec, GUID* mgrType
     }
     return (*fn)(ifSpec, mgrTypeUuid, mgrEpv);
 }
-/// @brief Dynamic wrapper for `RpcServerInterfaceGroupActivate` (ord=1475 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRpcServerInterfaceGroupActivate = std::int32_t(CBNT_WINAPI*)(void* ifGroup);
+/// @brief Registers the group's interfaces with the server runtime and starts accepting calls on its endpoints. (ord=1475 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B)
+using TFnRpcServerInterfaceGroupActivate = RPC_STATUS(CBNT_WINAPI*)(RPC_INTERFACE_GROUP ifGroup);
 [[nodiscard]] inline std::expected<TFnRpcServerInterfaceGroupActivate, LoadError> ResolveRpcServerInterfaceGroupActivate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcServerInterfaceGroupActivate>(s_cache, ModuleName, "RpcServerInterfaceGroupActivate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInterfaceGroupActivate(void* ifGroup) noexcept
+[[nodiscard]] inline std::expected<RPC_STATUS, LoadError> InvokeRpcServerInterfaceGroupActivate(RPC_INTERFACE_GROUP ifGroup) noexcept
 {
     const auto fn = ResolveRpcServerInterfaceGroupActivate();
     if (!fn)
@@ -8270,14 +8272,14 @@ using TFnRpcServerInterfaceGroupActivate = std::int32_t(CBNT_WINAPI*)(void* ifGr
     }
     return (*fn)(ifGroup);
 }
-/// @brief Dynamic wrapper for `RpcServerInterfaceGroupClose` (ord=1476 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRpcServerInterfaceGroupClose = std::int32_t(CBNT_WINAPI*)(void* ifGroup);
+/// @brief Releases the RPC runtime's group and its endpoint and interface registration data. A successful close invalidates the group handle. (ord=1476 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B)
+using TFnRpcServerInterfaceGroupClose = RPC_STATUS(CBNT_WINAPI*)(RPC_INTERFACE_GROUP ifGroup);
 [[nodiscard]] inline std::expected<TFnRpcServerInterfaceGroupClose, LoadError> ResolveRpcServerInterfaceGroupClose() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcServerInterfaceGroupClose>(s_cache, ModuleName, "RpcServerInterfaceGroupClose");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInterfaceGroupClose(void* ifGroup) noexcept
+[[nodiscard]] inline std::expected<RPC_STATUS, LoadError> InvokeRpcServerInterfaceGroupClose(RPC_INTERFACE_GROUP ifGroup) noexcept
 {
     const auto fn = ResolveRpcServerInterfaceGroupClose();
     if (!fn)
@@ -8286,14 +8288,14 @@ using TFnRpcServerInterfaceGroupClose = std::int32_t(CBNT_WINAPI*)(void* ifGroup
     }
     return (*fn)(ifGroup);
 }
-/// @brief Dynamic wrapper for `RpcServerInterfaceGroupCreateA` (ord=1477 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnRpcServerInterfaceGroupCreateA = std::int32_t(CBNT_WINAPI*)(void* interfaces, std::uint32_t numIfs, void* endpoints, std::uint32_t numEndpoints, std::uint32_t idlePeriod, void* idleCallbackFn, void* idleCallbackContext, void** ifGroup);
+/// @brief Creates a group of RPC interfaces and endpoints from ANSI templates. Creation does not activate the group. Supply a callback for any finite idle period. (ord=1477 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B)
+using TFnRpcServerInterfaceGroupCreateA = RPC_STATUS(CBNT_WINAPI*)(RPC_INTERFACE_TEMPLATEA* interfaces, unsigned long numIfs, RPC_ENDPOINT_TEMPLATEA* endpoints, unsigned long numEndpoints, unsigned long idlePeriod, RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN* idleCallbackFn, void* idleCallbackContext, PRPC_INTERFACE_GROUP ifGroup);
 [[nodiscard]] inline std::expected<TFnRpcServerInterfaceGroupCreateA, LoadError> ResolveRpcServerInterfaceGroupCreateA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcServerInterfaceGroupCreateA>(s_cache, ModuleName, "RpcServerInterfaceGroupCreateA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInterfaceGroupCreateA(void* interfaces, std::uint32_t numIfs, void* endpoints, std::uint32_t numEndpoints, std::uint32_t idlePeriod, void* idleCallbackFn, void* idleCallbackContext, void** ifGroup) noexcept
+[[nodiscard]] inline std::expected<RPC_STATUS, LoadError> InvokeRpcServerInterfaceGroupCreateA(RPC_INTERFACE_TEMPLATEA* interfaces, unsigned long numIfs, RPC_ENDPOINT_TEMPLATEA* endpoints, unsigned long numEndpoints, unsigned long idlePeriod, RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN* idleCallbackFn, void* idleCallbackContext, PRPC_INTERFACE_GROUP ifGroup) noexcept
 {
     const auto fn = ResolveRpcServerInterfaceGroupCreateA();
     if (!fn)
@@ -8302,14 +8304,14 @@ using TFnRpcServerInterfaceGroupCreateA = std::int32_t(CBNT_WINAPI*)(void* inter
     }
     return (*fn)(interfaces, numIfs, endpoints, numEndpoints, idlePeriod, idleCallbackFn, idleCallbackContext, ifGroup);
 }
-/// @brief Dynamic wrapper for `RpcServerInterfaceGroupCreateW` (ord=1478 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnRpcServerInterfaceGroupCreateW = std::int32_t(CBNT_WINAPI*)(void* interfaces, std::uint32_t numIfs, void* endpoints, std::uint32_t numEndpoints, std::uint32_t idlePeriod, void* idleCallbackFn, void* idleCallbackContext, void** ifGroup);
+/// @brief Creates a group of RPC interfaces and endpoints from Unicode templates. Creation does not activate the group. Supply a callback for any finite idle period. (ord=1478 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B)
+using TFnRpcServerInterfaceGroupCreateW = RPC_STATUS(CBNT_WINAPI*)(RPC_INTERFACE_TEMPLATEW* interfaces, unsigned long numIfs, RPC_ENDPOINT_TEMPLATEW* endpoints, unsigned long numEndpoints, unsigned long idlePeriod, RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN* idleCallbackFn, void* idleCallbackContext, PRPC_INTERFACE_GROUP ifGroup);
 [[nodiscard]] inline std::expected<TFnRpcServerInterfaceGroupCreateW, LoadError> ResolveRpcServerInterfaceGroupCreateW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcServerInterfaceGroupCreateW>(s_cache, ModuleName, "RpcServerInterfaceGroupCreateW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInterfaceGroupCreateW(void* interfaces, std::uint32_t numIfs, void* endpoints, std::uint32_t numEndpoints, std::uint32_t idlePeriod, void* idleCallbackFn, void* idleCallbackContext, void** ifGroup) noexcept
+[[nodiscard]] inline std::expected<RPC_STATUS, LoadError> InvokeRpcServerInterfaceGroupCreateW(RPC_INTERFACE_TEMPLATEW* interfaces, unsigned long numIfs, RPC_ENDPOINT_TEMPLATEW* endpoints, unsigned long numEndpoints, unsigned long idlePeriod, RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN* idleCallbackFn, void* idleCallbackContext, PRPC_INTERFACE_GROUP ifGroup) noexcept
 {
     const auto fn = ResolveRpcServerInterfaceGroupCreateW();
     if (!fn)
@@ -8318,14 +8320,14 @@ using TFnRpcServerInterfaceGroupCreateW = std::int32_t(CBNT_WINAPI*)(void* inter
     }
     return (*fn)(interfaces, numIfs, endpoints, numEndpoints, idlePeriod, idleCallbackFn, idleCallbackContext, ifGroup);
 }
-/// @brief Dynamic wrapper for `RpcServerInterfaceGroupDeactivate` (ord=1479 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRpcServerInterfaceGroupDeactivate = std::int32_t(CBNT_WINAPI*)(void* ifGroup, std::uint32_t forceDeactivation);
+/// @brief Stops the server from accepting new calls through the group. The group remains allocated until closed. (ord=1479 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B)
+using TFnRpcServerInterfaceGroupDeactivate = RPC_STATUS(CBNT_WINAPI*)(RPC_INTERFACE_GROUP ifGroup, unsigned long forceDeactivation);
 [[nodiscard]] inline std::expected<TFnRpcServerInterfaceGroupDeactivate, LoadError> ResolveRpcServerInterfaceGroupDeactivate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcServerInterfaceGroupDeactivate>(s_cache, ModuleName, "RpcServerInterfaceGroupDeactivate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInterfaceGroupDeactivate(void* ifGroup, std::uint32_t forceDeactivation) noexcept
+[[nodiscard]] inline std::expected<RPC_STATUS, LoadError> InvokeRpcServerInterfaceGroupDeactivate(RPC_INTERFACE_GROUP ifGroup, unsigned long forceDeactivation) noexcept
 {
     const auto fn = ResolveRpcServerInterfaceGroupDeactivate();
     if (!fn)
@@ -8334,14 +8336,14 @@ using TFnRpcServerInterfaceGroupDeactivate = std::int32_t(CBNT_WINAPI*)(void* if
     }
     return (*fn)(ifGroup, forceDeactivation);
 }
-/// @brief Dynamic wrapper for `RpcServerInterfaceGroupInqBindings` (ord=1480 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRpcServerInterfaceGroupInqBindings = std::int32_t(CBNT_WINAPI*)(void* ifGroup, void** bindingVector);
+/// @brief Returns the binding handles associated with the specified RPC interface group. The caller must free the result separately from the group. (ord=1480 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B)
+using TFnRpcServerInterfaceGroupInqBindings = RPC_STATUS(CBNT_WINAPI*)(RPC_INTERFACE_GROUP ifGroup, RPC_BINDING_VECTOR** bindingVector);
 [[nodiscard]] inline std::expected<TFnRpcServerInterfaceGroupInqBindings, LoadError> ResolveRpcServerInterfaceGroupInqBindings() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRpcServerInterfaceGroupInqBindings>(s_cache, ModuleName, "RpcServerInterfaceGroupInqBindings");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRpcServerInterfaceGroupInqBindings(void* ifGroup, void** bindingVector) noexcept
+[[nodiscard]] inline std::expected<RPC_STATUS, LoadError> InvokeRpcServerInterfaceGroupInqBindings(RPC_INTERFACE_GROUP ifGroup, RPC_BINDING_VECTOR** bindingVector) noexcept
 {
     const auto fn = ResolveRpcServerInterfaceGroupInqBindings();
     if (!fn)

@@ -9,19 +9,80 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Functional\RetiredImageFixture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Wow64Identities.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="LayerTestHarness.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="LayerCoexistenceAndAbiTests.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="SdkAbiProofTests.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_ComEvents.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_LocalRpc.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_DnsCfg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_NCrypt_Streams.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_PolicyWait.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_Retired.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_Console.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_UcrtIntegerText.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_PackageIdentity.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_Nls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_NCrypt_Provider.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncMulti_PositiveExpansion_ComShellNetCrypto.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncMulti_PositiveExpansion_CoreOsSec.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncMulti_PositiveExpansion_GdiUser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_KernelBase_Text.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_UcrtMath.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_Shell32_Text.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_ShlwApi_Text.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Functional\FuncBatch1_UcrtBase_StrAndStdlib.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Functional\FuncBatch1_UcrtBase_MathAndChar.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="LayerInstrumentedRoundTripTests.cpp">
+    <ClCompile Include="Functional\Func_LayerInstrumentedRoundTripTests.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="LayerContractTests.cpp"><Filter>Source Files</Filter></ClCompile>

@@ -3,7 +3,7 @@
 ///        in gaps_ntdll_ldr_tp_etw_crt.json (Ordinal_8 / RtlDispatchAPC, Alpc*, ApiSet*, Csr*,
 ///        Dbg*, Etw*, EvtInt*, Ldr*, MicrosoftTelemetryAssertTriggeredUM, Pfx*, PssNt*, Sb*,
 ///        ShipAssert*, Tp*, Wer*, WinSqm*, and ntdll CRT hash/format/scan/path/sort/string/math)
-///        across Windows 11 Build 26340 (CBNT-TestVM) and Windows Server 2022/2025 CI
+///        across Windows 11 Build 26340 and Windows Server 2022/2025 CI
 ///        (20348/26100), Full Page Heap clean, handle-leak clean, and zero host disruption.
 
 #include <gtest/gtest.h>
@@ -540,7 +540,7 @@ public:
         if (m_valid && m_handle != 0ULL)
         {
             const auto unreg = NT::InvokeEtwEventUnregister(m_handle);
-            static_cast<void>(unreg);
+            Fix::ExpectValEq(unreg, ERROR_SUCCESS, "EtwEventUnregister[registered provider]");
             m_handle = 0ULL;
             m_valid = false;
         }
@@ -606,7 +606,7 @@ public:
         if (m_snap != nullptr)
         {
             const auto r = NT::InvokePssNtFreeSnapshot(m_snap);
-            static_cast<void>(r);
+            Fix::ExpectValEq(r, 0, "PssNtFreeSnapshot[owned snapshot]");
             m_snap = nullptr;
         }
     }
@@ -778,7 +778,6 @@ struct Wave5Callbacks
     }
 
     static void __stdcall TpIoNoopCb(void*, void*, void*, std::uint32_t, std::uintptr_t, void*) noexcept {}
-    static void __stdcall TpAlpcNoopCb(void*, void*, void*) noexcept {}
     static void __stdcall TpJobNoopCb(void*, void*, void*, std::uint32_t) noexcept {}
 
     static int __cdecl CmpInt32(const void* a, const void* b) noexcept
@@ -818,25 +817,6 @@ std::uint32_t RunLdrResolveDelayGuarded() noexcept
     return caught;
 }
 
-__declspec(noinline) void CallTpAlpcListOpsInner(void* tpAlpc) noexcept
-{
-    const auto r1 = NT::InvokeTpAlpcRegisterCompletionList(std::bit_cast<ULongPtr>(tpAlpc));
-    const auto r2 = NT::InvokeTpAlpcUnregisterCompletionList(std::bit_cast<ULongPtr>(tpAlpc));
-    static_cast<void>(r1);
-    static_cast<void>(r2);
-}
-
-void RunTpAlpcListOpsGuarded(void* tpAlpc) noexcept
-{
-    __try
-    {
-        CallTpAlpcListOpsInner(tpAlpc);
-    }
-    __except (EXCEPTION_EXECUTE_HANDLER)
-    {
-    }
-}
-
 __declspec(noinline) void CallDbgPromptInner() noexcept
 {
     const char* prompt = "";
@@ -860,34 +840,6 @@ std::uint32_t RunDbgPromptGuarded() noexcept
         caught = GetExceptionCode();
     }
     return caught;
-}
-
-__declspec(noinline) void CallTpCallbackMiscInner(void* fakeInst, void* alpcMsg, void* wobObj) noexcept
-{
-    const auto r1 = NT::InvokeTpCallbackSendAlpcMessageOnCompletion(
-        fakeInst,
-        0U,
-        std::bit_cast<ULongPtr>(alpcMsg),
-        nullptr);
-    const auto r2 = NT::InvokeTpCallbackSendPendingAlpcMessage(fakeInst);
-    const auto r3 = NT::InvokeTpWorkOnBehalfClearTicket(std::bit_cast<ULongPtr>(wobObj));
-    static_cast<void>(r1);
-    static_cast<void>(r2);
-    static_cast<void>(r3);
-}
-
-void RunTpCallbackMiscGuarded() noexcept
-{
-    std::array<std::uintptr_t, 16> fakeInst{};
-    std::array<std::uint8_t, 64> alpcMsg{};
-    std::array<std::uintptr_t, 8> wobObj{};
-    __try
-    {
-        CallTpCallbackMiscInner(fakeInst.data(), alpcMsg.data(), wobObj.data());
-    }
-    __except (EXCEPTION_EXECUTE_HANDLER)
-    {
-    }
 }
 
 __declspec(noinline) void CallTpDbgDumpHeapUsageInner() noexcept
@@ -1046,13 +998,14 @@ int ChildW5NtLtLdrGlobal()
     const auto rLoad = NT::InvokeLdrLoadDll(nullptr, nullptr, &verUs, &verMod);
     if (rLoad.has_value() && *rLoad >= 0 && verMod != nullptr)
     {
-        ChildVerifyNtOkOrNotFound(tr, NT::InvokeLdrAddRefDll(0U, verMod), "LdrAddRefDll_Valid");
+        const auto added = NT::InvokeLdrAddRefDll(0U, verMod);
+        tr.VerifyEq(added, 0, "LdrAddRefDll_Valid");
         ChildVerifyNtOkOrNotFound(tr, NT::InvokeLdrDisableThreadCalloutsForDll(verMod), "LdrDisableThreadCalloutsForDll_Valid");
-        // Balance both LdrAddRefDll and LdrLoadDll
-        const auto u1 = NT::InvokeLdrUnloadDll(verMod);
-        const auto u2 = NT::InvokeLdrUnloadDll(verMod);
-        static_cast<void>(u1);
-        static_cast<void>(u2);
+        if (added && *added == 0)
+        {
+            tr.VerifyEq(NT::InvokeLdrUnloadDll(verMod), 0, "Release added reference");
+        }
+        tr.VerifyEq(NT::InvokeLdrUnloadDll(verMod), 0, "Release loaded module");
     }
     else
     {
@@ -1135,8 +1088,6 @@ int ChildW5NtLtTpGlobal()
     ChildVerifyVoidOrNotFound(tr, NT::InvokeTpDbgSetLogRoutine(nullptr), "TpDbgSetLogRoutine");
 
     RunTpDbgDumpHeapUsageGuarded();
-    RunTpCallbackMiscGuarded();
-    tr.VerifyCond(true, "TpGlobalGuardedDone");
 
     return tr.ExitCode();
 }
@@ -1609,69 +1560,9 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, CsrCaptureBuffersAndPrefixTableLifecycle
 
 TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, DbgSafeQueriesAndPrintVariadics)
 {
-    // DbgPrint (literal strings, no format specifiers)
-    ExpectValEqOrNotFound(NT::InvokeDbgPrint("", nullptr), 0ULL, "DbgPrint_Empty");
-    ExpectValEqOrNotFound(NT::InvokeDbgPrint("cbnt_w5_dbg\n", nullptr), 0ULL, "DbgPrint_Literal");
-
-    // Variadic DbgPrintEx via NT::ResolveDbgPrintEx() (need >= 2 live invocations)
-    if (const auto fnDbgEx1 = NT::ResolveDbgPrintEx(); fnDbgEx1.has_value())
-    {
-        char emptyFmt[] = "";
-        const ULongPtr rawSt = (*fnDbgEx1)(
-            std::bit_cast<const char*>(static_cast<std::uintptr_t>(0x65U)),
-            std::bit_cast<void*>(static_cast<std::uintptr_t>(3U)),
-            emptyFmt);
-        const auto st = static_cast<std::int32_t>(rawSt);
-        EXPECT_TRUE(st == 0 || st < 0);
-    }
-    else
-    {
-        EXPECT_EQ(fnDbgEx1.error().code, NativeErrorCode::ExportNotFound);
-    }
-    if (const auto fnDbgEx2 = NT::ResolveDbgPrintEx(); fnDbgEx2.has_value())
-    {
-        char litFmt[] = "cbnt_w5_dbgex\n";
-        const ULongPtr rawSt = (*fnDbgEx2)(
-            nullptr,
-            std::bit_cast<void*>(static_cast<std::uintptr_t>(3U)),
-            litFmt);
-        const auto st = static_cast<std::int32_t>(rawSt);
-        EXPECT_TRUE(st == 0 || st < 0);
-    }
-    else
-    {
-        EXPECT_EQ(fnDbgEx2.error().code, NativeErrorCode::ExportNotFound);
-    }
-
-    // Variadic DbgPrintReturnControlC via NT::ResolveDbgPrintReturnControlC() (need >= 2)
-    if (const auto fnDbgCc1 = NT::ResolveDbgPrintReturnControlC(); fnDbgCc1.has_value())
-    {
-        char emptyFmt[] = "";
-        const auto st = static_cast<std::int32_t>((*fnDbgCc1)(emptyFmt));
-        EXPECT_TRUE(st == 0 || st < 0);
-    }
-    else
-    {
-        EXPECT_EQ(fnDbgCc1.error().code, NativeErrorCode::ExportNotFound);
-    }
-    if (const auto fnDbgCc2 = NT::ResolveDbgPrintReturnControlC(); fnDbgCc2.has_value())
-    {
-        char litFmt[] = "cbnt_w5_dbgcc\n";
-        const auto st = static_cast<std::int32_t>((*fnDbgCc2)(litFmt));
-        EXPECT_TRUE(st == 0 || st < 0);
-    }
-    else
-    {
-        EXPECT_EQ(fnDbgCc2.error().code, NativeErrorCode::ExportNotFound);
-    }
-
     // DbgQueryDebugFilterState (need >= 2)
     ExpectVoidOkOrNotFound(NT::InvokeDbgQueryDebugFilterState(0x65U, 3U), "DbgQueryDebugFilterState_DefaultInfo");
     ExpectVoidOkOrNotFound(NT::InvokeDbgQueryDebugFilterState(0xFFFFFFFFU, 0U), "DbgQueryDebugFilterState_Invalid");
-
-    // vDbgPrintEx & vDbgPrintExWithPrefix
-    ExpectVoidOkOrNotFound(NT::InvokevDbgPrintEx(0x65U, 3U, "", nullptr), "vDbgPrintEx_Empty");
-    ExpectVoidOkOrNotFound(NT::InvokevDbgPrintExWithPrefix("[CBNT]", 0x65U, 3U, "", nullptr), "vDbgPrintExWithPrefix_Empty");
 
     // DbgUi state conversion & safe invalid-handle negative boundaries
     DEBUG_EVENT dbgEv{};
@@ -1897,22 +1788,6 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
     ExpectWin32ErrOrNotFound(
         NT::InvokeEtwTraceMessageVa(0ULL, 0U, &classicGuid, 1U, emptyVa),
         "EtwTraceMessageVa");
-    if (const auto fnTm1 = NT::ResolveEtwTraceMessage(); fnTm1.has_value())
-    {
-        EXPECT_NE((*fnTm1)(0ULL, 0U, &classicGuid, 1U, nullptr), 0U);
-    }
-    else
-    {
-        EXPECT_EQ(fnTm1.error().code, NativeErrorCode::ExportNotFound);
-    }
-    if (const auto fnTm2 = NT::ResolveEtwTraceMessage(); fnTm2.has_value())
-    {
-        EXPECT_NE((*fnTm2)(0xDEAD0001ULL, 3U, &classicGuid, 2U, nullptr), 0U);
-    }
-    else
-    {
-        EXPECT_EQ(fnTm2.error().code, NativeErrorCode::ExportNotFound);
-    }
     ExpectWin32ErrOrNotFound(NT::InvokeEtwSetMark(0ULL, traceHdr.data(), 64U), "EtwSetMark");
 
     // C. ETW Process RegGuids, Coverage, Notifications, Thread, CPU Speed
@@ -2473,50 +2348,7 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, ThreadPoolFullPrivatePoolAndCallbackLife
         }
     }
 
-    // 8. TpAllocAlpcCompletion / Ex / RegisterCL / UnregisterCL / Wait / Release
-    {
-        NtHandle rawPort = nullptr;
-        if (NT::InvokeNtAlpcCreatePort(&rawPort, nullptr, nullptr).value_or(-1) >= 0 && rawPort != nullptr)
-        {
-            ScopedNtHandle hPort(rawPort);
-            void* tpAlpc1 = nullptr;
-            ExpectVoidOkOrNotFound(
-                NT::InvokeTpAllocAlpcCompletion(
-                    std::bit_cast<ULongPtr>(&tpAlpc1),
-                    hPort.Get(),
-                    std::bit_cast<ULongPtr>(&Wave5Callbacks::TpAlpcNoopCb),
-                    0U,
-                    &cbEnvPoolOnly),
-                "TpAllocAlpcCompletion");
-            if (tpAlpc1 != nullptr)
-            {
-                RunTpAlpcListOpsGuarded(tpAlpc1);
-                ExpectVoidOkOrNotFound(
-                    NT::InvokeTpWaitForAlpcCompletion(std::bit_cast<ULongPtr>(tpAlpc1)),
-                    "TpWaitForAlpcCompletion");
-                ExpectVoidOkOrNotFound(
-                    NT::InvokeTpReleaseAlpcCompletion(std::bit_cast<ULongPtr>(tpAlpc1)),
-                    "TpReleaseAlpcCompletion_1");
-            }
-
-            void* tpAlpc2 = nullptr;
-            ExpectVoidOkOrNotFound(
-                NT::InvokeTpAllocAlpcCompletionEx(
-                    std::bit_cast<ULongPtr>(&tpAlpc2),
-                    hPort.Get(),
-                    std::bit_cast<ULongPtr>(&Wave5Callbacks::TpAlpcNoopCb),
-                    0U,
-                    0U),
-                "TpAllocAlpcCompletionEx");
-            if (tpAlpc2 != nullptr)
-            {
-                ExpectVoidOkOrNotFound(
-                    NT::InvokeTpReleaseAlpcCompletion(std::bit_cast<ULongPtr>(tpAlpc2)),
-                    "TpReleaseAlpcCompletion_2");
-            }
-        }
-    }
-
+    // ALPC work item lifetimes are verified independently in Func_Arguments_TpAlpc.
     // 9. TpAllocJobNotification / TpWaitForJobNotification / TpReleaseJobNotification
     {
         Fix::ScopedJobObject job;

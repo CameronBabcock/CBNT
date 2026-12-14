@@ -284,7 +284,7 @@ public:
     {
         if (m_atom != 0U)
         {
-            static_cast<void>(K32::InvokeDeleteAtom(m_atom));
+            ::CbNt::Testing::ExpectValEq(K32::InvokeDeleteAtom(m_atom), 0U, "DeleteAtom");
         }
         m_atom = next;
     }
@@ -307,7 +307,7 @@ public:
     {
         if (m_atom != 0U)
         {
-            static_cast<void>(K32::InvokeGlobalDeleteAtom(m_atom));
+            ::CbNt::Testing::ExpectValEq(K32::InvokeGlobalDeleteAtom(m_atom), 0U, "GlobalDeleteAtom");
         }
         m_atom = next;
     }
@@ -351,7 +351,7 @@ public:
     {
         if (m_mod != nullptr)
         {
-            static_cast<void>(K32::InvokeFreeLibrary(m_mod));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFreeLibrary(m_mod), "FreeLibrary");
         }
         m_mod = next;
     }
@@ -380,7 +380,7 @@ public:
     {
         if (m_cookie != nullptr)
         {
-            static_cast<void>(K32::InvokeRemoveDllDirectory(m_cookie));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeRemoveDllDirectory(m_cookie), "RemoveDllDirectory");
         }
         m_cookie = next;
     }
@@ -406,7 +406,7 @@ public:
     {
         if (Valid())
         {
-            static_cast<void>(K32::InvokeFindClose(m_h));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFindClose(m_h), "FindClose");
         }
     }
 
@@ -427,7 +427,7 @@ public:
     {
         if (Valid())
         {
-            static_cast<void>(K32::InvokeFindVolumeClose(m_h));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFindVolumeClose(m_h), "FindVolumeClose");
         }
     }
 
@@ -453,7 +453,7 @@ public:
         if (m_ctx != nullptr && m_file != nullptr && m_file != INVALID_HANDLE_VALUE)
         {
             std::uint32_t dummyRead = 0U;
-            static_cast<void>(K32::InvokeBackupRead(m_file, nullptr, 0U, &dummyRead, 1, 0, &m_ctx));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeBackupRead(m_file, nullptr, 0U, &dummyRead, 1, 0, &m_ctx), "BackupRead");
         }
     }
 
@@ -472,7 +472,7 @@ public:
     {
         if (Valid())
         {
-            static_cast<void>(K32::InvokeFlsFree(m_slot));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFlsFree(m_slot), "FlsFree");
         }
     }
 
@@ -493,7 +493,7 @@ public:
     {
         if (m_h != nullptr)
         {
-            static_cast<void>(K32::InvokeHeapDestroy(m_h));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeHeapDestroy(m_h), "HeapDestroy");
         }
     }
 
@@ -516,7 +516,7 @@ public:
     {
         if (m_h != nullptr)
         {
-            static_cast<void>(K32::InvokeGlobalFree(m_h));
+            ::CbNt::Testing::ExpectPtrNull(K32::InvokeGlobalFree(m_h), "GlobalFree");
         }
         m_h = next;
     }
@@ -545,7 +545,7 @@ public:
     {
         if (m_h != nullptr)
         {
-            static_cast<void>(K32::InvokeLocalFree(m_h));
+            ::CbNt::Testing::ExpectPtrNull(K32::InvokeLocalFree(m_h), "LocalFree");
         }
         m_h = next;
     }
@@ -568,7 +568,7 @@ public:
     {
         if (m_ring != nullptr)
         {
-            static_cast<void>(K32::InvokeCloseIoRing(m_ring));
+            ::CbNt::Testing::ExpectValEq(K32::InvokeCloseIoRing(m_ring), 0U, "CloseIoRing");
         }
         m_ring = next;
     }
@@ -591,7 +591,7 @@ public:
     {
         if (m_marker != nullptr)
         {
-            static_cast<void>(K32::InvokePssWalkMarkerFree(m_marker));
+            ::CbNt::Testing::ExpectValEq(K32::InvokePssWalkMarkerFree(m_marker), 0U, "PssWalkMarkerFree");
         }
         m_marker = next;
     }
@@ -612,7 +612,7 @@ public:
     {
         if (m_hq != nullptr)
         {
-            static_cast<void>(K32::InvokeDeleteTimerQueueEx(m_hq, INVALID_HANDLE_VALUE));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeDeleteTimerQueueEx(m_hq, INVALID_HANDLE_VALUE), "DeleteTimerQueueEx");
         }
     }
 
@@ -639,7 +639,7 @@ public:
     {
         if (m_active)
         {
-            static_cast<void>(K32::InvokeDefineDosDeviceA(DDD_REMOVE_DEFINITION, m_name.c_str(), m_target.c_str()));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeDefineDosDeviceA(DDD_REMOVE_DEFINITION, m_name.c_str(), m_target.c_str()), "DefineDosDeviceA");
             m_active = false;
         }
     }
@@ -667,7 +667,7 @@ public:
     {
         if (m_active)
         {
-            static_cast<void>(K32::InvokeDefineDosDeviceW(DDD_REMOVE_DEFINITION, m_name.c_str(), m_target.c_str()));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeDefineDosDeviceW(DDD_REMOVE_DEFINITION, m_name.c_str(), m_target.c_str()), "DefineDosDeviceW");
             m_active = false;
         }
     }
@@ -835,7 +835,7 @@ void WINAPI W4TpWorkFullCb(PTP_CALLBACK_INSTANCE inst, PVOID ctx, PTP_WORK /*wor
         }
         else
         {
-            static_cast<void>(K32::InvokeFreeLibrary(*rMod));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFreeLibrary(*rMod), "FreeLibrary");
         }
     }
     c->runs.fetch_add(1U, std::memory_order_release);
@@ -1040,7 +1040,7 @@ DWORD WINAPI W4FiberThreadProc(LPVOID param) noexcept
     const auto rDuring = K32::InvokeIsThreadAFiber();
     if (!rDuring.has_value())
     {
-        static_cast<void>(K32::InvokeConvertFiberToThread());
+        ::CbNt::Testing::ExpectBoolTrue(K32::InvokeConvertFiberToThread(), "ConvertFiberToThread");
         return 4U;
     }
     c->duringFiber.store(*rDuring, std::memory_order_relaxed);
@@ -1050,7 +1050,7 @@ DWORD WINAPI W4FiberThreadProc(LPVOID param) noexcept
         const auto rSub1 = K32::InvokeCreateFiber(0U, std::bit_cast<void*>(&W4SubFiberProc), c);
         if (!rSub1.has_value() || *rSub1 == nullptr)
         {
-            static_cast<void>(K32::InvokeConvertFiberToThread());
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeConvertFiberToThread(), "ConvertFiberToThread");
             return 5U;
         }
         static_cast<void>(K32::InvokeSwitchToFiber(*rSub1));
@@ -1059,7 +1059,7 @@ DWORD WINAPI W4FiberThreadProc(LPVOID param) noexcept
         const auto rSub2 = K32::InvokeCreateFiberEx(4096U, 65536U, FIBER_FLAG_FLOAT_SWITCH, std::bit_cast<void*>(&W4SubFiberProc), c);
         if (!rSub2.has_value() || *rSub2 == nullptr)
         {
-            static_cast<void>(K32::InvokeConvertFiberToThread());
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeConvertFiberToThread(), "ConvertFiberToThread");
             return 6U;
         }
         static_cast<void>(K32::InvokeSwitchToFiber(*rSub2));
@@ -1500,7 +1500,7 @@ int ChildConsoleApis()
     }
 
     // 2. Detach any inherited console, test negative AttachConsole, allocate headless console
-    static_cast<void>(K32::InvokeFreeConsole());
+    ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFreeConsole(), "FreeConsole");
 
     ::SetLastError(ERROR_SUCCESS);
     v.VerifyBoolFalse(K32::InvokeAttachConsole(0xFFFFFFFEU), "AttachConsole[invalid_pid]");
@@ -1522,7 +1522,7 @@ int ChildConsoleApis()
         {
             v.VerifyCond(rAllocOpt.error().code == LoadErrorCode::ExportNotFound,
                 "AllocConsoleWithOptions[export_not_found_on_pre_24h2]");
-            static_cast<void>(K32::InvokeAllocConsole());
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeAllocConsole(), "AllocConsole");
         }
     }
 
@@ -1610,7 +1610,7 @@ int ChildConsoleApis()
     }
 
     conBuf.Reset();
-    static_cast<void>(K32::InvokeFreeConsole());
+    ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFreeConsole(), "FreeConsole");
     return v.ExitCode();
 }
 
@@ -2375,11 +2375,11 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, SynchronizationLocksInitOnceAndSList)
 
         // B. InitializeCriticalSection / InitializeCriticalSectionEx / DeleteCriticalSection
         CRITICAL_SECTION cs1{};
-        ExpectNtOk(K32::InvokeInitializeCriticalSection(&cs1), "InitializeCriticalSection[1]");
+        CbNt::Testing::ExpectVoidOk(K32::InvokeInitializeCriticalSection(&cs1), "InitializeCriticalSection[1]");
         ::EnterCriticalSection(&cs1);
         EXPECT_EQ(cs1.RecursionCount, 1);
         ::LeaveCriticalSection(&cs1);
-        ExpectNtOk(K32::InvokeDeleteCriticalSection(&cs1), "DeleteCriticalSection[1]");
+        CbNt::Testing::ExpectVoidOk(K32::InvokeDeleteCriticalSection(&cs1), "DeleteCriticalSection[1]");
 
         CRITICAL_SECTION cs2{};
         ExpectBoolTrue(
@@ -2388,7 +2388,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, SynchronizationLocksInitOnceAndSList)
         ::EnterCriticalSection(&cs2);
         EXPECT_EQ(cs2.RecursionCount, 1);
         ::LeaveCriticalSection(&cs2);
-        ExpectNtOk(K32::InvokeDeleteCriticalSection(&cs2), "DeleteCriticalSection[2]");
+        CbNt::Testing::ExpectVoidOk(K32::InvokeDeleteCriticalSection(&cs2), "DeleteCriticalSection[2]");
 
         CRITICAL_SECTION csBad{};
         ::SetLastError(ERROR_SUCCESS);
@@ -2791,14 +2791,22 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, ActivationContextsHeapGlobalLocalMemoryEncl
             EXPECT_EQ(p1[0], 0U);
             p1[0] = 0xABU;
             p1[255] = 0xCDU;
-            static_cast<void>(K32::InvokeGlobalUnlock(g1.Get()));
+            ::SetLastError(ERROR_SUCCESS);
+            const auto unlockAfterLock = K32::InvokeGlobalUnlock(g1.Get());
+            const DWORD unlockAfterLockError = ::GetLastError();
+            ::CbNt::Testing::ExpectBoolFalse(unlockAfterLock, "GlobalUnlock");
+            EXPECT_EQ(unlockAfterLockError, static_cast<DWORD>(NO_ERROR));
 
             const auto rWire1 = K32::InvokeGlobalWire(g1.Get());
             ASSERT_TRUE(rWire1.has_value());
             ASSERT_NE(*rWire1, nullptr);
             EXPECT_EQ(static_cast<const std::uint8_t*>(*rWire1)[0], 0xABU);
             EXPECT_EQ(static_cast<const std::uint8_t*>(*rWire1)[255], 0xCDU);
-            static_cast<void>(K32::InvokeGlobalUnlock(g1.Get()));
+            ::SetLastError(ERROR_SUCCESS);
+            const auto unlockAfterWire = K32::InvokeGlobalUnlock(g1.Get());
+            const DWORD unlockAfterWireError = ::GetLastError();
+            ::CbNt::Testing::ExpectBoolFalse(unlockAfterWire, "GlobalUnlock");
+            EXPECT_EQ(unlockAfterWireError, static_cast<DWORD>(NO_ERROR));
 
             ExpectPtrNull(K32::InvokeGlobalFree(g1.Release()), "GlobalFree[moveable]");
 
@@ -2836,7 +2844,11 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, ActivationContextsHeapGlobalLocalMemoryEncl
             ASSERT_TRUE(rLlock1.has_value());
             ASSERT_NE(*rLlock1, nullptr);
             static_cast<std::uint8_t*>(*rLlock1)[0] = 0x5AU;
-            static_cast<void>(K32::InvokeLocalUnlock(l1.Get()));
+            ::SetLastError(ERROR_SUCCESS);
+            const auto unlockLocal = K32::InvokeLocalUnlock(l1.Get());
+            const DWORD unlockLocalError = ::GetLastError();
+            ::CbNt::Testing::ExpectBoolFalse(unlockLocal, "LocalUnlock");
+            EXPECT_EQ(unlockLocalError, static_cast<DWORD>(NO_ERROR));
 
             // LocalShrink delegates to HeapCompact(GetProcessHeap(), 0) and returns largest free block size.
             ExpectValNe(K32::InvokeLocalShrink(l1.Get(), 64U), static_cast<std::size_t>(-1), "LocalShrink[moveable]");
@@ -2976,6 +2988,18 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, ActivationContextsHeapGlobalLocalMemoryEncl
 // ============================================================================
 TEST(FuncMulti_Wave4_Kernel32_Part1, FileDirectoriesCopyMoveDeleteLinksBackupLocksFindAndCancelIo)
 {
+    // A first CopyFile2 in a fresh process retains process-wide handles.
+    // Initialize that path independently. A second copy and all wrapper calls
+    // below must leave the handle count unchanged after their own cleanup.
+    {
+        Fix::ScopedTempDir warmDir(L"w4_copy_init");
+        ASSERT_TRUE(warmDir.Valid());
+        Fix::ScopedTempFile input(warmDir, L"input.bin", "copy");
+        ASSERT_TRUE(input.Valid());
+        const auto destination = warmDir.Path() + L"\\copy.bin";
+        ASSERT_EQ(::CopyFile2(input.Path().c_str(), destination.c_str(), nullptr), S_OK);
+        ASSERT_NE(::DeleteFileW(destination.c_str()), FALSE);
+    }
     Fix::ScopedHandleLeakGuard handleGuard;
     {
         Fix::ScopedTempDir dir(L"w4_k32_files");
@@ -3755,7 +3779,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, ThreadpoolTimerQueueApcAndWorkItemLifecycle
         ::SetThreadpoolCallbackCleanupGroup(&env, static_cast<PTP_CLEANUP_GROUP>(*rCg), nullptr);
 
         CRITICAL_SECTION cbCs{};
-        ExpectNtOk(K32::InvokeInitializeCriticalSection(&cbCs), "InitCS[tp_cb]");
+        CbNt::Testing::ExpectVoidOk(K32::InvokeInitializeCriticalSection(&cbCs), "InitCS[tp_cb]");
         Fix::ScopedSyncEvent doneEv(true, false);
         ASSERT_TRUE(doneEv.Valid());
 
@@ -3780,7 +3804,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, ThreadpoolTimerQueueApcAndWorkItemLifecycle
         // Verify LeaveCriticalSectionWhenCallbackReturns released cbCs cleanly (zero race: no disassociate on work1)
         EXPECT_NE(::TryEnterCriticalSection(&cbCs), 0);
         ::LeaveCriticalSection(&cbCs);
-        ExpectNtOk(K32::InvokeDeleteCriticalSection(&cbCs), "DeleteCS[tp_cb]");
+        CbNt::Testing::ExpectVoidOk(K32::InvokeDeleteCriticalSection(&cbCs), "DeleteCS[tp_cb]");
 
         // Separate work item for DisassociateCurrentThreadFromCallback (uses static state, zero UAF risk)
         Fix::ScopedSyncEvent disEv(true, false);
@@ -3937,7 +3961,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, ThreadpoolTimerQueueApcAndWorkItemLifecycle
             "CreateTimerQueueTimer[once]");
         ASSERT_NE(hTimer, nullptr);
         EXPECT_EQ(::WaitForSingleObject(tqEv.Get(), 5000U), WAIT_OBJECT_0);
-        static_cast<void>(K32::InvokeDeleteTimerQueueTimer(tq.Get(), hTimer, INVALID_HANDLE_VALUE));
+        ::CbNt::Testing::ExpectBoolTrue(K32::InvokeDeleteTimerQueueTimer(tq.Get(), hTimer, INVALID_HANDLE_VALUE), "DeleteTimerQueueTimer");
     }
 
     // H. QueueUserAPC, QueueUserAPC2, QueueUserWorkItem (x2)
@@ -4319,10 +4343,10 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, SystemInfoLocaleTimeZoneNlsPssElevationAndQ
         TIME_ZONE_INFORMATION warmTzi{};
         static_cast<void>(::GetTimeZoneInformationForYear(2025U, nullptr, &warmTzi));
         static_cast<void>(::GetSystemDefaultUILanguage());
-        static_cast<void>(K32::InvokeNlsGetCacheUpdateCount());
-        static_cast<void>(K32::InvokeCheckAllowDecryptedRemoteDestinationPolicy());
+        EXPECT_EQ(K32::InvokeNlsGetCacheUpdateCount().value(), K32::InvokeNlsGetCacheUpdateCount().value());
+        EXPECT_EQ(K32::InvokeCheckAllowDecryptedRemoteDestinationPolicy().value(), K32::InvokeCheckAllowDecryptedRemoteDestinationPolicy().value());
         alignas(8) std::array<std::uint32_t, 32> warmCal{};
-        static_cast<void>(K32::InvokeGetEraNameCountedString(CAL_TAIWAN, PtrBits(warmCal.data()), 1, CAL_SERASTRING));
+        ::CbNt::Testing::ExpectPtrNonNull(K32::InvokeGetEraNameCountedString(CAL_TAIWAN, PtrBits(warmCal.data()), 1, CAL_SERASTRING), "GetEraNameCountedString");
     }
     Fix::ScopedHandleLeakGuard handleGuard;
     {

@@ -293,14 +293,14 @@ TEST(Func_CapRpcRt4, UuidAllocatorsMesErrorInfoBindingsNetworkMgmtAndData)
     if (RPC::InvokeRpcBindingInqAuthInfoA(hBindA, &spnA, &authLvl, &authSvc, &authId, &authzSvc).value_or(-1) == kRpcSOk)
     {
         EXPECT_EQ(authLvl, 6U);
-        if (spnA != nullptr) CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeA(&spnA), "InvokeRpcStringFreeA");
+        if (spnA != nullptr) CbNt::Testing::ExpectValEq(RPC::InvokeRpcStringFreeA(&spnA), 0, "InvokeRpcStringFreeA");
     }
     struct LocalRpcSecQos { std::uint32_t ver; std::uint32_t caps; std::uint32_t idTrack; std::uint32_t impLvl; };
     LocalRpcSecQos qos{};
     spnA = nullptr;
     if (RPC::InvokeRpcBindingInqAuthInfoExA(hBindA, &spnA, &authLvl, &authSvc, &authId, &authzSvc, 1U, &qos).value_or(-1) == kRpcSOk)
     {
-        if (spnA != nullptr) CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeA(&spnA), "InvokeRpcStringFreeA");
+        if (spnA != nullptr) CbNt::Testing::ExpectValEq(RPC::InvokeRpcStringFreeA(&spnA), 0, "InvokeRpcStringFreeA");
     }
 
     void* hBindCopy = nullptr;
@@ -331,12 +331,12 @@ TEST(Func_CapRpcRt4, UuidAllocatorsMesErrorInfoBindingsNetworkMgmtAndData)
     std::uint16_t* spnW = nullptr;
     if (RPC::InvokeRpcBindingInqAuthInfoW(hBindW, &spnW, &authLvl, &authSvc, &authId, &authzSvc).value_or(-1) == kRpcSOk)
     {
-        if (spnW != nullptr) CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeW(&spnW), "InvokeRpcStringFreeW");
+        if (spnW != nullptr) CbNt::Testing::ExpectValEq(RPC::InvokeRpcStringFreeW(&spnW), 0, "InvokeRpcStringFreeW");
     }
     spnW = nullptr;
     if (RPC::InvokeRpcBindingInqAuthInfoExW(hBindW, &spnW, &authLvl, &authSvc, &authId, &authzSvc, 1U, &qos).value_or(-1) == kRpcSOk)
     {
-        if (spnW != nullptr) CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeW(&spnW), "InvokeRpcStringFreeW");
+        if (spnW != nullptr) CbNt::Testing::ExpectValEq(RPC::InvokeRpcStringFreeW(&spnW), 0, "InvokeRpcStringFreeW");
     }
     EXPECT_EQ(RPC::InvokeRpcBindingFree(&hBindW).value_or(-1), kRpcSOk);
 

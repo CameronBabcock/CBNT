@@ -14,6 +14,8 @@
 #include <expected>
 #include <string_view>
 
+struct _WINHTTP_PROXY_INFO;
+
 namespace CbNt::Layers::WinHttp
 {
 inline constexpr const wchar_t* ModuleName = L"winhttp.dll";
@@ -157,21 +159,21 @@ using TFnDllGetClassObject = std::int32_t(CBNT_WINAPI*)(const GUID* rclsid, cons
     }
     return (*fn)(rclsid, riid, ppv);
 }
-/// @brief Verified WinHTTP internal helper + SysWOW64 ret 0x14 (20B stdcall). (ord=3 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=20B)
-using TFnPrivate1 = std::int32_t(CBNT_WINAPI*)(void* session, void* context, std::uint32_t option, void* buffer, std::uint32_t bufferBytes);
+/// @brief Checks a host against a WinHTTP proxy bypass list. The last argument receives a BOOL. (ord=3 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=20B)
+using TFnPrivate1 = DWORD(CBNT_WINAPI*)(const ::_WINHTTP_PROXY_INFO* proxyInfo, const wchar_t* hostName, int scheme, std::uint16_t port, BOOL* inBypassList);
 [[nodiscard]] inline std::expected<TFnPrivate1, LoadError> ResolvePrivate1() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPrivate1>(s_cache, ModuleName, "Private1");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePrivate1(void* session, void* context, std::uint32_t option, void* buffer, std::uint32_t bufferBytes) noexcept
+[[nodiscard]] inline std::expected<DWORD, LoadError> InvokePrivate1(const ::_WINHTTP_PROXY_INFO* proxyInfo, const wchar_t* hostName, int scheme, std::uint16_t port, BOOL* inBypassList) noexcept
 {
     const auto fn = ResolvePrivate1();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(session, context, option, buffer, bufferBytes);
+    return (*fn)(proxyInfo, hostName, scheme, port, inBypassList);
 }
 /// @brief Dynamic wrapper for `SvchostPushServiceGlobals` (ord=4 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnSvchostPushServiceGlobals = void(CBNT_WINAPI*)(void* context);

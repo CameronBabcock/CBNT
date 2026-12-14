@@ -143,7 +143,7 @@ std::int32_t CALLBACK CountEmfCallback(HDC hdc, void* htbl, const void* rec, std
     if (cnt != nullptr) ++(*cnt);
     if (hdc != nullptr && htbl != nullptr && rec != nullptr && nObj > 0)
     {
-        static_cast<void>(GDI::InvokePlayEnhMetaFileRecord(hdc, htbl, rec, static_cast<std::uint32_t>(nObj)));
+        ::CbNt::Testing::ExpectBoolTrue(GDI::InvokePlayEnhMetaFileRecord(hdc, htbl, rec, static_cast<std::uint32_t>(nObj)), "PlayEnhMetaFileRecord");
     }
     return 1;
 }
@@ -154,7 +154,7 @@ std::int32_t CALLBACK CountWmfCallback(HDC hdc, void* htbl, void* rec, std::int3
     if (cnt != nullptr) ++(*cnt);
     if (hdc != nullptr && htbl != nullptr && rec != nullptr)
     {
-        static_cast<void>(GDI::InvokePlayMetaFileRecord(hdc, htbl, rec, static_cast<std::uint32_t>(nObj)));
+        ::CbNt::Testing::ExpectBoolTrue(GDI::InvokePlayMetaFileRecord(hdc, htbl, rec, static_cast<std::uint32_t>(nObj)), "PlayMetaFileRecord");
     }
     return 1;
 }

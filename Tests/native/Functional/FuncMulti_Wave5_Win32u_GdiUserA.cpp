@@ -12,7 +12,7 @@
 ///   palette, metafile DC, Eng surface, window, accelerator table, cursor, and process handle,
 ///   verified with `::GdiFlush()` + solid-brush warmup + `Fix::ScopedHandleLeakGuard`.
 /// - Cross-build portable: handles `NT::NativeErrorCode::ExportNotFound` cleanly so every test
-///   passes on Windows 11 Build 26340 (`CBNT-TestVM`) AND Server 2022/2025 CI (20348/26100).
+///   passes on Windows 11 Build 26340 AND Server 2022/2025 CI (20348/26100).
 /// - Strict C++23 hygiene: 0 `reinterpret_cast`, 0 `const_cast`, 0 bare non-void `.has_value()`.
 
 #include <gtest/gtest.h>
@@ -226,7 +226,7 @@ public:
             const auto delRes = NT::InvokeNtGdiEngDeleteSurface(m_hsurf);
             if (!delRes.has_value() || *delRes == 0U)
             {
-                static_cast<void>(NT::InvokeNtGdiDeleteObjectApp(m_hsurf));
+                ::CbNt::Testing::ExpectBoolTrue(NT::InvokeNtGdiDeleteObjectApp(m_hsurf), "NtGdiDeleteObjectApp");
             }
         }
     }
@@ -1263,7 +1263,7 @@ int ChildUserInputCursorPointerAndTimers()
         ChildValNe(v, rCur2, 0xFFFFFFFFFFFFFFFFULL, "NtUserCreateEmptyCursorObject[1]");
         if (rCur2.has_value() && *rCur2 != 0U)
         {
-            static_cast<void>(NT::InvokeNtUserDestroyCursor(std::bit_cast<NT::NtHandle>(*rCur2), 0U));
+            ::CbNt::Testing::ExpectBoolTrue(NT::InvokeNtUserDestroyCursor(std::bit_cast<NT::NtHandle>(*rCur2), 0U), "NtUserDestroyCursor");
         }
         ChildBoolFalse(v, NT::InvokeNtUserDestroyCursor(nullptr, 0U), "NtUserDestroyCursor[null]");
 
@@ -1282,7 +1282,7 @@ int ChildUserInputCursorPointerAndTimers()
         ChildValNe(v, rImc2, 0xFFFFFFFFFFFFFFFFULL, "NtUserCreateInputContext[1]");
         if (rImc2.has_value() && *rImc2 != 0U)
         {
-            static_cast<void>(NT::InvokeNtUserDestroyInputContext(std::bit_cast<NT::NtHandle>(*rImc2)));
+            ::CbNt::Testing::ExpectBoolTrue(NT::InvokeNtUserDestroyInputContext(std::bit_cast<NT::NtHandle>(*rImc2)), "NtUserDestroyInputContext");
         }
         ChildBoolFalse(v, NT::InvokeNtUserDestroyInputContext(nullptr), "NtUserDestroyInputContext[null]");
 

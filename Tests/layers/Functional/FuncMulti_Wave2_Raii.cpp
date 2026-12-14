@@ -154,7 +154,7 @@ int ChildWave2MultiRaiiIsolated()
         }
         if (*rIf == 0 && ifVec != nullptr)
         {
-            static_cast<void>(RPC::InvokeRpcIfIdVectorFree(&ifVec));
+            ::CbNt::Testing::ExpectValEq(RPC::InvokeRpcIfIdVectorFree(&ifVec), 0U, "RpcIfIdVectorFree");
         }
         // 2nd mode: real unbound ncalrpc binding handle -> RPC_S_SERVER_UNAVAILABLE / error
         void* localBinding = nullptr;
@@ -169,14 +169,14 @@ int ChildWave2MultiRaiiIsolated()
             }
             if (*rIf2 == 0 && ifVec2 != nullptr)
             {
-                static_cast<void>(RPC::InvokeRpcIfIdVectorFree(&ifVec2));
+                ::CbNt::Testing::ExpectValEq(RPC::InvokeRpcIfIdVectorFree(&ifVec2), 0U, "RpcIfIdVectorFree");
             }
             v.VerifyValIn(RPC::InvokeRpcMgmtIsServerListening(localBinding), { 0ULL, 1715ULL, 1722ULL, 1753ULL }, "RpcMgmtIsServerListening[ep]");
             v.VerifyValIn(RPC::InvokeRpcMgmtStopServerListening(localBinding), { 0ULL, 1715ULL, 1722ULL, 1753ULL, 5ULL }, "RpcMgmtStopServerListening[ep]");
-            static_cast<void>(RPC::InvokeRpcBindingFree(&localBinding));
+            ::CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingFree(&localBinding), 0U, "RpcBindingFree");
         }
 
-        void* bindVec = nullptr;
+        RPC_BINDING_VECTOR* bindVec = nullptr;
         const auto rBind = RPC::InvokeRpcServerInqBindingsEx(nullptr, &bindVec);
         if (!rBind.has_value())
         {
@@ -184,11 +184,11 @@ int ChildWave2MultiRaiiIsolated()
         }
         if (*rBind == 0 && bindVec != nullptr)
         {
-            static_cast<void>(RPC::InvokeRpcBindingVectorFree(&bindVec));
+            ::CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingVectorFree(&bindVec), 0U, "RpcBindingVectorFree");
         }
         SECURITY_DESCRIPTOR emptySd{};
         ::InitializeSecurityDescriptor(&emptySd, SECURITY_DESCRIPTOR_REVISION);
-        void* bindVec2 = nullptr;
+        RPC_BINDING_VECTOR* bindVec2 = nullptr;
         const auto rBind2 = RPC::InvokeRpcServerInqBindingsEx(&emptySd, &bindVec2);
         if (!rBind2.has_value())
         {
@@ -196,7 +196,7 @@ int ChildWave2MultiRaiiIsolated()
         }
         if (*rBind2 == 0 && bindVec2 != nullptr)
         {
-            static_cast<void>(RPC::InvokeRpcBindingVectorFree(&bindVec2));
+            ::CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingVectorFree(&bindVec2), 0U, "RpcBindingVectorFree");
         }
 
         // RpcMgmtIsServerListening / Stop / Wait before listening
@@ -430,7 +430,11 @@ TEST(FuncMulti_Wave2_Raii, RpcRt4MultiModeClosure)
 // ============================================================================
 // 2. Ole32 RAII Multi-Mode Closure
 // ============================================================================
-TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
+namespace
+{
+// Use a fresh apartment and process for clipboard ownership. Another suite
+// may already have changed process-wide OLE state in a shuffled run.
+void RunOle32MultiModeClosure()
 {
     struct ScopedOleInit
     {
@@ -444,7 +448,7 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
         {
             if (ok)
             {
-                static_cast<void>(OLE::InvokeOleUninitialize());
+                Fix::ExpectVoidOk(OLE::InvokeOleUninitialize(), "OleUninitialize[STA]");
             }
         }
     } oleGuard;
@@ -663,6 +667,22 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
 }
 
 // ============================================================================
+int Ole32MultiModeChild()
+{
+    RunOle32MultiModeClosure();
+    return ::testing::Test::HasFailure() ? 121 : 0;
+}
+const Fix::ChildSpecRegistrar kOleWorker("ole32_multimode_sta", &Ole32MultiModeChild);
+} // namespace
+
+TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
+{
+    const auto child = Fix::RunSelfChildProbe("ole32_multimode_sta", 20000U);
+    ASSERT_TRUE(child.launched) << child.launchError;
+    ASSERT_FALSE(child.timedOut);
+    EXPECT_EQ(child.exitCode, 0U) << child.output;
+}
+
 // 3. ComBase RAII Multi-Mode Closure
 // ============================================================================
 TEST(FuncMulti_Wave2_Raii, ComBaseMultiModeClosure)
@@ -873,12 +893,18 @@ TEST(FuncMulti_Wave2_Raii, Shell32MultiModeClosure)
         enumOut = nullptr;
     }
 
-    // DAD_DragEnterEx (2 modes + DAD_DragLeave cleanup)
+    // DragEnterEx is an import thunk. DragLeave reads shell32's own helper.
+    // Initialize that helper in this fixture, even when this is the first test.
     const POINT pt0{ 0, 0 };
     const POINT pt1{ 4, 4 };
-    ExpectValIn(SH32::InvokeDAD_DragEnterEx(nullptr, pt0), { 0ULL, 1ULL }, "DAD_DragEnterEx[null]");
-    ExpectValIn(SH32::InvokeDAD_DragEnterEx(msgWin.Get(), pt1), { 0ULL, 1ULL }, "DAD_DragEnterEx[msgwin]");
-    static_cast<void>(SH32::InvokeDAD_DragLeave());
+    ExpectValEq(SH32::InvokeDAD_DragEnterEx(nullptr, pt0), 1ULL, "DAD_DragEnterEx[null]");
+    ExpectValEq(SH32::InvokeDAD_DragEnterEx(msgWin.Get(), pt1), 1ULL, "DAD_DragEnterEx[msgwin]");
+    for (const POINT pt : { pt0, pt1 })
+    {
+        ExpectValEq(SH32::InvokeDAD_DragEnterEx2(msgWin.Get(), pt, nullptr), 1ULL, "DAD_DragEnterEx2");
+        ExpectValEq(SH32::InvokeDAD_DragMove(pt), 1ULL, "DAD_DragMove");
+        ExpectValEq(SH32::InvokeDAD_DragLeave(), 1ULL, "DAD_DragLeave");
+    }
 
     // SHELL32_CDrivesDropTarget_Create (creates real IDropTarget* -> Release!)
     std::uint64_t outQ = 0ULL;
@@ -945,7 +971,7 @@ TEST(FuncMulti_Wave2_Raii, Shell32MultiModeClosure)
             EXPECT_TRUE(*rRes1 == 0 || *rRes1 == 1);
             if (updatedLink != nullptr)
             {
-                static_cast<void>(SH32::InvokeSHELL32_DestroyLinkInfo(static_cast<HLOCAL>(updatedLink)));
+                ::CbNt::Testing::ExpectPtrNull(SH32::InvokeSHELL32_DestroyLinkInfo(static_cast<HLOCAL>(updatedLink)), "SHELL32_DestroyLinkInfo");
             }
             const auto rRes2 = SH32::InvokeSHELL32_ResolveLinkInfoW(pLinkInfo, resBuf.data(), 1U, msgWin.Get(), &outFlags, nullptr);
             ASSERT_TRUE(rRes2.has_value());

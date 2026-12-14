@@ -145,6 +145,7 @@
 
 #include <atomic>
 #include <bit>
+#include <cstdarg>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>

@@ -1,8 +1,7 @@
 /// @file FuncCap2_Wave5_KernelBase.cpp
-/// @brief Closes 100% of the 678 remaining callable Build-26100 exports of kernelbase.dll,
-///        plus all 5 kernelbase retired stubs and live address/content verification of all 17
-///        layer PE data exports across kernelbase/user32/ucrtbase/rpcrt4/combase/dnsapi.
+/// @brief KernelBase contracts and observable data reads for six layer DLLs.
 
+#include "../../Common/ObservedData.h"
 #include <gtest/gtest.h>
 #include <OutcomeAssertions.h>
 
@@ -92,7 +91,7 @@ struct KbCallbacks
     {
         auto* st = static_cast<std::array<void*, 5>*>(ctx);
         if (st == nullptr) return;
-        static_cast<void>(KB::InvokeCallbackMayRunLong(inst));
+        ::CbNt::Testing::ExpectBoolTrue(KB::InvokeCallbackMayRunLong(inst), "CallbackMayRunLong");
         if ((*st)[0] != nullptr)
         {
             ::EnterCriticalSection(static_cast<CRITICAL_SECTION*>((*st)[0]));
@@ -150,7 +149,7 @@ __declspec(noinline) void CallKbDelayLoadFailureHook() noexcept
 
 __declspec(noinline) void CallKbResolveDelayLoadedApi(void* desc) noexcept
 {
-    static_cast<void>(KB::InvokeResolveDelayLoadedAPI(::GetModuleHandleW(nullptr), desc, nullptr, nullptr, nullptr, 0U));
+    ::CbNt::Testing::ExpectPtrNull(KB::InvokeResolveDelayLoadedAPI(::GetModuleHandleW(nullptr), desc, nullptr, nullptr, nullptr, 0U), "ResolveDelayLoadedAPI");
 }
 
 std::uint32_t TriggerKbDelayLoadHookSeh() noexcept
@@ -212,7 +211,7 @@ int ChildWave5KbGlobal()
         csbi.cbSize = sizeof(csbi);
         childVerify.VerifyBoolFlag(KB::InvokeSetConsoleScreenBufferInfoEx(hConBuf, &csbi), "InvokeSetConsoleScreenBufferInfoEx");
         childVerify.VerifyBoolFlag(KB::InvokeSetConsoleScreenBufferSize(hConBuf, COORD{ 80, 25 }), "InvokeSetConsoleScreenBufferSize");
-        childVerify.VerifyVoidAbiCall(KB::InvokeSetConsoleTextAttribute(hConBuf, 7U), "InvokeSetConsoleTextAttribute");
+        childVerify.VerifyBoolTrue(KB::InvokeSetConsoleTextAttribute(hConBuf, 7U), "InvokeSetConsoleTextAttribute");
         SMALL_RECT sr{ 0, 0, 10, 10 };
         childVerify.VerifyBoolFlag(KB::InvokeSetConsoleWindowInfo(hConBuf, TRUE, &sr), "InvokeSetConsoleWindowInfo");
         ::CloseHandle(hConBuf);
@@ -230,7 +229,10 @@ int ChildWave5KbGlobal()
         csbi.cbSize = sizeof(csbi);
         childVerify.VerifyBoolFlag(KB::InvokeSetConsoleScreenBufferInfoEx(nullptr, &csbi), "InvokeSetConsoleScreenBufferInfoEx");
         childVerify.VerifyBoolFlag(KB::InvokeSetConsoleScreenBufferSize(nullptr, COORD{ 80, 25 }), "InvokeSetConsoleScreenBufferSize");
-        childVerify.VerifyVoidAbiCall(KB::InvokeSetConsoleTextAttribute(nullptr, 7U), "InvokeSetConsoleTextAttribute");
+        const auto noScreen = KB::InvokeSetConsoleTextAttribute(nullptr, 7U);
+        const DWORD noScreenError = ::GetLastError();
+        childVerify.VerifyBoolFalse(noScreen, "SetConsoleTextAttribute[unattached]");
+        childVerify.VerifyCond(noScreenError == ERROR_INVALID_HANDLE, "SetConsoleTextAttribute[last error]");
         SMALL_RECT sr{ 0, 0, 10, 10 };
         childVerify.VerifyBoolFlag(KB::InvokeSetConsoleWindowInfo(nullptr, TRUE, &sr), "InvokeSetConsoleWindowInfo");
     }
@@ -377,7 +379,7 @@ int ChildWave5KbGlobal()
     static_cast<void>(KB::InvokePoolPerAppKeyStateInternal());
     childVerify.VerifyStatusZeroOrNeg(KB::InvokeDisablePredefinedHandleTableInternal(0), "InvokeDisablePredefinedHandleTableInternal");
     childVerify.VerifyStatusZeroOrNeg(KB::InvokeRemapPredefinedHandleInternal(0, nullptr), "InvokeRemapPredefinedHandleInternal");
-    childVerify.VerifyVoidAbiCall(KB::InvokeRegDisablePredefinedCacheEx(), "InvokeRegDisablePredefinedCacheEx");
+    childVerify.VerifyEq(KB::InvokeRegDisablePredefinedCacheEx(), ERROR_SUCCESS, "InvokeRegDisablePredefinedCacheEx");
 
     // Feature / WIL / AppModel / GP / Pipe / Stream helpers (isolated child!)
     static_cast<void>(KB::InvokeArmFeatureUsageSubscriberFlushNotification());
@@ -423,9 +425,13 @@ int ChildWave5KbGlobal()
     wchar_t** wEnv = nullptr;
     std::array<std::uint32_t, 4> wStartInfo{};
     childVerify.VerifyHrOk(KB::Invoke_wgetmainargs(&wArgc, &wArgv, &wEnv, 0, wStartInfo.data()), "Invoke_wgetmainargs");
-    static_cast<void>(KB::Invoke_misaligned_access(0U, 0U));
-    static_cast<void>(KB::Invoke_cexit());
-    static_cast<void>(KB::Invoke_c_exit());
+    const auto misaligned = KB::Invoke_misaligned_access(0U, 0U);
+#if defined(_M_IX86)
+    childVerify.VerifyCond(!misaligned && misaligned.error().code == CbNt::LoadErrorCode::ExportNotFound &&
+        misaligned.error().win32Error == ERROR_PROC_NOT_FOUND, "__misaligned_access[absent on Win32]");
+#else
+    childVerify.VerifyVoid(misaligned, "__misaligned_access[x64]");
+#endif
 
     // hgets / hwprintf / wprintf on a real anonymous pipe!
     HANDLE hPR = nullptr, hPW = nullptr;
@@ -465,7 +471,7 @@ int ChildWave5KbExit9()
     static_cast<void>(KB::InvokeFatalAppExitW(0U, L"CbntFatalW"));
     return 77;
 }
-int ChildWave5KbExit10() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); static_cast<void>(KB::InvokeCtrlRoutine(0)); return 0; }
+int ChildWave5KbExit10() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); ::CbNt::Testing::ExpectValEq(KB::InvokeCtrlRoutine(0), 0U, "CtrlRoutine"); return 0; }
 
 // Isolated child workers for kernelbase State*, AppX*, and GP/DelayLoad APIs that call
 // wil::details::in1diag3::FailFast_Hr (0xC0000409) when StateRepository/AppModel returns
@@ -777,69 +783,13 @@ int ChildWave5KbGpEdpDs()
         static_cast<void>(gpRestr.Active());
         childVerify.VerifyValIn(KB::InvokeForceSyncFgPolicyInternal(nullptr), { 0ULL, 5ULL, 87ULL, 1062ULL, 1722ULL }, "InvokeForceSyncFgPolicyInternal");
         childVerify.VerifyNe(KB::InvokeGenerateGPNotificationInternal(0, nullptr, 0), 0ULL, "InvokeGenerateGPNotificationInternal");
-        bool gpWaitStillBlocked = false;
-        {
-            struct GpWaitCtx
-            {
-                std::uint32_t machRes{ 0xFFFFFFFFU };
-                std::uint32_t userRes{ 0xFFFFFFFFU };
-                bool machDone{ false };
-                bool userDone{ false };
-            };
-            auto* ctx = new GpWaitCtx{};
-            auto runWait = [](void* param) noexcept -> DWORD {
-                auto* c = static_cast<GpWaitCtx*>(param);
-                if (const auto rM = KB::InvokeWaitForMachinePolicyForegroundProcessingInternal(); rM.has_value())
-                {
-                    c->machRes = *rM;
-                    c->machDone = true;
-                }
-                if (const auto rU = KB::InvokeWaitForUserPolicyForegroundProcessingInternal(); rU.has_value())
-                {
-                    c->userRes = *rU;
-                    c->userDone = true;
-                }
-                return 0U;
-            };
-            HANDLE hW = ::CreateThread(nullptr, 0U, runWait, ctx, 0U, nullptr);
-            if (hW != nullptr)
-            {
-                if (::WaitForSingleObject(hW, 1500U) == WAIT_OBJECT_0)
-                {
-                    if (ctx->machDone)
-                    {
-                        const std::expected<std::uint32_t, CbNt::LoadError> em{ ctx->machRes };
-                        childVerify.VerifyValIn(em, { 0ULL, 2ULL, 5ULL, 1062ULL, 1722ULL }, "InvokeWaitForMachinePolicyForegroundProcessingInternal");
-                    }
-                    if (ctx->userDone)
-                    {
-                        const std::expected<std::uint32_t, CbNt::LoadError> eu{ ctx->userRes };
-                        childVerify.VerifyValIn(eu, { 0ULL, 2ULL, 5ULL, 1062ULL, 1722ULL }, "InvokeWaitForUserPolicyForegroundProcessingInternal");
-                    }
-                    ::CloseHandle(hW);
-                    delete ctx;
-                }
-                else
-                {
-                    gpWaitStillBlocked = true;
-                    ::CloseHandle(hW);
-                }
-            }
-            else
-            {
-                delete ctx;
-            }
-        }
+        // Exercise foreground waits independently in Func_Arguments_PolicyWait.
         if (const auto rCritPol = KB::InvokeEnterCriticalPolicySectionInternal(0U); rCritPol.has_value() && *rCritPol != 0)
         {
             childVerify.VerifyNonZeroOrLastError(KB::InvokeLeaveCriticalPolicySectionInternal(static_cast<std::uintptr_t>(*rCritPol)), "InvokeLeaveCriticalPolicySectionInternal");
         }
         childVerify.VerifyBoolFlag(KB::InvokeRefreshPolicyInternal(0U), "InvokeRefreshPolicyInternal");
         childVerify.VerifyBoolFlag(KB::InvokeRefreshPolicyExInternal(0U, 0U), "InvokeRefreshPolicyExInternal");
-        if (gpWaitStillBlocked)
-        {
-            // Continue rest of worker; ExitProcess at end avoids joining blocked gpsvc thread.
-        }
     }
     std::uint64_t edpSub = 0ULL;
     childVerify.VerifyEq(KB::InvokeSubscribeEdpEnabledStateChange(std::bit_cast<std::uintptr_t>(&KbCallbacks::FeatureCb), 0U, &edpSub), 0ULL, "InvokeSubscribeEdpEnabledStateChange");
@@ -1696,41 +1646,34 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     CbNt::Testing::ExpectHrErr(KB::InvokeWerpNotifyUseStringResource(0U), "InvokeWerpNotifyUseStringResource");
 
     // G. ALL 17 layer PE data exports: live address + readable memory content verified!
-    auto verifyReadableData = [](const auto& res, const char* name)
-    {
-        ASSERT_TRUE(res.has_value()) << name;
-        ASSERT_NE(*res, nullptr) << name;
-        std::array<std::uint8_t, 4> peek{};
-        std::memcpy(peek.data(), *res, peek.size());
-        static_cast<void>(peek);
-    };
+
 #if defined(_M_X64)
-    verifyReadableData(KB::Resolve_argcData(), "kernelbase!__argc");
-    verifyReadableData(KB::Resolve_wargvData(), "kernelbase!__wargv");
+    CbNt::Testing::CheckExportData<4>(KB::Resolve_argcData(), "kernelbase!__argc");
+    CbNt::Testing::CheckExportData<sizeof(void*)>(KB::Resolve_wargvData(), "kernelbase!__wargv");
 #else
     EXPECT_EQ(KB::Resolve_argcData().error().code, CbNt::LoadErrorCode::ExportNotFound);
     EXPECT_EQ(KB::Resolve_wargvData().error().code, CbNt::LoadErrorCode::ExportNotFound);
 #endif
-    verifyReadableData(CbNt::Layers::User32::ResolvegSharedInfoData(), "user32!gSharedInfo");
-    verifyReadableData(CbNt::Layers::User32::ResolvegapfnScSendMessageData(), "user32!gapfnScSendMessage");
-    verifyReadableData(CbNt::Layers::UcrtBase::Resolve_dcrt_initial_narrow_environmentData(), "ucrtbase!__dcrt_initial_narrow_environment");
-    verifyReadableData(CbNt::Layers::UcrtBase::Resolve_mbcasemapData(), "ucrtbase!_mbcasemap");
-    verifyReadableData(CbNt::Layers::UcrtBase::Resolve_wctypeData(), "ucrtbase!_wctype");
-    verifyReadableData(CbNt::Layers::RpcRt4::ResolveNdrTypeFlagsData(), "rpcrt4!NdrTypeFlags");
-    verifyReadableData(CbNt::Layers::RpcRt4::ResolveSimpleTypeAlignmentData(), "rpcrt4!SimpleTypeAlignment");
-    verifyReadableData(CbNt::Layers::RpcRt4::ResolveSimpleTypeBufferSizeData(), "rpcrt4!SimpleTypeBufferSize");
-    verifyReadableData(CbNt::Layers::RpcRt4::ResolveSimpleTypeMemorySizeData(), "rpcrt4!SimpleTypeMemorySize");
-    verifyReadableData(CbNt::Layers::RpcRt4::ResolvepfnFreeRoutinesData(), "rpcrt4!pfnFreeRoutines");
-    verifyReadableData(CbNt::Layers::RpcRt4::ResolvepfnMarshallRoutinesData(), "rpcrt4!pfnMarshallRoutines");
-    verifyReadableData(CbNt::Layers::RpcRt4::ResolvepfnSizeRoutinesData(), "rpcrt4!pfnSizeRoutines");
-    verifyReadableData(CbNt::Layers::RpcRt4::ResolvepfnUnmarshallRoutinesData(), "rpcrt4!pfnUnmarshallRoutines");
-    verifyReadableData(CbNt::Layers::DnsApi::ResolveDnsGlobalsData(), "dnsapi!DnsGlobals");
+    CbNt::Testing::CheckExportData<sizeof(void*)>(CbNt::Layers::User32::ResolvegSharedInfoData(), "user32!gSharedInfo");
+    CbNt::Testing::CheckExportData<sizeof(void*)>(CbNt::Layers::User32::ResolvegapfnScSendMessageData(), "user32!gapfnScSendMessage");
+    CbNt::Testing::CheckExportData<sizeof(void*)>(CbNt::Layers::UcrtBase::Resolve_dcrt_initial_narrow_environmentData(), "ucrtbase!__dcrt_initial_narrow_environment");
+    CbNt::Testing::CheckExportData<1>(CbNt::Layers::UcrtBase::Resolve_mbcasemapData(), "ucrtbase!_mbcasemap");
+    CbNt::Testing::CheckExportData<2>(CbNt::Layers::UcrtBase::Resolve_wctypeData(), "ucrtbase!_wctype");
+    CbNt::Testing::CheckExportData<4>(CbNt::Layers::RpcRt4::ResolveNdrTypeFlagsData(), "rpcrt4!NdrTypeFlags");
+    CbNt::Testing::CheckExportData<4>(CbNt::Layers::RpcRt4::ResolveSimpleTypeAlignmentData(), "rpcrt4!SimpleTypeAlignment");
+    CbNt::Testing::CheckExportData<4>(CbNt::Layers::RpcRt4::ResolveSimpleTypeBufferSizeData(), "rpcrt4!SimpleTypeBufferSize");
+    CbNt::Testing::CheckExportData<4>(CbNt::Layers::RpcRt4::ResolveSimpleTypeMemorySizeData(), "rpcrt4!SimpleTypeMemorySize");
+    CbNt::Testing::CheckExportData<sizeof(void*)>(CbNt::Layers::RpcRt4::ResolvepfnFreeRoutinesData(), "rpcrt4!pfnFreeRoutines");
+    CbNt::Testing::CheckExportData<sizeof(void*)>(CbNt::Layers::RpcRt4::ResolvepfnMarshallRoutinesData(), "rpcrt4!pfnMarshallRoutines");
+    CbNt::Testing::CheckExportData<sizeof(void*)>(CbNt::Layers::RpcRt4::ResolvepfnSizeRoutinesData(), "rpcrt4!pfnSizeRoutines");
+    CbNt::Testing::CheckExportData<sizeof(void*)>(CbNt::Layers::RpcRt4::ResolvepfnUnmarshallRoutinesData(), "rpcrt4!pfnUnmarshallRoutines");
+    CbNt::Testing::CheckExportData<4>(CbNt::Layers::DnsApi::ResolveDnsGlobalsData(), "dnsapi!DnsGlobals");
 #if defined(_M_X64)
-    verifyReadableData(CbNt::Layers::ComBase::ResolveOrdinal_183Data(), "combase!Ordinal_183");
+    CbNt::Testing::CheckExportData<4>(CbNt::Layers::ComBase::ResolveOrdinal_183Data(), "combase!Ordinal_183");
 #else
     if (const auto rOrd183 = CbNt::Layers::ComBase::ResolveOrdinal_183Data(); rOrd183.has_value())
     {
-        verifyReadableData(rOrd183, "combase!Ordinal_183");
+        CbNt::Testing::CheckExportData<4>(rOrd183, "combase!Ordinal_183");
     }
     else
     {

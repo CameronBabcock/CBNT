@@ -453,7 +453,7 @@ Allocates the target RPC runtime internal state or object; delegates to `rpcrt4!
 | 0 | `size` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of size. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcAllocate(0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -525,7 +525,7 @@ Executes RPC runtime internal `b cache allocate` operation in `rpcrt4.dll`; dele
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBCacheAllocate(0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -547,7 +547,7 @@ Executes RPC runtime internal `b cache free` operation in `rpcrt4.dll`; delegate
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBCacheFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -665,7 +665,7 @@ Executes RPC runtime internal `binding inq current modified id` operation in `rp
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 HANDLE threadContextVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqCurrentModifiedId(&threadContextVal, nullptr);
@@ -685,12 +685,12 @@ Executes RPC runtime internal `binding inq dynamic endpoint w` operation in `rpc
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing binding storage. |
-| 1 | `dynamicEndpoint` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing dynamic endpoint storage. |
+| 1 | `dynamicEndpoint` | `std::uint8_t**` | `in` | `8/4B` | Pointer (`void*`) referencing dynamic endpoint storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `RPC_S_INVALID_BINDING`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpoint(void* binding, std::uint8_t** dynamicEndpoint);
+const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpoint(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -706,12 +706,12 @@ Executes RPC runtime internal `binding inq dynamic endpoint a` operation in `rpc
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing binding storage. |
-| 1 | `dynamicEndpoint` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing dynamic endpoint storage. |
+| 1 | `dynamicEndpoint` | `std::uint8_t**` | `in` | `8/4B` | Pointer (`void*`) referencing dynamic endpoint storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpointA(void* binding, std::uint8_t** dynamicEndpoint);
+const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpointA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -729,12 +729,12 @@ Executes RPC runtime internal `binding inq dynamic endpoint w` operation in `rpc
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing binding storage. |
-| 1 | `dynamicEndpoint` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing dynamic endpoint storage. |
+| 1 | `dynamicEndpoint` | `std::uint16_t**` | `in` | `8/4B` | Pointer (`void*`) referencing dynamic endpoint storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `RPC_S_INVALID_BINDING`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpointW(void* binding, std::uint16_t** dynamicEndpoint);
+const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpointW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -777,13 +777,13 @@ Executes RPC runtime internal `binding inq marshalled target info` operation in 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing binding storage. |
 | 1 | `marshalledTargetInfoSize` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) referencing marshalled target info size storage. |
-| 2 | `marshalledTargetInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing marshalled target info storage. |
+| 2 | `marshalledTargetInfo` | `std::uint8_t**` | `inout` | `8/4B` | Pointer (`void*`) referencing marshalled target info storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `RPC_S_INVALID_BINDING`
 ```cpp
 std::uint32_t marshalledTargetInfoSizeVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqMarshalledTargetInfo(void* binding, std::uint32_t* marshalledTargetInfoSize, std::uint8_t** marshalledTargetInfo);
+const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqMarshalledTargetInfo(nullptr, &marshalledTargetInfoSizeVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -965,13 +965,13 @@ Executes RPC runtime internal `binding to static string binding w` operation in 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing binding storage. |
-| 1 | `stringBinding` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned string binding. |
+| 1 | `stringBinding` | `std::uint16_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned string binding. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `RPC_S_INVALID_BINDING`
 ```cpp
 void* stringBindingOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingToStaticStringBindingW(void* binding, std::uint16_t** stringBinding);
+const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingToStaticStringBindingW(nullptr, &stringBindingOut);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -994,7 +994,7 @@ Executes RPC runtime internal `cert process and provision` operation in `rpcrt4.
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcCertProcessAndProvision(0ULL, 0ULL, 0U, &outQwordVal);
@@ -1064,7 +1064,7 @@ Deletes mutex within the RPC runtime internal; delegates to `rpcrt4!MUTEX::`scal
 | 0 | `mutex` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing mutex storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcDeleteMutex(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1084,7 +1084,7 @@ Build 26340 `RPC runtime internal` constant-return stub for `enable wmi trace` i
 | 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcEnableWmiTrace(0ULL, &outQwordVal);
@@ -1107,7 +1107,7 @@ Executes RPC runtime internal `exception filter` operation in `rpcrt4.dll`; dele
 | 0 | `exceptionCode` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying exception code. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcExceptionFilter(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1133,7 +1133,7 @@ Filters dcom activation within the RPC runtime internal; delegates to `rpcrt4!Rp
 | 4 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcFilterDCOMActivation(nullptr, nullptr, 0U, nullptr, &outIntVal);
@@ -1156,7 +1156,7 @@ Executes RPC runtime internal `fix transfer syntax` operation in `rpcrt4.dll`; d
 | 0 | `rpcMessage` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing rpc message storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcFixTransferSyntax(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1264,7 +1264,7 @@ Releases system handle collection within the RPC runtime internal; invoked by `c
 | 1 | `freeFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling free flags behavior. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcFreeSystemHandleCollection(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1281,7 +1281,7 @@ Executes RPC runtime internal `fw this is the manager` operation in `rpcrt4.dll`
 - **Signature:** `void CBNT_WINAPI I_RpcFwThisIsTheManager()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcFwThisIsTheManager(); !res.has_value()) { /* handle load error */ }
 ```
@@ -1342,7 +1342,7 @@ Retrieves current call handle within the RPC runtime internal; delegates to `rpc
 - **Signature:** `void* CBNT_WINAPI I_RpcGetCurrentCallHandle()`
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcGetCurrentCallHandle();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1363,7 +1363,7 @@ Retrieves default sd within the RPC runtime internal; delegates to `rpcrt4!Perfo
 | 0 | `ppSecurityDescriptor` | `void**` | `out, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppSecurityDescriptorOut = nullptr;
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcGetDefaultSD(&ppSecurityDescriptorOut);
@@ -1473,7 +1473,7 @@ Initializes fw imports within the RPC runtime internal; operates directly in `rp
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcInitFwImports(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1492,7 +1492,7 @@ Initializes http imports within the RPC runtime internal; operates directly in `
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcInitHttpImports(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1511,7 +1511,7 @@ Initializes imports within the RPC runtime internal; operates directly in `rpcrt
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcInitImports(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1530,7 +1530,7 @@ Initializes ndr imports within the RPC runtime internal; operates directly in `r
 | 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     void* outPointerOut = nullptr;
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcInitNdrImports(&outPointerOut); !res.has_value()) { /* handle load error */ }
@@ -1558,7 +1558,7 @@ Logs event within the RPC runtime internal; delegates to `rpcrt4!LogEvent`.
 | 6 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcLogEvent(0U, 0U, nullptr, nullptr, 0ULL, 0, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -1604,7 +1604,7 @@ Marshals binding handle and interface for ndf within the RPC runtime internal; d
 | 5 | `reserved` | `void*` | `in, opt` | `8/4B` | Reserved ABI parameter (`void*`); ignored by the retired stub. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t bufferBytesVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcMarshalBindingHandleAndInterfaceForNDF(nullptr, nullptr, 0U, nullptr, &bufferBytesVal, nullptr);
@@ -1639,7 +1639,7 @@ Executes RPC runtime internal `mgmt query dedicated thread pool` operation in `r
 - **Signature:** `std::uint8_t CBNT_WINAPI I_RpcMgmtQueryDedicatedThreadPool()`
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcMgmtQueryDedicatedThreadPool();
 if (res.has_value()) { /* consume *res */ }
@@ -1660,7 +1660,7 @@ Executes RPC runtime internal `ndrc get wire representation` operation in `rpcrt
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcNDRCGetWireRepresentation(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1682,7 +1682,7 @@ Executes RPC runtime internal `ndrs context emergency cleanup` operation in `rpc
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcNDRSContextEmergencyCleanup(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1748,7 +1748,7 @@ Executes RPC runtime internal `ns binding set entry name a` operation in `rpcrt4
 | 2 | `entryName` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing entry name storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcNsBindingSetEntryNameA(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1895,7 +1895,7 @@ Parses security within the RPC runtime internal; delegates to `ntdll!_wcsnicmp` 
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcParseSecurity(L"", 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1985,7 +1985,7 @@ Records callout failure within the RPC runtime internal; delegates to `rpcrt4!Th
 | 2 | `dllName` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dll name. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcRecordCalloutFailure(0, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2138,7 +2138,7 @@ Build 26340 `RPC runtime internal` constant-return stub for `server disable exce
 - **Signature:** `std::int32_t CBNT_WINAPI I_RpcServerDisableExceptionFilter()`
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcServerDisableExceptionFilter();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2178,7 +2178,7 @@ Executes RPC runtime internal `server inq address change fn` operation in `rpcrt
 - **Signature:** `void* CBNT_WINAPI I_RpcServerInqAddressChangeFn()`
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcServerInqAddressChangeFn();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2277,7 +2277,7 @@ Executes RPC runtime internal `server is client disconnected` operation in `rpcr
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 HANDLE outHandleVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcServerIsClientDisconnected(&outHandleVal, 0ULL);
@@ -2365,7 +2365,7 @@ Executes RPC runtime internal `server subscribe for disconnect notification` ope
 | 1 | `hEvent` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing event storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcServerSubscribeForDisconnectNotification(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2414,7 +2414,7 @@ Executes RPC runtime internal `server turn on off keepalives` operation in `rpcr
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcServerTurnOnOffKeepalives(nullptr, 0, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2561,7 +2561,7 @@ Executes RPC runtime internal `session strict context handle` operation in `rpcr
 - **Signature:** `void CBNT_WINAPI I_RpcSessionStrictContextHandle()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcSessionStrictContextHandle(); !res.has_value()) { /* handle load error */ }
 ```
@@ -2581,7 +2581,7 @@ Updates or configures dcom app id within the RPC runtime internal; invoked by `c
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcSetDCOMAppId(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2605,7 +2605,7 @@ Updates or configures system handle within the RPC runtime internal; invoked by 
 | 4 | `handleIndex` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) referencing handle index storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t handleIndexVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcSetSystemHandle(nullptr, 0U, 0U, nullptr, &handleIndexVal);
@@ -2622,7 +2622,7 @@ Executes RPC runtime internal `ss dont serialize context` operation in `rpcrt4.d
 - **Signature:** `void CBNT_WINAPI I_RpcSsDontSerializeContext()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcSsDontSerializeContext(); !res.has_value()) { /* handle load error */ }
 ```
@@ -2694,7 +2694,7 @@ Executes RPC runtime internal `trans connection allocate packet` operation in `r
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransConnectionAllocatePacket(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2716,7 +2716,7 @@ Executes RPC runtime internal `trans connection free packet` operation in `rpcrt
 | 1 | `packet` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing packet storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransConnectionFreePacket(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2740,7 +2740,7 @@ Executes RPC runtime internal `trans connection realloc packet` operation in `rp
 | 3 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransConnectionReallocPacket(nullptr, &outPointerOut, 0U, 0ULL);
@@ -2764,7 +2764,7 @@ Executes RPC runtime internal `trans datagram allocate` operation in `rpcrt4.dll
 | 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransDatagramAllocate(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2787,7 +2787,7 @@ Executes RPC runtime internal `trans datagram allocate2` operation in `rpcrt4.dl
 | 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransDatagramAllocate2(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2808,7 +2808,7 @@ Executes RPC runtime internal `trans datagram free` operation in `rpcrt4.dll`; o
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransDatagramFree(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2826,7 +2826,7 @@ Executes RPC runtime internal `trans get thread event` operation in `rpcrt4.dll`
 - **Signature:** `std::uintptr_t CBNT_WINAPI I_RpcTransGetThreadEvent()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransGetThreadEvent();
 if (res.has_value()) { /* consume *res */ }
@@ -2844,7 +2844,7 @@ Executes RPC runtime internal `trans get thread event thread optional` operation
 - **Signature:** `std::uintptr_t CBNT_WINAPI I_RpcTransGetThreadEventThreadOptional()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransGetThreadEventThreadOptional();
 if (res.has_value()) { /* consume *res */ }
@@ -2867,7 +2867,7 @@ Executes RPC runtime internal `trans io cancelled` operation in `rpcrt4.dll`; de
 | 1 | `outBytes` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out bytes on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outBytesVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransIoCancelled(nullptr, &outBytesVal);
@@ -2890,7 +2890,7 @@ Executes RPC runtime internal `trans server new connection` operation in `rpcrt4
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcTransServerNewConnection(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2923,7 +2923,7 @@ Executes RPC runtime internal `verifier corruption expected` operation in `rpcrt
 - **Signature:** `std::int32_t CBNT_WINAPI I_RpcVerifierCorruptionExpected()`
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcVerifierCorruptionExpected();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3201,7 +3201,7 @@ Executes Microsoft RPC runtime `ndrc context binding` operation in `rpcrt4.dll`;
 | 0 | `CContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing c context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNDRCContextBinding(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3224,7 +3224,7 @@ Executes Microsoft RPC runtime `ndrc context marshall` operation in `rpcrt4.dll`
 | 1 | `pBuff` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buff storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNDRCContextMarshall(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3247,7 +3247,7 @@ Executes Microsoft RPC runtime `ndrc context unmarshall` operation in `rpcrt4.dl
 | 3 | `dataRepresentation` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying data representation. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNDRCContextUnmarshall(nullptr, nullptr, nullptr, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -3444,7 +3444,7 @@ Executes RPC/NDR marshaling `64 async server call64` operation in `rpcrt4.dll`; 
 | 0 | `pRpcMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing rpc msg storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdr64AsyncServerCall64(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3465,7 +3465,7 @@ Ndr64AsyncServerCallAll is not intended to be directly called by applications.
 | 0 | `pRpcMsg` | `void*` | `in` | `8/4B` | Reserved. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdr64AsyncServerCallAll(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3513,7 +3513,7 @@ Executes RPC/NDR marshaling `64 dcom async stub call` operation in `rpcrt4.dll`;
 | 3 | `pdwStubPhase` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing stub phase storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwStubPhaseVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeNdr64DcomAsyncStubCall(nullptr, nullptr, nullptr, &pdwStubPhaseVal);
@@ -3536,7 +3536,7 @@ Allocates the target RPC/NDR marshaling state or object; delegates to `rpcrt4!Nd
 | 1 | `len` | `std::size_t` | `in` | `8/4B` | Value parameter (`std::size_t`) specifying len. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrAllocate(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3608,7 +3608,7 @@ Executes RPC/NDR marshaling `byte count pointer buffer size` operation in `rpcrt
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrByteCountPointerBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3629,7 +3629,7 @@ Executes RPC/NDR marshaling `byte count pointer free` operation in `rpcrt4.dll`;
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrByteCountPointerFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3670,7 +3670,7 @@ Executes RPC/NDR marshaling `byte count pointer unmarshall` operation in `rpcrt4
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
@@ -3678,7 +3678,7 @@ Executes RPC/NDR marshaling `byte count pointer unmarshall` operation in `rpcrt4
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrByteCountPointerUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrByteCountPointerUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -3746,7 +3746,7 @@ The NdrClearOutParameters function frees resources of the out parameter and clea
 | 2 | `argAddr` | `void*` | `inout` | `8/4B` | Pointer to the out parameter to be freed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrClearOutParameters(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3768,7 +3768,7 @@ The NdrClientCall2 function is the client-side entry point for the /Oicf mode st
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the MIDL-generated procedure format string that describes the method and parameters. |
 
 - **Returns:** Return value of the remote call. The maximum size of a return value is equivalent to the register size of the system.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::RpcRt4::ResolveNdrClientCall2(); fn.has_value())
 {
@@ -3794,7 +3794,7 @@ if (auto fn = CbNt::Layers::RpcRt4::ResolveNdrClientCall2(); fn.has_value())
 | 2 | `pReturnValue` | `void*` | `in` | `8/4B` | Reserved. |
 
 - **Returns:** Reserved.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::RpcRt4::ResolveNdrClientCall3(); fn.has_value())
 {
@@ -3819,7 +3819,7 @@ Executes RPC/NDR marshaling `client context marshall` operation in `rpcrt4.dll`;
 | 2 | `fCheck` | `std::int32_t` | `in, opt` | `4/4B` | Value parameter (`std::int32_t`) specifying check. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrClientContextMarshall(nullptr, nullptr, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -3841,7 +3841,7 @@ Executes RPC/NDR marshaling `client context unmarshall` operation in `rpcrt4.dll
 | 2 | `bindHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing bind handle storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrClientContextUnmarshall(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3863,7 +3863,7 @@ Executes RPC/NDR marshaling `client initialize` operation in `rpcrt4.dll`; opera
 | 3 | `procNum` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying proc num. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrClientInitialize(nullptr, nullptr, nullptr, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -3887,7 +3887,7 @@ Executes RPC/NDR marshaling `client initialize new` operation in `rpcrt4.dll`; d
 | 3 | `procNum` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying proc num. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrClientInitializeNew(nullptr, nullptr, nullptr, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -3910,7 +3910,7 @@ The NdrComplexArrayBufferSize function calculates the required buffer size, in b
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexArrayBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3933,7 +3933,7 @@ Executes RPC/NDR marshaling `complex array free` operation in `rpcrt4.dll`; dele
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexArrayFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3979,7 +3979,7 @@ Executes RPC/NDR marshaling `complex array memory size` operation in `rpcrt4.dll
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexArrayMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3999,7 +3999,7 @@ The NdrComplexArrayUnmarshall function unmarshals the complex array from the net
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `inout` | `8/4B` | Pointer to a MIDL_STUB_MESSAGE structure that maintains the current status of the RPC stub. The MIDL_STUB_MESSAGE structure is for internal use only, and must not be modified. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address to a pointer to the unmarshalled complex array. If set to null, or if the fMustAlloc parameter is set to TRUE , the stub will allocate the memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address to a pointer to the unmarshalled complex array. If set to null, or if the fMustAlloc parameter is set to TRUE , the stub will allocate the memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Flag that specifies whether the stub must allocate the memory into which the complex array is to be marshaled. Specify TRUE if RPC must allocate ppMemory . |
 
@@ -4007,7 +4007,7 @@ The NdrComplexArrayUnmarshall function unmarshals the complex array from the net
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexArrayUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4051,7 +4051,7 @@ Executes RPC/NDR marshaling `complex struct free` operation in `rpcrt4.dll`; del
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexStructFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4097,7 +4097,7 @@ Executes RPC/NDR marshaling `complex struct memory size` operation in `rpcrt4.dl
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexStructMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4117,7 +4117,7 @@ The NdrComplexStructUnmarshall function unmarshals the complex structure from th
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `inout` | `8/4B` | Pointer to a MIDL_STUB_MESSAGE structure that maintains the current status of the RPC stub. The MIDL_STUB_MESSAGE structure is for internal use only, and must not be modified. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address to a pointer to the unmarshalled complex structure. If set to null, or if the fMustAlloc parameter is set to TRUE , the stub will allocate the memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address to a pointer to the unmarshalled complex structure. If set to null, or if the fMustAlloc parameter is set to TRUE , the stub will allocate the memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Flag that specifies whether the stub must allocate the memory into which the complex structure is to be marshaled. Specify TRUE if RPC must allocate ppMemory . |
 
@@ -4125,7 +4125,7 @@ The NdrComplexStructUnmarshall function unmarshals the complex structure from th
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexStructUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4147,7 +4147,7 @@ The NdrConformantArrayBufferSize function calculates the required buffer size, i
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantArrayBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4170,7 +4170,7 @@ Executes RPC/NDR marshaling `conformant array free` operation in `rpcrt4.dll`; d
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantArrayFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4214,7 +4214,7 @@ Executes RPC/NDR marshaling `conformant array memory size` operation in `rpcrt4.
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantArrayMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4233,7 +4233,7 @@ The NdrConformantArrayUnmarshall function unmarshals a conformant array.
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer to a MIDL_STUB_MESSAGE structure that maintains the current status of the RPC stub. This structure is for internal use only and should not be modified. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address to a pointer to the buffer where the conformant array is unmarshalled. If set to null , or if the fMustAlloc is set to TRUE , the stub will allocate the memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address to a pointer to the buffer where the conformant array is unmarshalled. If set to null , or if the fMustAlloc is set to TRUE , the stub will allocate the memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Flag that specifies whether the stub must allocate the memory into which the conformant array is to be marshalled. Specify TRUE if RPC must allocate ppMemory . |
 
@@ -4241,7 +4241,7 @@ The NdrConformantArrayUnmarshall function unmarshals a conformant array.
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantArrayUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4307,7 +4307,7 @@ Executes RPC/NDR marshaling `conformant string memory size` operation in `rpcrt4
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStringMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4327,7 +4327,7 @@ The NdrConformantStringUnmarshall function unmarshals the conformant string from
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `inout` | `8/4B` | Pointer to a MIDL_STUB_MESSAGE structure that maintains the current status of the RPC stub. This structure is for internal use only and should not be modified. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address to a pointer to the unmarshalled conformant string. If set to null, or if the fMustAlloc is set to TRUE , the stub will allocate the memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address to a pointer to the unmarshalled conformant string. If set to null, or if the fMustAlloc is set to TRUE , the stub will allocate the memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Flag that specifies whether the stub must allocate the memory into which the conformant string is to be marshaled. Specify TRUE if RPC must allocate ppMemory . |
 
@@ -4335,7 +4335,7 @@ The NdrConformantStringUnmarshall function unmarshals the conformant string from
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStringUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStringUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4356,7 +4356,7 @@ Executes RPC/NDR marshaling `conformant struct buffer size` operation in `rpcrt4
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStructBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4378,7 +4378,7 @@ Executes RPC/NDR marshaling `conformant struct free` operation in `rpcrt4.dll`; 
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStructFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4400,7 +4400,7 @@ Executes RPC/NDR marshaling `conformant struct marshall` operation in `rpcrt4.dl
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStructMarshall(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4422,7 +4422,7 @@ Executes RPC/NDR marshaling `conformant struct memory size` operation in `rpcrt4
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStructMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4441,15 +4441,15 @@ Executes RPC/NDR marshaling `conformant struct unmarshall` operation in `rpcrt4.
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in, opt` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStructUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4470,7 +4470,7 @@ Executes RPC/NDR marshaling `conformant varying array buffer size` operation in 
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingArrayBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4492,7 +4492,7 @@ Executes RPC/NDR marshaling `conformant varying array free` operation in `rpcrt4
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingArrayFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4514,7 +4514,7 @@ Executes RPC/NDR marshaling `conformant varying array marshall` operation in `rp
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingArrayMarshall(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4536,7 +4536,7 @@ Executes RPC/NDR marshaling `conformant varying array memory size` operation in 
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingArrayMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4555,15 +4555,15 @@ Executes RPC/NDR marshaling `conformant varying array unmarshall` operation in `
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingArrayUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4584,7 +4584,7 @@ Executes RPC/NDR marshaling `conformant varying struct buffer size` operation in
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingStructBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4606,7 +4606,7 @@ Executes RPC/NDR marshaling `conformant varying struct free` operation in `rpcrt
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingStructFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4628,7 +4628,7 @@ Executes RPC/NDR marshaling `conformant varying struct marshall` operation in `r
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingStructMarshall(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4650,7 +4650,7 @@ Executes RPC/NDR marshaling `conformant varying struct memory size` operation in
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingStructMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4669,15 +4669,15 @@ Executes RPC/NDR marshaling `conformant varying struct unmarshall` operation in 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingStructUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4722,7 +4722,7 @@ The NdrContextHandleSize function returns the size of the supplied RPC context h
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to a FORMAT_STRING structure that contains the format of the context handle specified in pMemory . |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrContextHandleSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4767,7 +4767,7 @@ Converts 2 within the RPC/NDR marshaling; delegates to `rpcrt4!NdrSimpleTypeConv
 | 2 | `numberParams` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying number params. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrConvert2(nullptr, nullptr, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -4788,7 +4788,7 @@ Executes RPC/NDR marshaling `correlation free` operation in `rpcrt4.dll`; delega
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrCorrelationFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4811,7 +4811,7 @@ Executes RPC/NDR marshaling `correlation initialize` operation in `rpcrt4.dll`; 
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrCorrelationInitialize(nullptr, nullptr, 0U, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -4831,7 +4831,7 @@ Executes RPC/NDR marshaling `correlation pass` operation in `rpcrt4.dll`; delega
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrCorrelationPass(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4852,7 +4852,7 @@ Creates server interface from stub within the RPC/NDR marshaling; delegates to `
 | 1 | `pServerIf` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing server if storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrCreateServerInterfaceFromStub(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4900,7 +4900,7 @@ Executes RPC/NDR marshaling `dcom async stub call` operation in `rpcrt4.dll`; de
 | 3 | `pdwStubPhase` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing stub phase storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwStubPhaseVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrDcomAsyncStubCall(nullptr, nullptr, nullptr, &pdwStubPhaseVal);
@@ -5025,7 +5025,7 @@ Executes RPC/NDR marshaling `encapsulated union buffer size` operation in `rpcrt
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrEncapsulatedUnionBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5047,7 +5047,7 @@ Executes RPC/NDR marshaling `encapsulated union free` operation in `rpcrt4.dll`;
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrEncapsulatedUnionFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5069,7 +5069,7 @@ Executes RPC/NDR marshaling `encapsulated union marshall` operation in `rpcrt4.d
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrEncapsulatedUnionMarshall(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5091,7 +5091,7 @@ Executes RPC/NDR marshaling `encapsulated union memory size` operation in `rpcrt
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrEncapsulatedUnionMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5110,7 +5110,7 @@ Executes RPC/NDR marshaling `encapsulated union unmarshall` operation in `rpcrt4
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
@@ -5118,7 +5118,7 @@ Executes RPC/NDR marshaling `encapsulated union unmarshall` operation in `rpcrt4
 - **Possible Error / Status Codes:** `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrEncapsulatedUnionUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrEncapsulatedUnionUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -5139,7 +5139,7 @@ Executes RPC/NDR marshaling `fixed array buffer size` operation in `rpcrt4.dll`;
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrFixedArrayBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5161,7 +5161,7 @@ Executes RPC/NDR marshaling `fixed array free` operation in `rpcrt4.dll`; delega
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrFixedArrayFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5183,7 +5183,7 @@ Executes RPC/NDR marshaling `fixed array marshall` operation in `rpcrt4.dll`; de
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrFixedArrayMarshall(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5205,7 +5205,7 @@ Executes RPC/NDR marshaling `fixed array memory size` operation in `rpcrt4.dll`;
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrFixedArrayMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5224,15 +5224,15 @@ Executes RPC/NDR marshaling `fixed array unmarshall` operation in `rpcrt4.dll`; 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in, opt` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrFixedArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrFixedArrayUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -5252,7 +5252,7 @@ Releases buffer within the RPC/NDR marshaling; invoked by `rpcrt4!NdrpAsyncHandl
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrFreeBuffer(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5274,7 +5274,7 @@ Executes RPC/NDR marshaling `full pointer free` operation in `rpcrt4.dll`; deleg
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrFullPointerFree(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5299,7 +5299,7 @@ Executes RPC/NDR marshaling `full pointer insert ref id` operation in `rpcrt4.dl
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrFullPointerInsertRefId(nullptr, 0U, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5324,7 +5324,7 @@ Executes RPC/NDR marshaling `full pointer query pointer` operation in `rpcrt4.dl
 | 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrFullPointerQueryPointer(nullptr, nullptr, nullptr, 0U, &outValueVal);
@@ -5351,7 +5351,7 @@ Executes RPC/NDR marshaling `full pointer query ref id` operation in `rpcrt4.dll
 | 4 | `outPointer2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer2. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 void* outPointer2Out = nullptr;
@@ -5375,7 +5375,7 @@ Executes RPC/NDR marshaling `full pointer xlat free` operation in `rpcrt4.dll`; 
 | 0 | `pXlatTables` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing xlat tables storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrFullPointerXlatFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5397,7 +5397,7 @@ Executes RPC/NDR marshaling `full pointer xlat init` operation in `rpcrt4.dll`; 
 | 1 | `xlatSide` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying xlat side. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrFullPointerXlatInit(0U, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5444,7 +5444,7 @@ Retrieves buffer within the RPC/NDR marshaling; delegates to `rpcrt4!ThreadSelf`
 | 2 | `handle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing handle storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrGetBuffer(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5487,7 +5487,7 @@ Retrieves simple type buffer alignment within the RPC/NDR marshaling; invoked by
 | 0 | `byteValue` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying byte value. |
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrGetSimpleTypeBufferAlignment(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -5508,7 +5508,7 @@ Retrieves simple type buffer size within the RPC/NDR marshaling; invoked by `ole
 | 0 | `byteValue` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying byte value. |
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrGetSimpleTypeBufferSize(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -5529,7 +5529,7 @@ Retrieves simple type memory size within the RPC/NDR marshaling; invoked by `ole
 | 0 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
 
 - **Returns:** Returns `std::size_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrGetSimpleTypeMemorySize(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -5550,7 +5550,7 @@ Retrieves type flags within the RPC/NDR marshaling; invoked by `combase!WinrtTyp
 | 0 | `byteValue` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying byte value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrGetTypeFlags(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -5619,7 +5619,7 @@ The NdrInterfacePointerFree function releases the interface pointer.
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrInterfacePointerFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5664,7 +5664,7 @@ Executes RPC/NDR marshaling `interface pointer memory size` operation in `rpcrt4
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrInterfacePointerMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5684,7 +5684,7 @@ The NdrInterfacePointerUnmarshall function unmarshalls the data referenced by th
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `inout` | `8/4B` | Pointer to a MIDL_STUB_MESSAGE structure that maintains the current status of the RPC stub. Structure is for internal use only; do not modify. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Pointer to a pointer to the unmarshalled interface pointer. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Pointer to a pointer to the unmarshalled interface pointer. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Unused. |
 
@@ -5692,7 +5692,7 @@ The NdrInterfacePointerUnmarshall function unmarshalls the data referenced by th
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrInterfacePointerUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrInterfacePointerUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -5764,7 +5764,7 @@ if (auto fn = CbNt::Layers::RpcRt4::ResolveNdrMesProcEncodeDecode(); fn.has_valu
 | 2 | `formatString` | `const std::uint8_t*` | `in` | `8/4B` | Reserved. |
 
 - **Returns:** Reserved.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::RpcRt4::ResolveNdrMesProcEncodeDecode2(); fn.has_value())
 {
@@ -5791,7 +5791,7 @@ Executes RPC/NDR marshaling `mes proc encode decode3` operation in `rpcrt4.dll`;
 | 3 | `returnValue` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving return value on output. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::RpcRt4::ResolveNdrMesProcEncodeDecode3(); fn.has_value())
 {
@@ -5815,7 +5815,7 @@ Executes RPC/NDR marshaling `mes simple type align size` operation in `rpcrt4.dl
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::size_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrMesSimpleTypeAlignSize(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5838,7 +5838,7 @@ Executes RPC/NDR marshaling `mes simple type align size all` operation in `rpcrt
 | 1 | `proxyInfo` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying proxy info input data. |
 
 - **Returns:** Returns `std::size_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrMesSimpleTypeAlignSizeAll(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5861,7 +5861,7 @@ Executes RPC/NDR marshaling `mes simple type decode` operation in `rpcrt4.dll`; 
 | 2 | `size` | `std::int16_t` | `in` | `2/2B` | Count or size value (`std::int16_t`) specifying the extent of size. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesSimpleTypeDecode(nullptr, nullptr, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -5884,7 +5884,7 @@ Executes RPC/NDR marshaling `mes simple type decode all` operation in `rpcrt4.dl
 | 3 | `size` | `std::int16_t` | `in` | `2/2B` | Count or size value (`std::int16_t`) specifying the extent of size. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesSimpleTypeDecodeAll(nullptr, nullptr, nullptr, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -5907,7 +5907,7 @@ Executes RPC/NDR marshaling `mes simple type encode` operation in `rpcrt4.dll`; 
 | 3 | `size` | `std::int16_t` | `in` | `2/2B` | Count or size value (`std::int16_t`) specifying the extent of size. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesSimpleTypeEncode(nullptr, nullptr, nullptr, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -5930,7 +5930,7 @@ Executes RPC/NDR marshaling `mes simple type encode all` operation in `rpcrt4.dl
 | 3 | `size` | `std::int16_t` | `in` | `2/2B` | Count or size value (`std::int16_t`) specifying the extent of size. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesSimpleTypeEncodeAll(nullptr, nullptr, nullptr, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -5953,7 +5953,7 @@ Executes RPC/NDR marshaling `mes type align size` operation in `rpcrt4.dll`; del
 | 3 | `pObject` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying object input data. |
 
 - **Returns:** Returns `std::size_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeAlignSize(nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6006,7 +6006,7 @@ Executes RPC/NDR marshaling `mes type align size3` operation in `rpcrt4.dll`; de
 | 5 | `object` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying object input data. |
 
 - **Returns:** Returns `std::size_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeAlignSize3(nullptr, nullptr, nullptr, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6081,7 +6081,7 @@ Executes RPC/NDR marshaling `mes type decode3` operation in `rpcrt4.dll`; delega
 | 5 | `object` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeDecode3(nullptr, nullptr, nullptr, nullptr, 0U, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6155,7 +6155,7 @@ Executes RPC/NDR marshaling `mes type encode3` operation in `rpcrt4.dll`; delega
 | 5 | `object` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying object input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeEncode3(nullptr, nullptr, nullptr, nullptr, 0U, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6180,7 +6180,7 @@ Executes RPC/NDR marshaling `mes type free2` operation in `rpcrt4.dll`; delegate
 | 4 | `pObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeFree2(nullptr, nullptr, nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6206,7 +6206,7 @@ Executes RPC/NDR marshaling `mes type free3` operation in `rpcrt4.dll`; delegate
 | 5 | `object` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrMesTypeFree3(nullptr, nullptr, nullptr, nullptr, 0U, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6228,7 +6228,7 @@ Executes RPC/NDR marshaling `non conformant string buffer size` operation in `rp
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrNonConformantStringBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6250,7 +6250,7 @@ Executes RPC/NDR marshaling `non conformant string marshall` operation in `rpcrt
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonConformantStringMarshall(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6272,7 +6272,7 @@ Executes RPC/NDR marshaling `non conformant string memory size` operation in `rp
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonConformantStringMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6291,15 +6291,15 @@ Executes RPC/NDR marshaling `non conformant string unmarshall` operation in `rpc
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonConformantStringUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonConformantStringUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6320,7 +6320,7 @@ Executes RPC/NDR marshaling `non encapsulated union buffer size` operation in `r
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrNonEncapsulatedUnionBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6342,7 +6342,7 @@ Executes RPC/NDR marshaling `non encapsulated union free` operation in `rpcrt4.d
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrNonEncapsulatedUnionFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6387,7 +6387,7 @@ Executes RPC/NDR marshaling `non encapsulated union memory size` operation in `r
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonEncapsulatedUnionMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6406,15 +6406,15 @@ Executes RPC/NDR marshaling `non encapsulated union unmarshall` operation in `rp
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in, opt` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonEncapsulatedUnionUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonEncapsulatedUnionUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6436,7 +6436,7 @@ Executes RPC/NDR marshaling `ns get buffer` operation in `rpcrt4.dll`; delegates
 | 2 | `handle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing handle storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrNsGetBuffer(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6460,7 +6460,7 @@ Executes RPC/NDR marshaling `ns send receive` operation in `rpcrt4.dll`; delegat
 | 2 | `pAutoHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing auto handle storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrNsSendReceive(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6550,7 +6550,7 @@ Executes RPC/NDR marshaling `partial ignore client buffer size` operation in `rp
 | 1 | `pMemory` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing memory storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrPartialIgnoreClientBufferSize(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6571,7 +6571,7 @@ Executes RPC/NDR marshaling `partial ignore client marshall` operation in `rpcrt
 | 1 | `pMemory` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing memory storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrPartialIgnoreClientMarshall(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6616,7 +6616,7 @@ Executes RPC/NDR marshaling `partial ignore server unmarshall` operation in `rpc
 | 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     void* ppMemoryOut = nullptr;
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrPartialIgnoreServerUnmarshall(nullptr, &ppMemoryOut); !res.has_value()) { /* handle load error */ }
@@ -6662,7 +6662,7 @@ The NdrPointerFree function frees memory. In `rpcrt4.dll`, it accepts 3 paramete
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrPointerFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6706,7 +6706,7 @@ Executes RPC/NDR marshaling `pointer memory size` operation in `rpcrt4.dll`; del
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrPointerMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6725,7 +6725,7 @@ The NdrPointerUnmarshall function unmarshalls a top level pointer to anything. P
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `inout` | `8/4B` | Pointer to a MIDL_STUB_MESSAGE structure that maintains the current status of the RPC stub. Structure is for internal use only; do not modify. |
-| 1 | `ppMemory` | `void**` | `in` | `8/4B` | Pointer to memory where pointer will be unmarshalled. Please see MCCP Buffer Protection for information on buffer overrun protections in RPC: http://msdn.microsoft.com/en-us/library/ff621497(VS.85).aspx |
+| 1 | `ppMemory` | `std::uint8_t**` | `in` | `8/4B` | Pointer to memory where pointer will be unmarshalled. Please see MCCP Buffer Protection for information on buffer overrun protections in RPC: http://msdn.microsoft.com/en-us/library/ff621497(VS.85).aspx |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Unused. |
 
@@ -6733,7 +6733,7 @@ The NdrPointerUnmarshall function unmarshalls a top level pointer to anything. P
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrPointerUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrPointerUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6752,7 +6752,7 @@ The NdrProxyErrorHandler function maps an exception into an HRESULT, with RPC fa
 | 0 | `dwExceptionCode` | `std::uint32_t` | `in` | `4/4B` | Exception code to be mapped. |
 
 - **Returns:** Returns the HRESULT.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrProxyErrorHandler(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6819,7 +6819,7 @@ The NdrProxyInitialize function initializes the proxy for an object method.
 | 4 | `procNum` | `std::uint32_t` | `in` | `4/4B` | Procedure number for the object method. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrProxyInitialize(nullptr, nullptr, nullptr, nullptr, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -6858,15 +6858,15 @@ Executes RPC/NDR marshaling `range unmarshall` operation in `rpcrt4.dll`; delega
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in, opt` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrRangeUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrRangeUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6930,7 +6930,7 @@ Executes RPC/NDR marshaling `rpc sm set client to osf` operation in `rpcrt4.dll`
 | 0 | `pMessage` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing message storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrRpcSmSetClientToOsf(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6951,7 +6951,7 @@ Executes RPC/NDR marshaling `rpc ss default allocate` operation in `rpcrt4.dll`;
 | 0 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrRpcSsDefaultAllocate(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6993,7 +6993,7 @@ Executes RPC/NDR marshaling `rpc ss disable allocate` operation in `rpcrt4.dll`;
 | 0 | `pMessage` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing message storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrRpcSsDisableAllocate(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7014,7 +7014,7 @@ Executes RPC/NDR marshaling `rpc ss enable allocate` operation in `rpcrt4.dll`; 
 | 0 | `pMessage` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing message storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrRpcSsEnableAllocate(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7035,7 +7035,7 @@ Sends receive within the RPC/NDR marshaling; delegates to `rpcrt4!ThreadSelf`, `
 | 1 | `pBufferEnd` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing buffer end storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrSendReceive(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7078,7 +7078,7 @@ NdrServerCallAll is not intended to be directly called by applications.
 | 0 | `pRpcMsg` | `void*` | `in` | `8/4B` | Reserved. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrServerCallAll(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7099,7 +7099,7 @@ Executes RPC/NDR marshaling `server call ndr64` operation in `rpcrt4.dll`; deleg
 | 0 | `pRpcMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing rpc msg storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrServerCallNdr64(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7216,7 +7216,7 @@ Executes RPC/NDR marshaling `server initialize` operation in `rpcrt4.dll`; deleg
 | 2 | `pStubDescriptor` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub descriptor storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrServerInitialize(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7238,7 +7238,7 @@ Executes RPC/NDR marshaling `server initialize marshall` operation in `rpcrt4.dl
 | 1 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrServerInitializeMarshall(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7285,7 +7285,7 @@ Executes RPC/NDR marshaling `server initialize partial` operation in `rpcrt4.dll
 | 3 | `requestedBufferSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of requested buffer size. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrServerInitializePartial(nullptr, nullptr, nullptr, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -7307,7 +7307,7 @@ Executes RPC/NDR marshaling `server initialize unmarshall` operation in `rpcrt4.
 | 2 | `pRpcMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing rpc msg storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrServerInitializeUnmarshall(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7331,7 +7331,7 @@ The NdrSimpleStructBufferSize function calculates the required buffer size, in b
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrSimpleStructBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7353,7 +7353,7 @@ Executes RPC/NDR marshaling `simple struct free` operation in `rpcrt4.dll`; dele
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrSimpleStructFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7399,7 +7399,7 @@ Executes RPC/NDR marshaling `simple struct memory size` operation in `rpcrt4.dll
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrSimpleStructMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7419,7 +7419,7 @@ The NdrSimpleStructUnmarshall function unmarshals the simple structure from the 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `inout` | `8/4B` | Pointer to a MIDL_STUB_MESSAGE structure that maintains the current status of the RPC stub. The MIDL_STUB_MESSAGE structure is for internal use only, and must not be modified. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address to a pointer to the unmarshalled simple structure. If set to null, or if the fMustAlloc parameter is set to TRUE , the stub will allocate the memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address to a pointer to the unmarshalled simple structure. If set to null, or if the fMustAlloc parameter is set to TRUE , the stub will allocate the memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Flag that specifies whether the stub must allocate the memory into which the simple structure is to be marshaled. Specify TRUE if RPC must allocate ppMemory . |
 
@@ -7427,7 +7427,7 @@ The NdrSimpleStructUnmarshall function unmarshals the simple structure from the 
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrSimpleStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrSimpleStructUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -7593,7 +7593,7 @@ The NdrStubInitialize function is called by the server stub before unmarshalling
 | 3 | `pRpcChannelBuffer` | `void*` | `in` | `8/4B` | Pointer to RPC channel buffer. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrStubInitialize(nullptr, nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7615,7 +7615,7 @@ Executes RPC/NDR marshaling `stub initialize marshall` operation in `rpcrt4.dll`
 | 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrStubInitializeMarshall(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7625,14 +7625,14 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `1337` | **RVA:** `0xEC630`
 
-Exported data global `rpcrt4!NdrTypeFlags` (ordinal `#1337`). Not a callable function entry point.
+Provides properties of NDR format types to the RPC interpreter. The flags distinguish how individual types participate in marshaling.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `rpcrt4.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** The first four bytes are compared across independent reads..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::RpcRt4::kExports, 1337U);
+const auto address = CbNt::Layers::RpcRt4::ResolveNdrTypeFlagsData().value();
 ```
 
 ### `rpcrt4!NdrTypeFree`
@@ -7652,7 +7652,7 @@ Executes RPC/NDR marshaling `type free` operation in `rpcrt4.dll`; delegates to 
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrTypeFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7699,7 +7699,7 @@ Executes RPC/NDR marshaling `type size` operation in `rpcrt4.dll`; delegates to 
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrTypeSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7748,7 +7748,7 @@ Executes RPC/NDR marshaling `unmarshall basetype inline` operation in `rpcrt4.dl
 | 2 | `byteValue` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying byte value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrUnmarshallBasetypeInline(nullptr, &outValueVal, 0U);
@@ -7772,7 +7772,7 @@ The NdrUserMarshalBufferSize function calculates the size of the buffer, in byte
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the format string description. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrUserMarshalBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7793,7 +7793,7 @@ The NdrUserMarshalFree function frees the user marshal object. In `rpcrt4.dll`, 
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Pointer's format string description. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrUserMarshalFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7838,7 +7838,7 @@ Executes RPC/NDR marshaling `user marshal memory size` operation in `rpcrt4.dll`
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrUserMarshalMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7861,7 +7861,7 @@ Executes RPC/NDR marshaling `user marshal simple type convert` operation in `rpc
 | 2 | `formatChar` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying format char. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pFlagsVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrUserMarshalSimpleTypeConvert(&pFlagsVal, nullptr, 0U);
@@ -7881,7 +7881,7 @@ The NdrUserMarshalUnmarshall function calls a user-defined unmarshal routine to 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `inout` | `8/4B` | Pointer to a MIDL_STUB_MESSAGE structure that maintains the current status of the RPC stub. The MIDL_STUB_MESSAGE structure is for internal use only, and must not be modified. |
-| 1 | `ppMemory` | `void**` | `in` | `8/4B` | Pointer to user data object to be unmarshalled. |
+| 1 | `ppMemory` | `std::uint8_t**` | `in` | `8/4B` | Pointer to user data object to be unmarshalled. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Format string description of the pointer. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Flag that specifies whether the stub must allocate the memory into which the user data object is to be unmarshalled. Specify TRUE if RPC must allocate ppMemory . |
 
@@ -7889,7 +7889,7 @@ The NdrUserMarshalUnmarshall function calls a user-defined unmarshal routine to 
 - **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrUserMarshalUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrUserMarshalUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -7910,7 +7910,7 @@ Executes RPC/NDR marshaling `varying array buffer size` operation in `rpcrt4.dll
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrVaryingArrayBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7932,7 +7932,7 @@ Executes RPC/NDR marshaling `varying array free` operation in `rpcrt4.dll`; dele
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrVaryingArrayFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7954,7 +7954,7 @@ Executes RPC/NDR marshaling `varying array marshall` operation in `rpcrt4.dll`; 
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrVaryingArrayMarshall(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7976,7 +7976,7 @@ Executes RPC/NDR marshaling `varying array memory size` operation in `rpcrt4.dll
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrVaryingArrayMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7995,15 +7995,15 @@ Executes RPC/NDR marshaling `varying array unmarshall` operation in `rpcrt4.dll`
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrVaryingArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrVaryingArrayUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -8024,7 +8024,7 @@ Executes RPC/NDR marshaling `xmit or rep as buffer size` operation in `rpcrt4.dl
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrXmitOrRepAsBufferSize(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -8045,7 +8045,7 @@ Executes RPC/NDR marshaling `xmit or rep as free` operation in `rpcrt4.dll`; ope
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeNdrXmitOrRepAsFree(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -8089,7 +8089,7 @@ Executes RPC/NDR marshaling `xmit or rep as memory size` operation in `rpcrt4.dl
 | 1 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrXmitOrRepAsMemorySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8108,7 +8108,7 @@ Executes RPC/NDR marshaling `xmit or rep as unmarshall` operation in `rpcrt4.dll
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pStubMsg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stub msg storage. |
-| 1 | `ppMemory` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
+| 1 | `ppMemory` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned memory. |
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 | 3 | `fMustAlloc` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying must alloc. |
 
@@ -8116,7 +8116,7 @@ Executes RPC/NDR marshaling `xmit or rep as unmarshall` operation in `rpcrt4.dll
 - **Possible Error / Status Codes:** `RPC_S_INTERNAL_ERROR`, `RPC_S_OUT_OF_MEMORY`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrXmitOrRepAsUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrXmitOrRepAsUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -8284,7 +8284,7 @@ Executes Microsoft RPC runtime `ndrp memory increment` operation in `rpcrt4.dll`
 | 2 | `pFormat` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying format input data. |
 
 - **Returns:** Returns `std::size_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeNdrpMemoryIncrement(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8706,7 +8706,7 @@ A server application calls the RpcBindingInqAuthClientEx function to obtain exte
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `clientBinding` | `void*` | `in` | `8/4B` | Client binding handle of the client that made the remote procedure call. This value can be zero. See Remarks. |
 | 1 | `privs` | `void*` | `inout` | `8/4B` | Returns a pointer to a handle to the privileged information for the client application that made the remote procedure call on the ClientBinding binding handle. |
-| 2 | `serverPrincName` | `void*` | `out` | `8/4B` | Returns a pointer to a pointer to the server principal name specified by the server application that called the RpcServerRegisterAuthInfo function. |
+| 2 | `serverPrincName` | `std::uint8_t**` | `out` | `8/4B` | Returns a pointer to a pointer to the server principal name specified by the server application that called the RpcServerRegisterAuthInfo function. |
 | 3 | `authnLevel` | `std::uint32_t*` | `in` | `8/4B` | Returns a pointer set to the level of authentication requested by the client application that made the remote procedure call on the ClientBinding binding handle. |
 | 4 | `authnSvc` | `std::uint32_t*` | `out` | `8/4B` | Returns a pointer set to the authentication service requested by the client application that made the remote procedure call on the ClientBinding binding handle. |
 | 5 | `authzSvc` | `std::uint32_t*` | `out` | `8/4B` | Returns a pointer set to the authorization service requested by the client application that made the remote procedure call on the Binding binding handle. |
@@ -8718,7 +8718,7 @@ A server application calls the RpcBindingInqAuthClientEx function to obtain exte
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientExA(void* clientBinding, void* privs, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientExA(nullptr, nullptr, nullptr, &authnLevelVal, &authnSvcVal, &authzSvcVal, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8737,7 +8737,7 @@ A server application calls the RpcBindingInqAuthClientEx function to obtain exte
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `clientBinding` | `void*` | `in` | `8/4B` | Client binding handle of the client that made the remote procedure call. This value can be zero. See Remarks. |
 | 1 | `privs` | `void*` | `inout` | `8/4B` | Returns a pointer to a handle to the privileged information for the client application that made the remote procedure call on the ClientBinding binding handle. |
-| 2 | `serverPrincName` | `void*` | `out` | `8/4B` | Returns a pointer to a pointer to the server principal name specified by the server application that called the RpcServerRegisterAuthInfo function. |
+| 2 | `serverPrincName` | `std::uint16_t**` | `out` | `8/4B` | Returns a pointer to a pointer to the server principal name specified by the server application that called the RpcServerRegisterAuthInfo function. |
 | 3 | `authnLevel` | `std::uint32_t*` | `in` | `8/4B` | Returns a pointer set to the level of authentication requested by the client application that made the remote procedure call on the ClientBinding binding handle. |
 | 4 | `authnSvc` | `std::uint32_t*` | `out` | `8/4B` | Returns a pointer set to the authentication service requested by the client application that made the remote procedure call on the ClientBinding binding handle. |
 | 5 | `authzSvc` | `std::uint32_t*` | `out` | `8/4B` | Returns a pointer set to the authorization service requested by the client application that made the remote procedure call on the Binding binding handle. |
@@ -8749,7 +8749,7 @@ A server application calls the RpcBindingInqAuthClientEx function to obtain exte
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientExW(void* clientBinding, void* privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientExW(nullptr, nullptr, nullptr, &authnLevelVal, &authnSvcVal, &authzSvcVal, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8768,7 +8768,7 @@ A server application calls the RpcBindingInqAuthClient function to obtain the pr
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `clientBinding` | `void*` | `in` | `8/4B` | Client binding handle of the client that made the remote procedure call. This value can be zero. See Remarks. |
 | 1 | `privs` | `void*` | `inout` | `8/4B` | Returns a pointer to a handle to the privileged information for the client application that made the remote procedure call on the ClientBinding binding handle. |
-| 2 | `serverPrincName` | `void*` | `out` | `8/4B` | Returns a pointer to a pointer to the server principal name specified by the server application that called the RpcServerRegisterAuthInfo function. |
+| 2 | `serverPrincName` | `std::uint16_t**` | `out` | `8/4B` | Returns a pointer to a pointer to the server principal name specified by the server application that called the RpcServerRegisterAuthInfo function. |
 | 3 | `authnLevel` | `std::uint32_t*` | `in` | `8/4B` | Returns a pointer set to the level of authentication requested by the client application that made the remote procedure call on the ClientBinding binding handle. Specify a null value to prevent RpcBindingInqAuthClient from returning the AuthnLevel parameter. |
 | 4 | `authnSvc` | `std::uint32_t*` | `in` | `8/4B` | Returns a pointer set to the authentication service requested by the client application that made the remote procedure call on the ClientBinding binding handle. |
 | 5 | `authzSvc` | `std::uint32_t*` | `out` | `8/4B` | Returns a pointer set to the authorization service requested by the client application that made the remote procedure call on the ClientBinding binding handle. |
@@ -8779,7 +8779,7 @@ A server application calls the RpcBindingInqAuthClient function to obtain the pr
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientW(void* clientBinding, void* privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientW(nullptr, nullptr, nullptr, &authnLevelVal, &authnSvcVal, &authzSvcVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8827,7 +8827,7 @@ The RpcBindingInqAuthInfoEx function returns authentication, authorization, and 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `out` | `8/4B` | Server binding handle from which authentication and authorization information is returned. |
-| 1 | `serverPrincName` | `void*` | `out` | `8/4B` | Returns a pointer to a pointer to the expected principal name of the server referenced in Binding . |
+| 1 | `serverPrincName` | `std::uint8_t**` | `out` | `8/4B` | Returns a pointer to a pointer to the expected principal name of the server referenced in Binding . |
 | 2 | `authnLevel` | `std::uint32_t*` | `out` | `8/4B` | Returns a pointer set to the level of authentication used for remote procedure calls made using Binding . |
 | 3 | `authnSvc` | `std::uint32_t*` | `in` | `8/4B` | Returns a pointer set to the authentication service specified for remote procedure calls made using Binding . |
 | 4 | `authIdentity` | `void*` | `in` | `8/4B` | Returns a pointer to a handle to the data structure that contains the client's authentication and authorization credentials specified for remote procedure calls made using Binding . |
@@ -8841,7 +8841,7 @@ The RpcBindingInqAuthInfoEx function returns authentication, authorization, and 
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoExA(void* binding, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoExA(nullptr, nullptr, &authnLevelVal, &authnSvcVal, nullptr, &authzSvcVal, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8859,7 +8859,7 @@ The RpcBindingInqAuthInfoEx function returns authentication, authorization, and 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `out` | `8/4B` | Server binding handle from which authentication and authorization information is returned. |
-| 1 | `serverPrincName` | `void*` | `out` | `8/4B` | Returns a pointer to a pointer to the expected principal name of the server referenced in Binding . |
+| 1 | `serverPrincName` | `std::uint16_t**` | `out` | `8/4B` | Returns a pointer to a pointer to the expected principal name of the server referenced in Binding . |
 | 2 | `authnLevel` | `std::uint32_t*` | `out` | `8/4B` | Returns a pointer set to the level of authentication used for remote procedure calls made using Binding . |
 | 3 | `authnSvc` | `std::uint32_t*` | `in` | `8/4B` | Returns a pointer set to the authentication service specified for remote procedure calls made using Binding . |
 | 4 | `authIdentity` | `void*` | `in` | `8/4B` | Returns a pointer to a handle to the data structure that contains the client's authentication and authorization credentials specified for remote procedure calls made using Binding . |
@@ -8873,7 +8873,7 @@ The RpcBindingInqAuthInfoEx function returns authentication, authorization, and 
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoExW(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoExW(nullptr, nullptr, &authnLevelVal, &authnSvcVal, nullptr, &authzSvcVal, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8890,7 +8890,7 @@ The RpcBindingInqAuthInfo function returns authentication and authorization info
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `out` | `8/4B` | Server binding handle from which authentication and authorization information is returned. |
-| 1 | `serverPrincName` | `void*` | `out` | `8/4B` | Returns a pointer to a pointer to the expected principal name of the server referenced in Binding . |
+| 1 | `serverPrincName` | `std::uint16_t**` | `out` | `8/4B` | Returns a pointer to a pointer to the expected principal name of the server referenced in Binding . |
 | 2 | `authnLevel` | `std::uint32_t*` | `out` | `8/4B` | Returns a pointer set to the level of authentication used for remote procedure calls made using Binding . |
 | 3 | `authnSvc` | `std::uint32_t*` | `in` | `8/4B` | Returns a pointer set to the authentication service specified for remote procedure calls made using Binding . See Note. Specify a null value to prevent RpcBindingInqAuthInfo from returning the AuthnSvc parameter. |
 | 4 | `authIdentity` | `void*` | `in` | `8/4B` | Returns a pointer to a handle to the data structure that contains the client's authentication and authorization credentials specified for remote procedure calls made using Binding . |
@@ -8902,7 +8902,7 @@ The RpcBindingInqAuthInfo function returns authentication and authorization info
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoW(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoW(nullptr, nullptr, &authnLevelVal, &authnSvcVal, nullptr, &authzSvcVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -9220,12 +9220,12 @@ The RpcBindingToStringBinding function returns a string representation of a bind
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `in` | `8/4B` | Client or server binding handle to convert to a string representation of a binding handle. |
-| 1 | `stringBinding` | `void*` | `in` | `8/4B` | Returns a pointer to a pointer to the string representation of the binding handle specified in the Binding parameter. |
+| 1 | `stringBinding` | `std::uint16_t**` | `in` | `8/4B` | Returns a pointer to a pointer to the string representation of the binding handle specified in the Binding parameter. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_BINDING`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingToStringBindingW(void* binding, std::uint16_t** stringBinding);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingToStringBindingW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -9255,23 +9255,21 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1403` | **RVA:** `0x64A60` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-rpcbindingvectorfree)
 
-The RpcBindingVectorFree function frees the binding handles contained in the vector and the vector itself.
+Releases an RPC binding vector and its member binding handles, then clears the caller's pointer.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Free the result of a server or interface group binding query.
 - **Direct Callees:** `rpcrt4!RpcBindingFree`, `rpcrt4!FreeWrapper`, `rpcrt4!PerformRpcInitialization`
 - **Callers (224 across corpus):** `acpbackgroundmanagerpolicy!MVOIPpRegisterInterface`, `acpbackgroundmanagerpolicy!UninitRpcServer`, `adhsvc!sub_18000AC94`, `aphostservice!tlx::replace<...>`, `aphostservice!CommsSecureRpcServer::DeleteAllInterfaces`, `aphostservice!tlx::auto_xxx<...>::_Delete`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingVectorFree(void** bindingVector)`
+- **Signature:** `RPC_STATUS CBNT_WINAPI RpcBindingVectorFree(RPC_BINDING_VECTOR** bindingVector)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `bindingVector` | `void**` | `in` | `8/4B` | Pointer to a pointer to a vector of server binding handles. On return, the pointer is set to NULL . |
+| 0 | `bindingVector` | `RPC_BINDING_VECTOR**` | `inout` | `8/4B` | Address of a vector returned by the RPC runtime. Receives null on release. |
 
-- **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_ARG`, `RPC_S_INVALID_BINDING`, `RPC_S_WRONG_KIND_OF_BINDING`, `ERROR_SUCCESS`
+- **Returns:** Returns RPC_S_OK (0) on success or a nonzero RPC status on failure.
+- **Status and boundary behavior** Check RPC_STATUS before treating the binding vector as released.
 ```cpp
-void* bindingVectorOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingVectorFree(&bindingVectorOut);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::RpcRt4::ResolveRpcBindingVectorFree();
 ```
 
 ### `rpcrt4!RpcCancelThread`
@@ -9333,12 +9331,12 @@ Server programs use the RpcCertGeneratePrincipalName function to generate princi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `const void*` | `in` | `8/4B` | Pointer to the security-certificate context. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Currently, the only valid flag for this parameter is RPC_C_FULL_CERT_CHAIN. Using this flag causes the principal name to be generated in fullsic format. |
-| 2 | `pBuffer` | `void*` | `in` | `8/4B` | Pointer to a pointer. The RpcCertGeneratePrincipalName function sets this to point at a null-terminated string that contains the principal name . |
+| 2 | `pBuffer` | `std::uint8_t**` | `in` | `8/4B` | Pointer to a pointer. The RpcCertGeneratePrincipalName function sets this to point at a null-terminated string that contains the principal name . |
 
 - **Returns:** This function does not return a value.
 - **Possible Error / Status Codes:** `RPC_S_CANNOT_SUPPORT`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcCertGeneratePrincipalNameA(const void* context, std::uint32_t flags, std::uint8_t** pBuffer);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcCertGeneratePrincipalNameA(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -9357,12 +9355,12 @@ Server programs use the RpcCertGeneratePrincipalName function to generate princi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `const void*` | `in` | `8/4B` | Pointer to the security-certificate context. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Currently, the only valid flag for this parameter is RPC_C_FULL_CERT_CHAIN. Using this flag causes the principal name to be generated in fullsic format. |
-| 2 | `pBuffer` | `void*` | `in` | `8/4B` | Pointer to a pointer. The RpcCertGeneratePrincipalName function sets this to point at a null-terminated string that contains the principal name . |
+| 2 | `pBuffer` | `std::uint16_t**` | `in` | `8/4B` | Pointer to a pointer. The RpcCertGeneratePrincipalName function sets this to point at a null-terminated string that contains the principal name . |
 
 - **Returns:** This function does not return a value.
 - **Possible Error / Status Codes:** `RPC_S_CANNOT_SUPPORT`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcCertGeneratePrincipalNameW(const void* context, std::uint32_t flags, std::uint16_t** pBuffer);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcCertGeneratePrincipalNameW(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -9383,7 +9381,7 @@ Executes RPC runtime `cert match principal name` operation in `rpcrt4.dll`; dele
 | 1 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeRpcCertMatchPrincipalName(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9569,7 +9567,7 @@ The RpcErrorClearInformation function clears all extended error information on t
 - **Signature:** `void CBNT_WINAPI RpcErrorClearInformation()`
 
 - **Returns:** This function has no return values. Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeRpcErrorClearInformation(); !res.has_value()) { /* handle load error */ }
 ```
@@ -9750,7 +9748,7 @@ The RpcExceptionFilter function is a default exception filter that determines wh
 | 0 | `exceptionCode` | `std::uint32_t` | `in` | `4/4B` | Value of an exception. Any of the following exception values will return EXCEPTION_CONTINUE_SEARCH : STATUS_ACCESS_VIOLATION STATUS_POSSIBLE_DEADLOCK STATUS_INSTRUCTION_MISALIGNMENT STATUS_DATATYPE_MISALIGNMENT STATUS_PRIVILEGED_INSTRUCTION... |
 
 - **Returns:** A value that specifies whether the exception was fatal or non-fatal.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::RpcRt4::InvokeRpcExceptionFilter(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10004,12 +10002,12 @@ The RpcMgmtEpEltInqNext function returns one element from an endpoint map.
 | 1 | `ifId` | `void*` | `in` | `8/4B` | Returns the interface identifier of the endpoint-map element. |
 | 2 | `binding` | `void*` | `in, opt` | `8/4B` | Optional. Returns the binding handle from the endpoint-map element. |
 | 3 | `objectUuid` | `GUID*` | `in, opt` | `8/4B` | Optional. Returns the object UUID from the endpoint-map element. |
-| 4 | `annotation` | `void*` | `out, opt` | `8/4B` | Optional. Returns the annotation string for the endpoint-map element. When there is no annotation string in the endpoint-map element, the empty string ("") is returned. |
+| 4 | `annotation` | `std::uint8_t**` | `out, opt` | `8/4B` | Optional. Returns the annotation string for the endpoint-map element. When there is no annotation string in the endpoint-map element, the empty string ("") is returned. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `RPC_S_INVALID_STRING_UUID`, `ERROR_SUCCESS`, `RPC_S_INVALID_STRING_BINDING`, `RPC_S_PROTSEQ_NOT_SUPPORTED`, `RPC_S_INVALID_RPC_PROTSEQ`, `RPC_S_INVALID_ENDPOINT_FORMAT`, `RPC_S_STRING_TOO_LONG`, `RPC_S_INVALID_NET_ADDR`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtEpEltInqNextA(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, std::uint8_t** annotation);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtEpEltInqNextA(nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10030,12 +10028,12 @@ The RpcMgmtEpEltInqNext function returns one element from an endpoint map.
 | 1 | `ifId` | `void*` | `in` | `8/4B` | Returns the interface identifier of the endpoint-map element. |
 | 2 | `binding` | `void*` | `in, opt` | `8/4B` | Optional. Returns the binding handle from the endpoint-map element. |
 | 3 | `objectUuid` | `GUID*` | `in, opt` | `8/4B` | Optional. Returns the object UUID from the endpoint-map element. |
-| 4 | `annotation` | `void*` | `out, opt` | `8/4B` | Optional. Returns the annotation string for the endpoint-map element. When there is no annotation string in the endpoint-map element, the empty string ("") is returned. |
+| 4 | `annotation` | `std::uint16_t**` | `out, opt` | `8/4B` | Optional. Returns the annotation string for the endpoint-map element. When there is no annotation string in the endpoint-map element, the empty string ("") is returned. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `RPC_S_INVALID_STRING_UUID`, `ERROR_SUCCESS`, `RPC_S_INVALID_STRING_BINDING`, `RPC_S_PROTSEQ_NOT_SUPPORTED`, `RPC_S_INVALID_RPC_PROTSEQ`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtEpEltInqNextW(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, std::uint16_t** annotation);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtEpEltInqNextW(nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10173,12 +10171,12 @@ The RpcMgmtInqServerPrincName function returns a server's principal name.
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `in` | `8/4B` | To receive the principal name for a server, specify a server binding handle for that server. To receive the principal name for your own (local) application, specify a value of NULL . |
 | 1 | `authnSvc` | `std::uint32_t` | `out` | `4/4B` | Authentication service for which a principal name is returned. Valid values are the constant for any valid security provider. |
-| 2 | `serverPrincName` | `void*` | `out` | `8/4B` | Returns a principal name that is registered for the authentication service in AuthnSvc by the server referenced in Binding . If multiple names are registered, only one name is returned. |
+| 2 | `serverPrincName` | `std::uint16_t**` | `out` | `8/4B` | Returns a principal name that is registered for the authentication service in AuthnSvc by the server referenced in Binding . If multiple names are registered, only one name is returned. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_BINDING`, `RPC_S_WRONG_KIND_OF_BINDING`, `ERROR_OUTOFMEMORY`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtInqServerPrincNameW(void* binding, std::uint32_t authnSvc, std::uint16_t** serverPrincName);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtInqServerPrincNameW(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10506,12 +10504,12 @@ The RpcNsBindingInqEntryName function returns the entry name from which the bind
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `binding` | `void*` | `out` | `8/4B` | Binding handle whose name-service database entry name is returned. |
 | 1 | `entryNameSyntax` | `std::uint32_t` | `in` | `4/4B` | Syntax used in EntryName . To use the syntax specified in the registry value entry HKEY_LOCAL_MACHINE\Software\Microsoft\Rpc\NameService\DefaultSyntax , provide a value of RPC_C_NS_SYNTAX_DEFAULT. |
-| 2 | `entryName` | `void*` | `in` | `8/4B` | Returns the address of a pointer to the name of the name-service database entry in which Binding was found. |
+| 2 | `entryName` | `std::uint16_t**` | `in` | `8/4B` | Returns the address of a pointer to the name of the name-service database entry in which Binding was found. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_BINDING`, `RPC_S_NO_ENTRY_NAME`, `RPC_S_INVALID_NAME_SYNTAX`, `RPC_S_UNSUPPORTED_NAME_SYNTAX`, `RPC_S_INCOMPLETE_NAME`, `RPC_S_CANNOT_SUPPORT`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcNsBindingInqEntryNameW(void* binding, std::uint32_t entryNameSyntax, std::uint16_t** entryName);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcNsBindingInqEntryNameW(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10643,7 +10641,7 @@ Use the RpcRaiseException function to raise an exception. The function does not 
 | 0 | `exception` | `std::int32_t` | `in` | `4/4B` | Exception code for the exception. |
 
 - **Returns:** This function does not return a value. Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeRpcRaiseException(0); !res.has_value()) { /* handle load error */ }
 ```
@@ -10753,47 +10751,43 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1468` | **RVA:** `0x456F0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-rpcserverinqbindings)
 
-The RpcServerInqBindings function returns the binding handles over which remote procedure calls can be received.
+Collects the binding handles on which the current RPC server can receive calls.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A successful query transfers the vector to the caller.
 - **Direct Callees:** `rpcrt4!RPC_SERVER::InquireBindings`, `rpcrt4!PerformRpcInitialization`
 - **Callers (183 across corpus):** `acpbackgroundmanagerpolicy!MVOIPpRegisterInterface`, `adhsvc!sub_180004890`, `aphostservice!CommsSecureRpcServer::CreateInterface`, `aphostservice!CommsSecureRpcServer::DeleteAllInterfaces`, `appidsvc!sub_18000BDBC`, `appinfo!AiDisableDesktopRpcInterface`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcServerInqBindings(void** bindingVector)`
+- **Signature:** `RPC_STATUS CBNT_WINAPI RpcServerInqBindings(RPC_BINDING_VECTOR** bindingVector)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `bindingVector` | `void**` | `in` | `8/4B` | Returns a pointer to a pointer to a vector of server binding handles. |
+| 0 | `bindingVector` | `RPC_BINDING_VECTOR**` | `out` | `8/4B` | Receives the allocated binding vector. Release it once with RpcBindingVectorFree. |
 
-- **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_NO_BINDINGS`
+- **Returns:** Returns RPC_S_OK (0) on success or a nonzero RPC status on failure.
+- **Status and boundary behavior** A failed query provides no usable binding vector. Check RPC_STATUS before reading it.
 ```cpp
-void* bindingVectorOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInqBindings(&bindingVectorOut);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::RpcRt4::ResolveRpcServerInqBindings();
 ```
 
 ### `rpcrt4!RpcServerInqBindingsEx`
 
 **Kind:** `Function` | **Ordinal:** `1469` | **RVA:** `0x46390` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Executes RPC runtime `server inq bindings ex` operation in `rpcrt4.dll`; delegates to `rpcrt4!PerformRpcInitialization`, `rpcrt4!RPC_SERVER::InquireBindings`.
+Collects the binding handles on which the current RPC server can receive calls. An optional security descriptor restricts the query.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A successful query transfers the vector to the caller.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!RPC_SERVER::InquireBindings`
 - **Callers (4 across corpus):** `edgehtml!RpcServer::StartServer`, `psmserviceexthost!RmpLaunchRpcServer`, `psmsrv!PsmpStartServer`, `winhttp!RpcServerStartEx`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcServerInqBindingsEx(void* securityDescriptor, void** bindingVector)`
+- **Signature:** `RPC_STATUS CBNT_WINAPI RpcServerInqBindingsEx(void* securityDescriptor, RPC_BINDING_VECTOR** bindingVector)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `securityDescriptor` | `void*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
-| 1 | `bindingVector` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned binding vector. |
+| 0 | `securityDescriptor` | `void*` | `in, opt` | `8/4B` | Optional security descriptor that selects the bindings to return. |
+| 1 | `bindingVector` | `RPC_BINDING_VECTOR**` | `out` | `8/4B` | Receives the allocated binding vector. Release it once with RpcBindingVectorFree. |
 
-- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns RPC_S_OK (0) on success or a nonzero RPC status on failure.
+- **Status and boundary behavior** A nonzero RPC status indicates that the extended binding query failed.
 ```cpp
-void* bindingVectorOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInqBindingsEx(nullptr, &bindingVectorOut);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::RpcRt4::ResolveRpcServerInqBindingsEx();
 ```
 
 ### `rpcrt4!RpcServerInqCallAttributesA`
@@ -10878,12 +10872,12 @@ The RpcServerInqDefaultPrincName function obtains the default principal name for
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `authnSvc` | `std::uint32_t` | `out` | `4/4B` | Authentication service to use when the server receives a request for a remote procedure call. |
-| 1 | `princName` | `void*` | `in` | `8/4B` | Upon success, contains the default principal name for the given authentication service as specified by the AuthnSvc parameter. |
+| 1 | `princName` | `std::uint16_t**` | `in` | `8/4B` | Upon success, contains the default principal name for the given authentication service as specified by the AuthnSvc parameter. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `ERROR_OUTOFMEMORY`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInqDefaultPrincNameW(std::uint32_t authnSvc, std::uint16_t** princName);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInqDefaultPrincNameW(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10917,149 +10911,140 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1475` | **RVA:** `0x43DD0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-rpcserverinterfacegroupactivate)
 
-The RpcServerInterfaceGroupActivate function tells the RPC server runtime to register the interface group’s interfaces and endpoints and begin listening for calls.
+Registers the group's interfaces with the server runtime and starts accepting calls on its endpoints.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Query the binding vector after activation; Check the ANSI and Unicode creation paths.
 - **Direct Callees:** `rpcrt4!RPC_SERVER::ActivateInterfaceGroup`, `rpcrt4!PerformRpcInitialization`
 - **Callers (23 across corpus):** `appmgmts!CGPRPCServerBase::StartRPCServer`, `clipsvc!sub_1800655D0`, `das!InitializeRpcServices`, `dcsvc!sub_18000F728`, `devquerybroker!InitializeRpc`, `dmpushroutercore!RegisterRPCInterface`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcServerInterfaceGroupActivate(void* ifGroup)`
+- **Signature:** `RPC_STATUS CBNT_WINAPI RpcServerInterfaceGroupActivate(RPC_INTERFACE_GROUP ifGroup)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ifGroup` | `void*` | `in` | `8/4B` | A RPC_INTERFACE_GROUP from RpcServerInterfaceGroupCreate that defines the interface group to activate. |
+| 0 | `ifGroup` | `RPC_INTERFACE_GROUP` | `in` | `8/4B` | Interface group returned by RpcServerInterfaceGroupCreateA or RpcServerInterfaceGroupCreateW. |
 
-- **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_PROTSEQ_NOT_SUPPORTED`, `RPC_S_INVALID_RPC_PROTSEQ`, `RPC_S_INVALID_ENDPOINT_FORMAT`, `RPC_S_OUT_OF_MEMORY`, `RPC_S_INVALID_SECURITY_DESC`
+- **Returns:** Returns RPC_S_OK (0) on success or a nonzero RPC status on failure.
+- **Status and boundary behavior** Check for RPC_S_OK before relying on the group's registered interfaces.
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInterfaceGroupActivate(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::RpcRt4::ResolveRpcServerInterfaceGroupActivate();
 ```
 
 ### `rpcrt4!RpcServerInterfaceGroupClose`
 
 **Kind:** `Function` | **Ordinal:** `1476` | **RVA:** `0x65420` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-rpcserverinterfacegroupclose)
 
-The RpcServerInterfaceGroupClose function is used to free an interface group.
+Releases the RPC runtime's group and its endpoint and interface registration data. A successful close invalidates the group handle.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Release a deactivated group created from either template encoding.
 - **Direct Callees:** `rpcrt4!RPC_SERVER::CloseInterfaceGroup`, `rpcrt4!PerformRpcInitialization`
 - **Callers (32 across corpus):** `aphostservice!CommsSecureRpcServer::~CommsSecureRpcServer`, `appmgmts!ServiceHandler`, `clipsvc!sub_180066A80`, `das!std::_Func_impl_no_alloc<<lambda_23ab2ca480eefc20413`, `dcsvc!sub_1800119D0`, `devquerybroker!DqbServiceStop`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcServerInterfaceGroupClose(void* ifGroup)`
+- **Signature:** `RPC_STATUS CBNT_WINAPI RpcServerInterfaceGroupClose(RPC_INTERFACE_GROUP ifGroup)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ifGroup` | `void*` | `in` | `8/4B` | A RPC_INTERFACE_GROUP from RpcServerInterfaceGroupCreate that defines the interface group to close. |
+| 0 | `ifGroup` | `RPC_INTERFACE_GROUP` | `in` | `8/4B` | Interface group returned by RpcServerInterfaceGroupCreateA or RpcServerInterfaceGroupCreateW. |
 
-- **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_ARG`
+- **Returns:** Returns RPC_S_OK (0) on success or a nonzero RPC status on failure.
+- **Status and boundary behavior** A nonzero RPC status does not confirm release of the interface group.
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInterfaceGroupClose(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::RpcRt4::ResolveRpcServerInterfaceGroupClose();
 ```
 
 ### `rpcrt4!RpcServerInterfaceGroupCreateA`
 
 **Kind:** `Function` | **Ordinal:** `1477` | **RVA:** `0xAEE10` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-rpcserverinterfacegroupcreatea)
 
-The RpcServerInterfaceGroupCreate function creates an RPC server interface group for the server application. This interface group fully specifies the interfaces, endpoints, and idle properties of an RPC server application. Once created, an interface group can be activated and deactivated as the application requires.
+Creates a group of RPC interfaces and endpoints from ANSI templates. Creation does not activate the group. Supply a callback for any finite idle period.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** One private local endpoint; Reject a zero idle period with no callback.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!AllocWrapper`, `rpcrt4!`vector constructor iterator'`, `rpcrt4!CHeapUnicode::Attach`, `rpcrt4!RPC_SERVER::CreateInterfaceGroup`, `rpcrt4!FreeWrapper`, `rpcrt4!CHeapUnicode::`vector deleting destructor'`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcServerInterfaceGroupCreateA(void* interfaces, std::uint32_t numIfs, void* endpoints, std::uint32_t numEndpoints, std::uint32_t idlePeriod, void* idleCallbackFn, void* idleCallbackContext, void** ifGroup)`
+- **Signature:** `RPC_STATUS CBNT_WINAPI RpcServerInterfaceGroupCreateA(RPC_INTERFACE_TEMPLATEA* interfaces, unsigned long numIfs, RPC_ENDPOINT_TEMPLATEA* endpoints, unsigned long numEndpoints, unsigned long idlePeriod, RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN* idleCallbackFn, void* idleCallbackContext, PRPC_INTERFACE_GROUP ifGroup)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `interfaces` | `void*` | `in` | `8/4B` | A pointer to an array of RPC_INTERFACE_TEMPLATE structures that define the interfaces exposed by the interface group. |
-| 1 | `numIfs` | `std::uint32_t` | `in` | `4/4B` | The number of elements in Interfaces . |
-| 2 | `endpoints` | `void*` | `in` | `8/4B` | A pointer to an array of RPC_ENDPOINT_TEMPLATE structures that define the endpoints used by the interface group. |
-| 3 | `numEndpoints` | `std::uint32_t` | `in` | `4/4B` | The number of elements in Endpoints . |
-| 4 | `idlePeriod` | `std::uint32_t` | `in` | `4/4B` | The length of time in seconds after the interface group becomes idle that the RPC runtime should wait before invoking the idle callback. |
-| 5 | `idleCallbackFn` | `void*` | `in` | `8/4B` | A RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN callback that the RPC runtime will invoke once the interface group is idle for the length of time given in IdlePeriod . Can be NULL only if IdlePeriod is INFINITE . |
-| 6 | `idleCallbackContext` | `void*` | `in` | `8/4B` | A user-defined pointer to be passed to the idle callback in IdleCallbackFn . |
-| 7 | `ifGroup` | `void**` | `out` | `8/4B` | If successful, a pointer to an RPC_INTERFACE_GROUP buffer that receives the handle to the newly created interface group. If this function fails, IfGroup is undefined. |
+| 0 | `interfaces` | `RPC_INTERFACE_TEMPLATEA*` | `in` | `8/4B` | Interface templates including interface specifications and registration options. |
+| 1 | `numIfs` | `unsigned long` | `in` | `4/4B` | Nonzero number of interface templates. |
+| 2 | `endpoints` | `RPC_ENDPOINT_TEMPLATEA*` | `in` | `8/4B` | ANSI endpoint templates with protocol sequences and endpoint addresses. |
+| 3 | `numEndpoints` | `unsigned long` | `in` | `4/4B` | Nonzero number of endpoint templates. |
+| 4 | `idlePeriod` | `unsigned long` | `in` | `4/4B` | Idle interval in seconds. Pass INFINITE when no idle callback is supplied. |
+| 5 | `idleCallbackFn` | `RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN*` | `in, opt` | `8/4B` | Optional function called for changes to the group's idle state. |
+| 6 | `idleCallbackContext` | `void*` | `in, opt` | `8/4B` | Application-defined pointer passed to the idle callback. |
+| 7 | `ifGroup` | `PRPC_INTERFACE_GROUP` | `out` | `8/4B` | Receives the group to activate and eventually close. |
 
-- **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `RPC_S_OK`, `ERROR_OUTOFMEMORY`
+- **Returns:** Returns RPC_S_OK with a new group, or RPC_S_INVALID_ARG for an empty array or a finite idle period without a callback.
+- **Status and boundary behavior** RPC_S_INVALID_ARG (87).
 ```cpp
-void* ifGroupOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInterfaceGroupCreateA(nullptr, 0U, nullptr, 0U, 0U, nullptr, nullptr, &ifGroupOut);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::RpcRt4::ResolveRpcServerInterfaceGroupCreateA();
 ```
 
 ### `rpcrt4!RpcServerInterfaceGroupCreateW`
 
 **Kind:** `Function` | **Ordinal:** `1478` | **RVA:** `0x11920` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-rpcserverinterfacegroupcreatew)
 
-The RpcServerInterfaceGroupCreate function creates an RPC server interface group for the server application. This interface group fully specifies the interfaces, endpoints, and idle properties of an RPC server application. Once created, an interface group can be activated and deactivated as the application requires.
+Creates a group of RPC interfaces and endpoints from Unicode templates. Creation does not activate the group. Supply a callback for any finite idle period.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** One private local endpoint; Reject a zero idle period with no callback.
 - **Direct Callees:** `rpcrt4!RPC_SERVER::CreateInterfaceGroup`, `rpcrt4!PerformRpcInitialization`
 - **Callers (23 across corpus):** `appmgmts!CGPRPCServerBase::StartRPCServer`, `clipsvc!sub_1800655D0`, `das!InitializeRpcServices`, `dcsvc!sub_18000F728`, `devquerybroker!InitializeRpc`, `dmpushroutercore!RegisterRPCInterface`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcServerInterfaceGroupCreateW(void* interfaces, std::uint32_t numIfs, void* endpoints, std::uint32_t numEndpoints, std::uint32_t idlePeriod, void* idleCallbackFn, void* idleCallbackContext, void** ifGroup)`
+- **Signature:** `RPC_STATUS CBNT_WINAPI RpcServerInterfaceGroupCreateW(RPC_INTERFACE_TEMPLATEW* interfaces, unsigned long numIfs, RPC_ENDPOINT_TEMPLATEW* endpoints, unsigned long numEndpoints, unsigned long idlePeriod, RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN* idleCallbackFn, void* idleCallbackContext, PRPC_INTERFACE_GROUP ifGroup)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `interfaces` | `void*` | `in` | `8/4B` | A pointer to an array of RPC_INTERFACE_TEMPLATE structures that define the interfaces exposed by the interface group. |
-| 1 | `numIfs` | `std::uint32_t` | `in` | `4/4B` | The number of elements in Interfaces . |
-| 2 | `endpoints` | `void*` | `in` | `8/4B` | A pointer to an array of RPC_ENDPOINT_TEMPLATE structures that define the endpoints used by the interface group. |
-| 3 | `numEndpoints` | `std::uint32_t` | `in` | `4/4B` | The number of elements in Endpoints . |
-| 4 | `idlePeriod` | `std::uint32_t` | `in` | `4/4B` | The length of time in seconds after the interface group becomes idle that the RPC runtime should wait before invoking the idle callback. |
-| 5 | `idleCallbackFn` | `void*` | `in` | `8/4B` | A RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN callback that the RPC runtime will invoke once the interface group is idle for the length of time given in IdlePeriod . Can be NULL only if IdlePeriod is INFINITE . |
-| 6 | `idleCallbackContext` | `void*` | `in` | `8/4B` | A user-defined pointer to be passed to the idle callback in IdleCallbackFn . |
-| 7 | `ifGroup` | `void**` | `out` | `8/4B` | If successful, a pointer to an RPC_INTERFACE_GROUP buffer that receives the handle to the newly created interface group. If this function fails, IfGroup is undefined. |
+| 0 | `interfaces` | `RPC_INTERFACE_TEMPLATEW*` | `in` | `8/4B` | Interface templates including interface specifications and registration options. |
+| 1 | `numIfs` | `unsigned long` | `in` | `4/4B` | Nonzero number of interface templates. |
+| 2 | `endpoints` | `RPC_ENDPOINT_TEMPLATEW*` | `in` | `8/4B` | Unicode endpoint templates with protocol sequences and endpoint addresses. |
+| 3 | `numEndpoints` | `unsigned long` | `in` | `4/4B` | Nonzero number of endpoint templates. |
+| 4 | `idlePeriod` | `unsigned long` | `in` | `4/4B` | Idle interval in seconds. Pass INFINITE when no idle callback is supplied. |
+| 5 | `idleCallbackFn` | `RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN*` | `in, opt` | `8/4B` | Optional function called for changes to the group's idle state. |
+| 6 | `idleCallbackContext` | `void*` | `in, opt` | `8/4B` | Application-defined pointer passed to the idle callback. |
+| 7 | `ifGroup` | `PRPC_INTERFACE_GROUP` | `out` | `8/4B` | Receives the group to activate and eventually close. |
 
-- **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `RPC_S_OK`
+- **Returns:** Returns RPC_S_OK with a new group, or RPC_S_INVALID_ARG for an empty array or a finite idle period without a callback.
+- **Status and boundary behavior** RPC_S_INVALID_ARG (87).
 ```cpp
-void* ifGroupOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInterfaceGroupCreateW(nullptr, 0U, nullptr, 0U, 0U, nullptr, nullptr, &ifGroupOut);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::RpcRt4::ResolveRpcServerInterfaceGroupCreateW();
 ```
 
 ### `rpcrt4!RpcServerInterfaceGroupDeactivate`
 
 **Kind:** `Function` | **Ordinal:** `1479` | **RVA:** `0x65670` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-rpcserverinterfacegroupdeactivate)
 
-The RpcServerInterfaceGroupDeactivate function tells the RPC runtime to attempt to close the given interface group, optionally aborting the operation if there is outstanding client activity.
+Stops the server from accepting new calls through the group. The group remains allocated until closed.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Request ordinary deactivation; Request forced deactivation on an idle group.
 - **Direct Callees:** `rpcrt4!RPC_SERVER::DeactivateInterfaceGroup`, `rpcrt4!PerformRpcInitialization`
 - **Callers (21 across corpus):** `das!DasStopTimerCallback`, `dcsvc!sub_1800119D0`, `devquerybroker!DqbIdleStopTimerCallback`, `dmpushroutercore!UnregisterRPCInterface`, `dssvc!`anonymous namespace'::DSSvcRpcInterfaceGroupIdleCal`, `fhsvc!CFhService::ShutdownService`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcServerInterfaceGroupDeactivate(void* ifGroup, std::uint32_t forceDeactivation)`
+- **Signature:** `RPC_STATUS CBNT_WINAPI RpcServerInterfaceGroupDeactivate(RPC_INTERFACE_GROUP ifGroup, unsigned long forceDeactivation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ifGroup` | `void*` | `in` | `8/4B` | A RPC_INTERFACE_GROUP from RpcServerInterfaceGroupCreate that defines the interface group to deactivate |
-| 1 | `forceDeactivation` | `std::uint32_t` | `in` | `4/4B` | If TRUE , the RPC runtime should ignore client activity and unconditionally deactivate the interface group. If FALSE , the operation should be aborted if new activity takes place. |
+| 0 | `ifGroup` | `RPC_INTERFACE_GROUP` | `in` | `8/4B` | Interface group returned by RpcServerInterfaceGroupCreateA or RpcServerInterfaceGroupCreateW. |
+| 1 | `forceDeactivation` | `unsigned long` | `in` | `4/4B` | Nonzero requests deactivation even when the group has not become idle. |
 
-- **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_SERVER_TOO_BUSY`
+- **Returns:** Returns RPC_S_OK (0) on success or a nonzero RPC status on failure.
+- **Status and boundary behavior** A failed deactivation does not establish that the group has stopped accepting calls.
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInterfaceGroupDeactivate(nullptr, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::RpcRt4::ResolveRpcServerInterfaceGroupDeactivate();
 ```
 
 ### `rpcrt4!RpcServerInterfaceGroupInqBindings`
 
 **Kind:** `Function` | **Ordinal:** `1480` | **RVA:** `0xAF180` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcdce/nf-rpcdce-rpcserverinterfacegroupinqbindings)
 
-The RpcServerInterfaceGroupInqBindings function returns the binding handles over which remote procedure calls can be received for the given interface group.
+Returns the binding handles associated with the specified RPC interface group. The caller must free the result separately from the group.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A single local endpoint produces one non-null binding.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!RPC_SERVER::InquireBindings`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcServerInterfaceGroupInqBindings(void* ifGroup, void** bindingVector)`
+- **Signature:** `RPC_STATUS CBNT_WINAPI RpcServerInterfaceGroupInqBindings(RPC_INTERFACE_GROUP ifGroup, RPC_BINDING_VECTOR** bindingVector)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ifGroup` | `void*` | `in` | `8/4B` | A RPC_INTERFACE_GROUP from RpcServerInterfaceGroupCreate that defines the interface group for which the bindings should be queried. |
-| 1 | `bindingVector` | `void**` | `out` | `8/4B` | Returns a pointer to a pointer to a vector of server binding handles. |
+| 0 | `ifGroup` | `RPC_INTERFACE_GROUP` | `in` | `8/4B` | Interface group returned by RpcServerInterfaceGroupCreateA or RpcServerInterfaceGroupCreateW. |
+| 1 | `bindingVector` | `RPC_BINDING_VECTOR**` | `out` | `8/4B` | Receives the allocated binding vector. Release it once with RpcBindingVectorFree. |
 
-- **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_NO_BINDINGS`
+- **Returns:** Returns RPC_S_OK (0) on success or a nonzero RPC status on failure.
+- **Status and boundary behavior** On a failed group query, do not enumerate or free an uninitialized output vector.
 ```cpp
-void* bindingVectorOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInterfaceGroupInqBindings(nullptr, &bindingVectorOut);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::RpcRt4::ResolveRpcServerInterfaceGroupInqBindings();
 ```
 
 ### `rpcrt4!RpcServerListen`
@@ -12099,7 +12084,7 @@ The RpcSsDisableAllocate function frees resources and memory within the stub mem
 - **Signature:** `void CBNT_WINAPI RpcSsDisableAllocate()`
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeRpcSsDisableAllocate(); !res.has_value()) { /* handle load error */ }
 ```
@@ -12115,7 +12100,7 @@ The RpcSsDontSerializeContext function disables run-time serialization of multip
 - **Signature:** `void CBNT_WINAPI RpcSsDontSerializeContext()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeRpcSsDontSerializeContext(); !res.has_value()) { /* handle load error */ }
 ```
@@ -12320,12 +12305,12 @@ The RpcStringBindingCompose function creates a string binding handle.
 | 2 | `networkAddr` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a null -terminated string representation of a network address. The network-address format is associated with the protocol sequence. See Note. |
 | 3 | `endpoint` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a null -terminated string representation of an endpoint. The endpoint format and content are associated with the protocol sequence. |
 | 4 | `options` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a null -terminated string representation of network options. The option string is associated with the protocol sequence. See Note. |
-| 5 | `stringBinding` | `void*` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of a binding handle. |
+| 5 | `stringBinding` | `std::uint16_t**` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of a binding handle. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_STRING_UUID`, `ERROR_OUTOFMEMORY`, `ERROR_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringBindingComposeW(std::uint16_t* objUuid, std::uint16_t* protSeq, std::uint16_t* networkAddr, std::uint16_t* endpoint, std::uint16_t* options, std::uint16_t** stringBinding);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringBindingComposeW(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12370,16 +12355,16 @@ The RpcStringBindingParse function returns the object UUID part and the address 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `stringBinding` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a null -terminated string representation of a binding. |
-| 1 | `objUuid` | `void*` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of an object UUID . Specify a NULL value to prevent RpcStringBindingParse from returning the ObjectUuid parameter. In this case, the application does not call RpcStringFree . |
-| 2 | `protseq` | `void*` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of a protocol sequence. |
-| 3 | `networkAddr` | `void*` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of a network address. Specify a NULL value to prevent RpcStringBindingParse from returning the NetworkAddr parameter. In this case, the application does not call RpcStringFree . |
-| 4 | `endpoint` | `void*` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of an endpoint. Specify a NULL value to prevent RpcStringBindingParse from returning the EndPoint parameter. In this case, the application does not call RpcStringFree . |
-| 5 | `networkOptions` | `void*` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of network options. Specify a NULL value to prevent RpcStringBindingParse from returning the NetworkOptions parameter. In this case, the application does not call RpcStringFree . |
+| 1 | `objUuid` | `std::uint16_t**` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of an object UUID . Specify a NULL value to prevent RpcStringBindingParse from returning the ObjectUuid parameter. In this case, the application does not call RpcStringFree . |
+| 2 | `protseq` | `std::uint16_t**` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of a protocol sequence. |
+| 3 | `networkAddr` | `std::uint16_t**` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of a network address. Specify a NULL value to prevent RpcStringBindingParse from returning the NetworkAddr parameter. In this case, the application does not call RpcStringFree . |
+| 4 | `endpoint` | `std::uint16_t**` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of an endpoint. Specify a NULL value to prevent RpcStringBindingParse from returning the EndPoint parameter. In this case, the application does not call RpcStringFree . |
+| 5 | `networkOptions` | `std::uint16_t**` | `in` | `8/4B` | Returns a pointer to a pointer to a null -terminated string representation of network options. Specify a NULL value to prevent RpcStringBindingParse from returning the NetworkOptions parameter. In this case, the application does not call RpcStringFree . |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_STRING_BINDING`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringBindingParseW(std::uint16_t* stringBinding, std::uint16_t** objUuid, std::uint16_t** protseq, std::uint16_t** networkAddr, std::uint16_t** endpoint, std::uint16_t** networkOptions);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringBindingParseW(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12418,12 +12403,12 @@ The RpcStringFree function frees a character string allocated by the RPC run-tim
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `string` | `void*` | `in` | `8/4B` | Pointer to a pointer to the character string to free. |
+| 0 | `string` | `std::uint16_t**` | `in` | `8/4B` | Pointer to a pointer to the character string to free. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringFreeW(std::uint16_t** string);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringFreeW(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12461,7 +12446,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 1 | `pBuffer` | `void*` | `in` | `8/4B` | Reserved. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::RpcRt4::InvokeRpcUserFree(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -12470,42 +12455,42 @@ if (auto res = CbNt::Layers::RpcRt4::InvokeRpcUserFree(nullptr, nullptr); !res.h
 
 **Kind:** `DataExport` | **Ordinal:** `1541` | **RVA:** `0xEF0D0`
 
-Exported data global `rpcrt4!SimpleTypeAlignment` (ordinal `#1541`). Not a callable function entry point.
+Supplies the alignment information used when placing simple NDR values in a buffer. Format codes select the relevant entry.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `rpcrt4.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** Four leading bytes are checked. Alignment and value size have separate tables..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::RpcRt4::kExports, 1541U);
+const auto address = CbNt::Layers::RpcRt4::ResolveSimpleTypeAlignmentData().value();
 ```
 
 ### `rpcrt4!SimpleTypeBufferSize`
 
 **Kind:** `DataExport` | **Ordinal:** `1542` | **RVA:** `0xEF010`
 
-Exported data global `rpcrt4!SimpleTypeBufferSize` (ordinal `#1542`). Not a callable function entry point.
+Describes how much space a simple NDR type requires in a marshaled buffer. Its wire representation can differ from process memory.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `rpcrt4.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** The test compares four leading bytes and leaves the table untouched..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::RpcRt4::kExports, 1542U);
+const auto address = CbNt::Layers::RpcRt4::ResolveSimpleTypeBufferSizeData().value();
 ```
 
 ### `rpcrt4!SimpleTypeMemorySize`
 
 **Kind:** `DataExport` | **Ordinal:** `1543` | **RVA:** `0xEBE00`
 
-Exported data global `rpcrt4!SimpleTypeMemorySize` (ordinal `#1543`). Not a callable function entry point.
+Describes the in-memory sizes of simple NDR types for unmarshaling. Callers must distinguish local storage from the encoded buffer size.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `rpcrt4.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** The first four bytes are read and compared without allocating RPC objects..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::RpcRt4::kExports, 1543U);
+const auto address = CbNt::Layers::RpcRt4::ResolveSimpleTypeMemorySizeData().value();
 ```
 
 ### `rpcrt4!TowerConstruct`
@@ -12529,7 +12514,7 @@ Executes Microsoft RPC runtime `tower construct` operation in `rpcrt4.dll`; dele
 | 5 | `outBuffer` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned out buffer. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char* outBufferOut = nullptr;
 const auto res = CbNt::Layers::RpcRt4::InvokeTowerConstruct(nullptr, nullptr, L"", nullptr, nullptr, &outBufferOut);
@@ -12557,7 +12542,7 @@ Executes Microsoft RPC runtime `tower explode` operation in `rpcrt4.dll`; delega
 | 5 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 void* outPointerOut = nullptr;
@@ -12585,7 +12570,7 @@ An application calls the UuidCompare function to compare two UUID s and determin
 | 2 | `status` | `std::int32_t*` | `in` | `8/4B` | Returns any errors that may occur, and will typically be set by the function to RPC_S_OK upon return. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t statusVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeUuidCompare(nullptr, nullptr, &statusVal);
@@ -12676,7 +12661,7 @@ An application calls the UuidEqual function to compare two UUID s and determine 
 | 2 | `status` | `std::int32_t*` | `in` | `8/4B` | Returns RPC_S_OK. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t statusVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeUuidEqual(nullptr, nullptr, &statusVal);
@@ -12745,7 +12730,7 @@ An application calls the UuidHash function to generate a hash value for a specif
 | 1 | `status` | `std::int32_t*` | `in` | `8/4B` | Returns RPC_S_OK. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::int32_t statusVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeUuidHash(nullptr, &statusVal);
@@ -12768,7 +12753,7 @@ An application calls the UuidIsNil function to determine whether the specified U
 | 1 | `status` | `std::int32_t*` | `in` | `8/4B` | Returns RPC_S_OK. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::int32_t statusVal{};
 const auto res = CbNt::Layers::RpcRt4::InvokeUuidIsNil(nullptr, &statusVal);
@@ -12789,12 +12774,12 @@ The UuidToString function converts a UUID to a string. In `rpcrt4.dll`, it accep
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `uuid` | `const void*` | `in` | `8/4B` | Pointer to a binary UUID . |
-| 1 | `stringUuid` | `void*` | `out` | `8/4B` | Pointer to the null-terminated string into which the UUID specified in the Uuid parameter will be placed. |
+| 1 | `stringUuid` | `std::uint8_t**` | `out` | `8/4B` | Pointer to the null-terminated string into which the UUID specified in the Uuid parameter will be placed. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_OUT_OF_MEMORY`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeUuidToStringA(const void* uuid, std::uint8_t** stringUuid);
+const auto res = CbNt::Layers::RpcRt4::InvokeUuidToStringA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12812,12 +12797,12 @@ The UuidToString function converts a UUID to a string. In `rpcrt4.dll`, it accep
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `uuid` | `const void*` | `in` | `8/4B` | Pointer to a binary UUID . |
-| 1 | `stringUuid` | `void*` | `out` | `8/4B` | Pointer to the null-terminated string into which the UUID specified in the Uuid parameter will be placed. |
+| 1 | `stringUuid` | `std::uint16_t**` | `out` | `8/4B` | Pointer to the null-terminated string into which the UUID specified in the Uuid parameter will be placed. |
 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `ERROR_OUTOFMEMORY`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeUuidToStringW(const void* uuid, std::uint16_t** stringUuid);
+const auto res = CbNt::Layers::RpcRt4::InvokeUuidToStringW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12825,54 +12810,54 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `1018` | **RVA:** `0xE6B68`
 
-Exported data global `rpcrt4!pfnFreeRoutines` (ordinal `#1018`). Not a callable function entry point.
+Locates the RPC interpreter's cleanup routine table. The NDR type determines which cleanup operation applies.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `rpcrt4.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** The test checks a pointer-sized entry. No allocation or cleanup callback is invoked..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::RpcRt4::kExports, 1018U);
+const auto address = CbNt::Layers::RpcRt4::ResolvepfnFreeRoutinesData().value();
 ```
 
 ### `rpcrt4!pfnMarshallRoutines`
 
 **Kind:** `DataExport` | **Ordinal:** `1019` | **RVA:** `0xE6B70`
 
-Exported data global `rpcrt4!pfnMarshallRoutines` (ordinal `#1019`). Not a callable function entry point.
+Locates the RPC routines that write in-memory values into an NDR buffer. The format type selects a writer.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `rpcrt4.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** The test reads a single slot and compares its contents without handing a buffer to the writer..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::RpcRt4::kExports, 1019U);
+const auto address = CbNt::Layers::RpcRt4::ResolvepfnMarshallRoutinesData().value();
 ```
 
 ### `rpcrt4!pfnSizeRoutines`
 
 **Kind:** `DataExport` | **Ordinal:** `1020` | **RVA:** `0xE6B78`
 
-Exported data global `rpcrt4!pfnSizeRoutines` (ordinal `#1020`). Not a callable function entry point.
+Locates the RPC sizing routines used to calculate buffer requirements before marshaling a value.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `rpcrt4.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** The first pointer-sized slot is read twice. No size routine is called directly..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::RpcRt4::kExports, 1020U);
+const auto address = CbNt::Layers::RpcRt4::ResolvepfnSizeRoutinesData().value();
 ```
 
 ### `rpcrt4!pfnUnmarshallRoutines`
 
 **Kind:** `DataExport` | **Ordinal:** `1021` | **RVA:** `0xE6B80`
 
-Exported data global `rpcrt4!pfnUnmarshallRoutines` (ordinal `#1021`). Not a callable function entry point.
+Locates the RPC decoder table. The interpreter selects a routine by NDR format to reconstruct a value in local memory.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `rpcrt4.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** The first pointer-sized slot is compared without passing data to a decoder..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::RpcRt4::kExports, 1021U);
+const auto address = CbNt::Layers::RpcRt4::ResolvepfnUnmarshallRoutinesData().value();
 ```

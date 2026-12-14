@@ -30,7 +30,7 @@ Performs `dbghelp` `sym enum source lines ex` operation in `dbghelp.dll` (export
 | 8 | `userContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing user context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1101(nullptr, 0ULL, "", "", 0U, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -60,7 +60,7 @@ Performs `dbghelp` `sym enum source lines ex w` operation in `dbghelp.dll` (expo
 | 8 | `userContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing user context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1102(nullptr, 0ULL, L"", L"", 0U, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -86,7 +86,7 @@ Performs `dbghelp` `sym get line from addr ex w64` operation in `dbghelp.dll` (e
 | 4 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1103(nullptr, 0ULL, nullptr, &outValueVal, nullptr);
@@ -140,7 +140,7 @@ Performs `dbghelp` `sym get line next ex w64` operation in `dbghelp.dll` (export
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1105(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -163,7 +163,7 @@ Performs `dbghelp` `sym get line prev ex w64` operation in `dbghelp.dll` (export
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1106(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -188,7 +188,7 @@ Performs `dbghelp` `sym get line from addr ex64` operation in `dbghelp.dll` (exp
 | 4 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1107(nullptr, 0ULL, nullptr, &outValueVal, nullptr);
@@ -217,7 +217,7 @@ Performs `dbghelp` `sym get line from name ex64` operation in `dbghelp.dll` (exp
 | 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1108(nullptr, "", "", 0U, nullptr, &outIntVal, nullptr);
@@ -242,7 +242,7 @@ Performs `dbghelp` `sym get line next ex64` operation in `dbghelp.dll` (exported
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1109(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -266,7 +266,7 @@ Performs `dbghelp` `sym get line prev ex64` operation in `dbghelp.dll` (exported
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1110(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -294,7 +294,7 @@ Performs `dbghelp` `sym get line from inline context ex` operation in `dbghelp.d
 | 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1115(nullptr, 0ULL, 0U, nullptr, 0ULL, &outValueVal, nullptr);
@@ -457,7 +457,7 @@ Build 26340 `Debug Support` constant-return stub for `help create user dump` in 
 | 2 | `userData` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing user data storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeDbgHelpCreateUserDump("", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -479,7 +479,7 @@ Build 26340 `Debug Support` constant-return stub for `help create user dump w` i
 | 2 | `userData` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing user data storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeDbgHelpCreateUserDumpW(L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -535,7 +535,7 @@ Enumerates all occurrences of the specified file in the specified directory tree
 | 5 | `data` | `void*` | `in, opt` | `8/4B` | The user-defined data or NULL . This value is passed to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t outputPathBufferBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeEnumDirTreeW(nullptr, L"", L"", outputPathBufferBuf, nullptr, nullptr);
@@ -677,7 +677,7 @@ Executes Kernel Executive `tension api version` operation in `dbghelp.dll`; oper
 - **Signature:** `void* CBNT_WINAPI ExtensionApiVersion()`
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeExtensionApiVersion();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -701,7 +701,7 @@ Locates a debug (.dbg) file . To provide a callback function to verify the symbo
 | 2 | `debugFilePath` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the full path of the .dbg file. This buffer must be at least MAX_PATH+1 characters. |
 
 - **Returns:** If the function succeeds, the return value is an open handle to the .dbg file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char debugFilePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeFindDebugInfoFile("", "", debugFilePathBuf);
@@ -728,7 +728,7 @@ Locates the specified debug (.dbg) file . In `dbghelp.dll`, it accepts 5 paramet
 | 4 | `callerData` | `void*` | `in, opt` | `8/4B` | Optional user-defined data to pass to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is an open handle to the .dbg file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char debugFilePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeFindDebugInfoFileEx("", "", debugFilePathBuf, nullptr, nullptr);
@@ -755,7 +755,7 @@ Locates the specified debug (.dbg) file . In `dbghelp.dll`, it accepts 5 paramet
 | 4 | `callerData` | `void*` | `in, opt` | `8/4B` | Optional user-defined data to pass to the callback function. |
 
 - **Returns:** If the function succeeds, the return value is an open handle to the .dbg file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t debugFilePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeFindDebugInfoFileExW(L"", L"", debugFilePathBuf, nullptr, nullptr);
@@ -836,7 +836,7 @@ Locates the specified executable file. In `dbghelp.dll`, it accepts 5 parameter(
 | 4 | `callerData` | `void*` | `in, opt` | `8/4B` | Optional user-defined data for the callback function. This parameter can be NULL . |
 
 - **Returns:** If the function succeeds, the return value is an open handle to the executable file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t imageFilePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeFindExecutableImageExW(L"", L"", imageFilePathBuf, nullptr, nullptr);
@@ -866,7 +866,7 @@ Searches for file in path within the DbgHelp symbol/image diagnostics; delegates
 | 7 | `filePath` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for file path. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char filePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeFindFileInPath(nullptr, "", "", nullptr, 0U, 0U, 0U, filePathBuf);
@@ -895,7 +895,7 @@ Searches for file in search path within the DbgHelp symbol/image diagnostics; de
 | 6 | `filePath` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for file path. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char filePathBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeFindFileInSearchPath(nullptr, "", "", 0U, 0U, 0U, filePathBuf);
@@ -913,7 +913,7 @@ Gets the last symbol load error. In `dbghelp.dll`, it takes no parameters; retur
 - **Signature:** `std::uint32_t CBNT_WINAPI GetSymLoadError()`
 
 - **Returns:** The last symbol load error.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeGetSymLoadError();
 if (res.has_value()) { /* consume *res */ }
@@ -987,13 +987,13 @@ Locates a directory entry within the image header and returns the address of the
 | 1 | `mappedAsImage` | `std::uint8_t` | `in` | `1/1B` | If the flag is TRUE , the file is mapped by the system as an image. If this flag is FALSE , the file is mapped as a data file by the MapViewOfFile function. |
 | 2 | `directoryEntry` | `std::uint16_t` | `in` | `2/2B` | The directory entry to be located. The value must be one of the following values. |
 | 3 | `size` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the size of the data for the directory entry that is located. |
-| 4 | `foundHeader` | `void*` | `out, opt` | `8/4B` | A pointer to an IMAGE_SECTION_HEADER structure that receives the data. If the section header does not exist, this parameter is NULL . |
+| 4 | `foundHeader` | `IMAGE_SECTION_HEADER**` | `out, opt` | `8/4B` | A pointer to an IMAGE_SECTION_HEADER structure that receives the data. If the section header does not exist, this parameter is NULL . |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the data for the directory entry.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t sizeVal{};
-const auto res = CbNt::Layers::DbgHelp::InvokeImageDirectoryEntryToDataEx(void* base, std::uint8_t mappedAsImage, std::uint16_t directoryEntry, std::uint32_t* size, IMAGE_SECTION_HEADER** foundHeader);
+const auto res = CbNt::Layers::DbgHelp::InvokeImageDirectoryEntryToDataEx(nullptr, 0U, 0U, &sizeVal, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -1034,14 +1034,14 @@ Locates a relative virtual address (RVA) within the image header of a file that 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ntHeaders` | `void*` | `in` | `8/4B` | A pointer to an IMAGE_NT_HEADERS structure. This structure can be obtained by calling the ImageNtHeader function. |
+| 0 | `ntHeaders` | `IMAGE_NT_HEADERS*` | `in` | `8/4B` | A pointer to an IMAGE_NT_HEADERS structure. This structure can be obtained by calling the ImageNtHeader function. |
 | 1 | `base` | `void*` | `in` | `8/4B` | This parameter is reserved. |
 | 2 | `rva` | `std::uint32_t` | `in` | `4/4B` | The relative virtual address to be located. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to an IMAGE_SECTION_HEADER structure. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::DbgHelp::InvokeImageRvaToSection(IMAGE_NT_HEADERS* ntHeaders, void* base, std::uint32_t rva);
+const auto res = CbNt::Layers::DbgHelp::InvokeImageRvaToSection(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -1059,15 +1059,15 @@ Locates a relative virtual address (RVA) within the image header of a file that 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ntHeaders` | `void*` | `in` | `8/4B` | A pointer to an IMAGE_NT_HEADERS structure. This structure can be obtained by calling the ImageNtHeader function. |
+| 0 | `ntHeaders` | `IMAGE_NT_HEADERS*` | `in` | `8/4B` | A pointer to an IMAGE_NT_HEADERS structure. This structure can be obtained by calling the ImageNtHeader function. |
 | 1 | `base` | `void*` | `in` | `8/4B` | The base address of an image that is mapped into memory through a call to the MapViewOfFile function. |
 | 2 | `rva` | `std::uint32_t` | `in` | `4/4B` | The relative virtual address to be located. |
-| 3 | `lastRvaSection` | `void*` | `in, opt` | `8/4B` | A pointer to an IMAGE_SECTION_HEADER structure that specifies the last RVA section. This is an optional parameter. When specified, it points to a variable that contains the last section value used for the specified image to translate an RVA to a VA. |
+| 3 | `lastRvaSection` | `IMAGE_SECTION_HEADER**` | `in, opt` | `8/4B` | A pointer to an IMAGE_SECTION_HEADER structure that specifies the last RVA section. This is an optional parameter. When specified, it points to a variable that contains the last section value used for the specified image to translate an RVA to a VA. |
 
 - **Returns:** If the function succeeds, the return value is the virtual address in the mapped file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::DbgHelp::InvokeImageRvaToVa(IMAGE_NT_HEADERS* ntHeaders, void* base, std::uint32_t rva, IMAGE_SECTION_HEADER** lastRvaSection);
+const auto res = CbNt::Layers::DbgHelp::InvokeImageRvaToVa(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -1082,7 +1082,7 @@ Retrieves the version information of the DbgHelp library installed on the system
 - **Signature:** `void* CBNT_WINAPI ImagehlpApiVersion()`
 
 - **Returns:** The return value is a pointer to an API_VERSION structure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeImagehlpApiVersion();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1103,7 +1103,7 @@ Modifies the version information of the library used by the application.
 | 0 | `appVersion` | `void*` | `in` | `8/4B` | A pointer to an API_VERSION structure that contains valid version information for your application. |
 
 - **Returns:** The return value is a pointer to an API_VERSION structure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeImagehlpApiVersionEx(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1151,7 +1151,7 @@ Reads a stream from a user-mode minidump file. (Forwarded directly from `dbghelp
 | 4 | `streamSize` | `std::uint32_t*` | `out` | `8/4B` | The size of the stream pointed to by StreamPointer , in bytes. |
 
 - **Returns:** If the function succeeds, the return value is TRUE ; otherwise, the return value is FALSE .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 void* streamPointerOut = nullptr;
 std::uint32_t streamSizeVal{};
@@ -1250,7 +1250,7 @@ Executes DbgHelp symbol/image diagnostics `range map free` operation in `dbghelp
 | 0 | `rmapHandle` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing rmap handle storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::InvokeRangeMapFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1350,7 +1350,7 @@ Removes invalid module list within the DbgHelp symbol/image diagnostics; invoked
 | 0 | `hProcess` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::InvokeRemoveInvalidModuleList(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1423,7 +1423,7 @@ Searches a directory tree for a specified file. In `dbghelp.dll`, it accepts 3 p
 | 2 | `outputPathBuffer` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the full path to the file that is found. This string is not modified if the return value is FALSE . |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t outputPathBufferBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSearchTreeForFileW(L"", L"", outputPathBufferBuf);
@@ -1445,7 +1445,7 @@ Executes Security Reference Monitor `t check user interrupt shared` operation in
 | 0 | `startAddress` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing start address storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::InvokeSetCheckUserInterruptShared(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1465,7 +1465,7 @@ Sets a symbol load error. In `dbghelp.dll`, it accepts 1 parameter(s) (`error`);
 | 0 | `error` | `std::uint32_t` | `in` | `4/4B` | A symbol load error. |
 
 - **Returns:** This function does not return a value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::InvokeSetSymLoadError(0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -1773,7 +1773,7 @@ Allocates dia string within the DbgHelp symbol engine; delegates to `dbghelp!Dia
 | 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** `std::uint16_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymAllocDiaString(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1903,7 +1903,7 @@ Enumerates all lines in the specified module. In `dbghelp.dll`, it accepts 6 par
 | 5 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value that is passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumLines(nullptr, 0ULL, "", "", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1930,7 +1930,7 @@ Enumerates all lines in the specified module. In `dbghelp.dll`, it accepts 6 par
 | 5 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value that is passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumLinesW(nullptr, 0ULL, L"", L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2002,7 +2002,7 @@ Enumerates all source files in a process. In `dbghelp.dll`, it accepts 5 paramet
 | 4 | `userContext` | `void*` | `in, opt` | `8/4B` | User-defined value that is passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSourceFiles(nullptr, 0ULL, "", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2027,7 +2027,7 @@ Enumerates all source files in a process. In `dbghelp.dll`, it accepts 5 paramet
 | 4 | `userContext` | `void*` | `in, opt` | `8/4B` | User-defined value that is passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSourceFilesW(nullptr, 0ULL, L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2055,7 +2055,7 @@ Enumerates all source lines in a module. In `dbghelp.dll`, it accepts 8 paramete
 | 7 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value that is passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSourceLines(nullptr, 0ULL, "", "", 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2083,7 +2083,7 @@ Enumerates all source lines in a module. In `dbghelp.dll`, it accepts 8 paramete
 | 7 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value that is passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSourceLinesW(nullptr, 0ULL, L"", L"", 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2108,7 +2108,7 @@ Enumerates sym within the DbgHelp symbol engine; delegates to `dbghelp!SymEnumSy
 | 3 | `userContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing user context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSym(nullptr, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2134,7 +2134,7 @@ Enumerates all symbols in a process. In `dbghelp.dll`, it accepts 5 parameter(s)
 | 4 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value that is passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSymbols(nullptr, 0ULL, "", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2161,7 +2161,7 @@ Enumerates all symbols in a process. In `dbghelp.dll`, it accepts 6 parameter(s)
 | 5 | `options` | `std::uint32_t` | `in` | `4/4B` | Indicates possible options. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSymbolsEx(nullptr, 0ULL, "", nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2188,7 +2188,7 @@ Enumerates all symbols in a process. In `dbghelp.dll`, it accepts 6 parameter(s)
 | 5 | `options` | `std::uint32_t` | `in` | `4/4B` | Indicates possible options. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSymbolsExW(nullptr, 0ULL, L"", nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2266,7 +2266,7 @@ Enumerates all symbols in a process. In `dbghelp.dll`, it accepts 5 parameter(s)
 | 4 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value that is passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumSymbolsW(nullptr, 0ULL, L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2291,7 +2291,7 @@ Enumerates all user-defined types. In `dbghelp.dll`, it accepts 4 parameter(s) (
 | 3 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value to be passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context information for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumTypes(nullptr, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2317,7 +2317,7 @@ Enumerates all user-defined types. In `dbghelp.dll`, it accepts 5 parameter(s) (
 | 4 | `userContext` | `void*` | `in` | `8/4B` | A user-defined value to be passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context information for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumTypesByName(nullptr, 0ULL, "", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2343,7 +2343,7 @@ Enumerates all user-defined types. In `dbghelp.dll`, it accepts 5 parameter(s) (
 | 4 | `userContext` | `void*` | `in` | `8/4B` | A user-defined value to be passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context information for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumTypesByNameW(nullptr, 0ULL, L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2368,7 +2368,7 @@ Enumerates all user-defined types. In `dbghelp.dll`, it accepts 4 parameter(s) (
 | 3 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value to be passed to the callback function, or NULL . This parameter is typically used by an application to pass a pointer to a data structure that provides context information for the callback function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumTypesW(nullptr, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2392,7 +2392,7 @@ Enumerates all modules that have been loaded for the process by the SymLoadModul
 | 2 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. Normally, this parameter is used by an application to pass a pointer to a data structure that lets the callback function establish some type of context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumerateModules(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2416,7 +2416,7 @@ Enumerates all modules that have been loaded for the process by the SymLoadModul
 | 2 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. Normally, this parameter is used by an application to pass a pointer to a data structure that lets the callback function establish some type of context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumerateModules64(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2439,7 +2439,7 @@ Enumerates all modules that have been loaded for the process by the SymLoadModul
 | 2 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. Normally, this parameter is used by an application to pass a pointer to a data structure that lets the callback function establish some type of context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumerateModulesW64(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2464,7 +2464,7 @@ Enumerates all the symbols for a specified module. Note This function is provide
 | 3 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is passed to the callback function. Typically, this parameter is used by an application to pass a pointer to a data structure that enables the callback function establish some type of context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumerateSymbols(nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2489,7 +2489,7 @@ Enumerates all the symbols for a specified module. Note This function is provide
 | 3 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is passed to the callback function. Typically, this parameter is used by an application to pass a pointer to a data structure that enables the callback function establish some type of context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumerateSymbols64(nullptr, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2514,7 +2514,7 @@ Enumerates all the symbols for a specified module. Note This function is provide
 | 3 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is passed to the callback function. Typically, this parameter is used by an application to pass a pointer to a data structure that enables the callback function establish some type of context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumerateSymbolsW(nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2539,7 +2539,7 @@ Enumerates all the symbols for a specified module. Note This function is provide
 | 3 | `userContext` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is passed to the callback function. Typically, this parameter is used by an application to pass a pointer to a data structure that enables the callback function establish some type of context. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymEnumerateSymbolsW64(nullptr, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2678,7 +2678,7 @@ Locates a symbol file or executable image. In `dbghelp.dll`, it accepts 10 param
 | 9 | `context` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. This parameter is typically used by an application to pass a pointer to a data structure that provides some context for the callback function. |
 
 - **Returns:** If the server locates a valid symbol file, it returns TRUE ; otherwise, it returns FALSE and GetLastError returns a value that indicates why the symbol file was not returned.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char foundFileBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFindFileInPath(nullptr, "", "", nullptr, 0U, 0U, 0U, foundFileBuf, nullptr, nullptr);
@@ -2710,7 +2710,7 @@ Locates a symbol file or executable image. In `dbghelp.dll`, it accepts 10 param
 | 9 | `context` | `void*` | `in, opt` | `8/4B` | A user-defined value or NULL . This value is simply passed to the callback function. This parameter is typically used by an application to pass a pointer to a data structure that provides some context for the callback function. |
 
 - **Returns:** If the server locates a valid symbol file, it returns TRUE ; otherwise, it returns FALSE and GetLastError returns a value that indicates why the symbol file was not returned.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t foundFileBuf[64]{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFindFileInPathW(nullptr, L"", L"", nullptr, 0U, 0U, 0U, foundFileBuf, nullptr, nullptr);
@@ -2942,7 +2942,7 @@ Retrieves symbol information for the specified name. In `dbghelp.dll`, it accept
 | 2 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymFromNameW(nullptr, L"", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3140,7 +3140,7 @@ Gets whether the specified extended symbol option on or off. In `dbghelp.dll`, i
 | 0 | `option` | `std::uint32_t` | `in` | `4/4B` | The extended symbol option to check. The following are valid values. |
 
 - **Returns:** The value of the specified symbol option.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetExtendedOption(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3245,7 +3245,7 @@ Locates the source line for the specified address. In `dbghelp.dll`, it accepts 
 | 3 | `line` | `void*` | `out` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwDisplacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineFromAddr(nullptr, 0U, &pdwDisplacementVal, nullptr);
@@ -3271,7 +3271,7 @@ Locates the source line for the specified address. In `dbghelp.dll`, it accepts 
 | 3 | `line64` | `void*` | `out` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwDisplacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineFromAddr64(nullptr, 0ULL, &pdwDisplacementVal, nullptr);
@@ -3297,7 +3297,7 @@ Retrieves line from addr ex within the DbgHelp symbol engine; delegates to `dbgh
 | 4 | `line` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing line storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t displacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineFromAddrEx(nullptr, 0ULL, nullptr, &displacementVal, nullptr);
@@ -3323,7 +3323,7 @@ Locates the source line for the specified address. In `dbghelp.dll`, it accepts 
 | 3 | `line` | `void*` | `out` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwDisplacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineFromAddrW64(nullptr, 0ULL, &pdwDisplacementVal, nullptr);
@@ -3351,7 +3351,7 @@ Locates the source line for the specified inline context. In `dbghelp.dll`, it a
 | 5 | `line64` | `void*` | `out` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwDisplacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineFromInlineContext(nullptr, 0ULL, 0U, 0ULL, &pdwDisplacementVal, nullptr);
@@ -3379,7 +3379,7 @@ Locates the source line for the specified inline context. In `dbghelp.dll`, it a
 | 5 | `line` | `void*` | `out` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwDisplacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineFromInlineContextW(nullptr, 0ULL, 0U, 0ULL, &pdwDisplacementVal, nullptr);
@@ -3407,7 +3407,7 @@ Locates a source line for the specified module, file name, and line number.
 | 5 | `line` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t plDisplacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineFromName(nullptr, "", "", 0U, &plDisplacementVal, nullptr);
@@ -3435,7 +3435,7 @@ Locates a source line for the specified module, file name, and line number.
 | 5 | `line` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t plDisplacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineFromName64(nullptr, "", "", 0U, &plDisplacementVal, nullptr);
@@ -3464,7 +3464,7 @@ Retrieves line from name ex within the DbgHelp symbol engine; delegates to `dbgh
 | 6 | `line` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing line storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t displacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineFromNameEx(nullptr, "", "", 0U, nullptr, &displacementVal, nullptr);
@@ -3492,7 +3492,7 @@ Locates a source line for the specified module, file name, and line number.
 | 5 | `line` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t plDisplacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineFromNameW64(nullptr, L"", L"", 0U, &plDisplacementVal, nullptr);
@@ -3516,7 +3516,7 @@ Retrieves the line information for the next source line. In `dbghelp.dll`, it ac
 | 1 | `line` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure that contains the line information. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineNext(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3539,7 +3539,7 @@ Retrieves the line information for the next source line. In `dbghelp.dll`, it ac
 | 1 | `line` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure that contains the line information. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineNext64(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3563,7 +3563,7 @@ Retrieves line next ex within the DbgHelp symbol engine; delegates to `dbghelp!l
 | 2 | `line` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing line storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineNextEx(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3585,7 +3585,7 @@ Retrieves the line information for the next source line. In `dbghelp.dll`, it ac
 | 1 | `line` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure that contains the line information. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLineNextW64(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3608,7 +3608,7 @@ Retrieves the line information for the previous source line. In `dbghelp.dll`, i
 | 1 | `line` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLinePrev(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3631,7 +3631,7 @@ Retrieves the line information for the previous source line. In `dbghelp.dll`, i
 | 1 | `line` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLinePrev64(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3655,7 +3655,7 @@ Retrieves line prev ex within the DbgHelp symbol engine; delegates to `dbghelp!l
 | 2 | `line` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing line storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLinePrevEx(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3677,7 +3677,7 @@ Retrieves the line information for the previous source line. In `dbghelp.dll`, i
 | 1 | `line` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_LINE64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetLinePrevW64(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3897,7 +3897,7 @@ Retrieves the current option mask. In `dbghelp.dll`, it takes no parameters; ret
 - **Signature:** `std::uint32_t CBNT_WINAPI SymGetOptions()`
 
 - **Returns:** The function returns the current options that have been set. Zero is a valid value and indicates that all options are turned off.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetOptions();
 if (res.has_value()) { /* consume *res */ }
@@ -3918,7 +3918,7 @@ Build 26340 `DbgHelp symbol engine` constant-return stub for `get parent window`
 | 0 | `pHwnd` | `HWND*` | `out` | `8/4B` | Pointer (`HWND*`) to caller-supplied storage receiving hwnd on output. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetParentWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4452,7 +4452,7 @@ Locates the symbol for the specified address. Note This function is provided onl
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_SYMBOL64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwDisplacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSymFromAddr(nullptr, 0U, &pdwDisplacementVal, nullptr);
@@ -4478,7 +4478,7 @@ Locates the symbol for the specified address. Note This function is provided onl
 | 3 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_SYMBOL64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t pdwDisplacementVal{};
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSymFromAddr64(nullptr, 0ULL, &pdwDisplacementVal, nullptr);
@@ -4503,7 +4503,7 @@ Locates a symbol for the specified name. Note This function is provided only for
 | 2 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_SYMBOL64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSymFromName(nullptr, "", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4527,7 +4527,7 @@ Locates a symbol for the specified name. Note This function is provided only for
 | 2 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_SYMBOL64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSymFromName64(nullptr, "", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4550,7 +4550,7 @@ Retrieves the symbol information for the next symbol. Note This function is prov
 | 1 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_SYMBOL64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSymNext(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4573,7 +4573,7 @@ Retrieves the symbol information for the next symbol. Note This function is prov
 | 1 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_SYMBOL64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSymNext64(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4596,7 +4596,7 @@ Retrieves the symbol information for the previous symbol. Note This function is 
 | 1 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_SYMBOL64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSymPrev(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4619,7 +4619,7 @@ Retrieves the symbol information for the previous symbol. Note This function is 
 | 1 | `symbol` | `void*` | `inout` | `8/4B` | A pointer to an IMAGEHLP_SYMBOL64 structure. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSymPrev64(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5002,13 +5002,13 @@ Compares a string to a file name and path. In `dbghelp.dll`, it accepts 4 parame
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `fileName` | `const char*` | `in` | `8/4B` | The file name to be compared to the Match parameter. |
 | 1 | `match` | `const char*` | `in` | `8/4B` | The string to be compared to the FileName parameter. |
-| 2 | `fileNameStop` | `void*` | `out, opt` | `8/4B` | A pointer to a string buffer that receives a pointer to the location in FileName where matching stopped. For a complete match, this value can be one character before FileName . This value can also be NULL . |
-| 3 | `matchStop` | `void*` | `out, opt` | `8/4B` | A pointer to a string buffer that receives a pointer to the location in Match where matching stopped. For a complete match, this value may be one character before Match . This value may be NULL . |
+| 2 | `fileNameStop` | `char**` | `out, opt` | `8/4B` | A pointer to a string buffer that receives a pointer to the location in FileName where matching stopped. For a complete match, this value can be one character before FileName . This value can also be NULL . |
+| 3 | `matchStop` | `char**` | `out, opt` | `8/4B` | A pointer to a string buffer that receives a pointer to the location in Match where matching stopped. For a complete match, this value may be one character before Match . This value may be NULL . |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchFileName(const char* fileName, const char* match, char** fileNameStop, char** matchStop);
+const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchFileName("", "", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -5028,13 +5028,13 @@ Compares a string to a file name and path. In `dbghelp.dll`, it accepts 4 parame
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | The file name to be compared to the Match parameter. |
 | 1 | `match` | `const wchar_t*` | `in` | `8/4B` | The string to be compared to the FileName parameter. |
-| 2 | `fileNameStop` | `void*` | `out, opt` | `8/4B` | A pointer to a string buffer that receives a pointer to the location in FileName where matching stopped. For a complete match, this value can be one character before FileName . This value can also be NULL . |
-| 3 | `matchStop` | `void*` | `out, opt` | `8/4B` | A pointer to a string buffer that receives a pointer to the location in Match where matching stopped. For a complete match, this value may be one character before Match . This value may be NULL . |
+| 2 | `fileNameStop` | `wchar_t**` | `out, opt` | `8/4B` | A pointer to a string buffer that receives a pointer to the location in FileName where matching stopped. For a complete match, this value can be one character before FileName . This value can also be NULL . |
+| 3 | `matchStop` | `wchar_t**` | `out, opt` | `8/4B` | A pointer to a string buffer that receives a pointer to the location in Match where matching stopped. For a complete match, this value may be one character before Match . This value may be NULL . |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
 ```cpp
-const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchFileNameW(const wchar_t* fileName, const wchar_t* match, wchar_t** fileNameStop, wchar_t** matchStop);
+const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchFileNameW(L"", L"", nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -5129,7 +5129,7 @@ Retrieves symbol information for the next symbol. In `dbghelp.dll`, it accepts 2
 | 1 | `si` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the current symbol. Upon return, the structure contains information about the next symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymNext(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5152,7 +5152,7 @@ Retrieves symbol information for the next symbol. In `dbghelp.dll`, it accepts 2
 | 1 | `siw` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the current symbol. Upon return, the structure contains information about the next symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymNextW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5174,7 +5174,7 @@ Retrieves symbol information for the previous symbol. In `dbghelp.dll`, it accep
 | 1 | `si` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the current symbol. Upon return, the structure contains information about the previous symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymPrev(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5197,7 +5197,7 @@ Retrieves symbol information for the previous symbol. In `dbghelp.dll`, it accep
 | 1 | `siw` | `void*` | `inout` | `8/4B` | A pointer to a SYMBOL_INFO structure that provides information about the current symbol. Upon return, the structure contains information about the previous symbol. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymPrevW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5419,7 +5419,7 @@ Registers source file url list callback within the DbgHelp symbol engine; invoke
 | 1 | `callback2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback2 storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::InvokeSymRegisterSourceFileUrlListCallback(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -5448,7 +5448,7 @@ Searches for PDB symbols that meet the specified criteria. In `dbghelp.dll`, it 
 | 8 | `options` | `std::uint32_t` | `in` | `4/4B` | The options that control the behavior of this function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSearch(nullptr, 0ULL, 0U, 0U, "", 0ULL, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5478,7 +5478,7 @@ Searches for PDB symbols that meet the specified criteria. In `dbghelp.dll`, it 
 | 8 | `options` | `std::uint32_t` | `in` | `4/4B` | The options that control the behavior of this function. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSearchW(nullptr, 0ULL, 0U, 0U, L"", 0ULL, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5550,7 +5550,7 @@ Turns the specified extended symbol option on or off. In `dbghelp.dll`, it accep
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | The value to set for the specified option, either TRUE or FALSE. |
 
 - **Returns:** The previous value of the specified extended option.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetExtendedOption(0U, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5573,7 +5573,7 @@ Sets the home directory used by Dbghelp. In `dbghelp.dll`, it accepts 2 paramete
 | 1 | `dir` | `const char*` | `in, opt` | `8/4B` | The home directory. This directory must be writable, otherwise the home directory is the common application directory specified with CSIDL_COMMON_APPDATA. If this parameter is NULL , the function uses the default directory. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the dir parameter. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetHomeDirectory(nullptr, "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5596,7 +5596,7 @@ Sets the home directory used by Dbghelp. In `dbghelp.dll`, it accepts 2 paramete
 | 1 | `dir` | `const wchar_t*` | `in, opt` | `8/4B` | The home directory. This directory must be writable, otherwise the home directory is the common application directory specified with CSIDL_COMMON_APPDATA. If this parameter is NULL , the function uses the default directory. |
 
 - **Returns:** If the function succeeds, the return value is a pointer to the dir parameter. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetHomeDirectoryW(nullptr, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5618,7 +5618,7 @@ Sets the options mask. In `dbghelp.dll`, it accepts 1 parameter(s) (`symOptions`
 | 0 | `symOptions` | `std::uint32_t` | `in` | `4/4B` | The symbol options. Zero is a valid value and indicates that all options are turned off. The options values are combined using the OR operator to form a valid options value. The following are valid values. |
 
 - **Returns:** The function returns the current options mask.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetOptions(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -5640,7 +5640,7 @@ Sets the window that the caller will use to display a user interface.
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | A handle to the window. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetParentWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5785,7 +5785,7 @@ Updates or configures service manager within the DbgHelp symbol engine; delegate
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DbgHelp::InvokeSymSetServiceManager(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6383,7 +6383,7 @@ Executes DbgHelp symbol/image diagnostics `win dbg extension dll init` operation
 | 2 | `minorVersion` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying minor version. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::InvokeWinDbgExtensionDllInit(nullptr, 0U, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -6503,7 +6503,7 @@ Executes DbgHelp symbol/image diagnostics `dh` operation in `dbghelp.dll`; deleg
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokedh(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6527,7 +6527,7 @@ Executes DbgHelp symbol/image diagnostics `fptr` operation in `dbghelp.dll`; del
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokefptr(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6575,7 +6575,7 @@ Executes DbgHelp symbol/image diagnostics `inlinedbg` operation in `dbghelp.dll`
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokeinlinedbg(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6799,7 +6799,7 @@ Executes DbgHelp symbol/image diagnostics `stack force ebp` operation in `dbghel
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokestack_force_ebp(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6822,7 +6822,7 @@ Executes DbgHelp symbol/image diagnostics `stackdbg` operation in `dbghelp.dll`;
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokestackdbg(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6846,7 +6846,7 @@ Executes DbgHelp symbol/image diagnostics `sym` operation in `dbghelp.dll`; dele
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokesym(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```
@@ -6869,7 +6869,7 @@ Executes DbgHelp symbol/image diagnostics `vc7fpo` operation in `dbghelp.dll`; o
 | 4 | `args` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying args. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DbgHelp::Invokevc7fpo(nullptr, nullptr, 0ULL, 0U, ""); !res.has_value()) { /* handle load error */ }
 ```

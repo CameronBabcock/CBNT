@@ -1820,21 +1820,22 @@ using TFnOrdinal_2534 = std::uintptr_t(CBNT_WINAPI*)(HWND window, std::int32_t v
     }
     return (*fn)(window, value, context);
 }
-/// @brief Zero-arg stdcall verified by SysWOW64 ret 0 & Build 26340 disassembly. (ord=2535 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=0B)
-using TFnOrdinal_2535 = std::uintptr_t(CBNT_WINAPI*)();
+/// @brief CheckBannedOneCoreTransformApi returns without changing state in the inspected body. (ord=2535 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=0B)
+using TFnOrdinal_2535 = void(CBNT_WINAPI*)();
 [[nodiscard]] inline std::expected<TFnOrdinal_2535, LoadError> ResolveOrdinal_2535() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_2535>(s_cache, ModuleName, 2535U);
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_2535() noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeOrdinal_2535() noexcept
 {
     const auto fn = ResolveOrdinal_2535();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)();
+    (*fn)();
+    return {};
 }
 /// @brief Exact-width types verified against SysWOW64 ret 8 & Build 26340 decomp (Rule-0). (ord=2536 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=8B)
 using TFnOrdinal_2536 = std::uintptr_t(CBNT_WINAPI*)(HWND window, const wchar_t* text);
@@ -20152,7 +20153,7 @@ using TFnUserRealizePalette = std::uint32_t(CBNT_WINAPI*)(HDC hdc);
     }
     return (*fn)(hdc);
 }
-/// @brief Constant-return/SetLastError stub (reads 0 args; SysWOW64 ret 8). (ord=2485 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns STATUS_ACCESS_DENIED. (ord=2485 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnUserRegisterWowHandlers = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnUserRegisterWowHandlers, LoadError> ResolveUserRegisterWowHandlers() noexcept
 {

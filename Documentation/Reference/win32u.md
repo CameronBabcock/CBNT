@@ -19,7 +19,7 @@ User-mode Win32u ABI query helper `win32u!ABI_Get_DpiMetricsArray` (reads/querie
 | 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
 
 - **Returns:** Returns `const void*` (constant ABI offset/value).
-- **Possible Error / Status Codes:** `None (infallible constant/offset accessor)`
+- **Status and boundary behavior** None (infallible constant/offset accessor).
 ```cpp
 const auto res = CbNt::Native::InvokeABI_Get_DpiMetricsArray(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -38,7 +38,7 @@ User-mode Win32u ABI query helper `win32u!ABI_Get_ForegroundWindow` (reads/queri
 | 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
 
 - **Returns:** Returns `HWND` (constant ABI offset/value).
-- **Possible Error / Status Codes:** `None (infallible constant/offset accessor)`
+- **Status and boundary behavior** None (infallible constant/offset accessor).
 ```cpp
 const auto res = CbNt::Native::InvokeABI_Get_ForegroundWindow(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -57,7 +57,7 @@ User-mode Win32u ABI query helper `win32u!ABI_Get_OemBitmapSetArray` (reads/quer
 | 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
 
 - **Returns:** Returns `const void*` (constant ABI offset/value).
-- **Possible Error / Status Codes:** `None (infallible constant/offset accessor)`
+- **Status and boundary behavior** None (infallible constant/offset accessor).
 ```cpp
 const auto res = CbNt::Native::InvokeABI_Get_OemBitmapSetArray(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -76,7 +76,7 @@ User-mode Win32u ABI query helper `win32u!ABI_Get_apfnClientWorkerNtDll` (reads/
 | 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
 
 - **Returns:** Returns `const void*` (constant ABI offset/value).
-- **Possible Error / Status Codes:** `None (infallible constant/offset accessor)`
+- **Status and boundary behavior** None (infallible constant/offset accessor).
 ```cpp
 const auto res = CbNt::Native::InvokeABI_Get_apfnClientWorkerNtDll(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -95,7 +95,7 @@ User-mode Win32u ABI query helper `win32u!ABI_Get_cbwndExtraInternal` (reads/que
 | 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
 
 - **Returns:** Returns `ULONG` (constant ABI offset/value).
-- **Possible Error / Status Codes:** `None (infallible constant/offset accessor)`
+- **Status and boundary behavior** None (infallible constant/offset accessor).
 ```cpp
 const auto res = CbNt::Native::InvokeABI_Get_cbwndExtraInternal(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -114,7 +114,7 @@ User-mode Win32u ABI query helper `win32u!ABI_Get_currentMonitorTopologyId` (rea
 | 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
 
 - **Returns:** Returns `ULONG` (constant ABI offset/value).
-- **Possible Error / Status Codes:** `None (infallible constant/offset accessor)`
+- **Status and boundary behavior** None (infallible constant/offset accessor).
 ```cpp
 const auto res = CbNt::Native::InvokeABI_Get_currentMonitorTopologyId(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -133,7 +133,7 @@ User-mode Win32u ABI query helper `win32u!ABI_Get_tooltipStrings` (reads/queries
 | 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
 
 - **Returns:** Returns `const void*` (constant ABI offset/value).
-- **Possible Error / Status Codes:** `None (infallible constant/offset accessor)`
+- **Status and boundary behavior** None (infallible constant/offset accessor).
 ```cpp
 const auto res = CbNt::Native::InvokeABI_Get_tooltipStrings(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -187,7 +187,7 @@ Closes composition input sink within the NT executive; invoked by `dcomp!wil::de
 | 0 | `InputSink` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input sink. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtCloseCompositionInputSink({});
 if (res.has_value()) { /* consume *res */ }
@@ -197,21 +197,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `10` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtCompositionInputThread`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtCompositionInputThread terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtCompositionInputThread is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtCompositionInputThread();
+const auto entry = CbNt::Native::ResolveNtCompositionInputThread();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtCompositionSetDropTarget`
@@ -252,7 +246,7 @@ Delivers notification for exit windows within the DWM Compositor; delegates to `
 - **Signature:** `NTSTATUS NTAPI NtCompositorNotifyExitWindows()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtCompositorNotifyExitWindows();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -278,7 +272,7 @@ Configures input space within the NT executive; delegates to `win32kbase!UserCri
 | 2 | `OptionValue` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtConfigureInputSpace(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -332,7 +326,7 @@ Creates composition input sink within the NT executive; delegates to `win32kbase
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtCreateCompositionInputSink(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -384,7 +378,7 @@ Creates implicit composition input sink within the NT executive; delegates to `w
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtCreateImplicitCompositionInputSink(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -414,7 +408,7 @@ Adds cross device visual child within the DirectComposition; delegates to `win32
 | 6 | `Value4` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value4. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionAddCrossDeviceVisualChild(nullptr, 0U, nullptr, 0U, 0, nullptr, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -599,7 +593,7 @@ Creates and bind shared section within the DirectComposition; delegates to `win3
 | 3 | `OutputValue64` | `PULONG64` | `out` | `8/4B` | Pointer (`PULONG64`) to caller-supplied storage receiving output value64 on output. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionCreateAndBindSharedSection(nullptr, 0U, 0ULL, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -753,7 +747,7 @@ Destroys channel within the DirectComposition; delegates to `win32kbase!DirectCo
 | 0 | `ChannelHandle` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying channel handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionDestroyChannel(0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -777,7 +771,7 @@ Destroys connection within the DirectComposition; delegates to `win32kbase!Direc
 | 0 | `ConnectionHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target connection handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionDestroyConnection(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1101,20 +1095,15 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `45` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtDCompositionGetMaterialProperty`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtDCompositionGetMaterialProperty terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtDCompositionGetMaterialProperty is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtDCompositionGetMaterialProperty();
+const auto entry = CbNt::Native::ResolveNtDCompositionGetMaterialProperty();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtDCompositionGetStatistics`
@@ -1192,7 +1181,7 @@ Delivers notification for super wet ink work within the DirectComposition; deleg
 | 0 | `ChannelHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target channel handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionNotifySuperWetInkWork(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1330,7 +1319,7 @@ Removes cross device visual child within the DirectComposition; delegates to `wi
 | 3 | `Value4` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value4. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDCompositionRemoveCrossDeviceVisualChild(0U, 0U, 0U, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1491,21 +1480,15 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `60` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtDCompositionSetMaterialProperty`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtDCompositionSetMaterialProperty terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtDCompositionSetMaterialProperty is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtDCompositionSetMaterialProperty();
+const auto entry = CbNt::Native::ResolveNtDCompositionSetMaterialProperty();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtDCompositionSuspendAnimations`
@@ -1854,7 +1837,7 @@ Executes NT executive `dxgk connect doorbell` operation in `win32u.dll`; delegat
 | 0 | `ConnectDoorbellData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying connect doorbell data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkConnectDoorbell(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1877,7 +1860,7 @@ Executes NT executive `dxgk create doorbell` operation in `win32u.dll`; delegate
 | 0 | `CreateDoorbellData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying create doorbell data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkCreateDoorbell(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1900,7 +1883,7 @@ Executes NT executive `dxgk create native fence` operation in `win32u.dll`; dele
 | 0 | `CreateNativeFenceData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying create native fence data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkCreateNativeFence(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1946,7 +1929,7 @@ Executes NT executive `dxgk d display enum2` operation in `win32u.dll`; delegate
 | 0 | `DDisplayEnum2Data` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying d display enum2 data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkDDisplayEnum2(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1969,7 +1952,7 @@ Executes NT executive `dxgk destroy doorbell` operation in `win32u.dll`; delegat
 | 0 | `DestroyDoorbellData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying destroy doorbell data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkDestroyDoorbell(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2022,23 +2005,26 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `Win32kSyscall` | **SSN:** `0x1151` | **Ordinal:** `82` | **RVA:** `0x3CF0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `dxgkrnl.sys!DxgkDispMgrOperation`
 
-Executes NT executive `dxgk disp mgr operation` operation in `win32u.dll`; delegates to `dxgkrnl!DXGGLOBAL::GetGlobal`, `dxgkrnl!DXGGLOBAL::GetSessionData`, `dxgkrnl!DXGPROCESS::GetCurrent`, `dxgkrnl!DXGSESSIONDATA::ConnectSessionDisplayBroker`; operates on `ObReferenceObjectByHandleWithTag`, `LpcPortObjectType`.
+Validates a display manager operation for the current graphics session. The observed operation checks a broker port and can request a connection to the session display broker.
 
+- **Observed behavior:** The 26340.10032 x64 handler reads 32 bytes. It inspects the operation at offset 0, the display manager and broker port handles at offsets 8 and 16, and the connection request at offset 24. The x86 stub takes one pointer slot. Its target layout is unverified.
+- **Observed behavior:** In a restricted child on 26340.10032, a null input returned STATUS_INVALID_PARAMETER. A complete record with a null manager returned STATUS_INVALID_HANDLE.
 - **Boundary Transition:** Transitions to graphical kernel handler `dxgkrnl.sys!DxgkDispMgrOperation` (`W32pServiceTable` SSN `0x1151`). Executes `mov r10, rcx; mov eax, 0x1151; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtDxgkDispMgrOperation` (`4B` stack cleanup).
-- **Internal Behavior / Modes:** Resolves and access-checks object handle via `ObReferenceObjectByHandle*`; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Validate the supplied manager and broker port; Request a display broker connection for the session.
 - **Direct Callees:** `dxgkrnl!?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ`, `dxgkrnl!?GetSessionData@DXGGLOBAL@@QEAAPEAVDXGSESSIONDATA@@XZ`, `dxgkrnl!?GetCurrent@DXGPROCESS@@SAPEAV1@XZ`, `dxgkrnl!?ConnectSessionDisplayBroker@DXGSESSIONDATA@@QEAAJXZ`, `dxgkrnl!DxgkLogInternalTriageEvent`, `dxgkrnl!??1?$NT_OBJECT_REFERENCE@PEAUDXGSWAPCHAIN_CONTAINER@@@@QEAA@XZ`
 - **Syscall Reach:** `win32u!NtDxgkDispMgrOperation`
-- **Signature:** `NTSTATUS NTAPI NtDxgkDispMgrOperation(ULONG_PTR DispMgrOperationData)`
+- **Signature:** `NTSTATUS NTAPI NtDxgkDispMgrOperation(const DXGK_DISPLAY_MANAGER_OPERATION_INPUT* Request)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `DispMgrOperationData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying disp mgr operation data. |
+| 0 | `Request` | `const DXGK_DISPLAY_MANAGER_OPERATION_INPUT*` | `in` | `8/4B` | Input record with the operation selector, display manager and port handles, and a flag requesting a connection. The caller retains ownership of both handles. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns an NTSTATUS value. The handler propagates failures from handle validation and from the broker connection.
+- **Status and boundary behavior** STATUS_INVALID_PARAMETER for an unsupported selector after manager validation. STATUS_ACCESS_DENIED when the session cannot perform the connection.
 ```cpp
-const auto res = CbNt::Native::InvokeNtDxgkDispMgrOperation(0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using Operation = CbNt::Native::TFnNtDxgkDispMgrOperation;
+auto function = CbNt::Native::ResolveNtDxgkDispMgrOperation();
+static_assert(std::is_same_v<decltype(function)::value_type, Operation>);
 ```
 
 ### `win32u!NtDxgkDisplayMuxSwitchExecute`
@@ -2058,7 +2044,7 @@ Executes NT executive `dxgk display mux switch execute` operation in `win32u.dll
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkDisplayMuxSwitchExecute(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2081,7 +2067,7 @@ Executes NT executive `dxgk display mux switch finish` operation in `win32u.dll`
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkDisplayMuxSwitchFinish(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2194,7 +2180,7 @@ Executes NT executive `dxgk enum adapters3` operation in `win32u.dll`; delegates
 | 0 | `Enumadapters3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying enumadapters3. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkEnumAdapters3({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2289,7 +2275,7 @@ Executes NT executive `dxgk get native fence log detail` operation in `win32u.dl
 | 0 | `GetNativeFenceLogDetailData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying get native fence log detail data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkGetNativeFenceLogDetail(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2406,7 +2392,7 @@ Executes NT executive `dxgk map process debug blob` operation in `win32u.dll`; d
 | 0 | `MapProcessDebugBlobData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying map process debug blob data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkMapProcessDebugBlob(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2429,7 +2415,7 @@ Executes NT executive `dxgk notify work submission` operation in `win32u.dll`; d
 | 0 | `NotifyWorkSubmissionData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying notify work submission data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkNotifyWorkSubmission(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2452,7 +2438,7 @@ Executes NT executive `dxgk open native fence from nt handle` operation in `win3
 | 0 | `OpenNativeFenceFromNtHandleData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying open native fence from nt handle data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkOpenNativeFenceFromNtHandle(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2615,7 +2601,7 @@ Executes NT executive `dxgk submit present blt to hw queue` operation in `win32u
 | 0 | `Reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying reserved1. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtDxgkSubmitPresentBltToHwQueue(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -2795,7 +2781,7 @@ Enables one core transform mode within the NT executive; invoked by `user32!NtEn
 - **Signature:** `ULONG_PTR NTAPI NtEnableOneCoreTransformMode()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtEnableOneCoreTransformMode();
 if (res.has_value()) { /* consume *res */ }
@@ -2961,7 +2947,7 @@ Executes DWM Flip Object `consumer end process present` operation in `win32u.dll
 | 0 | `ProcessHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtFlipObjectConsumerEndProcessPresent(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -3148,7 +3134,7 @@ Presents cancel within the DWM Flip Object; delegates to `dxgkrnl!RtlCopyFromUse
 | 1 | `OutputValue64` | `PULONG64` | `out` | `8/4B` | Pointer (`PULONG64`) to caller-supplied storage receiving output value64 on output. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtFlipObjectPresentCancel(nullptr, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -3386,7 +3372,7 @@ Aborts doc within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::AP
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiAbortDoc(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3410,7 +3396,7 @@ Aborts path within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::A
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiAbortPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3435,7 +3421,7 @@ Adds emb font to dc within the GDI graphics engine; delegates to `win32kfull!API
 | 1 | `FontId` | `PULONG64` | `in` | `8/4B` | Pointer (`PULONG64`) referencing font id storage. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiAddEmbFontToDC(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3463,7 +3449,7 @@ Adds font mem resource ex within the GDI graphics engine; delegates to `win32kfu
 | 4 | `NumFonts2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying num fonts2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiAddFontMemResourceEx({}, 0U, {}, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -3492,7 +3478,7 @@ Adds font resource w within the GDI graphics engine (UTF-16 wide-character varia
 | 5 | `DesignVector` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying design vector. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiAddFontResourceW(nullptr, 0U, 0U, 0U, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -3539,7 +3525,7 @@ Adds remote font to dc within the GDI graphics engine; delegates to `win32kfull!
 | 3 | `UniversalFontId` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying universal font id. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiAddRemoteFontToDC(nullptr, 0U, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -3565,7 +3551,7 @@ Adds remote mm instance to dc within the GDI graphics engine; delegates to `win3
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiAddRemoteMMInstanceToDC(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3600,7 +3586,7 @@ Executes GDI graphics engine `alpha blend` operation in `win32u.dll`; delegates 
 | 11 | `hcmXform` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target hcm xform. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiAlphaBlend(nullptr, 0, 0, 0, 0, nullptr, 0, 0, 0, 0, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3629,7 +3615,7 @@ Executes GDI graphics engine `angle arc` operation in `win32u.dll`; delegates to
 | 5 | `SweepAngle` | `FLOAT` | `in` | `4/4B` | Value parameter (`FLOAT`) specifying sweep angle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiAngleArc(nullptr, {}, {}, 0U, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3648,7 +3634,7 @@ Executes GDI graphics engine `any linked fonts` operation in `win32u.dll`; invok
 - **Signature:** `ULONG_PTR NTAPI NtGdiAnyLinkedFonts()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiAnyLinkedFonts();
 if (res.has_value()) { /* consume *res */ }
@@ -3681,7 +3667,7 @@ Executes GDI graphics engine `arc internal` operation in `win32u.dll`; delegates
 | 9 | `Yr2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying yr2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiArcInternal(0U, nullptr, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3706,7 +3692,7 @@ Executes GDI graphics engine `brushobj delete rbrush` operation in `win32u.dll`;
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiBRUSHOBJ_DeleteRbrush(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3730,7 +3716,7 @@ Executes GDI graphics engine `brushobj h get color transform` operation in `win3
 | 0 | `pbo` | `BRUSHOBJ*` | `in, opt` | `8/4B` | Pointer (`BRUSHOBJ*`) referencing pbo storage. |
 
 - **Returns:** Returns `ENGAPI HANDLE`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiBRUSHOBJ_hGetColorTransform(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3755,7 +3741,7 @@ Executes GDI graphics engine `brushobj pv alloc rbrush` operation in `win32u.dll
 | 1 | `cj` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying cj. |
 
 - **Returns:** Returns `ENGAPI PVOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiBRUSHOBJ_pvAllocRbrush(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -3779,7 +3765,7 @@ Executes GDI graphics engine `brushobj pv get rbrush` operation in `win32u.dll`;
 | 0 | `pbo` | `BRUSHOBJ*` | `in` | `8/4B` | Pointer (`BRUSHOBJ*`) referencing pbo storage. |
 
 - **Returns:** Returns `ENGAPI PVOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiBRUSHOBJ_pvGetRbrush(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3803,7 +3789,7 @@ Executes GDI graphics engine `brushobj ul get brush color` operation in `win32u.
 | 0 | `pbo` | `BRUSHOBJ*` | `in` | `8/4B` | Pointer (`BRUSHOBJ*`) referencing pbo storage. |
 
 - **Returns:** Returns `ENGAPI ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiBRUSHOBJ_ulGetBrushColor(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3829,7 +3815,7 @@ Begins gdi rendering within the GDI graphics engine; delegates to `win32kfull!Gr
 | 2 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiBeginGdiRendering(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3853,7 +3839,7 @@ Begins path within the GDI graphics engine; delegates to `win32kfull!UnexpectedT
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiBeginPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3887,7 +3873,7 @@ Executes GDI graphics engine `bit blt` operation in `win32u.dll`; delegates to `
 | 10 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiBitBlt(nullptr, 0, 0, 0ULL, 0ULL, nullptr, 0ULL, 0ULL, 0U, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3913,7 +3899,7 @@ Executes GDI graphics engine `clipobj b enum` operation in `win32u.dll`; delegat
 | 2 | `pul` | `ULONG*` | `in` | `8/4B` | Pointer (`ULONG*`) referencing pul storage. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 ULONG pulVal{};
 const auto res = CbNt::Native::InvokeNtGdiCLIPOBJ_bEnum(nullptr, 0U, &pulVal);
@@ -3942,7 +3928,7 @@ Executes GDI graphics engine `clipobj c enum start` operation in `win32u.dll`; d
 | 4 | `Limit` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying limit. |
 
 - **Returns:** Returns `ENGAPI ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCLIPOBJ_cEnumStart(nullptr, 0, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -3966,7 +3952,7 @@ Executes GDI graphics engine `clipobj ppo get path` operation in `win32u.dll`; d
 | 0 | `pco` | `CLIPOBJ*` | `in` | `8/4B` | Pointer (`CLIPOBJ*`) referencing pco storage. |
 
 - **Returns:** `PATHOBJ*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCLIPOBJ_ppoGetPath(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3990,7 +3976,7 @@ Cancels dc within the GDI graphics engine; delegates to `win32kfull!GreCancelDC`
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCancelDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4015,7 +4001,7 @@ Changes ghost font within the GDI graphics engine; delegates to `win32kfull!GreC
 | 1 | `Length` | `LONG` | `in` | `4/4B` | Count or size value (`LONG`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiChangeGhostFont(0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -4046,7 +4032,7 @@ Checks bitmap bits within the GDI graphics engine; delegates to `win32kfull!APID
 | 7 | `DlpBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying dlp buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCheckBitmapBits(nullptr, {}, {}, 0ULL, 0U, 0ULL, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4070,7 +4056,7 @@ Clears bitmap attributes within the GDI graphics engine; invoked by `gdi32full!C
 | 1 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiClearBitmapAttributes(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4119,7 +4105,7 @@ Closes figure within the GDI graphics engine; delegates to `win32kfull!Unexpecte
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCloseFigure(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4148,7 +4134,7 @@ Executes GDI graphics engine `color correct palette` operation in `win32u.dll`; 
 | 5 | `OutputBufferLength2` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of output buffer length2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiColorCorrectPalette(nullptr, {}, 0U, 0U, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4175,7 +4161,7 @@ Combines rgn within the GDI graphics engine; delegates to `win32kbase!GreCombine
 | 3 | `Mode` | `int` | `in` | `4/4B` | Bitmask or mode selector (`int`) controlling mode behavior. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCombineRgn(nullptr, nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4201,7 +4187,7 @@ Combines transform within the GDI graphics engine; delegates to `win32kfull!GreC
 | 2 | `lpxf2` | `const XFORM*` | `in` | `8/4B` | Read-only pointer (`const XFORM*`) supplying lpxf2 input data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCombineTransform(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4225,7 +4211,7 @@ Computes xform coefficients within the GDI graphics engine; delegates to `win32k
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiComputeXformCoefficients(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4277,7 +4263,7 @@ Converts metafile rect within the GDI graphics engine; delegates to `win32kfull!
 | 1 | `Left` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying left. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiConvertMetafileRect(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4305,7 +4291,7 @@ Creates bitmap within the GDI graphics engine; delegates to `win32kfull!umptr_r<
 | 4 | `Bits` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying bits input data. |
 
 - **Returns:** Returns `HBITMAP`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateBitmap({}, {}, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4333,7 +4319,7 @@ Creates bitmap from dx surface within the GDI graphics engine; delegates to `win
 | 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateBitmapFromDxSurface(nullptr, 0U, 0U, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4363,7 +4349,7 @@ Creates bitmap from dx surface2 within the GDI graphics engine; delegates to `wi
 | 6 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateBitmapFromDxSurface2(nullptr, 0U, 0U, 0U, 0U, 0, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4387,7 +4373,7 @@ Creates client obj within the GDI graphics engine; delegates to `win32kfull!OBJE
 | 0 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateClientObj(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4410,7 +4396,7 @@ Creates color space within the GDI graphics engine; invoked by `gdi32full!Create
 | 0 | `logColorSpace` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying log color space input data. |
 
 - **Returns:** Returns `HCOLORSPACE`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateColorSpace(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4441,7 +4427,7 @@ Creates color transform within the GDI graphics engine; delegates to `win32kfull
 | 7 | `Enabled2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateColorTransform(nullptr, nullptr, {}, 0U, {}, 0ULL, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4467,7 +4453,7 @@ Creates compatible bitmap within the GDI graphics engine; delegates to `win32kfu
 | 2 | `height` | `INT` | `in` | `4/4B` | Value parameter (`INT`) specifying height. |
 
 - **Returns:** Returns `HBITMAP`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateCompatibleBitmap(nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -4490,7 +4476,7 @@ Creates compatible dc within the GDI graphics engine; invoked by `gdi32full!Crea
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateCompatibleDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4519,7 +4505,7 @@ Creates dib brush within the GDI graphics engine; delegates to `win32kfull!memmo
 | 5 | `PackedDIB` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying packed dib input data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateDIBBrush(nullptr, 0U, 0ULL, 0, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4585,7 +4571,7 @@ Creates di bitmap internal within the GDI graphics engine; delegates to `win32kf
 | 10 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateDIBitmapInternal(nullptr, 0, 0, 0U, nullptr, {}, 0U, nullptr, 0ULL, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4612,7 +4598,7 @@ Creates elliptic rgn within the GDI graphics engine; delegates to `win32kfull!EB
 | 3 | `y2` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying y2. |
 
 - **Returns:** `HRGN`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateEllipticRgn({}, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4636,7 +4622,7 @@ Creates halftone palette within the GDI graphics engine; delegates to `win32kful
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `HPALETTE`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateHalftonePalette(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4662,7 +4648,7 @@ Creates hatch brush internal within the GDI graphics engine; delegates to `win32
 | 2 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateHatchBrushInternal(0ULL, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -4685,7 +4671,7 @@ Creates metafile dc within the GDI graphics engine; invoked by `gdi32full!Create
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateMetafileDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4738,7 +4724,7 @@ Creates opm protected outputs within the GDI graphics engine; delegates to `win3
 | 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateOPMProtectedOutputs(nullptr, 0ULL, 0ULL, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4762,7 +4748,7 @@ Creates palette internal within the GDI graphics engine; invoked by `gdi32full!C
 | 1 | `BufferSize` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of buffer size. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreatePaletteInternal({}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4787,7 +4773,7 @@ Creates pattern brush internal within the GDI graphics engine; invoked by `gdi32
 | 2 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreatePatternBrushInternal(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4814,7 +4800,7 @@ Creates pen within the GDI graphics engine; delegates to `win32kfull!GreExtCreat
 | 3 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreatePen(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4841,7 +4827,7 @@ Creates rect rgn within the GDI graphics engine; delegates to `win32kbase!EngSet
 | 3 | `bottom` | `INT` | `in` | `4/4B` | Value parameter (`INT`) specifying bottom. |
 
 - **Returns:** `HRGN`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateRectRgn(0, 0, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -4870,7 +4856,7 @@ Creates round rect rgn within the GDI graphics engine; delegates to `win32kfull!
 | 5 | `h` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying h. |
 
 - **Returns:** `HRGN`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateRoundRectRgn({}, {}, {}, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4899,7 +4885,7 @@ Creates server meta file within the GDI graphics engine; delegates to `win32kful
 | 5 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateServerMetaFile(0ULL, 0U, nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4954,7 +4940,7 @@ Creates solid brush within the GDI graphics engine; invoked by `gdi32full!Create
 | 1 | `hbr` | `HBRUSH` | `in` | `8/4B` | Handle (`HBRUSH`) identifying the target hbr. |
 
 - **Returns:** Returns `HBRUSH`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiCreateSolidBrush({}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5005,7 +4991,7 @@ Executes GDI graphics engine `ddcci get capabilities string length` operation in
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDDCCIGetCapabilitiesStringLength(0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -5030,7 +5016,7 @@ Executes GDI graphics engine `ddcci get timing report` operation in `win32u.dll`
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDDCCIGetTimingReport(0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -5058,7 +5044,7 @@ Executes GDI graphics engine `ddcci get vcp feature` operation in `win32u.dll`; 
 | 4 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDDCCIGetVCPFeature(0U, 0U, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -5082,7 +5068,7 @@ Executes GDI graphics engine `ddcci save current settings` operation in `win32u.
 | 0 | `OptionValue` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option value. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDDCCISaveCurrentSettings(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -5108,7 +5094,7 @@ Executes GDI graphics engine `ddcci set vcp feature` operation in `win32u.dll`; 
 | 2 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDDCCISetVCPFeature(0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -9656,7 +9642,7 @@ Executes GDI graphics engine `dd query vis rgn uniqueness` operation in `win32u.
 - **Signature:** `ULONG_PTR NTAPI NtGdiDdQueryVisRgnUniqueness()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDdQueryVisRgnUniqueness();
 if (res.has_value()) { /* consume *res */ }
@@ -9680,7 +9666,7 @@ Deletes client obj within the GDI graphics engine; delegates to `win32kfull!GreD
 | 0 | `Hmf` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target hmf. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDeleteClientObj(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9703,7 +9689,7 @@ Deletes color space within the GDI graphics engine; invoked by `gdi32full!Delete
 | 0 | `hcs` | `HCOLORSPACE` | `in` | `8/4B` | Value parameter (`HCOLORSPACE`) specifying hcs. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDeleteColorSpace({});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9728,7 +9714,7 @@ Deletes color transform within the GDI graphics engine; delegates to `win32kfull
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDeleteColorTransform(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -9752,7 +9738,7 @@ Deletes object app within the GDI graphics engine; delegates to `win32kbase!RGNO
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDeleteObjectApp(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9779,7 +9765,7 @@ Executes GDI graphics engine `describe pixel format` operation in `win32u.dll`; 
 | 3 | `ppfd` | `LPPIXELFORMATDESCRIPTOR` | `in` | `8/4B` | Pointer (`LPPIXELFORMATDESCRIPTOR`) referencing ppfd storage. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDescribePixelFormat(nullptr, {}, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9803,7 +9789,7 @@ Destroys opm protected output within the GDI graphics engine; delegates to `win3
 | 0 | `OPMProtectedOutput` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying opm protected output. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDestroyOPMProtectedOutput({});
 if (res.has_value()) { /* consume *res */ }
@@ -9827,7 +9813,7 @@ Destroys physical monitor within the GDI graphics engine; delegates to `win32kfu
 | 0 | `Monitor` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor. |
 
 - **Returns:** Returns `_BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDestroyPhysicalMonitor(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9846,7 +9832,7 @@ Disables umpd sandboxing within the GDI graphics engine; delegates to `win32k!W3
 - **Signature:** `BOOL NTAPI NtGdiDisableUMPDSandboxing()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDisableUMPDSandboxing();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9873,7 +9859,7 @@ Executes GDI graphics engine `do banding` operation in `win32u.dll`; delegates t
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDoBanding(nullptr, 0, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -9902,7 +9888,7 @@ Executes GDI graphics engine `do palette` operation in `win32u.dll`; delegates t
 | 5 | `Inbound` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying inbound. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDoPalette({}, {}, {}, {}, 0U, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -9929,7 +9915,7 @@ Draws escape within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::
 | 3 | `InValue` | `LPCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying in value. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDrawEscape(nullptr, {}, {}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9955,7 +9941,7 @@ Draws stream within the GDI graphics engine; delegates to `win32kfull!memmove`, 
 | 2 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDrawStream(nullptr, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9975,7 +9961,7 @@ Executes GDI graphics engine `dwm created bitmap remoting output` operation in `
 - **Signature:** `ULONG_PTR NTAPI NtGdiDwmCreatedBitmapRemotingOutput()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiDwmCreatedBitmapRemotingOutput();
 if (res.has_value()) { /* consume *res */ }
@@ -10003,7 +9989,7 @@ Executes GDI graphics engine `ellipse` operation in `win32u.dll`; delegates to `
 | 4 | `bottom` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying bottom. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEllipse(nullptr, {}, {}, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10027,7 +10013,7 @@ Enables eudc within the GDI graphics engine; delegates to `win32kfull!GreEnableE
 | 0 | `EudcEnabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying eudc enabled. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEnableEudc(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -10051,7 +10037,7 @@ Completes doc within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ:
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEndDoc(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10078,7 +10064,7 @@ Completes gdi rendering within the GDI graphics engine; delegates to `win32kfull
 | 3 | `OptionValue2` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option value2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEndGdiRendering(0U, 0ULL, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10102,7 +10088,7 @@ Completes page within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEndPage(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10126,7 +10112,7 @@ Completes path within the GDI graphics engine; delegates to `win32kfull!Unexpect
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEndPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10156,7 +10142,7 @@ Executes GDI graphics engine `eng alpha blend` operation in `win32u.dll`; delega
 | 6 | `BlendObj` | `BLENDOBJ*` | `in` | `8/4B` | Pointer (`BLENDOBJ*`) referencing blend obj storage. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngAlphaBlend(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10182,7 +10168,7 @@ Executes GDI graphics engine `eng associate surface` operation in `win32u.dll`; 
 | 2 | `Hooks` | `FLONG` | `in` | `4/4B` | Value parameter (`FLONG`) specifying hooks. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngAssociateSurface({}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -10216,7 +10202,7 @@ Executes GDI graphics engine `eng bit blt` operation in `win32u.dll`; delegates 
 | 10 | `rop4` | `ROP4` | `in` | `4/4B` | Value parameter (`ROP4`) specifying rop4. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngBitBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -10240,7 +10226,7 @@ Executes GDI graphics engine `eng check abort` operation in `win32u.dll`; delega
 | 0 | `pso` | `SURFOBJ*` | `in` | `8/4B` | Pointer (`SURFOBJ*`) referencing pso storage. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngCheckAbort(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10266,7 +10252,7 @@ Executes GDI graphics engine `eng compute glyph set` operation in `win32u.dll`; 
 | 2 | `Chars` | `INT` | `in` | `4/4B` | Value parameter (`INT`) specifying chars. |
 
 - **Returns:** `ENGAPI FD_GLYPHSET*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngComputeGlyphSet(0, 0, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10295,7 +10281,7 @@ Executes GDI graphics engine `eng copy bits` operation in `win32u.dll`; delegate
 | 5 | `pptlSrc` | `POINTL*` | `in` | `8/4B` | Pointer (`POINTL*`) referencing pptl src storage. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngCopyBits(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10323,7 +10309,7 @@ Executes GDI graphics engine `eng create bitmap` operation in `win32u.dll`; dele
 | 4 | `bits` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying bits. |
 
 - **Returns:** Returns `HBITMAP`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngCreateBitmap({}, 0, 0U, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -10343,7 +10329,7 @@ Executes GDI graphics engine `eng create clip` operation in `win32u.dll`; delega
 - **Signature:** `ENGAPI CLIPOBJ* NTAPI NtGdiEngCreateClip()`
 
 - **Returns:** `ENGAPI CLIPOBJ*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngCreateClip();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10369,7 +10355,7 @@ Executes GDI graphics engine `eng create device bitmap` operation in `win32u.dll
 | 2 | `FormatCompat` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying format compat. |
 
 - **Returns:** Returns `ENGAPI HBITMAP`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngCreateDeviceBitmap({}, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10395,7 +10381,7 @@ Executes GDI graphics engine `eng create device surface` operation in `win32u.dl
 | 2 | `FormatCompat` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying format compat. |
 
 - **Returns:** Returns `ENGAPI HSURF`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngCreateDeviceSurface({}, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10424,7 +10410,7 @@ Executes GDI graphics engine `eng create palette` operation in `win32u.dll`; del
 | 5 | `Blue` | `FLONG` | `in` | `4/4B` | Value parameter (`FLONG`) specifying blue. |
 
 - **Returns:** Returns `ENGAPI HPALETTE`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 ULONG Colors2Val{};
 const auto res = CbNt::Native::InvokeNtGdiEngCreatePalette(0U, 0U, &Colors2Val, {}, {}, {});
@@ -10473,7 +10459,7 @@ Executes GDI graphics engine `eng delete palette` operation in `win32u.dll`; del
 | 0 | `hpal` | `HPALETTE` | `in` | `8/4B` | Value parameter (`HPALETTE`) specifying hpal. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngDeletePalette({});
 if (res.has_value()) { /* consume *res */ }
@@ -10521,7 +10507,7 @@ Executes GDI graphics engine `eng delete surface` operation in `win32u.dll`; del
 | 0 | `hsurf` | `HSURF` | `in` | `4/4B` | Value parameter (`HSURF`) specifying hsurf. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngDeleteSurface({});
 if (res.has_value()) { /* consume *res */ }
@@ -10547,7 +10533,7 @@ Executes GDI graphics engine `eng erase surface` operation in `win32u.dll`; dele
 | 2 | `Color` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying color. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngEraseSurface(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10577,7 +10563,7 @@ Executes GDI graphics engine `eng fill path` operation in `win32u.dll`; delegate
 | 6 | `Options` | `FLONG` | `in` | `4/4B` | Bitmask or mode selector (`FLONG`) controlling options behavior. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngFillPath(nullptr, nullptr, nullptr, nullptr, nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -10610,7 +10596,7 @@ Executes GDI graphics engine `eng gradient fill` operation in `win32u.dll`; dele
 | 9 | `Mode` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling mode behavior. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngGradientFill(nullptr, nullptr, nullptr, nullptr, 0U, {}, 0U, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10642,7 +10628,7 @@ Executes GDI graphics engine `eng line to` operation in `win32u.dll`; delegates 
 | 8 | `mix` | `MIX` | `in` | `4/4B` | Value parameter (`MIX`) specifying mix. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngLineTo(nullptr, nullptr, nullptr, 0, 0, 0, 0, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -10666,7 +10652,7 @@ Executes GDI graphics engine `eng lock surface` operation in `win32u.dll`; deleg
 | 0 | `hsurf` | `HSURF` | `in` | `4/4B` | Value parameter (`HSURF`) specifying hsurf. |
 
 - **Returns:** `ENGAPI SURFOBJ*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngLockSurface({});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10690,7 +10676,7 @@ Executes GDI graphics engine `eng mark banding surface` operation in `win32u.dll
 | 0 | `hsurf` | `HSURF` | `in` | `4/4B` | Value parameter (`HSURF`) specifying hsurf. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngMarkBandingSurface({});
 if (res.has_value()) { /* consume *res */ }
@@ -10718,7 +10704,7 @@ Executes GDI graphics engine `eng paint` operation in `win32u.dll`; delegates to
 | 4 | `mix` | `MIX` | `in` | `4/4B` | Value parameter (`MIX`) specifying mix. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngPaint(nullptr, nullptr, nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -10752,7 +10738,7 @@ Executes GDI graphics engine `eng plg blt` operation in `win32u.dll`; delegates 
 | 10 | `Mode` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling mode behavior. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngPlgBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10786,7 +10772,7 @@ Executes GDI graphics engine `eng stretch blt` operation in `win32u.dll`; delega
 | 10 | `Mode` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling mode behavior. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngStretchBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10822,7 +10808,7 @@ Executes GDI graphics engine `eng stretch blt rop` operation in `win32u.dll`; de
 | 12 | `rop4` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying rop4. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngStretchBltROP(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10855,7 +10841,7 @@ Executes GDI graphics engine `eng stroke and fill path` operation in `win32u.dll
 | 9 | `Options` | `FLONG` | `in` | `4/4B` | Bitmask or mode selector (`FLONG`) controlling options behavior. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngStrokeAndFillPath(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -10886,7 +10872,7 @@ Executes GDI graphics engine `eng stroke path` operation in `win32u.dll`; delega
 | 7 | `mix` | `MIX` | `in` | `4/4B` | Value parameter (`MIX`) specifying mix. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngStrokePath(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -10919,7 +10905,7 @@ Executes GDI graphics engine `eng text out` operation in `win32u.dll`; delegates
 | 9 | `mix` | `MIX` | `in` | `4/4B` | Value parameter (`MIX`) specifying mix. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngTextOut(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -10950,7 +10936,7 @@ Executes GDI graphics engine `eng transparent blt` operation in `win32u.dll`; de
 | 7 | `CalledFromBitBlt` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying called from bit blt. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEngTransparentBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10998,7 +10984,7 @@ Executes GDI graphics engine `ensure dpi dep default gui font for plateau` opera
 | 0 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEnsureDpiDepDefaultGuiFontForPlateau(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11029,7 +11015,7 @@ Enumerates fonts within the GDI graphics engine; delegates to `win32kfull!memmov
 | 7 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEnumFonts(nullptr, 0U, 0U, nullptr, nullptr, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11056,7 +11042,7 @@ Enumerates objects within the GDI graphics engine; delegates to `win32kfull!APID
 | 3 | `lParam` | `LPARAM` | `in` | `8/4B` | Pointer (`LPARAM`) referencing param storage. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEnumObjects(nullptr, {}, {}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11111,7 +11097,7 @@ Executes GDI graphics engine `eudc load unload link` operation in `win32u.dll`; 
 | 6 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiEudcLoadUnloadLink(nullptr, 0ULL, nullptr, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11139,7 +11125,7 @@ Excludes clip rect within the GDI graphics engine; delegates to `win32kfull!GreE
 | 4 | `bottom` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying bottom. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiExcludeClipRect(nullptr, {}, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11173,7 +11159,7 @@ Executes GDI graphics engine `ext create pen` operation in `win32u.dll`; delegat
 | 10 | `Parameter3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiExtCreatePen(0U, 0U, 0U, {}, 0ULL, nullptr, 0U, nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11199,7 +11185,7 @@ Executes GDI graphics engine `ext create region` operation in `win32u.dll`; dele
 | 2 | `Data` | `const RGNDATA*` | `in` | `8/4B` | Read-only pointer (`const RGNDATA*`) supplying data input data. |
 
 - **Returns:** Returns `HRGN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiExtCreateRegion(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11258,7 +11244,7 @@ Executes GDI graphics engine `ext flood fill` operation in `win32u.dll`; delegat
 | 4 | `type` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying type. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiExtFloodFill(nullptr, {}, {}, {}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11284,7 +11270,7 @@ Executes GDI graphics engine `ext get object w` operation in `win32u.dll` (UTF-1
 | 2 | `Pv` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pv. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiExtGetObjectW(nullptr, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11310,7 +11296,7 @@ Executes GDI graphics engine `ext select clip rgn` operation in `win32u.dll`; de
 | 2 | `mode` | `int` | `in` | `4/4B` | Bitmask or mode selector (`int`) controlling mode behavior. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiExtSelectClipRgn(nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11342,7 +11328,7 @@ Executes GDI graphics engine `ext text out w` operation in `win32u.dll` (UTF-16 
 | 8 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiExtTextOutW(nullptr, 0, 0, {}, {}, nullptr, {}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11367,7 +11353,7 @@ Executes GDI graphics engine `fontobj c get all glyph handles` operation in `win
 | 1 | `phg` | `HGLYPH*` | `in, opt` | `8/4B` | Pointer (`HGLYPH*`) referencing phg storage. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFONTOBJ_cGetAllGlyphHandles(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11395,7 +11381,7 @@ Executes GDI graphics engine `fontobj c get glyphs` operation in `win32u.dll`; d
 | 4 | `Glyph2` | `PVOID*` | `in` | `8/4B` | Pointer (`PVOID*`) referencing glyph2 storage. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFONTOBJ_cGetGlyphs(nullptr, 0U, 0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11420,7 +11406,7 @@ Executes GDI graphics engine `fontobj p query glyph attrs` operation in `win32u.
 | 1 | `Mode` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling mode behavior. |
 
 - **Returns:** Returns `PFD_GLYPHATTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFONTOBJ_pQueryGlyphAttrs(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11444,7 +11430,7 @@ Executes GDI graphics engine `fontobj pfdg` operation in `win32u.dll`; delegates
 | 0 | `pfo` | `FONTOBJ*` | `in` | `8/4B` | Pointer (`FONTOBJ*`) referencing pfo storage. |
 
 - **Returns:** `FD_GLYPHSET*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFONTOBJ_pfdg(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11468,7 +11454,7 @@ Executes GDI graphics engine `fontobj pifi` operation in `win32u.dll`; delegates
 | 0 | `pfo` | `FONTOBJ*` | `in` | `8/4B` | Pointer (`FONTOBJ*`) referencing pfo storage. |
 
 - **Returns:** `IFIMETRICS*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFONTOBJ_pifi(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11493,7 +11479,7 @@ Executes GDI graphics engine `fontobj pv true type font file` operation in `win3
 | 1 | `pcjFile` | `ULONG*` | `in` | `8/4B` | Pointer (`ULONG*`) referencing pcj file storage. |
 
 - **Returns:** Returns `PVOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 ULONG pcjFileVal{};
 const auto res = CbNt::Native::InvokeNtGdiFONTOBJ_pvTrueTypeFontFile(nullptr, &pcjFileVal);
@@ -11518,7 +11504,7 @@ Executes GDI graphics engine `fontobj pxo get xform` operation in `win32u.dll`; 
 | 0 | `pfo` | `FONTOBJ*` | `in` | `8/4B` | Pointer (`FONTOBJ*`) referencing pfo storage. |
 
 - **Returns:** `XFORMOBJ*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFONTOBJ_pxoGetXform(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11567,7 +11553,7 @@ Fills path within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::AP
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFillPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11593,7 +11579,7 @@ Fills rgn within the GDI graphics engine; delegates to `win32kfull!GreFillRgn`.
 | 2 | `hbr` | `HBRUSH` | `in` | `8/4B` | Handle (`HBRUSH`) identifying the target hbr. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFillRgn(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11617,7 +11603,7 @@ Executes GDI graphics engine `flatten path` operation in `win32u.dll`; delegates
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFlattenPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11637,7 +11623,7 @@ Flushes the target GDI graphics engine state or object; invoked by `gdi32!Delete
 - **Signature:** `ULONG_PTR NTAPI NtGdiFlush()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFlush();
 if (res.has_value()) { /* consume *res */ }
@@ -11661,7 +11647,7 @@ Executes GDI graphics engine `font is linked` operation in `win32u.dll`; delegat
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFontIsLinked(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11686,7 +11672,7 @@ Executes GDI graphics engine `force ufi mapping` operation in `win32u.dll`; dele
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiForceUFIMapping(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11714,7 +11700,7 @@ Executes GDI graphics engine `frame rgn` operation in `win32u.dll`; delegates to
 | 4 | `h` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying h. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiFrameRgn(nullptr, nullptr, nullptr, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11769,7 +11755,7 @@ Retrieves and set dc dword within the GDI graphics engine; delegates to `win32kf
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetAndSetDCDword(nullptr, 0U, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11794,7 +11780,7 @@ Retrieves app clip box within the GDI graphics engine; delegates to `win32kfull!
 | 1 | `Rect` | `RECT*` | `in` | `8/4B` | Pointer (`RECT*`) referencing rect storage. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetAppClipBox(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11820,7 +11806,7 @@ Retrieves bitmap bits within the GDI graphics engine; delegates to `win32kfull!G
 | 2 | `Bits` | `LPVOID` | `in` | `8/4B` | Pointer (`LPVOID`) referencing bits storage. |
 
 - **Returns:** Returns `LONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetBitmapBits(nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11845,7 +11831,7 @@ Retrieves bitmap dimension within the GDI graphics engine; delegates to `win32kf
 | 1 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetBitmapDimension({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11869,7 +11855,7 @@ Retrieves bitmap dpi scale value within the GDI graphics engine; delegates to `w
 | 0 | `ObjHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target obj handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetBitmapDpiScaleValue(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11895,7 +11881,7 @@ Retrieves bounds rect within the GDI graphics engine; delegates to `win32kfull!A
 | 2 | `flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** Returns `UINT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetBoundsRect(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12001,7 +11987,7 @@ Retrieves certificate size within the GDI graphics engine; delegates to `win32kb
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetCertificateSize(nullptr, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12027,7 +12013,7 @@ Retrieves certificate size by handle within the GDI graphics engine; delegates t
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetCertificateSizeByHandle(nullptr, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12056,7 +12042,7 @@ Retrieves char abc widths w within the GDI graphics engine (UTF-16 wide-characte
 | 5 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetCharABCWidthsW(nullptr, 0U, 0ULL, nullptr, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12080,7 +12066,7 @@ Retrieves char set within the GDI graphics engine; delegates to `win32kfull!GreG
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetCharSet(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12105,7 +12091,7 @@ Retrieves char width info within the GDI graphics engine; delegates to `win32kfu
 | 1 | `OutputValue64` | `PULONG64` | `out` | `8/4B` | Pointer (`PULONG64`) to caller-supplied storage receiving output value64 on output. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetCharWidthInfo(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12134,7 +12120,7 @@ Retrieves char width w within the GDI graphics engine (UTF-16 wide-character var
 | 5 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetCharWidthW(nullptr, 0U, 0ULL, nullptr, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12163,7 +12149,7 @@ Retrieves character placement w within the GDI graphics engine (UTF-16 wide-char
 | 5 | `Flags` | `DWORD` | `in` | `4/4B` | Bitmask or mode selector (`DWORD`) controlling flags behavior. |
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetCharacterPlacementW(nullptr, nullptr, {}, {}, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12188,7 +12174,7 @@ Retrieves color adjustment within the GDI graphics engine; delegates to `win32kf
 | 1 | `lpca` | `LPCOLORADJUSTMENT` | `in` | `8/4B` | Read-only pointer (`LPCOLORADJUSTMENT`) supplying lpca input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetColorAdjustment(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12212,7 +12198,7 @@ Retrieves color spacefor bitmap within the GDI graphics engine; delegates to `wi
 | 0 | `ObjHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target obj handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetColorSpaceforBitmap(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12237,7 +12223,7 @@ Retrieves current dpi info within the GDI graphics engine; delegates to `win32kb
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetCurrentDpiInfo(0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12261,7 +12247,7 @@ Retrieves dc dpi scale value within the GDI graphics engine; delegates to `win32
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetDCDpiScaleValue(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12287,7 +12273,7 @@ Retrieves dc dword within the GDI graphics engine; delegates to `win32kfull!APID
 | 2 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetDCDword(nullptr, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12312,7 +12298,7 @@ Retrieves dc object within the GDI graphics engine; delegates to `win32kfull!Une
 | 1 | `Type` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying type. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetDCObject(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12338,7 +12324,7 @@ Retrieves dc point within the GDI graphics engine; delegates to `win32kfull!RtlC
 | 2 | `Lpsize` | `PVOID` | `in` | `4/4B` | Count or size value (`PVOID`) specifying the extent of lpsize. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetDCPoint(nullptr, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12361,7 +12347,7 @@ Retrieves d cfor bitmap within the GDI graphics engine; invoked by `gdi32full!Nt
 | 0 | `BitmapHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target bitmap handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetDCforBitmap(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12393,7 +12379,7 @@ Retrieves di bits internal within the GDI graphics engine; delegates to `win32kf
 | 8 | `cjMaxInfo` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying cj max info. |
 
 - **Returns:** Returns `INT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetDIBitsInternal(nullptr, nullptr, 0U, 0U, {}, {}, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12418,7 +12404,7 @@ Retrieves device caps within the GDI graphics engine; delegates to `win32kbase!A
 | 1 | `index` | `INT` | `in` | `4/4B` | Value parameter (`INT`) specifying index. |
 
 - **Returns:** `INT`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetDeviceCaps(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -12443,7 +12429,7 @@ Retrieves device caps all within the GDI graphics engine; delegates to `win32kba
 | 1 | `Devcaps` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying devcaps. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetDeviceCapsAll(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12467,7 +12453,7 @@ Retrieves device width within the GDI graphics engine; delegates to `win32kfull!
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetDeviceWidth(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12491,7 +12477,7 @@ Retrieves dhpdev within the GDI graphics engine; delegates to `win32kfull!ValidU
 | 0 | `DeviceHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target device handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetDhpdev(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12516,7 +12502,7 @@ Retrieves etm within the GDI graphics engine; delegates to `win32kfull!UAPIDCOBJ
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetETM(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12546,7 +12532,7 @@ Retrieves emb ufi within the GDI graphics engine; delegates to `win32kfull!memse
 | 6 | `OutputPointer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetEmbUFI(nullptr, {}, {}, 0ULL, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12566,7 +12552,7 @@ Retrieves embed fonts within the GDI graphics engine; delegates to `win32kfull!P
 - **Signature:** `ULONG_PTR NTAPI NtGdiGetEmbedFonts()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetEmbedFonts();
 if (res.has_value()) { /* consume *res */ }
@@ -12617,7 +12603,7 @@ Retrieves eudc time stamp ex within the GDI graphics engine; delegates to `win32
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetEudcTimeStampEx(0U, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12645,7 +12631,7 @@ Retrieves font data within the GDI graphics engine; delegates to `win32kfull!EUD
 | 4 | `cjBuffer` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying cj buffer. |
 
 - **Returns:** `DWORD`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetFontData(nullptr, 0U, 0U, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12701,7 +12687,7 @@ Retrieves font file info within the GDI graphics engine; delegates to `win32kful
 | 4 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetFontFileInfo(0U, 0U, {}, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12731,7 +12717,7 @@ Retrieves font resource info internal w within the GDI graphics engine (UTF-16 w
 | 6 | `Value2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetFontResourceInfoInternalW(nullptr, 0ULL, 0U, 0ULL, {}, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12756,7 +12742,7 @@ Retrieves font unicode ranges within the GDI graphics engine; delegates to `win3
 | 1 | `lpgs` | `LPGLYPHSET` | `in` | `8/4B` | Pointer (`LPGLYPHSET`) referencing lpgs storage. |
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetFontUnicodeRanges(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12784,7 +12770,7 @@ Retrieves glyph indices w within the GDI graphics engine (UTF-16 wide-character 
 | 4 | `fl` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying fl. |
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetGlyphIndicesW(nullptr, nullptr, {}, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12813,7 +12799,7 @@ Retrieves glyph indices w internal within the GDI graphics engine; delegates to 
 | 5 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetGlyphIndicesWInternal(nullptr, nullptr, {}, {}, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12844,7 +12830,7 @@ Retrieves glyph outline within the GDI graphics engine; delegates to `win32kfull
 | 7 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetGlyphOutline(nullptr, 0U, 0U, 0ULL, 0ULL, {}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12870,7 +12856,7 @@ Retrieves kerning pairs within the GDI graphics engine; delegates to `win32kfull
 | 2 | `KernPair` | `LPKERNINGPAIR` | `in` | `8/4B` | Pointer (`LPKERNINGPAIR`) referencing kern pair storage. |
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetKerningPairs(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12896,7 +12882,7 @@ Retrieves linked uf is within the GDI graphics engine; delegates to `win32kfull!
 | 2 | `OutputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of output buffer length. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetLinkedUFIs(nullptr, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12921,7 +12907,7 @@ Retrieves miter limit within the GDI graphics engine; delegates to `win32kfull!A
 | 1 | `plimit` | `PFLOAT` | `in` | `8/4B` | Pointer (`PFLOAT`) referencing plimit storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetMiterLimit(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12948,7 +12934,7 @@ Retrieves monitor id within the GDI graphics engine; delegates to `win32kfull!me
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetMonitorID(nullptr, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12972,7 +12958,7 @@ Retrieves nearest color within the GDI graphics engine; invoked by `gdi32full!MR
 | 1 | `color` | `COLORREF` | `in` | `4/4B` | Value parameter (`COLORREF`) specifying color. |
 
 - **Returns:** Returns `COLORREF`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetNearestColor(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12996,7 +12982,7 @@ Retrieves nearest palette index within the GDI graphics engine; propagates failu
 | 1 | `color` | `COLORREF` | `in` | `4/4B` | Value parameter (`COLORREF`) specifying color. |
 
 - **Returns:** `UINT`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetNearestPaletteIndex({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13020,7 +13006,7 @@ Retrieves number of physical monitors within the GDI graphics engine; invoked by
 | 1 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetNumberOfPhysicalMonitors(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -13071,7 +13057,7 @@ Retrieves opm random number within the GDI graphics engine; delegates to `win32k
 | 1 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetOPMRandomNumber({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13096,7 +13082,7 @@ Retrieves object bitmap handle within the GDI graphics engine; delegates to `win
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetObjectBitmapHandle(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13123,7 +13109,7 @@ Retrieves outline text metrics internal w within the GDI graphics engine (UTF-16
 | 3 | `OutputValue64` | `PULONG64` | `out` | `8/4B` | Pointer (`PULONG64`) to caller-supplied storage receiving output value64 on output. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetOutlineTextMetricsInternalW(nullptr, 0ULL, {}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13150,7 +13136,7 @@ Retrieves path within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ
 | 3 | `cpt` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying cpt. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetPath(nullptr, nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13175,7 +13161,7 @@ Retrieves per band info within the GDI graphics engine; delegates to `win32kfull
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetPerBandInfo(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13253,7 +13239,7 @@ Retrieves physical monitors within the GDI graphics engine; invoked by `gdi32!Nt
 | 3 | `Parameter3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetPhysicalMonitors(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -13279,7 +13265,7 @@ Retrieves pixel within the GDI graphics engine; delegates to `win32kfull!Unexpec
 | 2 | `y` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying y. |
 
 - **Returns:** Returns `COLORREF`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetPixel(nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13327,7 +13313,7 @@ Retrieves public font table change cookie within the GDI graphics engine; delega
 - **Signature:** `ULONG_PTR NTAPI NtGdiGetPublicFontTableChangeCookie()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetPublicFontTableChangeCookie();
 if (res.has_value()) { /* consume *res */ }
@@ -13353,7 +13339,7 @@ Retrieves random rgn within the GDI graphics engine; delegates to `win32kfull!Gr
 | 2 | `i` | `INT` | `in` | `4/4B` | Value parameter (`INT`) specifying i. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetRandomRgn(nullptr, nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -13378,7 +13364,7 @@ Retrieves rasterizer caps within the GDI graphics engine; delegates to `win32kfu
 | 1 | `cjBytes` | `UINT` | `in` | `4/4B` | Count or size value (`UINT`) specifying the extent of cj bytes. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetRasterizerCaps(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13403,7 +13389,7 @@ Retrieves realization info within the GDI graphics engine; delegates to `win32kf
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetRealizationInfo(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13429,7 +13415,7 @@ Retrieves region data within the GDI graphics engine; delegates to `win32kbase!G
 | 2 | `RgnData` | `LPRGNDATA` | `inout` | `8/4B` | Pointer (`LPRGNDATA`) referencing rgn data storage. |
 
 - **Returns:** `DWORD`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetRegionData(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13454,7 +13440,7 @@ Retrieves rgn box within the GDI graphics engine; delegates to `win32kbase!GreGe
 | 1 | `lprc` | `LPRECT` | `in` | `8/4B` | Pointer (`LPRECT`) referencing lprc storage. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetRgnBox(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13484,7 +13470,7 @@ Retrieves server meta file bits within the GDI graphics engine; delegates to `wi
 | 6 | `OutputBuffer5` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer5. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetServerMetaFileBits(0ULL, 0ULL, {}, {}, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13538,7 +13524,7 @@ Retrieves stats within the GDI graphics engine; invoked by `gdi32full!NtGdiGetSt
 | 4 | `resultSize` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of result size. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetStats(nullptr, 0, 0, {}, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -13566,7 +13552,7 @@ Retrieves string bitmap w within the GDI graphics engine (UTF-16 wide-character 
 | 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetStringBitmapW(nullptr, nullptr, 0ULL, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13591,7 +13577,7 @@ Retrieves suggested opm protected output array size within the GDI graphics engi
 | 1 | `ResultLength` | `PULONG` | `inout` | `8/4B` | Pointer (`PULONG`) to caller-supplied storage receiving result length on output. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetSuggestedOPMProtectedOutputArraySize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13615,7 +13601,7 @@ Retrieves system palette use within the GDI graphics engine; delegates to `win32
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `UINT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetSystemPaletteUse(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13641,7 +13627,7 @@ Retrieves text charset info within the GDI graphics engine; delegates to `win32k
 | 2 | `Flags` | `DWORD` | `in` | `4/4B` | Bitmask or mode selector (`DWORD`) controlling flags behavior. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetTextCharsetInfo(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13669,7 +13655,7 @@ Retrieves text extent within the GDI graphics engine; delegates to `win32kfull!m
 | 4 | `LpnFit` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying lpn fit. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetTextExtent(nullptr, nullptr, 0ULL, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13700,7 +13686,7 @@ Retrieves text extent ex w within the GDI graphics engine (UTF-16 wide-character
 | 7 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetTextExtentExW(nullptr, nullptr, 0ULL, 0ULL, {}, {}, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13727,7 +13713,7 @@ Retrieves text face w within the GDI graphics engine (UTF-16 wide-character vari
 | 3 | `Source2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source2 input data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetTextFaceW(nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13753,7 +13739,7 @@ Retrieves text metrics w within the GDI graphics engine (UTF-16 wide-character v
 | 2 | `InputBufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of input buffer length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetTextMetricsW(nullptr, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -13779,7 +13765,7 @@ Retrieves transform within the GDI graphics engine; delegates to `win32kfull!API
 | 2 | `Lpxf` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lpxf. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetTransform(nullptr, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13808,7 +13794,7 @@ Retrieves ufi within the GDI graphics engine; delegates to `win32kfull!memset_0`
 | 5 | `OutputPointer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetUFI(nullptr, {}, {}, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13841,7 +13827,7 @@ Retrieves ufi pathname within the GDI graphics engine; delegates to `win32kfull!
 | 9 | `OutputPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetUFIPathname(nullptr, {}, {}, {}, 0U, {}, {}, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13871,7 +13857,7 @@ Retrieves width table within the GDI graphics engine; delegates to `win32kfull!U
 | 6 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGetWidthTable(nullptr, 0U, nullptr, 0U, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13900,7 +13886,7 @@ Executes GDI graphics engine `gradient fill` operation in `win32u.dll`; delegate
 | 5 | `Mode` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling mode behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiGradientFill(nullptr, nullptr, 0U, {}, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13981,7 +13967,7 @@ Executes GDI graphics engine `ht get8 bpp format palette` operation in `win32u.d
 | 3 | `BlueGamma` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying blue gamma. |
 
 - **Returns:** Returns `LONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiHT_Get8BPPFormatPalette(nullptr, {}, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14010,7 +13996,7 @@ Executes GDI graphics engine `ht get8 bpp mask palette` operation in `win32u.dll
 | 5 | `BlueGamma` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying blue gamma. |
 
 - **Returns:** Returns `LONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiHT_Get8BPPMaskPalette(nullptr, 0, {}, {}, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14038,7 +14024,7 @@ Executes GDI graphics engine `hfont create` operation in `win32u.dll`; delegates
 | 4 | `CliData` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying cli data. |
 
 - **Returns:** Returns `HFONT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiHfontCreate(nullptr, 0U, 0U, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -14069,7 +14055,7 @@ Executes GDI graphics engine `icm brush info` operation in `win32u.dll`; delegat
 | 7 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiIcmBrushInfo(nullptr, nullptr, {}, {}, {}, {}, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14089,7 +14075,7 @@ Initializes the target GDI graphics engine state or object; delegates to `win32k
 - **Signature:** `static void NTAPI NtGdiInit()`
 
 - **Returns:** Returns `static void`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiInit();
 if (res.has_value()) { /* consume *res */ }
@@ -14109,7 +14095,7 @@ Initializes 2 within the GDI graphics engine; delegates to `win32kbase!GreEnterC
 - **Signature:** `ULONG_PTR NTAPI NtGdiInit2()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiInit2();
 if (res.has_value()) { /* consume *res */ }
@@ -14128,7 +14114,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `init spool` in `win3
 - **Signature:** `ULONG_PTR NTAPI NtGdiInitSpool()`
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiInitSpool();
 if (res.has_value()) { /* consume *res */ }
@@ -14155,7 +14141,7 @@ Intersects clip rect within the GDI graphics engine; invoked by `gdi32full!Inter
 | 4 | `bottom` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying bottom. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiIntersectClipRect(nullptr, {}, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -14180,7 +14166,7 @@ Executes GDI graphics engine `invert rgn` operation in `win32u.dll`; delegates t
 | 1 | `hrgn` | `HRGN` | `in` | `8/4B` | Handle (`HRGN`) identifying the target hrgn. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiInvertRgn(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14206,7 +14192,7 @@ Executes GDI graphics engine `line to` operation in `win32u.dll`; delegates to `
 | 2 | `y` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying y. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiLineTo(nullptr, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14234,7 +14220,7 @@ Constructs font dir within the GDI graphics engine; delegates to `win32kfull!mem
 | 4 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiMakeFontDir(0U, {}, 0ULL, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14259,7 +14245,7 @@ Constructs info dc within the GDI graphics engine; delegates to `win32kfull!APID
 | 1 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiMakeInfoDC(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -14283,7 +14269,7 @@ Constructs object un xferable within the GDI graphics engine; delegates to `win3
 | 0 | `DeviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiMakeObjectUnXferable(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14308,7 +14294,7 @@ Constructs object xferable within the GDI graphics engine; delegates to `win32kf
 | 1 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiMakeObjectXferable(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14344,7 +14330,7 @@ Executes GDI graphics engine `mask blt` operation in `win32u.dll`; delegates to 
 | 12 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiMaskBlt(nullptr, 0ULL, 0ULL, 0ULL, 0ULL, nullptr, 0ULL, 0ULL, nullptr, 0ULL, 0ULL, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14368,7 +14354,7 @@ Executes GDI graphics engine `mirror window org` operation in `win32u.dll`; dele
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiMirrorWindowOrg(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14394,7 +14380,7 @@ Modifies world transform within the GDI graphics engine; delegates to `win32kful
 | 2 | `mode` | `DWORD` | `in` | `4/4B` | Bitmask or mode selector (`DWORD`) controlling mode behavior. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiModifyWorldTransform(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14418,7 +14404,7 @@ Executes GDI graphics engine `mono bitmap` operation in `win32u.dll`; delegates 
 | 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiMonoBitmap({});
 if (res.has_value()) { /* consume *res */ }
@@ -14445,7 +14431,7 @@ Moves to within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::APID
 | 3 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiMoveTo(nullptr, 0, 0, {});
 if (res.has_value()) { /* consume *res */ }
@@ -14471,7 +14457,7 @@ Offsets clip rgn within the GDI graphics engine; delegates to `win32kfull!APIDCO
 | 2 | `y` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying y. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiOffsetClipRgn(nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -14497,7 +14483,7 @@ Offsets rgn within the GDI graphics engine; delegates to `win32kbase!GreOffsetRg
 | 2 | `y` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying y. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiOffsetRgn(nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -14529,7 +14515,7 @@ Opens a handle or reference to dcw within the GDI graphics engine; delegates to 
 | 8 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiOpenDCW(nullptr, {}, 0ULL, 0ULL, nullptr, 0ULL, 0ULL, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -14554,7 +14540,7 @@ Executes GDI graphics engine `pathobj b enum` operation in `win32u.dll`; delegat
 | 1 | `ppd` | `PATHDATA*` | `in` | `8/4B` | Pointer (`PATHDATA*`) referencing ppd storage. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiPATHOBJ_bEnum(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14580,7 +14566,7 @@ Executes GDI graphics engine `pathobj b enum clip lines` operation in `win32u.dl
 | 2 | `pcl` | `CLIPLINE*` | `in` | `8/4B` | Pointer (`CLIPLINE*`) referencing pcl storage. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiPATHOBJ_bEnumClipLines(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14685,7 +14671,7 @@ Executes GDI graphics engine `pat blt` operation in `win32u.dll`; delegates to `
 | 5 | `rop` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying rop. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiPatBlt(nullptr, {}, {}, {}, {}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14709,7 +14695,7 @@ Executes GDI graphics engine `path to region` operation in `win32u.dll`; delegat
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `HRGN`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiPathToRegion(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14743,7 +14729,7 @@ Executes GDI graphics engine `plg blt` operation in `win32u.dll`; delegates to `
 | 10 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiPlgBlt(nullptr, nullptr, nullptr, 0ULL, 0ULL, 0ULL, 0ULL, nullptr, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14770,7 +14756,7 @@ Executes GDI graphics engine `poly draw` operation in `win32u.dll`; delegates to
 | 3 | `cpt` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying cpt. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiPolyDraw(nullptr, nullptr, nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14798,7 +14784,7 @@ Executes GDI graphics engine `poly pat blt` operation in `win32u.dll`; delegates
 | 4 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiPolyPatBlt(nullptr, 0U, {}, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14853,7 +14839,7 @@ Executes GDI graphics engine `poly text out w` operation in `win32u.dll` (UTF-16
 | 3 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiPolyTextOutW(nullptr, nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14878,7 +14864,7 @@ Executes GDI graphics engine `pt in region` operation in `win32u.dll`; invoked b
 | 2 | `y` | `INT` | `in` | `4/4B` | Value parameter (`INT`) specifying y. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiPtInRegion(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14904,7 +14890,7 @@ Executes GDI graphics engine `pt visible` operation in `win32u.dll`; delegates t
 | 2 | `y` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying y. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiPtVisible(nullptr, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14928,7 +14914,7 @@ Queries font assoc info within the GDI graphics engine; delegates to `win32kfull
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiQueryFontAssocInfo(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14954,7 +14940,7 @@ Queries fonts within the GDI graphics engine; delegates to `win32kfull!GreQueryF
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiQueryFonts({}, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -14979,7 +14965,7 @@ Executes GDI graphics engine `rect in region` operation in `win32u.dll`; delegat
 | 1 | `lprect` | `const RECT*` | `in` | `8/4B` | Read-only pointer (`const RECT*`) supplying lprect input data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiRectInRegion(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15004,7 +14990,7 @@ Executes GDI graphics engine `rect visible` operation in `win32u.dll`; delegates
 | 1 | `lprect` | `const RECT*` | `in` | `8/4B` | Read-only pointer (`const RECT*`) supplying lprect input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiRectVisible(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15032,7 +15018,7 @@ Executes GDI graphics engine `rectangle` operation in `win32u.dll`; delegates to
 | 4 | `bottom` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying bottom. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiRectangle(nullptr, {}, {}, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15056,7 +15042,7 @@ Removes font mem resource ex within the GDI graphics engine; delegates to `win32
 | 0 | `h` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target h. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiRemoveFontMemResourceEx(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15085,7 +15071,7 @@ Removes font resource w within the GDI graphics engine (UTF-16 wide-character va
 | 5 | `DesignVector` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying design vector. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiRemoveFontResourceW(nullptr, 0ULL, 0U, 0U, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -15110,7 +15096,7 @@ Removes merge font within the GDI graphics engine; delegates to `win32kfull!UAPI
 | 1 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiRemoveMergeFont(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -15138,7 +15124,7 @@ Resets dc within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::API
 | 4 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiResetDC(nullptr, {}, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -15163,7 +15149,7 @@ Resizes palette within the GDI graphics engine; delegates to `win32kfull!EPALOBJ
 | 1 | `n` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying n. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiResizePalette({}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15188,7 +15174,7 @@ Restores dc within the GDI graphics engine; delegates to `win32kfull!UnexpectedT
 | 1 | `SavedDC` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying saved dc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiRestoreDC(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15218,7 +15204,7 @@ Executes GDI graphics engine `round rect` operation in `win32u.dll`; delegates t
 | 6 | `height` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying height. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiRoundRect(nullptr, {}, {}, {}, {}, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15244,7 +15230,7 @@ Executes GDI graphics engine `strobj b enum` operation in `win32u.dll`; delegate
 | 2 | `ppgpos` | `PGLYPHPOS*` | `in` | `8/4B` | Pointer (`PGLYPHPOS*`) referencing ppgpos storage. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 ULONG pcVal{};
 const auto res = CbNt::Native::InvokeNtGdiSTROBJ_bEnum(nullptr, &pcVal, nullptr);
@@ -15271,7 +15257,7 @@ Executes GDI graphics engine `strobj b enum positions only` operation in `win32u
 | 2 | `ppgpos` | `PGLYPHPOS*` | `in` | `8/4B` | Pointer (`PGLYPHPOS*`) referencing ppgpos storage. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 ULONG pcVal{};
 const auto res = CbNt::Native::InvokeNtGdiSTROBJ_bEnumPositionsOnly(nullptr, &pcVal, nullptr);
@@ -15299,7 +15285,7 @@ Executes GDI graphics engine `strobj b get advance widths` operation in `win32u.
 | 3 | `pptqD` | `POINTQF*` | `in` | `8/4B` | Pointer (`POINTQF*`) referencing pptq d storage. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSTROBJ_bGetAdvanceWidths(nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15323,7 +15309,7 @@ Executes GDI graphics engine `strobj dw get code page` operation in `win32u.dll`
 | 0 | `pstro` | `STROBJ*` | `in` | `8/4B` | Pointer (`STROBJ*`) referencing pstro storage. |
 
 - **Returns:** Returns `ENGAPI DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSTROBJ_dwGetCodePage(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15371,7 +15357,7 @@ Saves dc within the GDI graphics engine; delegates to `win32kfull!UnexpectedThre
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSaveDC(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15396,7 +15382,7 @@ Scales rgn within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::AP
 | 1 | `RegionHandle` | `HRGN` | `in` | `8/4B` | Handle (`HRGN`) identifying the target region handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiScaleRgn(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15422,7 +15408,7 @@ Scales values within the GDI graphics engine; delegates to `win32kfull!TMPBUFOBJ
 | 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiScaleValues(nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -15451,7 +15437,7 @@ Scales viewport ext ex within the GDI graphics engine; delegates to `win32kfull!
 | 5 | `lpsz` | `LPSIZE` | `in` | `8/4B` | Pointer (`LPSIZE`) referencing lpsz storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiScaleViewportExtEx(nullptr, {}, {}, {}, {}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15480,7 +15466,7 @@ Scales window ext ex within the GDI graphics engine; delegates to `win32kfull!AP
 | 5 | `lpsz` | `LPSIZE` | `in` | `8/4B` | Pointer (`LPSIZE`) referencing lpsz storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiScaleWindowExtEx(nullptr, {}, {}, {}, {}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15505,7 +15491,7 @@ Selects bitmap within the GDI graphics engine; delegates to `win32kfull!Unexpect
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSelectBitmap(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -15530,7 +15516,7 @@ Selects brush within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ:
 | 1 | `BrushHandle` | `HBRUSH` | `in` | `8/4B` | Handle (`HBRUSH`) identifying the target brush handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSelectBrush(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15555,7 +15541,7 @@ Selects clip path within the GDI graphics engine; delegates to `win32kfull!APIDC
 | 1 | `mode` | `int` | `in` | `4/4B` | Bitmask or mode selector (`int`) controlling mode behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSelectClipPath(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15580,7 +15566,7 @@ Selects font within the GDI graphics engine; delegates to `win32kfull!Unexpected
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSelectFont(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -15605,7 +15591,7 @@ Selects pen within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::A
 | 1 | `PenHandle` | `HPEN` | `in` | `8/4B` | Handle (`HPEN`) identifying the target pen handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSelectPen(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15630,7 +15616,7 @@ Updates or configures bitmap attributes within the GDI graphics engine; delegate
 | 1 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetBitmapAttributes(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -15656,7 +15642,7 @@ Updates or configures bitmap bits within the GDI graphics engine; delegates to `
 | 2 | `Bits` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying bits input data. |
 
 - **Returns:** Returns `LONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetBitmapBits(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15683,7 +15669,7 @@ Updates or configures bitmap dimension within the GDI graphics engine; delegates
 | 3 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetBitmapDimension({}, 0ULL, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -15709,7 +15695,7 @@ Updates or configures bounds rect within the GDI graphics engine; delegates to `
 | 2 | `flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** Returns `UINT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetBoundsRect(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -15761,7 +15747,7 @@ Updates or configures brush org within the GDI graphics engine; delegates to `wi
 | 3 | `Lppt` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lppt. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetBrushOrg(nullptr, 0ULL, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -15786,7 +15772,7 @@ Updates or configures color adjustment within the GDI graphics engine; delegates
 | 1 | `lpca` | `const COLORADJUSTMENT*` | `in` | `8/4B` | Read-only pointer (`const COLORADJUSTMENT*`) supplying lpca input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetColorAdjustment(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15811,7 +15797,7 @@ Updates or configures color space within the GDI graphics engine; delegates to `
 | 1 | `hcs` | `HCOLORSPACE` | `in` | `8/4B` | Value parameter (`HCOLORSPACE`) specifying hcs. |
 
 - **Returns:** Returns `HCOLORSPACE`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetColorSpace(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -15850,7 +15836,7 @@ Updates or configures di bits to device internal within the GDI graphics engine;
 | 15 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetDIBitsToDeviceInternal(nullptr, 0ULL, 0ULL, 0U, 0U, 0ULL, 0ULL, 0U, 0U, 0U, nullptr, 0ULL, 0ULL, 0U, 0, {});
 if (res.has_value()) { /* consume *res */ }
@@ -15873,7 +15859,7 @@ Updates or configures font enumeration within the GDI graphics engine; propagate
 | 0 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `ULONG`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetFontEnumeration(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -15899,7 +15885,7 @@ Updates or configures font xform within the GDI graphics engine; delegates to `w
 | 2 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetFontXform(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -15925,7 +15911,7 @@ Updates or configures icm mode within the GDI graphics engine; delegates to `win
 | 2 | `Action` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying action. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetIcmMode(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -15950,7 +15936,7 @@ Updates or configures layout within the GDI graphics engine; invoked by `gdi32fu
 | 2 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetLayout(nullptr, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -15976,7 +15962,7 @@ Updates or configures linked uf is within the GDI graphics engine; delegates to 
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetLinkedUFIs(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16001,7 +15987,7 @@ Updates or configures magic colors within the GDI graphics engine; invoked by `g
 | 2 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetMagicColors(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16025,7 +16011,7 @@ Updates or configures meta rgn within the GDI graphics engine; delegates to `win
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetMetaRgn(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16051,7 +16037,7 @@ Updates or configures miter limit within the GDI graphics engine; delegates to `
 | 2 | `old` | `PFLOAT` | `in` | `8/4B` | Pointer (`PFLOAT`) referencing old storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetMiterLimit(nullptr, {}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16103,7 +16089,7 @@ Updates or configures pumpdobj within the GDI graphics engine; delegates to `win
 | 3 | `OutputPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetPUMPDOBJ(nullptr, 0ULL, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -16130,7 +16116,7 @@ Updates or configures pixel within the GDI graphics engine; delegates to `win32k
 | 3 | `color` | `COLORREF` | `in` | `4/4B` | Value parameter (`COLORREF`) specifying color. |
 
 - **Returns:** `COLORREF`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetPixel(nullptr, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -16155,7 +16141,7 @@ Updates or configures pixel format within the GDI graphics engine; delegates to 
 | 1 | `OptionValue` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetPixelFormat(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16183,7 +16169,7 @@ Updates or configures rect rgn within the GDI graphics engine; delegates to `win
 | 4 | `bottom` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying bottom. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetRectRgn(nullptr, {}, {}, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16209,7 +16195,7 @@ Updates or configures size device within the GDI graphics engine; delegates to `
 | 2 | `Enabled2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetSizeDevice(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16234,7 +16220,7 @@ Updates or configures system palette use within the GDI graphics engine; delegat
 | 1 | `use` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying use. |
 
 - **Returns:** Returns `UINT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetSystemPaletteUse(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16260,7 +16246,7 @@ Updates or configures text justification within the GDI graphics engine; delegat
 | 2 | `count` | `int` | `in` | `4/4B` | Count or size value (`int`) specifying the extent of count. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetTextJustification(nullptr, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16283,7 +16269,7 @@ Updates or configures umpd sandbox state within the GDI graphics engine; invoked
 | 0 | `UMPDSandboxState` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying umpd sandbox state. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetUMPDSandboxState(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16311,7 +16297,7 @@ Updates or configures virtual resolution within the GDI graphics engine; delegat
 | 4 | `Enabled4` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled4. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSetVirtualResolution(nullptr, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16338,7 +16324,7 @@ Starts doc within the GDI graphics engine; delegates to `win32kfull!ULongLongMul
 | 3 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiStartDoc(nullptr, {}, {}, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -16362,7 +16348,7 @@ Starts page within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ::A
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiStartPage(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16397,7 +16383,7 @@ Scales and copies blt within the GDI graphics engine; delegates to `win32kfull!D
 | 11 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiStretchBlt(nullptr, 0ULL, 0ULL, 0ULL, 0ULL, nullptr, 0ULL, 0ULL, 0ULL, 0ULL, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16436,7 +16422,7 @@ Scales and copies di bits internal within the GDI graphics engine; delegates to 
 | 15 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiStretchDIBitsInternal(nullptr, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, {}, 0ULL, 0U, 0ULL, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -16460,7 +16446,7 @@ Executes GDI graphics engine `stroke and fill path` operation in `win32u.dll`; d
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiStrokeAndFillPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16484,7 +16470,7 @@ Executes GDI graphics engine `stroke path` operation in `win32u.dll`; delegates 
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiStrokePath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16508,7 +16494,7 @@ Swaps buffers within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ:
 | 0 | `DeviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiSwapBuffers(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16536,7 +16522,7 @@ Transforms points within the GDI graphics engine; delegates to `win32kfull!memmo
 | 4 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiTransformPoints(nullptr, nullptr, nullptr, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16570,7 +16556,7 @@ Executes GDI graphics engine `transparent blt` operation in `win32u.dll`; delega
 | 10 | `crTransparent` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying cr transparent. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiTransparentBlt(nullptr, {}, {}, {}, {}, nullptr, {}, {}, {}, {}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16593,7 +16579,7 @@ Executes GDI graphics engine `umpd eng free user mem` operation in `win32u.dll`;
 | 0 | `UMPDEngFreeUserMemData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying umpd eng free user mem data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiUMPDEngFreeUserMem(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16666,7 +16652,7 @@ Executes GDI graphics engine `unrealize object` operation in `win32u.dll`; deleg
 | 0 | `h` | `HGDIOBJ` | `in` | `8/4B` | Handle (`HGDIOBJ`) identifying the target h. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiUnrealizeObject(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16690,7 +16676,7 @@ Updates colors within the GDI graphics engine; delegates to `win32kfull!APIDCOBJ
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiUpdateColors(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16714,7 +16700,7 @@ Updates transform within the GDI graphics engine; delegates to `win32kfull!APIDC
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiUpdateTransform(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16734,7 +16720,7 @@ Waits on for text ready within the GDI graphics engine; delegates to `win32kfull
 - **Signature:** `ULONG_PTR NTAPI NtGdiWaitForTextReady()`
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiWaitForTextReady();
 if (res.has_value()) { /* consume *res */ }
@@ -16758,7 +16744,7 @@ Executes GDI graphics engine `widen path` operation in `win32u.dll`; delegates t
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiWidenPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16786,7 +16772,7 @@ Executes GDI graphics engine `xformobj b apply xform` operation in `win32u.dll`;
 | 4 | `OutValue` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying out value. |
 
 - **Returns:** Returns `ENGAPI BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiXFORMOBJ_bApplyXform(nullptr, 0U, 0U, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -16811,7 +16797,7 @@ Executes GDI graphics engine `xformobj i get xform` operation in `win32u.dll`; d
 | 1 | `pxform` | `XFORML*` | `in` | `8/4B` | Pointer (`XFORML*`) referencing pxform storage. |
 
 - **Returns:** Returns `ENGAPI ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiXFORMOBJ_iGetXform(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16838,7 +16824,7 @@ Executes GDI graphics engine `xlateobj c get palette` operation in `win32u.dll`;
 | 3 | `Pal3` | `ULONG*` | `in` | `8/4B` | Pointer (`ULONG*`) referencing pal3 storage. |
 
 - **Returns:** Returns `ENGAPI ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 ULONG Pal3Val{};
 const auto res = CbNt::Native::InvokeNtGdiXLATEOBJ_cGetPalette(nullptr, 0U, 0U, &Pal3Val);
@@ -16863,7 +16849,7 @@ Executes GDI graphics engine `xlateobj h get color transform` operation in `win3
 | 0 | `pxlo` | `XLATEOBJ*` | `in, opt` | `8/4B` | Pointer (`XLATEOBJ*`) referencing pxlo storage. |
 
 - **Returns:** Returns `ENGAPI HANDLE`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiXLATEOBJ_hGetColorTransform(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16888,7 +16874,7 @@ Executes GDI graphics engine `xlateobj i xlate` operation in `win32u.dll`; deleg
 | 1 | `Color` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying color. |
 
 - **Returns:** Returns `ENGAPI ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGdiXLATEOBJ_iXlate(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16912,7 +16898,7 @@ Executes NT executive `hw cursor update pointer` operation in `win32u.dll`; invo
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtHWCursorUpdatePointer(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16938,7 +16924,7 @@ Executes Win32k input `space region from point` operation in `win32u.dll`; deleg
 | 2 | `regionOut` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying region out. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtInputSpaceRegionFromPoint({}, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16957,7 +16943,7 @@ Tests whether one core transform mode within the NT executive; invoked by `user3
 - **Signature:** `ULONG_PTR NTAPI NtIsOneCoreTransformMode()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtIsOneCoreTransformMode();
 if (res.has_value()) { /* consume *res */ }
@@ -16982,7 +16968,7 @@ Executes NT executive `kst initialize` operation in `win32u.dll`; delegates to `
 | 1 | `ObjectHandle2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtKSTInitialize(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17002,7 +16988,7 @@ Executes NT executive `kst wait` operation in `win32u.dll`; delegates to `win32k
 - **Signature:** `ULONG_PTR NTAPI NtKSTWait()`
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtKSTWait();
 if (res.has_value()) { /* consume *res */ }
@@ -17026,7 +17012,7 @@ Executes Modern Input Thread `accessibility timer notification` operation in `wi
 | 0 | `AccessibilityTimers` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying accessibility timers. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITAccessibilityTimerNotification(0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17051,7 +17037,7 @@ Activates input processing within the Modern Input Thread; delegates to `win32kb
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITActivateInputProcessing(0ULL, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17121,7 +17107,7 @@ Deactivates input processing within the Modern Input Thread; delegates to `win32
 - **Signature:** `NTSTATUS NTAPI NtMITDeactivateInputProcessing()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITDeactivateInputProcessing();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17141,7 +17127,7 @@ Disables mouse intercept within the Modern Input Thread; delegates to `win32kbas
 - **Signature:** `NTSTATUS NTAPI NtMITDisableMouseIntercept()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITDisableMouseIntercept();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17191,7 +17177,7 @@ Enables mouse intercept within the Modern Input Thread; delegates to `win32kbase
 | 0 | `MousePreinterceptBehavior` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying mouse preintercept behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITEnableMouseIntercept(0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17212,7 +17198,7 @@ Retrieves cursor update handle within the Modern Input Thread; delegates to `win
 - **Signature:** `NTSTATUS NTAPI NtMITGetCursorUpdateHandle()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITGetCursorUpdateHandle();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17236,7 +17222,7 @@ Initializes minuser thread within the Modern Input Thread; delegates to `win32kb
 | 0 | `EventHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target event handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITInitMinuserThread(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17261,7 +17247,7 @@ Executes Modern Input Thread `minuser set input transform offset` operation in `
 | 2 | `UnusedArg3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg3. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITMinuserSetInputTransformOffset(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17285,7 +17271,7 @@ Executes Modern Input Thread `minuser window destroyed` operation in `win32u.dll
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITMinuserWindowDestroyed(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17340,7 +17326,7 @@ Posts thread event message within the Modern Input Thread; delegates to `win32kb
 | 4 | `Option` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying option. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITPostThreadEventMessage(nullptr, nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17367,7 +17353,7 @@ Posts window event message within the Modern Input Thread; delegates to `win32kb
 | 4 | `Option` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying option. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITPostWindowEventMessage(nullptr, nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17443,7 +17429,7 @@ Processes delegate captured pointers within the Modern Input Thread; delegates t
 | 0 | `UnusedParam1` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused param1. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITProcessDelegateCapturedPointers(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17467,7 +17453,7 @@ Updates or configures input callbacks within the Modern Input Thread; delegates 
 | 0 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSetInputCallbacks({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17494,7 +17480,7 @@ Updates or configures input delegation mode within the Modern Input Thread; dele
 | 3 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSetInputDelegationMode(0U, 0U, 0ULL, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17569,7 +17555,7 @@ Updates or configures keyboard overrider state within the Modern Input Thread; d
 | 0 | `KeyboardOverriderState` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying keyboard overrider state. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSetKeyboardOverriderState(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17594,7 +17580,7 @@ Updates or configures last input recipient within the Modern Input Thread; deleg
 | 0 | `ThreadId` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target thread id. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSetLastInputRecipient(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17621,7 +17607,7 @@ Executes Modern Input Thread `synthesize keyboard input` operation in `win32u.dl
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSynthesizeKeyboardInput(0U, nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17647,7 +17633,7 @@ Executes Modern Input Thread `synthesize mouse input` operation in `win32u.dll`;
 | 2 | `InputData2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input data2 input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSynthesizeMouseInput(nullptr, 0U, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17671,7 +17657,7 @@ Executes Modern Input Thread `synthesize touch input` operation in `win32u.dll`;
 | 0 | `InputData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input data input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITSynthesizeTouchInput(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17691,7 +17677,7 @@ Uninitializes minuser thread within the Modern Input Thread; delegates to `win32
 - **Signature:** `NTSTATUS NTAPI NtMITUninitMinuserThread()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITUninitMinuserThread();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17720,7 +17706,7 @@ Updates input globals within the Modern Input Thread; delegates to `win32kbase!<
 | 4 | `Option` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMITUpdateInputGlobals(0ULL, 0U, {}, 0U, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17750,7 +17736,7 @@ Maps visual relative points within the NT executive; delegates to `win32kbase!Us
 | 6 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved ABI parameter (`ULONG_PTR`); ignored by the retired stub. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtMapVisualRelativePoints(nullptr, nullptr, 0U, nullptr, {}, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17775,7 +17761,7 @@ Executes NT executive `min get input transform` operation in `win32u.dll`; deleg
 | 2 | `UnusedArg3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMinGetInputTransform(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17798,7 +17784,7 @@ Executes NT executive `min interop core messaging with input` operation in `win3
 | 0 | `UnusedParam1` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused param1. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMinInteropCoreMessagingWithInput(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17829,7 +17815,7 @@ Executes NT executive `min q peek for input` operation in `win32u.dll`; delegate
 | 8 | `UnusedArg9` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg9. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMinQPeekForInput(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17853,7 +17839,7 @@ Executes NT executive `min q suspend input processing` operation in `win32u.dll`
 | 0 | `Option` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying option. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMinQSuspendInputProcessing(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17876,7 +17862,7 @@ Executes NT executive `min q update wake mask` operation in `win32u.dll`; delega
 | 0 | `Option` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying option. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtMinQUpdateWakeMask(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17900,7 +17886,7 @@ Executes NT executive `moderncore begin layout update` operation in `win32u.dll`
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreBeginLayoutUpdate(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17926,7 +17912,7 @@ Executes NT executive `moderncore create d composition hwnd target` operation in
 | 3 | `UnusedArg4` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg4. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreCreateDCompositionHwndTarget(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17951,7 +17937,7 @@ Executes NT executive `moderncore create gdi hwnd target` operation in `win32u.d
 | 2 | `UnusedArg3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreCreateGDIHwndTarget(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17976,7 +17962,7 @@ Executes NT executive `moderncore destroy d composition hwnd target` operation i
 | 2 | `UnusedArg3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreDestroyDCompositionHwndTarget(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18000,7 +17986,7 @@ Executes NT executive `moderncore destroy gdi hwnd target` operation in `win32u.
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreDestroyGDIHwndTarget(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18025,7 +18011,7 @@ Executes NT executive `moderncore enable resize layout synchronization` operatio
 | 2 | `UnusedArg3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreEnableResizeLayoutSynchronization(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18050,7 +18036,7 @@ Executes NT executive `moderncore get navigation window visual` operation in `wi
 | 2 | `UnusedArg3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreGetNavigationWindowVisual(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18075,7 +18061,7 @@ Executes NT executive `moderncore get resize d composition synchronization objec
 | 2 | `UnusedArg3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreGetResizeDCompositionSynchronizationObject(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18101,7 +18087,7 @@ Executes NT executive `moderncore get window content visual` operation in `win32
 | 3 | `UnusedArg4` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg4. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreGetWindowContentVisual(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18120,7 +18106,7 @@ Executes NT executive `moderncore idle timer thread` operation in `win32u.dll`; 
 - **Signature:** `NTSTATUS NTAPI NtModerncoreIdleTimerThread()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreIdleTimerThread();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18144,7 +18130,7 @@ Executes NT executive `moderncore is resize layout synchronization enabled` oper
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreIsResizeLayoutSynchronizationEnabled(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18192,7 +18178,7 @@ Executes NT executive `moderncore register enhanced navigation window handle` op
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreRegisterEnhancedNavigationWindowHandle(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18216,7 +18202,7 @@ Executes NT executive `moderncore register navigation window handle` operation i
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreRegisterNavigationWindowHandle(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18239,7 +18225,7 @@ Executes NT executive `moderncore set navigation service sid` operation in `win3
 | 0 | `UnusedParam1` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused param1. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreSetNavigationServiceSid(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18263,7 +18249,7 @@ Executes NT executive `moderncore unregister navigation window handle` operation
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtModerncoreUnregisterNavigationWindowHandle(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18397,7 +18383,7 @@ Queries composition input is implicit within the NT executive; delegates to `win
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtQueryCompositionInputIsImplicit(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -18499,7 +18485,7 @@ Queries composition input sink view id within the NT executive; delegates to `wi
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtQueryCompositionInputSinkViewId(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -18749,7 +18735,7 @@ Enables monitor mapping for device within the Raw Input Manager; delegates to `w
 | 2 | `UnusedArg3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg3. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMEnableMonitorMappingForDevice(nullptr, nullptr, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18774,7 +18760,7 @@ Releases input buffer within the Raw Input Manager; delegates to `win32kbase!RIM
 | 1 | `Address` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying address. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMFreeInputBuffer(nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18801,7 +18787,7 @@ Retrieves device preparsed data within the Raw Input Manager; delegates to `win3
 | 3 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMGetDevicePreparsedData(nullptr, nullptr, {}, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18827,7 +18813,7 @@ Retrieves device preparsed data lockfree within the Raw Input Manager; delegates
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMGetDevicePreparsedDataLockfree(nullptr, {}, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18853,7 +18839,7 @@ Retrieves device properties within the Raw Input Manager; delegates to `win32kba
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMGetDeviceProperties(nullptr, nullptr, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18878,7 +18864,7 @@ Retrieves device properties lockfree within the Raw Input Manager; delegates to 
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMGetDevicePropertiesLockfree(nullptr, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18930,7 +18916,7 @@ Retrieves source process id within the Raw Input Manager; delegates to `win32kba
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMGetSourceProcessId(nullptr, nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18954,7 +18940,7 @@ Executes Raw Input Manager `observe next input` operation in `win32u.dll`; deleg
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMObserveNextInput(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18978,7 +18964,7 @@ Executes Raw Input Manager `on async pnp work notification` operation in `win32u
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMOnAsyncPnpWorkNotification(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19002,7 +18988,7 @@ Executes Raw Input Manager `on pnp notification` operation in `win32u.dll`; dele
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMOnPnpNotification(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19027,7 +19013,7 @@ Executes Raw Input Manager `on timer notification` operation in `win32u.dll`; de
 | 0 | `RawInputManagerHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target raw input manager handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMOnTimerNotification(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19082,7 +19068,7 @@ Reads input within the Raw Input Manager; delegates to `win32kbase!RIMReadInput`
 | 6 | `reserved` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved ABI parameter (`ULONG_PTR`); ignored by the retired stub. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMReadInput(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19092,27 +19078,15 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `759` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtRIMRegisterForInput`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtRIMRegisterForInput terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 3 | `reserved4` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 4 | `reserved5` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 5 | `reserved6` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 6 | `reserved7` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 7 | `reserved8` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 8 | `reserved9` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtRIMRegisterForInput is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtRIMRegisterForInput();
+const auto entry = CbNt::Native::ResolveNtRIMRegisterForInput();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtRIMRegisterForInputEx`
@@ -19165,7 +19139,7 @@ Removes input observer within the Raw Input Manager; invoked by `user32!NtRIMRem
 | 0 | `Handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMRemoveInputObserver(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19189,7 +19163,7 @@ Updates or configures deadzone rotation within the Raw Input Manager; delegates 
 | 0 | `RimHandle` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying rim handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMSetDeadzoneRotation(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19264,7 +19238,7 @@ Unregisters for input within the Raw Input Manager; delegates to `win32kbase!Use
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtRIMUnregisterForInput(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19486,7 +19460,7 @@ Updates or configures cursor input space within the NT executive; delegates to `
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtSetCursorInputSpace(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19512,7 +19486,7 @@ Updates or configures pointer device input space within the NT executive; delega
 | 2 | `InputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtSetPointerDeviceInputSpace(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19538,7 +19512,7 @@ Updates or configures shell cursor state within the NT executive; delegates to `
 | 2 | `OptionValue` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtSetShellCursorState(0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19782,7 +19756,7 @@ Executes NT executive `un bind composition surface` operation in `win32u.dll`; d
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUnBindCompositionSurface(nullptr, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19832,7 +19806,7 @@ Acquires iam key within the USER window manager; delegates to `win32kfull!PtiCur
 | 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserAcquireIAMKey({});
 if (res.has_value()) { /* consume *res */ }
@@ -19859,7 +19833,7 @@ Acquires interactive control background access within the USER window manager; d
 | 2 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserAcquireInteractiveControlBackgroundAccess(0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19884,7 +19858,7 @@ Activates keyboard layout within the USER window manager; delegates to `win32kba
 | 1 | `Flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** `HKL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserActivateKeyboardLayout(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19909,7 +19883,7 @@ Adds clipboard format listener within the USER window manager; delegates to `win
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserAddClipboardFormatListener(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19934,7 +19908,7 @@ Adds visual identifier within the USER window manager; delegates to `win32kbase!
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserAddVisualIdentifier(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19944,15 +19918,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `791` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserAllowForegroundActivation`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserAllowForegroundActivation terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserAllowForegroundActivation is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserAllowForegroundActivation();
+const auto entry = CbNt::Native::ResolveNtUserAllowForegroundActivation();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserAllowSetForegroundWindow`
@@ -19974,7 +19948,7 @@ Controls permission for set foreground window within the USER window manager; de
 | 0 | `ProcessId` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying process id. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserAllowSetForegroundWindow(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20001,7 +19975,7 @@ Executes USER window manager `alter window style` operation in `win32u.dll`; del
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserAlterWindowStyle(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20027,7 +20001,7 @@ Applies window action within the USER window manager; delegates to `win32kfull!m
 | 1 | `Action` | `WINDOW_ACTION*` | `in` | `8/4B` | Pointer (`WINDOW_ACTION*`) referencing action storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserApplyWindowAction(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20052,7 +20026,7 @@ Executes USER window manager `arrange iconic windows` operation in `win32u.dll`;
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** Returns `UINT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserArrangeIconicWindows(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20079,7 +20053,7 @@ Executes USER window manager `associate input context` operation in `win32u.dll`
 | 2 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserAssociateInputContext(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20131,7 +20105,7 @@ Executes USER window manager `auto promote mouse in pointer` operation in `win32
 | 0 | `Msg` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying msg. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserAutoPromoteMouseInPointer(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20156,7 +20130,7 @@ Executes USER window manager `auto rotate screen` operation in `win32u.dll`; del
 | 0 | `AutoRotateScreenContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying auto rotate screen context. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserAutoRotateScreen(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20181,7 +20155,7 @@ Begins defer window pos within the USER window manager; delegates to `win32kfull
 | 0 | `NumWindows` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying num windows. |
 
 - **Returns:** Returns `HDWP`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserBeginDeferWindowPos({});
 if (res.has_value()) { /* consume *res */ }
@@ -20206,7 +20180,7 @@ Begins layout update within the USER window manager; delegates to `win32kfull!Wi
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserBeginLayoutUpdate(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20232,7 +20206,7 @@ Begins paint within the USER window manager; delegates to `win32kfull!memset_0`,
 | 1 | `Paint` | `LPPAINTSTRUCT` | `in` | `8/4B` | Pointer (`LPPAINTSTRUCT`) referencing paint storage. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserBeginPaint(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20261,7 +20235,7 @@ Executes USER window manager `bit blt sys bmp` operation in `win32u.dll`; delega
 | 4 | `rop` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying rop. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserBitBltSysBmp(nullptr, 0, 0, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20286,7 +20260,7 @@ Blocks input within the USER window manager; delegates to `win32kfull!AtomicExec
 | 0 | `BlockIt` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying block it. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserBlockInput(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20312,7 +20286,7 @@ Broadcasts ime show status change within the USER window manager; delegates to `
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserBroadcastImeShowStatusChange(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20338,7 +20312,7 @@ Broadcasts theme change event within the USER window manager; delegates to `win3
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserBroadcastThemeChangeEvent(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20480,7 +20454,7 @@ Executes USER window manager `calc menu bar` operation in `win32u.dll`; delegate
 | 4 | `Parameter4` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter4. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCalcMenuBar(nullptr, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20509,7 +20483,7 @@ Calculates popup window position within the USER window manager; delegates to `w
 | 4 | `popupWindowPosition` | `RECT*` | `in, opt` | `8/4B` | Pointer (`RECT*`) referencing popup window position storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCalculatePopupWindowPosition(nullptr, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20519,163 +20493,120 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `813` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallHwnd`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallHwnd terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallHwnd is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallHwnd();
+const auto entry = CbNt::Native::ResolveNtUserCallHwnd();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCallHwndLock`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `814` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallHwndLock`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallHwndLock terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallHwndLock is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallHwndLock();
+const auto entry = CbNt::Native::ResolveNtUserCallHwndLock();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCallHwndLockSafe`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `815` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallHwndLockSafe`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallHwndLockSafe terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallHwndLockSafe is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallHwndLockSafe();
+const auto entry = CbNt::Native::ResolveNtUserCallHwndLockSafe();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCallHwndOpt`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `816` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallHwndOpt`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallHwndOpt terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallHwndOpt is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallHwndOpt();
+const auto entry = CbNt::Native::ResolveNtUserCallHwndOpt();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCallHwndParam`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `817` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallHwndParam`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallHwndParam terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallHwndParam is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallHwndParam();
+const auto entry = CbNt::Native::ResolveNtUserCallHwndParam();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCallHwndParamLock`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `818` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallHwndParamLock`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallHwndParamLock terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallHwndParamLock is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallHwndParamLock();
+const auto entry = CbNt::Native::ResolveNtUserCallHwndParamLock();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCallHwndParamLockSafe`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `819` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallHwndParamLockSafe`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallHwndParamLockSafe terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallHwndParamLockSafe is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallHwndParamLockSafe();
+const auto entry = CbNt::Native::ResolveNtUserCallHwndParamLockSafe();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCallHwndSafe`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `820` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallHwndSafe`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallHwndSafe terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallHwndSafe is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallHwndSafe();
+const auto entry = CbNt::Native::ResolveNtUserCallHwndSafe();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCallMsgFilter`
@@ -20697,7 +20628,7 @@ Calls msg filter within the USER window manager; delegates to `win32kfull!EnterL
 | 1 | `Code` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying code. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCallMsgFilter(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20725,7 +20656,7 @@ Calls next hook ex within the USER window manager; delegates to `win32kfull!NtUs
 | 3 | `lParam` | `LPARAM` | `in` | `8/4B` | Pointer (`LPARAM`) referencing param storage. |
 
 - **Returns:** Returns `LRESULT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCallNextHookEx(nullptr, {}, {}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20735,79 +20666,60 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `823` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallNoParam`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallNoParam terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallNoParam is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallNoParam();
+const auto entry = CbNt::Native::ResolveNtUserCallNoParam();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCallOneParam`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `824` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallOneParam`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallOneParam terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallOneParam is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallOneParam();
+const auto entry = CbNt::Native::ResolveNtUserCallOneParam();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCallTwoParam`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `825` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCallTwoParam`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCallTwoParam terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCallTwoParam is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCallTwoParam();
+const auto entry = CbNt::Native::ResolveNtUserCallTwoParam();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCanBrokerForceForeground`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `826` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCanBrokerForceForeground`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCanBrokerForceForeground terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCanBrokerForceForeground is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCanBrokerForceForeground();
+const auto entry = CbNt::Native::ResolveNtUserCanBrokerForceForeground();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCanCurrentThreadChangeForeground`
@@ -20825,7 +20737,7 @@ Checks whether current thread change foreground within the USER window manager; 
 - **Signature:** `ULONG_PTR NTAPI NtUserCanCurrentThreadChangeForeground()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCanCurrentThreadChangeForeground();
 if (res.has_value()) { /* consume *res */ }
@@ -20845,7 +20757,7 @@ Cancels queue event completion packet within the USER window manager; delegates 
 - **Signature:** `ULONG_PTR NTAPI NtUserCancelQueueEventCompletionPacket()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCancelQueueEventCompletionPacket();
 if (res.has_value()) { /* consume *res */ }
@@ -20871,7 +20783,7 @@ Changes clipboard chain within the USER window manager; delegates to `win32kfull
 | 1 | `WndNewNext` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd new next. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserChangeClipboardChain(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20924,7 +20836,7 @@ Changes window message filter within the USER window manager; delegates to `win3
 | 1 | `Flag` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying flag. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserChangeWindowMessageFilter(0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20952,7 +20864,7 @@ Changes window message filter ex within the USER window manager; delegates to `w
 | 3 | `ChangeFilterStruct` | `PCHANGEFILTERSTRUCT` | `in` | `8/4B` | Read-only pointer (`PCHANGEFILTERSTRUCT`) supplying change filter struct input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserChangeWindowMessageFilterEx(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20962,21 +20874,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `833` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserCheckAccessForIntegrityLevel`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserCheckAccessForIntegrityLevel terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserCheckAccessForIntegrityLevel is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserCheckAccessForIntegrityLevel();
+const auto entry = CbNt::Native::ResolveNtUserCheckAccessForIntegrityLevel();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserCheckImeShowStatusInThread`
@@ -20998,7 +20904,7 @@ Checks ime show status in thread within the USER window manager; delegates to `w
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCheckImeShowStatusInThread(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21025,7 +20931,7 @@ Checks menu item within the USER window manager; delegates to `win32kfull!Atomic
 | 2 | `Check` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying check. |
 
 - **Returns:** `DWORD`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCheckMenuItem(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -21074,7 +20980,7 @@ Checks process session within the USER window manager; delegates to `win32kbase!
 | 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCheckProcessSession({});
 if (res.has_value()) { /* consume *res */ }
@@ -21100,7 +21006,7 @@ Checks window thread desktop within the USER window manager; delegates to `win32
 | 1 | `ThreadId` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target thread id. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCheckWindowThreadDesktop(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21127,7 +21033,7 @@ Executes USER window manager `child window from point ex` operation in `win32u.d
 | 2 | `flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserChildWindowFromPointEx(nullptr, {}, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -21153,7 +21059,7 @@ Executes USER window manager `cit set info` operation in `win32u.dll`; delegates
 | 1 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCitSetInfo(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -21173,7 +21079,7 @@ Clears foreground within the USER window manager; delegates to `win32k!W32GetSes
 - **Signature:** `BOOL NTAPI NtUserClearForeground()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserClearForeground();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21193,7 +21099,7 @@ Clears wake mask within the USER window manager; delegates to `win32kfull!xxxCle
 - **Signature:** `ULONG_PTR NTAPI NtUserClearWakeMask()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserClearWakeMask();
 if (res.has_value()) { /* consume *res */ }
@@ -21219,7 +21125,7 @@ Clears window state within the USER window manager; delegates to `win32kfull!Val
 | 1 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserClearWindowState(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -21244,7 +21150,7 @@ Executes USER window manager `clip cursor` operation in `win32u.dll`; delegates 
 | 0 | `Rect` | `const RECT*` | `in` | `8/4B` | Read-only pointer (`const RECT*`) supplying rect input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserClipCursor(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21265,7 +21171,7 @@ Closes clipboard within the USER window manager; delegates to `win32kfull!PtiCur
 - **Signature:** `BOOL NTAPI NtUserCloseClipboard()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCloseClipboard();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21289,7 +21195,7 @@ Closes desktop within the USER window manager; delegates to `win32kbase!ApiSetEd
 | 0 | `Desktop` | `HDESK` | `in` | `8/4B` | Handle (`HDESK`) identifying the target desktop. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCloseDesktop(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21313,7 +21219,7 @@ Closes window station within the USER window manager; delegates to `win32kbase!V
 | 0 | `WinSta` | `HWINSTA` | `in` | `8/4B` | Value parameter (`HWINSTA`) specifying win sta. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCloseWindowStation(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21342,7 +21248,7 @@ Executes USER window manager `composition input sink luid from point` operation 
 | 4 | `OutputBuffer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer3. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCompositionInputSinkLuidFromPoint(0ULL, nullptr, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -21368,7 +21274,7 @@ Executes USER window manager `composition input sink view instance id from point
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCompositionInputSinkViewInstanceIdFromPoint(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -21397,7 +21303,7 @@ Configures activation object within the USER window manager; delegates to `win32
 | 4 | `ActivationObjectState2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying activation object state2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserConfigureActivationObject(nullptr, 0U, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -21422,7 +21328,7 @@ Executes USER window manager `confirm resize commit` operation in `win32u.dll`; 
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserConfirmResizeCommit(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21475,7 +21381,7 @@ Converts mem handle within the USER window manager; delegates to `win32kfull!_Co
 | 1 | `InputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of input buffer length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserConvertMemHandle(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -21495,7 +21401,7 @@ Converts primary pointer to mouse drag within the USER window manager; delegates
 - **Signature:** `BOOL NTAPI NtUserConvertPrimaryPointerToMouseDrag()`
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserConvertPrimaryPointerToMouseDrag();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21520,7 +21426,7 @@ Converts to intercept window within the USER window manager; delegates to `win32
 | 0 | `topLevelWindow` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target top level window. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserConvertToInterceptWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21546,7 +21452,7 @@ Copies accelerator table within the USER window manager; delegates to `win32kful
 | 2 | `AccelEntries` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying accel entries. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCopyAcceleratorTable(nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -21567,7 +21473,7 @@ Counts clipboard formats within the USER window manager; delegates to `win32kful
 - **Signature:** `int NTAPI NtUserCountClipboardFormats()`
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCountClipboardFormats();
 if (res.has_value()) { /* consume *res */ }
@@ -21593,7 +21499,7 @@ Creates accelerator table within the USER window manager; delegates to `win32kfu
 | 1 | `Accel` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying accel. |
 
 - **Returns:** `HACCEL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateAcceleratorTable(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -21620,7 +21526,7 @@ Creates activation object within the USER window manager; delegates to `win32kba
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateActivationObject(nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -21646,7 +21552,7 @@ Creates base window within the USER window manager; delegates to `win32kbase!Use
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateBaseWindow(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -21674,7 +21580,7 @@ Creates caret within the USER window manager; delegates to `win32kfull!ValidateR
 | 3 | `Height` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying height. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateCaret(nullptr, nullptr, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21730,7 +21636,7 @@ Creates desktop ex within the USER window manager; delegates to `win32kbase!ApiS
 | 5 | `HeapSize` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of heap size. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateDesktopEx(nullptr, nullptr, {}, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -21755,7 +21661,7 @@ Creates empty cursor object within the USER window manager; delegates to `win32k
 | 0 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateEmptyCursorObject(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -21780,7 +21686,7 @@ Creates input context within the USER window manager; delegates to `win32kfull!C
 | 0 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateInputContext(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -21806,7 +21712,7 @@ Creates layout sync for hwnd within the USER window manager; delegates to `win32
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateLayoutSyncForHwnd(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -21855,7 +21761,7 @@ Creates menu within the USER window manager; delegates to `win32kfull!AreUserMod
 - **Signature:** `HMENU NTAPI NtUserCreateMenu()`
 
 - **Returns:** `HMENU`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateMenu();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -21883,7 +21789,7 @@ Creates palm rejection delay zone within the USER window manager; delegates to `
 | 4 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreatePalmRejectionDelayZone(nullptr, nullptr, nullptr, nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -21904,7 +21810,7 @@ Creates popup menu within the USER window manager; delegates to `win32kfull!AreU
 - **Signature:** `HMENU NTAPI NtUserCreatePopupMenu()`
 
 - **Returns:** `HMENU`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreatePopupMenu();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -21950,7 +21856,7 @@ Creates system threads within the USER window manager; delegates to `win32kbase!
 - **Signature:** `ULONG_PTR NTAPI NtUserCreateSystemThreads()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateSystemThreads();
 if (res.has_value()) { /* consume *res */ }
@@ -22022,7 +21928,7 @@ Creates window station within the USER window manager; delegates to `win32kbase!
 | 7 | `Parameter6` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter6. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateWindowStation(nullptr, 0U, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -22054,7 +21960,7 @@ Creates window station ex within the USER window manager; invoked by `user32!Com
 | 8 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCreateWindowStationEx(nullptr, 0U, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -22079,7 +21985,7 @@ Executes USER window manager `cs dde uninitialize` operation in `win32u.dll`; de
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserCsDdeUninitialize(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22131,7 +22037,7 @@ Executes USER window manager `dwp get enabled popup offset` operation in `win32u
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDWP_GetEnabledPopupOffset(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22160,7 +22066,7 @@ Executes USER window manager `dde initialize` operation in `win32u.dll`; delegat
 | 4 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDdeInitialize({}, {}, {}, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -22186,7 +22092,7 @@ Executes USER window manager `def set text` operation in `win32u.dll`; delegates
 | 1 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDefSetText(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -22211,7 +22117,7 @@ Defers window dpi changes within the USER window manager; delegates to `win32kfu
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDeferWindowDpiChanges(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22245,7 +22151,7 @@ Defers window pos and band within the USER window manager; delegates to `win32kf
 | 9 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDeferWindowPosAndBand(nullptr, nullptr, nullptr, 0, 0, 0ULL, 0ULL, 0U, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -22255,15 +22161,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `883` | **RVA:** `0x1040`
 
-Retired Win32k syscall tombstone `win32u!NtUserDeferredDesktopRotation`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserDeferredDesktopRotation terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The code transfers directly to the exception routine. On build 26100 this name still identifies a separate system service entry. Its old calling convention is build-specific.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserDeferredDesktopRotation is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserDeferredDesktopRotation();
+const auto entry = CbNt::Native::ResolveNtUserDeferredDesktopRotation();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserDelegateCapturePointers`
@@ -22286,7 +22192,7 @@ Executes USER window manager `delegate capture pointers` operation in `win32u.dl
 | 2 | `ReturnLength` | `PULONG` | `out, opt` | `8/4B` | Optional pointer receiving the number of bytes written (or required when `STATUS_BUFFER_TOO_SMALL` / `STATUS_INFO_LENGTH_MISMATCH` is returned). |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDelegateCapturePointers(0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22316,7 +22222,7 @@ Executes USER window manager `delegate input` operation in `win32u.dll`; delegat
 | 5 | `reserved` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved ABI parameter (`ULONG_PTR`); ignored by the retired stub. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDelegateInput(0U, 0ULL, 0ULL, nullptr, 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22343,7 +22249,7 @@ Deletes menu within the USER window manager; delegates to `win32kfull!AreUserMod
 | 2 | `Flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDeleteMenu(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22368,7 +22274,7 @@ Executes USER window manager `deregister shell hook window` operation in `win32u
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDeregisterShellHookWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22393,7 +22299,7 @@ Destroys accelerator table within the USER window manager; delegates to `win32kf
 | 0 | `Accel` | `HACCEL` | `in` | `8/4B` | Value parameter (`HACCEL`) specifying accel. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDestroyAcceleratorTable(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22418,7 +22324,7 @@ Destroys activation object within the USER window manager; delegates to `win32kb
 | 0 | `ActivationObject` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying activation object input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDestroyActivationObject(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22439,7 +22345,7 @@ Destroys caret within the USER window manager; delegates to `win32kfull!zzzDestr
 - **Signature:** `BOOL NTAPI NtUserDestroyCaret()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDestroyCaret();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22465,7 +22371,7 @@ Destroys cursor within the USER window manager; delegates to `win32kfull!AtomicE
 | 1 | `Enabled` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDestroyCursor(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22516,7 +22422,7 @@ Destroys input context within the USER window manager; delegates to `win32kfull!
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDestroyInputContext(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22541,7 +22447,7 @@ Destroys menu within the USER window manager; delegates to `win32kfull!AtomicExe
 | 0 | `Menu` | `HMENU` | `in` | `8/4B` | Handle (`HMENU`) identifying the target menu. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDestroyMenu(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22565,7 +22471,7 @@ Destroys palm rejection delay zone within the USER window manager; delegates to 
 | 0 | `DelayZoneFromList` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying delay zone from list. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDestroyPalmRejectionDelayZone(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22590,7 +22496,7 @@ Destroys window within the USER window manager; delegates to `win32kfull!Validat
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDestroyWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22600,19 +22506,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `897` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserDirectedYield`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserDirectedYield terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserDirectedYield is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserDirectedYield();
+const auto entry = CbNt::Native::ResolveNtUserDirectedYield();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserDisableImmersiveOwner`
@@ -22634,7 +22536,7 @@ Disables immersive owner within the USER window manager; delegates to `win32kful
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDisableImmersiveOwner(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22655,7 +22557,7 @@ Disables process window filtering within the USER window manager; delegates to `
 - **Signature:** `ULONG_PTR NTAPI NtUserDisableProcessWindowFiltering()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDisableProcessWindowFiltering();
 if (res.has_value()) { /* consume *res */ }
@@ -22675,7 +22577,7 @@ Disables process windows ghosting within the USER window manager; synchronizes v
 - **Signature:** `void NTAPI NtUserDisableProcessWindowsGhosting()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Native::InvokeNtUserDisableProcessWindowsGhosting(); !res.has_value()) { /* handle load error */ }
 ```
@@ -22699,7 +22601,7 @@ Disables thread ime within the USER window manager; delegates to `win32kfull!Use
 | 0 | `ThreadImeEnabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying thread ime enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDisableThreadIme(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -22724,7 +22626,7 @@ Executes USER window manager `discard pointer frame messages` operation in `win3
 | 0 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDiscardPointerFrameMessages(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -22749,7 +22651,7 @@ Dispatches message within the USER window manager; delegates to `win32kfull!xxxD
 | 0 | `Msg` | `const MSG*` | `in` | `8/4B` | Read-only pointer (`const MSG*`) supplying msg input data. |
 
 - **Returns:** `LRESULT`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDispatchMessage(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22817,7 +22719,7 @@ Executes USER window manager `do init message pump hook` operation in `win32u.dl
 - **Signature:** `ULONG_PTR NTAPI NtUserDoInitMessagePumpHook()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDoInitMessagePumpHook();
 if (res.has_value()) { /* consume *res */ }
@@ -22881,7 +22783,7 @@ Executes USER window manager `do sound disconnect` operation in `win32u.dll`; de
 - **Signature:** `ULONG_PTR NTAPI NtUserDoSoundDisconnect()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDoSoundDisconnect();
 if (res.has_value()) { /* consume *res */ }
@@ -22901,7 +22803,7 @@ Executes USER window manager `do uninit message pump hook` operation in `win32u.
 - **Signature:** `ULONG_PTR NTAPI NtUserDoUninitMessagePumpHook()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDoUninitMessagePumpHook();
 if (res.has_value()) { /* consume *res */ }
@@ -22927,7 +22829,7 @@ Executes USER window manager `downlevel touchpad` operation in `win32u.dll`; del
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDownlevelTouchpad({}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22953,7 +22855,7 @@ Executes USER window manager `drag detect` operation in `win32u.dll`; delegates 
 | 1 | `pt` | `POINT` | `in` | `8/8B` | By-value 2D integer screen/client coordinate (`POINT`, `pt`, 8 bytes). |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDragDetect(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22982,7 +22884,7 @@ Executes USER window manager `drag object` operation in `win32u.dll`; delegates 
 | 4 | `hcur` | `HCURSOR` | `in, opt` | `8/4B` | Handle (`HCURSOR`) identifying the target hcur. |
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDragObject(nullptr, nullptr, 0U, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -23003,7 +22905,7 @@ Drains thread core messaging completions within the USER window manager; delegat
 - **Signature:** `ULONG_PTR NTAPI NtUserDrainThreadCoreMessagingCompletions()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDrainThreadCoreMessagingCompletions();
 if (res.has_value()) { /* consume *res */ }
@@ -23028,7 +22930,7 @@ Drains thread core messaging completions2 within the USER window manager; delega
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDrainThreadCoreMessagingCompletions2(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -23056,7 +22958,7 @@ Draws animated rects within the USER window manager; delegates to `win32kfull!Wi
 | 3 | `lprcTo` | `const RECT*` | `in` | `8/4B` | Read-only pointer (`const RECT*`) supplying lprc to input data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDrawAnimatedRects(nullptr, {}, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23084,7 +22986,7 @@ Draws caption within the USER window manager; delegates to `win32kfull!ValidateR
 | 3 | `flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDrawCaption(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23150,7 +23052,7 @@ Draws icon ex within the USER window manager; delegates to `win32kfull!AtomicExe
 | 10 | `pdiData` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pdi data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDrawIconEx(nullptr, 0, 0, nullptr, 0, 0, 0U, nullptr, 0U, 0, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23175,7 +23077,7 @@ Draws menu bar within the USER window manager; delegates to `win32kfull!Win32HM_
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDrawMenuBar(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23203,7 +23105,7 @@ Build 26340 `USER window manager` constant-return stub for `draw menu bar temp` 
 | 4 | `Font` | `HFONT` | `in` | `8/4B` | Handle (`HFONT`) identifying the target font. |
 
 - **Returns:** Returns `INT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDrawMenuBarTemp(nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -23223,7 +23125,7 @@ Executes USER window manager `dwm get remote session occlusion event` operation 
 - **Signature:** `ULONG_PTR NTAPI NtUserDwmGetRemoteSessionOcclusionEvent()`
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDwmGetRemoteSessionOcclusionEvent();
 if (res.has_value()) { /* consume *res */ }
@@ -23242,7 +23144,7 @@ Executes USER window manager `dwm get remote session occlusion state` operation 
 - **Signature:** `ULONG_PTR NTAPI NtUserDwmGetRemoteSessionOcclusionState()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDwmGetRemoteSessionOcclusionState();
 if (res.has_value()) { /* consume *res */ }
@@ -23266,7 +23168,7 @@ Executes USER window manager `dwm get thread desktop id` operation in `win32u.dl
 | 0 | `DwmGetThreadDesktopIDContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying dwm get thread desktop id context. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDwmGetThreadDesktopID(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -23287,7 +23189,7 @@ Executes USER window manager `dwm kernel shutdown` operation in `win32u.dll`; de
 - **Signature:** `ULONG_PTR NTAPI NtUserDwmKernelShutdown()`
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDwmKernelShutdown();
 if (res.has_value()) { /* consume *res */ }
@@ -23308,7 +23210,7 @@ Executes USER window manager `dwm kernel startup` operation in `win32u.dll`; del
 - **Signature:** `ULONG_PTR NTAPI NtUserDwmKernelStartup()`
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDwmKernelStartup();
 if (res.has_value()) { /* consume *res */ }
@@ -23333,7 +23235,7 @@ Executes USER window manager `dwm lock screen updates` operation in `win32u.dll`
 | 0 | `DwmLockScreenUpdatesObject` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying dwm lock screen updates object. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDwmLockScreenUpdates(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -23359,7 +23261,7 @@ Executes USER window manager `dwm validate window` operation in `win32u.dll`; de
 | 1 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDwmValidateWindow(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23384,7 +23286,7 @@ Executes USER window manager `dwm window notifications enabled` operation in `wi
 | 0 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserDwmWindowNotificationsEnabled(0);
 if (res.has_value()) { /* consume *res */ }
@@ -23405,7 +23307,7 @@ Empties clipboard within the USER window manager; delegates to `win32kfull!xxxEm
 - **Signature:** `BOOL NTAPI NtUserEmptyClipboard()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEmptyClipboard();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23431,7 +23333,7 @@ Enables child window dpi message within the USER window manager; delegates to `w
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableChildWindowDpiMessage(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23457,7 +23359,7 @@ Enables iam access within the USER window manager; delegates to `win32kfull!RtlC
 | 1 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableIAMAccess(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23484,7 +23386,7 @@ Enables menu item within the USER window manager; delegates to `win32kfull!AreUs
 | 2 | `Enable` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying enable. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableMenuItem(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23510,7 +23412,7 @@ Enables modern app window keyboard intercept within the USER window manager; del
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableModernAppWindowKeyboardIntercept(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23535,7 +23437,7 @@ Enables mouse in pointer within the USER window manager; delegates to `win32kbas
 | 0 | `Enable` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying enable. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableMouseInPointer(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23556,7 +23458,7 @@ Enables mouse in pointer for thread within the USER window manager; delegates to
 - **Signature:** `BOOL NTAPI NtUserEnableMouseInPointerForThread()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableMouseInPointerForThread();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23582,7 +23484,7 @@ Enables mouse in pointer for window within the USER window manager; delegates to
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableMouseInPointerForWindow(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23607,7 +23509,7 @@ Enables mouse input for cursor suppression within the USER window manager; deleg
 | 0 | `MouseInputForCursorSuppressionEnabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying mouse input for cursor suppression enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableMouseInputForCursorSuppression(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23632,7 +23534,7 @@ Enables non client dpi scaling within the USER window manager; delegates to `win
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableNonClientDpiScaling(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23642,15 +23544,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `940` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserEnablePerMonitorMenuScaling`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserEnablePerMonitorMenuScaling terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserEnablePerMonitorMenuScaling is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserEnablePerMonitorMenuScaling();
+const auto entry = CbNt::Native::ResolveNtUserEnablePerMonitorMenuScaling();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserEnableResizeLayoutSynchronization`
@@ -23673,7 +23575,7 @@ Enables resize layout synchronization within the USER window manager; delegates 
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableResizeLayoutSynchronization(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23700,7 +23602,7 @@ Enables scroll bar within the USER window manager; delegates to `win32kfull!Win3
 | 2 | `Arrows` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying arrows. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableScrollBar(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23724,7 +23626,7 @@ Enables session for mmcss within the USER window manager; delegates to `win32k!W
 | 0 | `SessionForMMCSSEnabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying session for mmcss enabled. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableSessionForMMCSS(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23750,7 +23652,7 @@ Enables shell window management behavior within the USER window manager; delegat
 | 1 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableShellWindowManagementBehavior(0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23775,7 +23677,7 @@ Enables software cursor for screen capture within the USER window manager; deleg
 | 0 | `OptionValue` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option value. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableSoftwareCursorForScreenCapture(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23800,7 +23702,7 @@ Enables synchronized layout within the USER window manager; delegates to `win32k
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableSynchronizedLayout(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23824,7 +23726,7 @@ Enables touch pad within the USER window manager; delegates to `win32kbase!UserC
 | 0 | `Handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableTouchPad(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23850,7 +23752,7 @@ Enables window within the USER window manager; delegates to `win32kfull!Win32HM_
 | 1 | `Enable` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying enable. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableWindow(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23876,7 +23778,7 @@ Enables window gdi scaled dpi message within the USER window manager; delegates 
 | 1 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableWindowGDIScaledDpiMessage(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23903,7 +23805,7 @@ Enables window resize optimization within the USER window manager; delegates to 
 | 2 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableWindowResizeOptimization(nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23930,7 +23832,7 @@ Enables window shell window management behavior within the USER window manager; 
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnableWindowShellWindowManagementBehavior(nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23956,7 +23858,7 @@ Completes defer window pos ex within the USER window manager; delegates to `win3
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEndDeferWindowPosEx(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23977,7 +23879,7 @@ Completes menu within the USER window manager; delegates to `win32kfull!AreUserM
 - **Signature:** `BOOL NTAPI NtUserEndMenu()`
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEndMenu();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24003,7 +23905,7 @@ Completes paint within the USER window manager; delegates to `win32kfull!memset_
 | 1 | `Paint` | `const PAINTSTRUCT*` | `in` | `8/4B` | Read-only pointer (`const PAINTSTRUCT*`) supplying paint input data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEndPaint(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24028,7 +23930,7 @@ Executes USER window manager `ensure dpi dep sys met cache for plateau` operatio
 | 0 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnsureDpiDepSysMetCacheForPlateau(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24052,7 +23954,7 @@ Executes USER window manager `ensure dpi metrics for dpi` operation in `win32u.d
 | 0 | `EnsureDpiMetricsForDpiContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying ensure dpi metrics for dpi context. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnsureDpiMetricsForDpi(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24076,7 +23978,7 @@ Executes USER window manager `ensure dpi server info for dpi` operation in `win3
 | 0 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnsureDpiServerInfoForDpi(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24100,7 +24002,7 @@ Executes USER window manager `ensure oem bitmap info for dpi` operation in `win3
 | 0 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnsureOemBitmapInfoForDpi(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24127,7 +24029,7 @@ Enters move size loop within the USER window manager; delegates to `win32kfull!V
 | 2 | `moveSizeCode` | `MOVESIZE_OPERATION` | `in` | `4/4B` | Count or size value (`MOVESIZE_OPERATION`) specifying the extent of move size code. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnterMoveSizeLoop(nullptr, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24152,7 +24054,7 @@ Enumerates clipboard formats within the USER window manager; delegates to `win32
 | 0 | `format` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying format. |
 
 - **Returns:** Returns `UINT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnumClipboardFormats(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -24207,7 +24109,7 @@ Enumerates display monitors within the USER window manager; delegates to `win32k
 | 3 | `Data` | `LPARAM` | `inout` | `8/4B` | Pointer (`LPARAM`) referencing data storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnumDisplayMonitors(nullptr, nullptr, {}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24234,7 +24136,7 @@ Enumerates display settings within the USER window manager; delegates to `win32k
 | 3 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEnumDisplaySettings(nullptr, 0U, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -24259,7 +24161,7 @@ Executes USER window manager `event` operation in `win32u.dll`; delegates to `wi
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserEvent(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -24285,7 +24187,7 @@ Excludes update rgn within the USER window manager; delegates to `win32kfull!Val
 | 1 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserExcludeUpdateRgn(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -24313,7 +24215,7 @@ Fills window within the USER window manager; delegates to `win32kfull!ValidateRe
 | 3 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserFillWindow(nullptr, nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24392,7 +24294,7 @@ Executes USER window manager `flash window ex` operation in `win32u.dll`; delega
 | 0 | `pfwi` | `PFLASHWINFO` | `in` | `4/4B` | Value parameter (`PFLASHWINFO`) specifying pfwi. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserFlashWindowEx({});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24417,7 +24319,7 @@ Executes USER window manager `force enable numpad translation` operation in `win
 | 0 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserForceEnableNumpadTranslation(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24427,19 +24329,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `971` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserForceMaxTouchpadSensitivityForCurrentProcess`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserForceMaxTouchpadSensitivityForCurrentProcess terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserForceMaxTouchpadSensitivityForCurrentProcess is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserForceMaxTouchpadSensitivityForCurrentProcess();
+const auto entry = CbNt::Native::ResolveNtUserForceMaxTouchpadSensitivityForCurrentProcess();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserForceWindowToDpiForTest`
@@ -24462,7 +24360,7 @@ Executes USER window manager `force window to dpi for test` operation in `win32u
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserForceWindowToDpiForTest(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24488,7 +24386,7 @@ Executes USER window manager `frost crashed window` operation in `win32u.dll`; d
 | 1 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserFrostCrashedWindow(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -24538,7 +24436,7 @@ Retrieves active processes dpis within the USER window manager; delegates to `wi
 - **Signature:** `ULONG_PTR NTAPI NtUserGetActiveProcessesDpis()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetActiveProcessesDpis();
 if (res.has_value()) { /* consume *res */ }
@@ -24548,24 +24446,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `976` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserGetAltTabInfo`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserGetAltTabInfo terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. On build 26100 this name still identifies a separate system service entry. Its old calling convention is build-specific.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 3 | `reserved4` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 4 | `reserved5` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 5 | `reserved6` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserGetAltTabInfo is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserGetAltTabInfo();
+const auto entry = CbNt::Native::ResolveNtUserGetAltTabInfo();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserGetAncestor`
@@ -24588,7 +24477,7 @@ Retrieves ancestor within the USER window manager; delegates to `win32kfull!_Get
 | 1 | `gaFlags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling ga flags behavior. |
 
 - **Returns:** `HWND`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetAncestor(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -24613,7 +24502,7 @@ Retrieves app ime level within the USER window manager; delegates to `win32kfull
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetAppImeLevel(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -24662,7 +24551,7 @@ Retrieves atom name within the USER window manager; delegates to `win32kfull!Ent
 | 1 | `ClassValue` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying class value. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetAtomName(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -24687,7 +24576,7 @@ Retrieves auto rotation state within the USER window manager; delegates to `win3
 | 0 | `State` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying state. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetAutoRotationState({});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24711,7 +24600,7 @@ Retrieves cimssm within the USER window manager; delegates to `win32kfull!EnterL
 | 0 | `inputMessageSource` | `INPUT_MESSAGE_SOURCE*` | `in` | `8/4B` | Pointer (`INPUT_MESSAGE_SOURCE*`) referencing input message source storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetCIMSSM(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24738,7 +24627,7 @@ Retrieves cpd within the USER window manager; delegates to `win32kfull!ValidateR
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetCPD(nullptr, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24759,7 +24648,7 @@ Retrieves caret blink time within the USER window manager; delegates to `win32kf
 - **Signature:** `UINT NTAPI NtUserGetCaretBlinkTime()`
 
 - **Returns:** Returns `UINT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetCaretBlinkTime();
 if (res.has_value()) { /* consume *res */ }
@@ -24783,7 +24672,7 @@ Retrieves caret pos within the USER window manager; delegates to `win32kfull!Ent
 | 0 | `Point` | `LPPOINT` | `in` | `8/4B` | Pointer (`LPPOINT`) referencing point storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetCaretPos(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24809,7 +24698,7 @@ Retrieves class ico cur within the USER window manager; delegates to `win32kfull
 | 1 | `Index` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying index. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetClassIcoCur(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24864,7 +24753,7 @@ Retrieves class name within the USER window manager; delegates to `win32kfull!En
 | 2 | `MaxCount` | `PVOID` | `in` | `4/4B` | Count or size value (`PVOID`) specifying the extent of max count. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetClassName(nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -24888,7 +24777,7 @@ Retrieves clip cursor within the USER window manager; delegates to `win32kbase!E
 | 0 | `Rect` | `LPRECT` | `in` | `8/4B` | Pointer (`LPRECT`) referencing rect storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetClipCursor(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24913,7 +24802,7 @@ Retrieves clipboard access token within the USER window manager; delegates to `w
 | 1 | `DesiredAccess` | `ACCESS_MASK` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetClipboardAccessToken({}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -24965,7 +24854,7 @@ Retrieves clipboard format name within the USER window manager; delegates to `wi
 | 2 | `MaxCount` | `int` | `in` | `4/4B` | Count or size value (`int`) specifying the extent of max count. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetClipboardFormatName(0U, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -24990,7 +24879,7 @@ Retrieves clipboard metadata within the USER window manager; delegates to `win32
 | 1 | `metadata` | `PGETCLIPBMETADATA` | `inout` | `8/4B` | Pointer (`PGETCLIPBMETADATA`) referencing metadata storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetClipboardMetadata(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25011,7 +24900,7 @@ Retrieves clipboard owner within the USER window manager; delegates to `win32kfu
 - **Signature:** `HWND NTAPI NtUserGetClipboardOwner()`
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetClipboardOwner();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -25032,7 +24921,7 @@ Retrieves clipboard sequence number within the USER window manager; delegates to
 - **Signature:** `DWORD NTAPI NtUserGetClipboardSequenceNumber()`
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetClipboardSequenceNumber();
 if (res.has_value()) { /* consume *res */ }
@@ -25053,7 +24942,7 @@ Retrieves clipboard viewer within the USER window manager; delegates to `win32kf
 - **Signature:** `HWND NTAPI NtUserGetClipboardViewer()`
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetClipboardViewer();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -25079,7 +24968,7 @@ Retrieves combo box info within the USER window manager; delegates to `win32kful
 | 1 | `pcbi` | `PCOMBOBOXINFO` | `in` | `8/4B` | Read-only pointer (`PCOMBOBOXINFO`) supplying pcbi input data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetComboBoxInfo(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25106,7 +24995,7 @@ Retrieves control brush within the USER window manager; delegates to `win32kfull
 | 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetControlBrush(nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -25134,7 +25023,7 @@ Retrieves control color within the USER window manager; delegates to `win32kfull
 | 3 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetControlColor(nullptr, nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -25159,7 +25048,7 @@ Retrieves current dpi info for window within the USER window manager; delegates 
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetCurrentDpiInfoForWindow(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -25183,7 +25072,7 @@ Retrieves current input message source within the USER window manager; delegates
 | 0 | `inputMessageSource` | `INPUT_MESSAGE_SOURCE*` | `in, opt` | `8/4B` | Pointer (`INPUT_MESSAGE_SOURCE*`) referencing input message source storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetCurrentInputMessageSource(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25204,7 +25093,7 @@ Retrieves cursor within the USER window manager; delegates to `win32kfull!PtiCur
 - **Signature:** `HCURSOR NTAPI NtUserGetCursor()`
 
 - **Returns:** Returns `HCURSOR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetCursor();
 if (res.has_value()) { /* consume *res */ }
@@ -25231,7 +25120,7 @@ Retrieves cursor frame info within the USER window manager; delegates to `win32k
 | 3 | `OutputPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetCursorFrameInfo(nullptr, 0, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -25255,7 +25144,7 @@ Retrieves cursor info within the USER window manager; delegates to `win32kfull!E
 | 0 | `pci` | `PCURSORINFO` | `in` | `8/4B` | Read-only pointer (`PCURSORINFO`) supplying pci input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetCursorInfo(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25281,7 +25170,7 @@ Retrieves cursor pos within the USER window manager; delegates to `win32kfull!xx
 | 1 | `Y` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying y. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetCursorPos(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -25306,7 +25195,7 @@ Retrieves dc within the USER window manager; delegates to `win32kbase!EnterShare
 | 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -25333,7 +25222,7 @@ Retrieves dc ex within the USER window manager; delegates to `win32kfull!PtiCurr
 | 2 | `flags` | `DWORD` | `in` | `4/4B` | Bitmask or mode selector (`DWORD`) controlling flags behavior. |
 
 - **Returns:** `HDC`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDCEx(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -25384,7 +25273,7 @@ Retrieves d manip hook init function within the USER window manager; delegates t
 | 1 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDManipHookInitFunction({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -25409,7 +25298,7 @@ Retrieves desktop id within the USER window manager; delegates to `win32kfull!En
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDesktopID(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -25432,7 +25321,7 @@ Retrieves desktop visual transform within the USER window manager; delegates to 
 | 0 | `DesktopHandle` | `HDESK` | `in` | `8/4B` | Handle (`HDESK`) identifying the target desktop handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDesktopVisualTransform(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -25453,7 +25342,7 @@ Retrieves device change info within the USER window manager; delegates to `win32
 - **Signature:** `ULONG_PTR NTAPI NtUserGetDeviceChangeInfo()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDeviceChangeInfo();
 if (res.has_value()) { /* consume *res */ }
@@ -25477,7 +25366,7 @@ Retrieves display auto rotation preferences within the USER window manager; dele
 | 0 | `Orientation` | `ORIENTATION_PREFERENCE*` | `in` | `8/4B` | Pointer (`ORIENTATION_PREFERENCE*`) referencing orientation storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDisplayAutoRotationPreferences(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25503,7 +25392,7 @@ Retrieves display auto rotation preferences by process id within the USER window
 | 2 | `RotateScreen` | `BOOL*` | `in` | `8/4B` | Pointer (`BOOL*`) referencing rotate screen storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDisplayAutoRotationPreferencesByProcessId(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25549,7 +25438,7 @@ Retrieves double click time within the USER window manager; delegates to `win32k
 - **Signature:** `UINT NTAPI NtUserGetDoubleClickTime()`
 
 - **Returns:** Returns `UINT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDoubleClickTime();
 if (res.has_value()) { /* consume *res */ }
@@ -25568,7 +25457,7 @@ Retrieves dpi for current process within the USER window manager; invoked by `us
 - **Signature:** `ULONG_PTR NTAPI NtUserGetDpiForCurrentProcess()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDpiForCurrentProcess();
 if (res.has_value()) { /* consume *res */ }
@@ -25595,7 +25484,7 @@ Retrieves dpi for monitor within the USER window manager; delegates to `win32kba
 | 3 | `dpiY` | `UINT*` | `in` | `8/4B` | Pointer (`UINT*`) referencing dpi y storage. |
 
 - **Returns:** `HRESULT`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `S_OK`, `Propagates HRESULT from invoked COM/Win32 implementation`
+- **Status and boundary behavior** S_OK. Propagates HRESULT from invoked COM/Win32 implementation.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDpiForMonitor(nullptr, {}, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -25622,7 +25511,7 @@ Retrieves dwm cursor shape within the USER window manager; delegates to `win32kf
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetDwmCursorShape(0U, {}, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -25647,7 +25536,7 @@ Retrieves extended pointer device property within the USER window manager; deleg
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetExtendedPointerDeviceProperty(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -25668,7 +25557,7 @@ Retrieves foreground window within the USER window manager; delegates to `win32k
 - **Signature:** `HWND NTAPI NtUserGetForegroundWindow()`
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetForegroundWindow();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -25693,7 +25582,7 @@ Retrieves gui thread info within the USER window manager; delegates to `win32kfu
 | 1 | `pgui` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pgui. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetGUIThreadInfo(0U, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25722,7 +25611,7 @@ Retrieves gesture config within the USER window manager; delegates to `win32kful
 | 5 | `OutputBufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of output buffer length. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetGestureConfig(nullptr, 0ULL, 0U, 0ULL, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -25749,7 +25638,7 @@ Retrieves gesture ext args within the USER window manager; delegates to `win32kf
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetGestureExtArgs(nullptr, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -25775,7 +25664,7 @@ Retrieves gesture info within the USER window manager; delegates to `win32kfull!
 | 1 | `GestureInfo2` | `PGESTUREINFO` | `in` | `4/4B` | Value parameter (`PGESTUREINFO`) specifying gesture info2. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetGestureInfo({}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25801,7 +25690,7 @@ Retrieves gui resources within the USER window manager; delegates to `win32kfull
 | 1 | `uiFlags` | `DWORD` | `in` | `4/4B` | Bitmask or mode selector (`DWORD`) controlling ui flags behavior. |
 
 - **Returns:** `DWORD`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetGuiResources(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -25854,7 +25743,7 @@ Retrieves himetric scale factor from pixel location within the USER window manag
 | 3 | `scaleY` | `PULONG` | `in` | `8/4B` | Pointer (`PULONG`) referencing scale y storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetHimetricScaleFactorFromPixelLocation(nullptr, {}, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25875,7 +25764,7 @@ Retrieves ime show status within the USER window manager; delegates to `win32kfu
 - **Signature:** `ULONG_PTR NTAPI NtUserGetIMEShowStatus()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetIMEShowStatus();
 if (res.has_value()) { /* consume *res */ }
@@ -25905,7 +25794,7 @@ Retrieves icon info within the USER window manager; delegates to `win32kfull!Ato
 | 5 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetIconInfo(nullptr, {}, {}, {}, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -25932,7 +25821,7 @@ Retrieves icon size within the USER window manager; delegates to `win32kfull!Ent
 | 3 | `OutputPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetIconSize(nullptr, 0, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -25959,7 +25848,7 @@ Retrieves ime hot key within the USER window manager; delegates to `win32kfull!E
 | 3 | `OutputPointer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetImeHotKey(0U, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -25984,7 +25873,7 @@ Retrieves ime info ex within the USER window manager; delegates to `win32kfull!m
 | 1 | `Imeinfoexclass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying imeinfoexclass. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetImeInfoEx({}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26011,7 +25900,7 @@ Retrieves input container id within the USER window manager; delegates to `win32
 | 3 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetInputContainerId(nullptr, 0ULL, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26032,7 +25921,7 @@ Retrieves input desktop within the USER window manager; delegates to `win32kfull
 - **Signature:** `ULONG_PTR NTAPI NtUserGetInputDesktop()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetInputDesktop();
 if (res.has_value()) { /* consume *res */ }
@@ -26056,7 +25945,7 @@ Retrieves input event within the USER window manager; delegates to `win32kfull!x
 | 0 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetInputEvent(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26081,7 +25970,7 @@ Retrieves input locale info within the USER window manager; delegates to `win32k
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetInputLocaleInfo(0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26106,7 +25995,7 @@ Retrieves interactive control device info within the USER window manager; delega
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetInteractiveControlDeviceInfo(0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26131,7 +26020,7 @@ Retrieves interactive control info within the USER window manager; delegates to 
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetInteractiveControlInfo(0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26157,7 +26046,7 @@ Retrieves interactive ctrl supported waveforms within the USER window manager; d
 | 2 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetInteractiveCtrlSupportedWaveforms(0U, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26167,21 +26056,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1041` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserGetInternalWindowPos`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserGetInternalWindowPos terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserGetInternalWindowPos is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserGetInternalWindowPos();
+const auto entry = CbNt::Native::ResolveNtUserGetInternalWindowPos();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserGetKeyNameText`
@@ -26204,7 +26087,7 @@ Retrieves key name text within the USER window manager; delegates to `win32kfull
 | 2 | `Size` | `int` | `in` | `4/4B` | Count or size value (`int`) specifying the extent of size. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetKeyNameText(0, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26228,7 +26111,7 @@ Retrieves key state within the USER window manager; delegates to `win32kbase!Ent
 | 0 | `VirtKey` | `int` | `in, opt` | `4/4B` | Value parameter (`int`) specifying virt key. |
 
 - **Returns:** Returns `SHORT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetKeyState({});
 if (res.has_value()) { /* consume *res */ }
@@ -26248,7 +26131,7 @@ Retrieves keyboard input thread id within the USER window manager; delegates to 
 - **Signature:** `ULONG_PTR NTAPI NtUserGetKeyboardInputThreadId()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetKeyboardInputThreadId();
 if (res.has_value()) { /* consume *res */ }
@@ -26273,7 +26156,7 @@ Retrieves keyboard layout within the USER window manager; delegates to `win32kba
 | 0 | `idThread` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying id thread. |
 
 - **Returns:** Returns `HKL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetKeyboardLayout(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26298,7 +26181,7 @@ Retrieves keyboard layout list within the USER window manager; delegates to `win
 | 1 | `List` | `HKL*` | `in` | `8/4B` | Pointer (`HKL*`) referencing list storage. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetKeyboardLayoutList({}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26322,7 +26205,7 @@ Retrieves keyboard layout name within the USER window manager; delegates to `win
 | 0 | `Klid` | `LPWSTR` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for klid. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetKeyboardLayoutName(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26346,7 +26229,7 @@ Retrieves keyboard state within the USER window manager; delegates to `win32kbas
 | 0 | `KeyState` | `PBYTE` | `inout, opt` | `8/4B` | Pointer (`PBYTE`) referencing key state storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetKeyboardState(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26371,7 +26254,7 @@ Retrieves keyboard type within the USER window manager; delegates to `win32kbase
 | 0 | `TypeFlag` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying type flag. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetKeyboardType({});
 if (res.has_value()) { /* consume *res */ }
@@ -26394,7 +26277,7 @@ Retrieves latest input message data within the USER window manager; delegates to
 | 0 | `LatestInputMessageData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying latest input message data input data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetLatestInputMessageData(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26421,7 +26304,7 @@ Retrieves layered window attributes within the USER window manager; delegates to
 | 3 | `Flags` | `DWORD*` | `in` | `8/4B` | Bitmask or mode selector (`DWORD*`) controlling flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 DWORD FlagsVal{};
 const auto res = CbNt::Native::InvokeNtUserGetLayeredWindowAttributes(nullptr, nullptr, nullptr, &FlagsVal);
@@ -26447,7 +26330,7 @@ Retrieves list box info within the USER window manager; delegates to `win32kfull
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetListBoxInfo(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26475,7 +26358,7 @@ Retrieves menu bar info within the USER window manager; delegates to `win32kfull
 | 3 | `pmbi` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pmbi. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetMenuBarInfo(nullptr, 0, 0, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26500,7 +26383,7 @@ Retrieves menu index within the USER window manager; delegates to `win32kfull!Ar
 | 1 | `MenuHandle2` | `HMENU` | `in` | `8/4B` | Handle (`HMENU`) identifying the target menu handle2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetMenuIndex(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26528,7 +26411,7 @@ Retrieves menu item rect within the USER window manager; delegates to `win32kful
 | 3 | `lprcItem` | `LPRECT` | `in` | `8/4B` | Pointer (`LPRECT`) referencing lprc item storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetMenuItemRect(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26556,7 +26439,7 @@ Retrieves message within the USER window manager; delegates to `win32kfull!xxxIn
 | 3 | `MsgFilterMax` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying msg filter max. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetMessage(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26577,7 +26460,7 @@ Retrieves message pos within the USER window manager; delegates to `win32kfull!_
 - **Signature:** `DWORD NTAPI NtUserGetMessagePos()`
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetMessagePos();
 if (res.has_value()) { /* consume *res */ }
@@ -26601,7 +26484,7 @@ Retrieves minuser id for base window within the USER window manager; delegates t
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetMinuserIdForBaseWindow(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26626,7 +26509,7 @@ Retrieves modern app window within the USER window manager; delegates to `win32k
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetModernAppWindow(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26654,7 +26537,7 @@ Retrieves mouse move points ex within the USER window manager; delegates to `win
 | 4 | `resolution` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying resolution. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetMouseMovePointsEx(0U, nullptr, nullptr, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26682,7 +26565,7 @@ Retrieves object information within the USER window manager; delegates to `win32
 | 4 | `LpnLengthNeeded` | `PULONG` | `in` | `8/4B` | Pointer (`PULONG`) referencing lpn length needed storage. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetObjectInformation(nullptr, 0ULL, {}, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26708,7 +26591,7 @@ Retrieves oem bitmap size within the USER window manager; delegates to `win32kfu
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetOemBitmapSize(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26729,7 +26612,7 @@ Retrieves open clipboard window within the USER window manager; delegates to `wi
 - **Signature:** `HWND NTAPI NtUserGetOpenClipboardWindow()`
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetOpenClipboardWindow();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -26756,7 +26639,7 @@ Retrieves owner transformed monitor rect within the USER window manager; delegat
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetOwnerTransformedMonitorRect(nullptr, nullptr, 0, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26781,7 +26664,7 @@ Retrieves physical device rect within the USER window manager; delegates to `win
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPhysicalDeviceRect(0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26806,7 +26689,7 @@ Retrieves pointer cursor id within the USER window manager; delegates to `win32k
 | 1 | `cursorId` | `UINT32*` | `in` | `8/4B` | Pointer (`UINT32*`) referencing cursor id storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerCursorId(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26831,7 +26714,7 @@ Retrieves pointer device within the USER window manager; delegates to `win32kful
 | 1 | `pointerDevice` | `POINTER_DEVICE_INFO*` | `in` | `8/4B` | Pointer (`POINTER_DEVICE_INFO*`) referencing pointer device storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerDevice(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26857,7 +26740,7 @@ Retrieves pointer device cursors within the USER window manager; delegates to `w
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerDeviceCursors(0ULL, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26882,7 +26765,7 @@ Retrieves pointer device input space within the USER window manager; delegates t
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerDeviceInputSpace(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26907,7 +26790,7 @@ Retrieves pointer device orientation within the USER window manager; delegates t
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerDeviceOrientation(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26933,7 +26816,7 @@ Retrieves pointer device properties within the USER window manager; delegates to
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerDeviceProperties(0ULL, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -26960,7 +26843,7 @@ Retrieves pointer device rects within the USER window manager; delegates to `win
 | 2 | `displayRect` | `RECT*` | `in` | `8/4B` | Pointer (`RECT*`) referencing display rect storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerDeviceRects(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26985,7 +26868,7 @@ Retrieves pointer devices within the USER window manager; delegates to `win32kfu
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerDevices({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -27011,7 +26894,7 @@ Retrieves pointer frame times within the USER window manager; delegates to `win3
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerFrameTimes({}, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -27030,7 +26913,7 @@ Retrieves pointer id for promotion within the USER window manager; synchronizes 
 - **Signature:** `ULONG_PTR NTAPI NtUserGetPointerIdForPromotion()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerIdForPromotion();
 if (res.has_value()) { /* consume *res */ }
@@ -27061,7 +26944,7 @@ Retrieves pointer info list within the USER window manager; delegates to `win32k
 | 7 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerInfoList(0U, 0U, 0, 0ULL, 0ULL, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -27087,7 +26970,7 @@ Retrieves pointer input transform within the USER window manager; delegates to `
 | 2 | `inputTransform` | `INPUT_TRANSFORM*` | `in` | `8/4B` | Pointer (`INPUT_TRANSFORM*`) referencing input transform storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerInputTransform(0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27112,7 +26995,7 @@ Retrieves pointer proprietary id within the USER window manager; delegates to `w
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerProprietaryId(0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -27137,7 +27020,7 @@ Retrieves pointer type within the USER window manager; delegates to `win32kbase!
 | 1 | `pointerType` | `POINTER_INPUT_TYPE*` | `in, opt` | `8/4B` | Pointer (`POINTER_INPUT_TYPE*`) referencing pointer type storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPointerType(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27147,19 +27030,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1080` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserGetPrecisionTouchPadConfiguration`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserGetPrecisionTouchPadConfiguration terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserGetPrecisionTouchPadConfiguration is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserGetPrecisionTouchPadConfiguration();
+const auto entry = CbNt::Native::ResolveNtUserGetPrecisionTouchPadConfiguration();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserGetPriorityClipboardFormat`
@@ -27181,7 +27060,7 @@ Retrieves priority clipboard format within the USER window manager; delegates to
 | 1 | `Formats` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying formats. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetPriorityClipboardFormat(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -27206,7 +27085,7 @@ Retrieves process default layout within the USER window manager; delegates to `w
 | 0 | `DefaultLayout` | `DWORD*` | `out` | `8/4B` | Pointer (`DWORD*`) to caller-supplied storage receiving default layout on output. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 DWORD DefaultLayoutVal{};
 const auto res = CbNt::Native::InvokeNtUserGetProcessDefaultLayout(&DefaultLayoutVal);
@@ -27232,7 +27111,7 @@ Retrieves process dpi awareness context within the USER window manager; delegate
 | 0 | `ProcessHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetProcessDpiAwarenessContext(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -27257,7 +27136,7 @@ Retrieves process ui context information within the USER window manager; delegat
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetProcessUIContextInformation(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -27277,7 +27156,7 @@ Retrieves process window station within the USER window manager; delegates to `w
 - **Signature:** `HWINSTA NTAPI NtUserGetProcessWindowStation()`
 
 - **Returns:** Returns `HWINSTA`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetProcessWindowStation();
 if (res.has_value()) { /* consume *res */ }
@@ -27303,7 +27182,7 @@ Retrieves prop within the USER window manager; delegates to `win32kfull!AtomicEx
 | 1 | `String` | `LPCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetProp(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -27329,7 +27208,7 @@ Retrieves prop2 within the USER window manager; delegates to `win32kfull!AtomicE
 | 1 | `String` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetProp2(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -27349,7 +27228,7 @@ Retrieves queue iocp within the USER window manager; delegates to `win32kfull!Pt
 - **Signature:** `ULONG_PTR NTAPI NtUserGetQueueIocp()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetQueueIocp();
 if (res.has_value()) { /* consume *res */ }
@@ -27374,7 +27253,7 @@ Retrieves queue status within the USER window manager; delegates to `win32kfull!
 | 0 | `flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetQueueStatus(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -27397,7 +27276,7 @@ Retrieves queue status readonly within the USER window manager; invoked by `user
 | 0 | `QueueStatusReadonly` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying queue status readonly. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetQueueStatusReadonly(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27423,7 +27302,7 @@ Retrieves raw input buffer within the USER window manager; delegates to `win32kf
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetRawInputBuffer({}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27451,7 +27330,7 @@ Retrieves raw input data within the USER window manager; delegates to `win32kful
 | 4 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetRawInputData(0ULL, 0U, {}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27478,7 +27357,7 @@ Retrieves raw input device info within the USER window manager; delegates to `wi
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetRawInputDeviceInfo(nullptr, 0U, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -27504,7 +27383,7 @@ Retrieves raw input device list within the USER window manager; delegates to `wi
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetRawInputDeviceList({}, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27532,7 +27411,7 @@ Retrieves raw pointer device data within the USER window manager; delegates to `
 | 4 | `Values` | `LONG*` | `inout` | `8/4B` | Pointer (`LONG*`) referencing values storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetRawPointerDeviceData(0U, 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27559,7 +27438,7 @@ Retrieves registered raw input devices within the USER window manager; delegates
 | 2 | `Size` | `UINT` | `in` | `4/4B` | Count or size value (`UINT`) specifying the extent of size. |
 
 - **Returns:** `UINT`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetRegisteredRawInputDevices(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -27585,7 +27464,7 @@ Retrieves required cursor sizes within the USER window manager; delegates to `wi
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetRequiredCursorSizes(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -27638,7 +27517,7 @@ Retrieves scroll bar info within the USER window manager; delegates to `win32kfu
 | 2 | `psbi` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying psbi. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetScrollBarInfo(nullptr, 0, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27663,7 +27542,7 @@ Retrieves send message receiver within the USER window manager; delegates to `wi
 | 0 | `SendMessageReceiver` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying send message receiver. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetSendMessageReceiver(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27689,7 +27568,7 @@ Retrieves shared window data within the USER window manager; delegates to `win32
 | 3 | `UnusedArg4` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg4. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetSharedWindowData(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27699,19 +27578,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1102` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserGetSuppressedWindowActions`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserGetSuppressedWindowActions terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserGetSuppressedWindowActions is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserGetSuppressedWindowActions();
+const auto entry = CbNt::Native::ResolveNtUserGetSuppressedWindowActions();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserGetSysMenuOffset`
@@ -27733,7 +27608,7 @@ Retrieves sys menu offset within the USER window manager; delegates to `win32kfu
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetSysMenuOffset(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -27757,7 +27632,7 @@ Retrieves system content rects within the USER window manager; delegates to `win
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetSystemContentRects({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -27782,7 +27657,7 @@ Retrieves system dpi for process within the USER window manager; delegates to `w
 | 0 | `Process` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process. |
 
 - **Returns:** `UINT`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetSystemDpiForProcess(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -27808,7 +27683,7 @@ Retrieves system menu within the USER window manager; delegates to `win32kfull!A
 | 1 | `Revert` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying revert. |
 
 - **Returns:** `HMENU`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetSystemMenu(nullptr, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -27832,7 +27707,7 @@ Retrieves thread desktop within the USER window manager; delegates to `win32kbas
 | 0 | `ThreadId` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying thread id. |
 
 - **Returns:** Returns `HDESK`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetThreadDesktop(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -27857,7 +27732,7 @@ Retrieves thread state within the USER window manager; delegates to `win32kfull!
 | 0 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetThreadState(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -27883,7 +27758,7 @@ Retrieves title bar info within the USER window manager; delegates to `win32kful
 | 1 | `pti` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pti. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetTitleBarInfo(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27908,7 +27783,7 @@ Retrieves top level window within the USER window manager; delegates to `win32kf
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetTopLevelWindow(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -27936,7 +27811,7 @@ Retrieves touch input info within the USER window manager; delegates to `win32kf
 | 3 | `OutputBufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of output buffer length. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetTouchInputInfo(nullptr, 0ULL, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27961,7 +27836,7 @@ Retrieves touch validation status within the USER window manager; delegates to `
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetTouchValidationStatus(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -27986,7 +27861,7 @@ Retrieves uniform space mapping within the USER window manager; delegates to `wi
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetUniformSpaceMapping(0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -28007,7 +27882,7 @@ Retrieves unpredicted message pos within the USER window manager; delegates to `
 - **Signature:** `DWORD NTAPI NtUserGetUnpredictedMessagePos()`
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetUnpredictedMessagePos();
 if (res.has_value()) { /* consume *res */ }
@@ -28034,7 +27909,7 @@ Retrieves update rect within the USER window manager; delegates to `win32kfull!V
 | 2 | `Erase` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying erase. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetUpdateRect(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28061,7 +27936,7 @@ Retrieves update rgn within the USER window manager; delegates to `win32kfull!Va
 | 2 | `Erase` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying erase. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetUpdateRgn(nullptr, nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -28087,7 +27962,7 @@ Retrieves updated clipboard formats within the USER window manager; delegates to
 | 2 | `pcFormatsOut` | `PUINT` | `out` | `8/4B` | Pointer (`PUINT`) to caller-supplied storage receiving pc formats out on output. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetUpdatedClipboardFormats(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28111,7 +27986,7 @@ Retrieves wow class within the USER window manager; delegates to `win32kfull!Ent
 | 1 | `InputBuffer` | `const ULONG*` | `in` | `8/4B` | Read-only pointer (`const ULONG*`) supplying input buffer input data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWOWClass(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28136,7 +28011,7 @@ Retrieves win station info within the USER window manager; delegates to `win32kf
 | 0 | `WinStationInfo` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying win station info. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWinStationInfo(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -28160,7 +28035,7 @@ Retrieves window band within the USER window manager; delegates to `win32kfull!E
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWindowBand(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -28235,7 +28110,7 @@ Retrieves window context help id within the USER window manager; delegates to `w
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWindowContextHelpId(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28259,7 +28134,7 @@ Retrieves window dc within the USER window manager; synchronizes via `EnterShare
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWindowDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -28284,7 +28159,7 @@ Retrieves window display affinity within the USER window manager; delegates to `
 | 1 | `Affinity` | `DWORD*` | `in` | `8/4B` | Pointer (`DWORD*`) referencing affinity storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 DWORD AffinityVal{};
 const auto res = CbNt::Native::InvokeNtUserGetWindowDisplayAffinity(nullptr, &AffinityVal);
@@ -28313,7 +28188,7 @@ Retrieves window feedback setting within the USER window manager; delegates to `
 | 4 | `OutputBuffer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWindowFeedbackSetting(nullptr, {}, 0U, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -28339,7 +28214,7 @@ Retrieves window minimize rect within the USER window manager; delegates to `win
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWindowMinimizeRect(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -28365,7 +28240,7 @@ Retrieves window placement within the USER window manager; delegates to `win32kf
 | 1 | `lpwndpl` | `WINDOWPLACEMENT*` | `in` | `8/4B` | Pointer (`WINDOWPLACEMENT*`) referencing lpwndpl storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWindowPlacement(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28391,7 +28266,7 @@ Retrieves window process handle within the USER window manager; delegates to `wi
 | 1 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWindowProcessHandle(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -28442,7 +28317,7 @@ Retrieves window thread process id within the USER window manager; delegates to 
 | 1 | `ProcessId` | `LPDWORD` | `in` | `8/4B` | Pointer (`LPDWORD`) referencing process id storage. |
 
 - **Returns:** `DWORD`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWindowThreadProcessId(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28467,7 +28342,7 @@ Retrieves window track info async within the USER window manager; delegates to `
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGetWindowTrackInfoAsync(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28492,7 +28367,7 @@ Executes USER window manager `ghost window from hung window` operation in `win32
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserGhostWindowFromHungWindow(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28502,21 +28377,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1134` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserGrantJobUIRestrictionException`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserGrantJobUIRestrictionException terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. The 26100 image has no export by this name.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserGrantJobUIRestrictionException is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserGrantJobUIRestrictionException();
+const auto entry = CbNt::Native::ResolveNtUserGrantJobUIRestrictionException();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserHandleDelegatedInput`
@@ -28539,7 +28408,7 @@ Handles delegated input within the USER window manager; delegates to `win32kfull
 | 1 | `Hdioption` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying hdioption. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserHandleDelegatedInput(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -28559,7 +28428,7 @@ Handles system thread creation failure within the USER window manager; synchroni
 - **Signature:** `ULONG_PTR NTAPI NtUserHandleSystemThreadCreationFailure()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserHandleSystemThreadCreationFailure();
 if (res.has_value()) { /* consume *res */ }
@@ -28611,7 +28480,7 @@ Hides caret within the USER window manager; delegates to `win32kfull!UT_CaretSet
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserHideCaret(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28632,7 +28501,7 @@ Hides cursor no capture within the USER window manager; delegates to `win32kfull
 - **Signature:** `ULONG_PTR NTAPI NtUserHideCursorNoCapture()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserHideCursorNoCapture();
 if (res.has_value()) { /* consume *res */ }
@@ -28657,7 +28526,7 @@ Hides pointer contact visualization within the USER window manager; delegates to
 | 0 | `WordValue` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying word value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserHidePointerContactVisualization({});
 if (res.has_value()) { /* consume *res */ }
@@ -28685,7 +28554,7 @@ Executes USER window manager `hilite menu item` operation in `win32u.dll`; deleg
 | 3 | `Hilite` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying hilite. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserHiliteMenuItem(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28710,7 +28579,7 @@ Executes USER window manager `hung window from ghost window` operation in `win32
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserHungWindowFromGhostWindow(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28791,7 +28660,7 @@ Impersonates dde client window within the USER window manager; delegates to `win
 | 1 | `WndServer` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd server. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserImpersonateDdeClientWindow(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28817,7 +28686,7 @@ Executes USER window manager `inherit window monitor` operation in `win32u.dll`;
 | 1 | `hwndInherit` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd inherit. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInheritWindowMonitor(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28843,7 +28712,7 @@ Initializes ansi oem within the USER window manager; delegates to `win32kfull!In
 | 1 | `InputBlock162` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input block162 input data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInitAnsiOem(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28853,30 +28722,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1148` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserInitTask`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserInitTask terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 3 | `reserved4` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 4 | `reserved5` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 5 | `reserved6` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 6 | `reserved7` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 7 | `reserved8` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 8 | `reserved9` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 9 | `reserved10` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 10 | `reserved11` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 11 | `reserved12` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserInitTask is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserInitTask();
+const auto entry = CbNt::Native::ResolveNtUserInitTask();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserInitThreadCoreMessagingIocp`
@@ -28898,7 +28752,7 @@ Initializes thread core messaging iocp within the USER window manager; delegates
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInitThreadCoreMessagingIocp(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28924,7 +28778,7 @@ Initializes thread core messaging iocp2 within the USER window manager; delegate
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInitThreadCoreMessagingIocp2(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -28977,7 +28831,7 @@ Initializes client pfn arrays within the USER window manager; delegates to `win3
 | 3 | `InputBuffer3Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of input buffer3 length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInitializeClientPfnArrays({}, {}, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -29042,47 +28896,30 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1155` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserInitializePointerDeviceInjection`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserInitializePointerDeviceInjection terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 3 | `reserved4` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 4 | `reserved5` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserInitializePointerDeviceInjection is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserInitializePointerDeviceInjection();
+const auto entry = CbNt::Native::ResolveNtUserInitializePointerDeviceInjection();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserInitializePointerDeviceInjectionEx`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1156` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserInitializePointerDeviceInjectionEx`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserInitializePointerDeviceInjectionEx terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 3 | `reserved4` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 4 | `reserved5` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 5 | `reserved6` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserInitializePointerDeviceInjectionEx is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserInitializePointerDeviceInjectionEx();
+const auto entry = CbNt::Native::ResolveNtUserInitializePointerDeviceInjectionEx();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserInitializeTouchInjection`
@@ -29105,7 +28942,7 @@ Initializes touch injection within the USER window manager; delegates to `win32k
 | 1 | `Mode` | `DWORD` | `in` | `4/4B` | Bitmask or mode selector (`DWORD`) controlling mode behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInitializeTouchInjection(0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29125,7 +28962,7 @@ Initializes user mode menus within the USER window manager; delegates to `win32k
 - **Signature:** `ULONG_PTR NTAPI NtUserInitializeUserModeMenus()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInitializeUserModeMenus();
 if (res.has_value()) { /* consume *res */ }
@@ -29177,7 +29014,7 @@ Executes USER window manager `inject generic hid input` operation in `win32u.dll
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInjectGenericHidInput(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -29206,7 +29043,7 @@ Executes USER window manager `inject gesture` operation in `win32u.dll`; delegat
 | 4 | `InputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInjectGesture(nullptr, 0ULL, 0ULL, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -29335,7 +29172,7 @@ Executes USER window manager `inject touchpad action` operation in `win32u.dll`;
 | 1 | `action` | `TOUCHPAD_ACTION` | `in` | `4/4B` | Value parameter (`TOUCHPAD_ACTION`) specifying action. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInjectTouchpadAction({}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29363,7 +29200,7 @@ Executes USER window manager `interactive control query usage` operation in `win
 | 4 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInteractiveControlQueryUsage(0U, {}, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -29389,7 +29226,7 @@ Executes USER window manager `internal get window icon` operation in `win32u.dll
 | 1 | `Index` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying index. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInternalGetWindowIcon(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -29415,7 +29252,7 @@ Executes USER window manager `internal get window text` operation in `win32u.dll
 | 2 | `MaxCount` | `int` | `in` | `4/4B` | Count or size value (`int`) specifying the extent of max count. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInternalGetWindowText(nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -29425,22 +29262,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1170` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserInternalStartMoveSize`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserInternalStartMoveSize terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 3 | `reserved4` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserInternalStartMoveSize is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserInternalStartMoveSize();
+const auto entry = CbNt::Native::ResolveNtUserInternalStartMoveSize();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserInternalToUnicode`
@@ -29465,7 +29295,7 @@ Executes USER window manager `internal to unicode` operation in `win32u.dll`; de
 | 5 | `UnusedArg6` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg6. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInternalToUnicode(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -29492,7 +29322,7 @@ Invalidates rect within the USER window manager; delegates to `win32kfull!Win32H
 | 2 | `Erase` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying erase. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInvalidateRect(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29519,7 +29349,7 @@ Invalidates rgn within the USER window manager; delegates to `win32kfull!Validat
 | 2 | `Erase` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying erase. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserInvalidateRgn(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29544,7 +29374,7 @@ Tests whether child window dpi message enabled within the USER window manager; d
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsChildWindowDpiMessageEnabled(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29569,7 +29399,7 @@ Tests whether clipboard format available within the USER window manager; delegat
 | 0 | `format` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying format. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsClipboardFormatAvailable(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29594,7 +29424,7 @@ Tests whether intercept window within the USER window manager; delegates to `win
 | 1 | `isIntercept` | `BOOL*` | `in` | `8/4B` | Pointer (`BOOL*`) referencing is intercept storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsInterceptWindow(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29615,7 +29445,7 @@ Tests whether mouse in pointer enabled within the USER window manager; delegates
 - **Signature:** `BOOL NTAPI NtUserIsMouseInPointerEnabled()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsMouseInPointerEnabled();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29635,7 +29465,7 @@ Tests whether mouse input enabled within the USER window manager; synchronizes v
 - **Signature:** `BOOL NTAPI NtUserIsMouseInputEnabled()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsMouseInputEnabled();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29660,7 +29490,7 @@ Tests whether non client dpi scaling enabled within the USER window manager; del
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsNonClientDpiScalingEnabled(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29670,15 +29500,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1180` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserIsQueueAttached`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserIsQueueAttached terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserIsQueueAttached is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserIsQueueAttached();
+const auto entry = CbNt::Native::ResolveNtUserIsQueueAttached();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserIsResizeLayoutSynchronizationEnabled`
@@ -29700,7 +29530,7 @@ Tests whether resize layout synchronization enabled within the USER window manag
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsResizeLayoutSynchronizationEnabled(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29725,7 +29555,7 @@ Tests whether top level window within the USER window manager; delegates to `win
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsTopLevelWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29750,7 +29580,7 @@ Tests whether touch window within the USER window manager; delegates to `win32kf
 | 1 | `Flags` | `PULONG` | `in` | `8/4B` | Bitmask or mode selector (`PULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsTouchWindow(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29771,7 +29601,7 @@ Tests whether utility session within the USER window manager; delegates to `win3
 - **Signature:** `BOOL NTAPI NtUserIsUtilitySession()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsUtilitySession();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29796,7 +29626,7 @@ Tests whether window broadcasting dpi to children within the USER window manager
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsWindowBroadcastingDpiToChildren(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29821,7 +29651,7 @@ Tests whether window display change suppressed within the USER window manager; d
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserIsWindowDisplayChangeSuppressed(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29872,7 +29702,7 @@ Terminates system timer within the USER window manager; delegates to `win32kfull
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserKillSystemTimer(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29898,7 +29728,7 @@ Terminates timer within the USER window manager; delegates to `win32kfull!Atomic
 | 1 | `IDEvent` | `UINT_PTR` | `in` | `8/4B` | Value parameter (`UINT_PTR`) specifying id event. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserKillTimer(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -29923,7 +29753,7 @@ Executes USER window manager `lw load fonts` operation in `win32u.dll`; delegate
 | 0 | `Interval` | `PLARGE_INTEGER` | `in` | `8/4B` | Pointer (`PLARGE_INTEGER`) referencing interval storage. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLW_LoadFonts(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -29948,7 +29778,7 @@ Executes USER window manager `layout completed` operation in `win32u.dll`; deleg
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLayoutCompleted(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -29975,7 +29805,7 @@ Links dpi cursor within the USER window manager; delegates to `win32kfull!HMVali
 | 2 | `Enabled` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLinkDpiCursor(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -29996,7 +29826,7 @@ Loads cursors and icons within the USER window manager; delegates to `win32kfull
 - **Signature:** `ULONG_PTR NTAPI NtUserLoadCursorsAndIcons()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLoadCursorsAndIcons();
 if (res.has_value()) { /* consume *res */ }
@@ -30027,7 +29857,7 @@ Loads keyboard layout ex within the USER window manager; delegates to `win32kbas
 | 7 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLoadKeyboardLayoutEx(0ULL, 0U, 0U, {}, nullptr, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -30048,7 +29878,7 @@ Loads user api hook within the USER window manager; delegates to `win32kfull!xxx
 - **Signature:** `ULONG_PTR NTAPI NtUserLoadUserApiHook()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLoadUserApiHook();
 if (res.has_value()) { /* consume *res */ }
@@ -30073,7 +29903,7 @@ Locks cursor within the USER window manager; delegates to `win32kbase!<...>::<..
 | 0 | `Cursor` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying cursor. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLockCursor(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -30098,7 +29928,7 @@ Locks set foreground window within the USER window manager; delegates to `win32k
 | 0 | `LockCode` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying lock code. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLockSetForegroundWindow(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -30123,7 +29953,7 @@ Locks window station within the USER window manager; delegates to `win32kfull!_L
 | 0 | `WindowStationHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target window station handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLockWindowStation(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -30148,7 +29978,7 @@ Locks window update within the USER window manager; delegates to `win32kfull!zzz
 | 0 | `WndLock` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd lock. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLockWindowUpdate(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -30169,7 +29999,7 @@ Locks work station within the USER window manager; delegates to `win32kfull!Chec
 - **Signature:** `BOOL NTAPI NtUserLockWorkStation()`
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLockWorkStation();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -30194,7 +30024,7 @@ Executes USER window manager `logical to per monitor dpi physical point` operati
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLogicalToPerMonitorDPIPhysicalPoint({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -30219,7 +30049,7 @@ Executes USER window manager `logical to physical dpi point for window` operatio
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLogicalToPhysicalDpiPointForWindow(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -30244,7 +30074,7 @@ Executes USER window manager `logical to physical point` operation in `win32u.dl
 | 1 | `Point` | `LPPOINT` | `in` | `8/4B` | Pointer (`LPPOINT`) referencing point storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserLogicalToPhysicalPoint(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -30265,7 +30095,7 @@ Executes USER window manager `mn drag leave` operation in `win32u.dll`; delegate
 - **Signature:** `ULONG_PTR NTAPI NtUserMNDragLeave()`
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMNDragLeave();
 if (res.has_value()) { /* consume *res */ }
@@ -30291,7 +30121,7 @@ Executes USER window manager `mn drag over` operation in `win32u.dll`; delegates
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMNDragOver(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -30398,7 +30228,7 @@ Maps desktop object within the USER window manager; delegates to `win32kfull!_Ma
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMapDesktopObject(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -30454,7 +30284,7 @@ Maps virtual key ex within the USER window manager; delegates to `win32kbase!Ent
 | 3 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMapVirtualKeyEx(0U, 0U, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -30477,7 +30307,7 @@ Marks window for raw mouse within the USER window manager; delegates to `win32k!
 | 0 | `UnusedParam1` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused param1. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMarkWindowForRawMouse(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -30504,7 +30334,7 @@ Executes USER window manager `menu item from point` operation in `win32u.dll`; d
 | 2 | `ptScreen` | `POINT` | `in` | `8/8B` | By-value 2D integer screen/client coordinate (`POINT`, `pt screen`, 8 bytes). |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMenuItemFromPoint(nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -30529,7 +30359,7 @@ Executes USER window manager `message beep` operation in `win32u.dll`; delegates
 | 0 | `Type` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying type. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMessageBeep(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -30560,7 +30390,7 @@ Executes USER window manager `message call` operation in `win32u.dll`; delegates
 | 6 | `Msg2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying msg2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMessageCall(nullptr, 0U, {}, nullptr, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -30583,7 +30413,7 @@ Executes USER window manager `min initialize` operation in `win32u.dll`; delegat
 | 0 | `UnusedParam1` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused param1. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMinInitialize(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -30610,7 +30440,7 @@ Executes USER window manager `min maximize` operation in `win32u.dll`; delegates
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMinMaximize(nullptr, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -30635,7 +30465,7 @@ Modifies user startup info flags within the USER window manager; synchronizes vi
 | 1 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserModifyUserStartupInfoFlags(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -30662,7 +30492,7 @@ Modifies window touch capability within the USER window manager; delegates to `w
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserModifyWindowTouchCapability(nullptr, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -30692,7 +30522,7 @@ Moves window within the USER window manager; delegates to `win32kfull!xxxSetWind
 | 5 | `Repaint` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying repaint. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserMoveWindow(nullptr, {}, {}, {}, {}, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -30747,7 +30577,7 @@ Executes USER window manager `navigate focus` operation in `win32u.dll`; delegat
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserNavigateFocus(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -30772,7 +30602,7 @@ Executes USER window manager `nls kbd send ime notification` operation in `win32
 | 1 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserNlsKbdSendIMENotification(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -30799,7 +30629,7 @@ Delivers notification for ime status within the USER window manager; delegates t
 | 2 | `Value2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserNotifyIMEStatus(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -30825,7 +30655,7 @@ Delivers notification for overlay window within the USER window manager; delegat
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserNotifyOverlayWindow(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -30880,7 +30710,7 @@ Delivers notification for win event within the USER window manager; delegates to
 | 3 | `idChild` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying id child. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Native::InvokeNtUserNotifyWinEvent(0U, nullptr, 0, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -30932,7 +30762,7 @@ Opens a handle or reference to desktop within the USER window manager; delegates
 | 2 | `DesiredAccess` | `ACCESS_MASK` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserOpenDesktop(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -30958,7 +30788,7 @@ Opens a handle or reference to input desktop within the USER window manager; del
 | 2 | `DesiredAccess` | `ACCESS_MASK` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** Returns `HDESK`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserOpenInputDesktop(0U, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -30986,7 +30816,7 @@ Opens a handle or reference to thread desktop within the USER window manager; de
 | 3 | `Parameter3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter3. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserOpenThreadDesktop(nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31012,7 +30842,7 @@ Opens a handle or reference to window station within the USER window manager; de
 | 1 | `DesiredAccess` | `ACCESS_MASK` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserOpenWindowStation(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31037,7 +30867,7 @@ Paints desktop within the USER window manager; delegates to `win32kfull!PtiCurre
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPaintDesktop(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31067,7 +30897,7 @@ Paints menu bar within the USER window manager; delegates to `win32kfull!Win32HM
 | 5 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPaintMenuBar(nullptr, nullptr, 0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31094,7 +30924,7 @@ Paints monitor within the USER window manager; delegates to `win32kfull!PtiCurre
 | 2 | `MonitorData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying monitor data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPaintMonitor(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31149,7 +30979,7 @@ Executes USER window manager `per monitor dpi physical to logical point` operati
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPerMonitorDPIPhysicalToLogicalPoint({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -31174,7 +31004,7 @@ Executes USER window manager `physical to logical dpi point for window` operatio
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPhysicalToLogicalDpiPointForWindow(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -31199,7 +31029,7 @@ Executes USER window manager `physical to logical point` operation in `win32u.dl
 | 1 | `Point` | `LPPOINT` | `out` | `8/4B` | Pointer (`LPPOINT`) to caller-supplied storage receiving point on output. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPhysicalToLogicalPoint(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31223,7 +31053,7 @@ Plays event sound within the USER window manager; delegates to `win32kfull!xxxPl
 | 0 | `PlayEventSoundContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying play event sound context. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPlayEventSound(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31278,7 +31108,7 @@ Posts message within the USER window manager; delegates to `win32kfull!UserSetLa
 | 3 | `lParam` | `LPARAM` | `in` | `8/4B` | Pointer (`LPARAM`) referencing param storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPostMessage(nullptr, 0U, {}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31303,7 +31133,7 @@ Posts quit message within the USER window manager; delegates to `win32kfull!_Pos
 | 0 | `ExitCode` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying exit code. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Native::InvokeNtUserPostQuitMessage({}); !res.has_value()) { /* handle load error */ }
 ```
@@ -31330,7 +31160,7 @@ Posts thread message within the USER window manager; delegates to `win32kfull!Us
 | 3 | `lParam` | `LPARAM` | `in` | `8/4B` | Pointer (`LPARAM`) referencing param storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPostThreadMessage(0U, 0U, {}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31351,7 +31181,7 @@ Prepares for logoff within the USER window manager; delegates to `win32kfull!Pre
 - **Signature:** `ULONG_PTR NTAPI NtUserPrepareForLogoff()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPrepareForLogoff();
 if (res.has_value()) { /* consume *res */ }
@@ -31378,7 +31208,7 @@ Formats or outputs window within the USER window manager; delegates to `win32kfu
 | 2 | `Flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPrintWindow(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31455,7 +31285,7 @@ Promotes mouse in pointer within the USER window manager; delegates to `win32kfu
 | 0 | `UnusedParam1` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused param1. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPromoteMouseInPointer(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31481,7 +31311,7 @@ Promotes pointer within the USER window manager; delegates to `win32kfull!xxxPro
 | 1 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserPromotePointer({}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31491,15 +31321,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1251` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserPromotePrimaryPointerToDrag`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserPromotePrimaryPointerToDrag terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. On build 26100 this name still identifies a separate system service entry. Its old calling convention is build-specific.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserPromotePrimaryPointerToDrag is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserPromotePrimaryPointerToDrag();
+const auto entry = CbNt::Native::ResolveNtUserPromotePrimaryPointerToDrag();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserQueryBSDRWindow`
@@ -31516,7 +31346,7 @@ Queries bsdr window within the USER window manager; synchronizes via `EnterShare
 - **Signature:** `ULONG_PTR NTAPI NtUserQueryBSDRWindow()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserQueryBSDRWindow();
 if (res.has_value()) { /* consume *res */ }
@@ -31598,7 +31428,7 @@ Queries input context within the USER window manager; delegates to `win32kfull!H
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserQueryInputContext(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31608,19 +31438,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1256` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserQuerySendMessage`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserQuerySendMessage terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. On build 26100 this name still identifies a separate system service entry. Its old calling convention is build-specific.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserQuerySendMessage is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserQuerySendMessage();
+const auto entry = CbNt::Native::ResolveNtUserQuerySendMessage();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserQueryWindow`
@@ -31643,7 +31469,7 @@ Queries window within the USER window manager; delegates to `win32kfull!IsHungWi
 | 1 | `OperationClass` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying operation class. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserQueryWindow(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31669,7 +31495,7 @@ Raises lower shell window within the USER window manager; delegates to `win32kfu
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRaiseLowerShellWindow(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31695,7 +31521,7 @@ Executes USER window manager `real child window from point` operation in `win32u
 | 1 | `ptParentClientCoords` | `POINT` | `in` | `8/8B` | By-value 2D integer screen/client coordinate (`POINT`, `pt parent client coords`, 8 bytes). |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRealChildWindowFromPoint(nullptr, {});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -31725,7 +31551,7 @@ Executes USER window manager `real internal get message` operation in `win32u.dl
 | 5 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRealInternalGetMessage({}, {}, nullptr, nullptr, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31751,7 +31577,7 @@ Executes USER window manager `real wait message ex` operation in `win32u.dll`; d
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRealWaitMessageEx(0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31776,7 +31602,7 @@ Executes USER window manager `realize palette` operation in `win32u.dll`; delega
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `UINT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRealizePalette(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -31796,7 +31622,7 @@ Executes USER window manager `reassociate queue event completion packet` operati
 - **Signature:** `ULONG_PTR NTAPI NtUserReassociateQueueEventCompletionPacket()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserReassociateQueueEventCompletionPacket();
 if (res.has_value()) { /* consume *res */ }
@@ -31821,7 +31647,7 @@ Executes USER window manager `redraw frame` operation in `win32u.dll`; delegates
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRedrawFrame(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31846,7 +31672,7 @@ Executes USER window manager `redraw frame and hook` operation in `win32u.dll`; 
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRedrawFrameAndHook(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31872,7 +31698,7 @@ Executes USER window manager `redraw title` operation in `win32u.dll`; delegates
 | 1 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRedrawTitle(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31900,7 +31726,7 @@ Executes USER window manager `redraw window` operation in `win32u.dll`; delegate
 | 3 | `flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRedrawWindow(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31926,7 +31752,7 @@ Registers bsdr window within the USER window manager; delegates to `win32kfull!U
 | 1 | `OptionValue` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option value. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterBSDRWindow(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -31983,7 +31809,7 @@ Registers cloaked notification within the USER window manager; delegates to `win
 | 1 | `RegisterValue` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying register value. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterCloakedNotification(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32007,7 +31833,7 @@ Registers core messaging end point within the USER window manager; delegates to 
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterCoreMessagingEndPoint(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32028,7 +31854,7 @@ Registers d manip hook within the USER window manager; delegates to `win32kfull!
 - **Signature:** `BOOL NTAPI NtUserRegisterDManipHook()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterDManipHook();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32055,7 +31881,7 @@ Registers edgy within the USER window manager; delegates to `win32kfull!PtiCurre
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterEdgy(0ULL, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32081,7 +31907,7 @@ Registers error reporting dialog within the USER window manager; delegates to `w
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterErrorReportingDialog(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32106,7 +31932,7 @@ Registers for custom dock targets within the USER window manager; delegates to `
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterForCustomDockTargets(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32132,7 +31958,7 @@ Registers for tooltip dismiss notification within the USER window manager; deleg
 | 1 | `tdFlags` | `TOOLTIP_DISMISS_FLAGS` | `in` | `4/4B` | Bitmask or mode selector (`TOOLTIP_DISMISS_FLAGS`) controlling td flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterForTooltipDismissNotification(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32158,7 +31984,7 @@ Registers ghost window within the USER window manager; delegates to `win32kfull!
 | 1 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterGhostWindow(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32186,7 +32012,7 @@ Registers hot key within the USER window manager; delegates to `win32kfull!Atomi
 | 3 | `vk` | `UINT` | `in, opt` | `4/4B` | Value parameter (`UINT`) specifying vk. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterHotKey(nullptr, {}, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32210,7 +32036,7 @@ Registers lpk within the USER window manager; synchronizes via `EnterCrit`.
 | 0 | `LPKContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying lpk context. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterLPK(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32236,7 +32062,7 @@ Registers logon process within the USER window manager; delegates to `win32kbase
 | 1 | `InputBuffer` | `const ULONG*` | `in` | `8/4B` | Read-only pointer (`const ULONG*`) supplying input buffer input data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterLogonProcess(0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32260,7 +32086,7 @@ Registers manipulation thread within the USER window manager; delegates to `win3
 | 0 | `ManipulationThreadContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying manipulation thread context. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterManipulationThread(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32286,7 +32112,7 @@ Registers pointer device notifications within the USER window manager; delegates
 | 1 | `notifyRange` | `BOOL` | `in, opt` | `4/4B` | Value parameter (`BOOL`) specifying notify range. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterPointerDeviceNotifications(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32314,7 +32140,7 @@ Registers pointer input target within the USER window manager; delegates to `win
 | 3 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterPointerInputTarget(nullptr, 0ULL, {}, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32324,20 +32150,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1284` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserRegisterPrecisionTouchpadWindow`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserRegisterPrecisionTouchpadWindow terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserRegisterPrecisionTouchpadWindow is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserRegisterPrecisionTouchpadWindow();
+const auto entry = CbNt::Native::ResolveNtUserRegisterPrecisionTouchpadWindow();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserRegisterRawInputDevices`
@@ -32386,7 +32207,7 @@ Registers services process within the USER window manager; delegates to `win32kf
 | 0 | `ServicesProcessContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying services process context. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterServicesProcess(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32411,7 +32232,7 @@ Registers session port within the USER window manager; delegates to `win32kbase!
 | 0 | `PortHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target port handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterSessionPort(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32436,7 +32257,7 @@ Registers shell hook window within the USER window manager; delegates to `win32k
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterShellHookWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32446,20 +32267,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1289` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserRegisterShellPTPListener`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserRegisterShellPTPListener terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserRegisterShellPTPListener is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserRegisterShellPTPListener();
+const auto entry = CbNt::Native::ResolveNtUserRegisterShellPTPListener();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserRegisterSiblingFrostWindow`
@@ -32482,7 +32298,7 @@ Registers sibling frost window within the USER window manager; delegates to `win
 | 1 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterSiblingFrostWindow(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32507,7 +32323,7 @@ Registers system thread within the USER window manager; delegates to `win32kfull
 | 0 | `SystemThreadContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying system thread context. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterSystemThread(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32532,7 +32348,7 @@ Registers tasklist within the USER window manager; delegates to `win32kfull!Vali
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterTasklist(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32558,7 +32374,7 @@ Registers touch hit testing window within the USER window manager; delegates to 
 | 1 | `value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterTouchHitTestingWindow(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32609,7 +32425,7 @@ Registers touchpad capable window within the USER window manager; delegates to `
 | 1 | `Enable` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying enable. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterTouchpadCapableWindow(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32637,7 +32453,7 @@ Registers user api hook within the USER window manager; delegates to `win32kfull
 | 3 | `Parameter3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter3. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterUserApiHook(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32647,20 +32463,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1297` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserRegisterUserHungAppHandlers`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserRegisterUserHungAppHandlers terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserRegisterUserHungAppHandlers is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserRegisterUserHungAppHandlers();
+const auto entry = CbNt::Native::ResolveNtUserRegisterUserHungAppHandlers();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserRegisterWindowArrangementCallout`
@@ -32683,7 +32494,7 @@ Registers window arrangement callout within the USER window manager; delegates t
 | 1 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRegisterWindowArrangementCallout(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32728,7 +32539,7 @@ Releases capture within the USER window manager; delegates to `win32kfull!xxxRel
 - **Signature:** `BOOL NTAPI NtUserReleaseCapture()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserReleaseCapture();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32753,7 +32564,7 @@ Releases dc within the USER window manager; delegates to `win32kbase!EnterShared
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserReleaseDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32773,7 +32584,7 @@ Releases dwm hit test waiters within the USER window manager; delegates to `win3
 - **Signature:** `BOOL NTAPI NtUserReleaseDwmHitTestWaiters()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserReleaseDwmHitTestWaiters();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -32821,7 +32632,7 @@ Executes USER window manager `remote connect state` operation in `win32u.dll`; d
 - **Signature:** `ULONG_PTR NTAPI NtUserRemoteConnectState()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoteConnectState();
 if (res.has_value()) { /* consume *res */ }
@@ -32842,7 +32653,7 @@ Executes USER window manager `remote console shadow stop` operation in `win32u.d
 - **Signature:** `ULONG_PTR NTAPI NtUserRemoteConsoleShadowStop()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoteConsoleShadowStop();
 if (res.has_value()) { /* consume *res */ }
@@ -32863,7 +32674,7 @@ Executes USER window manager `remote disconnect` operation in `win32u.dll`; dele
 - **Signature:** `ULONG_PTR NTAPI NtUserRemoteDisconnect()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoteDisconnect();
 if (res.has_value()) { /* consume *res */ }
@@ -32888,7 +32699,7 @@ Executes USER window manager `remote notify` operation in `win32u.dll`; delegate
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoteNotify(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -32909,7 +32720,7 @@ Executes USER window manager `remote passthru disable` operation in `win32u.dll`
 - **Signature:** `ULONG_PTR NTAPI NtUserRemotePassthruDisable()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemotePassthruDisable();
 if (res.has_value()) { /* consume *res */ }
@@ -32930,7 +32741,7 @@ Executes USER window manager `remote passthru enable` operation in `win32u.dll`;
 - **Signature:** `ULONG_PTR NTAPI NtUserRemotePassthruEnable()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemotePassthruEnable();
 if (res.has_value()) { /* consume *res */ }
@@ -32955,7 +32766,7 @@ Executes USER window manager `remote reconnect` operation in `win32u.dll`; deleg
 | 0 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoteReconnect(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -33030,7 +32841,7 @@ Executes USER window manager `remote shadow cleanup` operation in `win32u.dll`; 
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoteShadowCleanup(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -33051,7 +32862,7 @@ Executes USER window manager `remote shadow setup` operation in `win32u.dll`; de
 - **Signature:** `ULONG_PTR NTAPI NtUserRemoteShadowSetup()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoteShadowSetup();
 if (res.has_value()) { /* consume *res */ }
@@ -33077,7 +32888,7 @@ Executes USER window manager `remote shadow start` operation in `win32u.dll`; de
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoteShadowStart(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -33098,7 +32909,7 @@ Executes USER window manager `remote shadow stop` operation in `win32u.dll`; del
 - **Signature:** `ULONG_PTR NTAPI NtUserRemoteShadowStop()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoteShadowStop();
 if (res.has_value()) { /* consume *res */ }
@@ -33144,7 +32955,7 @@ Executes USER window manager `remote thinwire stats` operation in `win32u.dll`; 
 | 0 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoteThinwireStats({});
 if (res.has_value()) { /* consume *res */ }
@@ -33169,7 +32980,7 @@ Removes clipboard format listener within the USER window manager; delegates to `
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoveClipboardFormatListener(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33193,7 +33004,7 @@ Removes injection device within the USER window manager; delegates to `win32kbas
 | 0 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoveInjectionDevice(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -33220,7 +33031,7 @@ Removes menu within the USER window manager; delegates to `win32kfull!AreUserMod
 | 2 | `Flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoveMenu(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33246,7 +33057,7 @@ Removes prop within the USER window manager; delegates to `win32kfull!AtomicExec
 | 1 | `String` | `LPCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoveProp(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -33266,7 +33077,7 @@ Removes queue completion within the USER window manager; delegates to `win32kful
 - **Signature:** `ULONG_PTR NTAPI NtUserRemoveQueueCompletion()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRemoveQueueCompletion();
 if (res.has_value()) { /* consume *res */ }
@@ -33315,7 +33126,7 @@ Replies to message within the USER window manager; delegates to `win32kfull!_Rep
 | 0 | `Result` | `LRESULT` | `in` | `8/4B` | Value parameter (`LRESULT`) specifying result. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserReplyMessage({});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33345,7 +33156,7 @@ Reports inertia within the USER window manager; delegates to `win32kbase!<...>::
 | 5 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserReportInertia(nullptr, {}, nullptr, nullptr, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -33369,7 +33180,7 @@ Requests low latency profile within the USER window manager; delegates to `win32
 | 1 | `LlpRequestReasonInternal` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying llp request reason internal. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRequestLowLatencyProfile(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -33390,7 +33201,7 @@ Resets dbl clk within the USER window manager; delegates to `win32kfull!PtiCurre
 - **Signature:** `ULONG_PTR NTAPI NtUserResetDblClk()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserResetDblClk();
 if (res.has_value()) { /* consume *res */ }
@@ -33440,7 +33251,7 @@ Restores window dpi changes within the USER window manager; delegates to `win32k
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserRestoreWindowDpiChanges(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -33467,7 +33278,7 @@ Executes USER window manager `sb get parms` operation in `win32u.dll`; delegates
 | 3 | `ScrollInfo` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying scroll info. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSBGetParms(nullptr, 0, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -33493,7 +33304,7 @@ Scales system metric for dpi without cache within the USER window manager; deleg
 | 1 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserScaleSystemMetricForDPIWithoutCache(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -33518,7 +33329,7 @@ Schedules dispatch notification within the USER window manager; delegates to `wi
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserScheduleDispatchNotification(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -33548,7 +33359,7 @@ Scrolls dc within the USER window manager; delegates to `win32kfull!EnterLeaveCr
 | 6 | `lprcUpdate` | `LPRECT` | `in` | `8/4B` | Pointer (`LPRECT`) referencing lprc update storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserScrollDC(nullptr, {}, {}, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33580,7 +33391,7 @@ Scrolls window ex within the USER window manager; delegates to `win32kfull!Valid
 | 7 | `flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserScrollWindowEx(nullptr, {}, {}, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -33607,7 +33418,7 @@ Selects palette within the USER window manager; delegates to `win32kfull!WindowF
 | 2 | `ForceBkgd` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying force bkgd. |
 
 - **Returns:** Returns `HPALETTE`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSelectPalette(nullptr, {}, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -33635,7 +33446,7 @@ Sends event message within the USER window manager; delegates to `win32kfull!Fea
 | 3 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSendEventMessage(nullptr, 0U, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -33688,7 +33499,7 @@ Sends interactive control haptics report within the USER window manager; delegat
 | 2 | `Parameter3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter3. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSendInteractiveControlHapticsReport(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -33714,7 +33525,7 @@ Updates or configures activation filter within the USER window manager; delegate
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetActivationFilter(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33740,7 +33551,7 @@ Updates or configures active process for monitor within the USER window manager;
 | 1 | `MonitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetActiveProcessForMonitor(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33765,7 +33576,7 @@ Updates or configures active window within the USER window manager; delegates to
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetActiveWindow(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -33791,7 +33602,7 @@ Updates or configures additional foreground boost processes within the USER wind
 | 2 | `processHandles` | `PHANDLE` | `inout` | `8/4B` | Pointer (`PHANDLE`) referencing process handles storage. |
 
 - **Returns:** `ULONG`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetAdditionalForegroundBoostProcesses(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -33818,7 +33629,7 @@ Updates or configures additional power throttling process within the USER window
 | 2 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetAdditionalPowerThrottlingProcess(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33844,7 +33655,7 @@ Updates or configures app ime level within the USER window manager; delegates to
 | 1 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetAppImeLevel(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33869,7 +33680,7 @@ Updates or configures auto rotation within the USER window manager; delegates to
 | 0 | `AutoRotation` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying auto rotation. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetAutoRotation(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33895,7 +33706,7 @@ Updates or configures bridge window child within the USER window manager; delega
 | 1 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetBridgeWindowChild(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33920,7 +33731,7 @@ Updates or configures brokered foreground within the USER window manager; delega
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetBrokeredForeground(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33973,7 +33784,7 @@ Updates or configures cancel rotation delay hint window within the USER window m
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCancelRotationDelayHintWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -33998,7 +33809,7 @@ Updates or configures capture within the USER window manager; delegates to `win3
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCapture(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -34023,7 +33834,7 @@ Updates or configures caret blink time within the USER window manager; delegates
 | 0 | `MSeconds` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying m seconds. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCaretBlinkTime(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34049,7 +33860,7 @@ Updates or configures caret pos within the USER window manager; delegates to `wi
 | 1 | `Y` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying y. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCaretPos({}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34102,7 +33913,7 @@ Updates or configures class long within the USER window manager; delegates to `w
 | 3 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetClassLong(nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34129,7 +33940,7 @@ Updates or configures class long ptr within the USER window manager; delegates t
 | 2 | `NewLong` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying new long. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetClassLongPtr(nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -34156,7 +33967,7 @@ Updates or configures class word within the USER window manager; delegates to `w
 | 2 | `NewWord` | `WORD` | `in` | `2/2B` | Value parameter (`WORD`) specifying new word. |
 
 - **Returns:** Returns `WORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetClassWord(nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -34208,7 +34019,7 @@ Updates or configures clipboard viewer within the USER window manager; delegates
 | 0 | `WndNewViewer` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd new viewer. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetClipboardViewer(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -34234,7 +34045,7 @@ Updates or configures core window within the USER window manager; delegates to `
 | 1 | `WindowsNetworkingNetworkOperatorsUiccAppKind` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying windows networking network operators uicc app kind. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCoreWindow(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34261,7 +34072,7 @@ Updates or configures core window partner within the USER window manager; delega
 | 2 | `ObjectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCoreWindowPartner(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34288,7 +34099,7 @@ Updates or configures covered window states within the USER window manager; dele
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCoveredWindowStates(nullptr, {}, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34313,7 +34124,7 @@ Updates or configures cursor within the USER window manager; delegates to `win32
 | 0 | `Cursor` | `HCURSOR` | `in` | `8/4B` | Handle (`HCURSOR`) identifying the target cursor. |
 
 - **Returns:** `HCURSOR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCursor(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -34323,20 +34134,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1364` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserSetCursorContents`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserSetCursorContents terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserSetCursorContents is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserSetCursorContents();
+const auto entry = CbNt::Native::ResolveNtUserSetCursorContents();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserSetCursorIconData`
@@ -34359,7 +34165,7 @@ Updates or configures cursor icon data within the USER window manager; delegates
 | 3 | `Cursordata` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying cursordata. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCursorIconData(nullptr, 0ULL, 0ULL, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34388,7 +34194,7 @@ Updates or configures cursor icon data ex within the USER window manager; delega
 | 4 | `CursordataLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of cursordata length. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCursorIconDataEx(nullptr, 0ULL, 0ULL, {}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34414,7 +34220,7 @@ Updates or configures cursor pos within the USER window manager; delegates to `w
 | 1 | `Y` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying y. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetCursorPos({}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34438,7 +34244,7 @@ Updates or configures desktop color transform within the USER window manager; de
 | 0 | `DesktopHandle` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying desktop handle input data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetDesktopColorTransform(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34463,7 +34269,7 @@ Updates or configures desktop visual input sink within the USER window manager; 
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetDesktopVisualInputSink({}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34490,7 +34296,7 @@ Updates or configures dialog control dpi change behavior within the USER window 
 | 2 | `values` | `DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS` | `in` | `4/4B` | Value parameter (`DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS`) specifying values. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetDialogControlDpiChangeBehavior(nullptr, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34516,7 +34322,7 @@ Updates or configures dialog pointer within the USER window manager; delegates t
 | 1 | `X` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying x. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetDialogPointer(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34541,7 +34347,7 @@ Updates or configures dialog system menu within the USER window manager; delegat
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetDialogSystemMenu(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34566,7 +34372,7 @@ Updates or configures display auto rotation preferences within the USER window m
 | 0 | `orientation` | `ORIENTATION_PREFERENCE` | `in` | `4/4B` | Value parameter (`ORIENTATION_PREFERENCE`) specifying orientation. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetDisplayAutoRotationPreferences({});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34620,7 +34426,7 @@ Updates or configures display mapping within the USER window manager; delegates 
 | 1 | `MonitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetDisplayMapping(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34645,7 +34451,7 @@ Updates or configures double click time within the USER window manager; delegate
 | 0 | `DoubleClickTime` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying double click time. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetDoubleClickTime(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34671,7 +34477,7 @@ Updates or configures dpi for window within the USER window manager; delegates t
 | 1 | `Dpi` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying dpi. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetDpiForWindow(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34681,20 +34487,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1378` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserSetFallbackForeground`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserSetFallbackForeground terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserSetFallbackForeground is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserSetFallbackForeground();
+const auto entry = CbNt::Native::ResolveNtUserSetFallbackForeground();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserSetFeatureReportResponse`
@@ -34742,7 +34543,7 @@ Updates or configures focus within the USER window manager; delegates to `win32k
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetFocus(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -34767,7 +34568,7 @@ Updates or configures foreground redirection for activation object within the US
 | 1 | `InputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetForegroundRedirectionForActivationObject(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34792,7 +34593,7 @@ Updates or configures foreground window within the USER window manager; delegate
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetForegroundWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34817,7 +34618,7 @@ Updates or configures foreground window for application within the USER window m
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetForegroundWindowForApplication(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34843,7 +34644,7 @@ Updates or configures fullscreen magnifier offsets dwm updated within the USER w
 | 2 | `Parameter3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter3. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetFullscreenMagnifierOffsetsDWMUpdated(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34868,7 +34669,7 @@ Updates or configures gui system information within the USER window manager; del
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetGUISystemInformation(0ULL, {}, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34897,7 +34698,7 @@ Updates or configures gesture config within the USER window manager; delegates t
 | 4 | `Size` | `UINT` | `in` | `4/4B` | Count or size value (`UINT`) specifying the extent of size. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetGestureConfig(nullptr, 0U, 0U, {}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34926,7 +34727,7 @@ Updates or configures ime hot key within the USER window manager; delegates to `
 | 4 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetImeHotKey(0U, 0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34951,7 +34752,7 @@ Updates or configures ime info ex within the USER window manager; delegates to `
 | 0 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetImeInfoEx({});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34977,7 +34778,7 @@ Updates or configures ime owner window within the USER window manager; delegates
 | 1 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetImeOwnerWindow(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35030,7 +34831,7 @@ Updates or configures input service state within the USER window manager; delega
 | 1 | `OptionValue` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option value. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetInputServiceState({}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35057,7 +34858,7 @@ Updates or configures interactive control focus within the USER window manager; 
 | 2 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetInteractiveControlFocus(0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35086,7 +34887,7 @@ Updates or configures interactive ctrl rotation angle within the USER window man
 | 4 | `reserved` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved ABI parameter (`ULONG_PTR`); ignored by the retired stub. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetInteractiveCtrlRotationAngle(0U, 0U, 0U, 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35114,7 +34915,7 @@ Updates or configures internal window pos within the USER window manager; delega
 | 3 | `InternalWindowPosData2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying internal window pos data2. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetInternalWindowPos(nullptr, 0U, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35138,7 +34939,7 @@ Updates or configures job ui limits within the USER window manager; delegates to
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetJobUILimits(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35162,7 +34963,7 @@ Updates or configures keyboard state within the USER window manager; delegates t
 | 0 | `KeyState` | `LPBYTE` | `inout, opt` | `8/4B` | Pointer (`LPBYTE`) referencing key state storage. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetKeyboardState(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35190,7 +34991,7 @@ Updates or configures layered window attributes within the USER window manager; 
 | 3 | `Flags` | `DWORD` | `in` | `4/4B` | Bitmask or mode selector (`DWORD`) controlling flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetLayeredWindowAttributes(nullptr, {}, {}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35214,7 +35015,7 @@ Updates or configures magnification desktop magnifier offsets dwm updated within
 | 0 | `offsets` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying offsets input data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35244,7 +35045,7 @@ Updates or configures manipulation input target within the USER window manager; 
 | 5 | `Count` | `LONG` | `in` | `4/4B` | Count or size value (`LONG`) specifying the extent of count. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetManipulationInputTarget(0U, nullptr, 0U, nullptr, {}, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35268,7 +35069,7 @@ Updates or configures max touchpad sensitivity within the USER window manager; d
 | 0 | `maxSensitivity` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying max sensitivity. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetMaxTouchpadSensitivity(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35295,7 +35096,7 @@ Updates or configures menu within the USER window manager; delegates to `win32kf
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetMenu(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35321,7 +35122,7 @@ Updates or configures menu context help id within the USER window manager; deleg
 | 1 | `ContextHelpId` | `DWORD` | `in, opt` | `4/4B` | Value parameter (`DWORD`) specifying context help id. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetMenuContextHelpId(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35348,7 +35149,7 @@ Updates or configures menu default item within the USER window manager; delegate
 | 2 | `ByPos` | `UINT` | `in` | `4/4B` | Value parameter (`UINT`) specifying by pos. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetMenuDefaultItem(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35373,7 +35174,7 @@ Updates or configures menu flag rto l within the USER window manager; delegates 
 | 0 | `MenuHandle` | `HMENU` | `in` | `8/4B` | Handle (`HMENU`) identifying the target menu handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetMenuFlagRtoL(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35398,7 +35199,7 @@ Updates or configures message extra info within the USER window manager; delegat
 | 0 | `lParam` | `LPARAM` | `in` | `8/4B` | Pointer (`LPARAM`) referencing param storage. |
 
 - **Returns:** Returns `LPARAM`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetMessageExtraInfo(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -35424,7 +35225,7 @@ Updates or configures mirror rendering within the USER window manager; delegates
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetMirrorRendering(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35450,7 +35251,7 @@ Updates or configures modern app window within the USER window manager; delegate
 | 1 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetModernAppWindow(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35474,7 +35275,7 @@ Updates or configures monitor work area within the USER window manager; delegate
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetMonitorWorkArea(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35499,7 +35300,7 @@ Updates or configures msg box within the USER window manager; delegates to `win3
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetMsgBox(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35527,7 +35328,7 @@ Updates or configures object information within the USER window manager; delegat
 | 3 | `InputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of input buffer length. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetObjectInformation(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35553,7 +35354,7 @@ Updates or configures parent within the USER window manager; delegates to `win32
 | 1 | `WndNewParent` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd new parent. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetParent(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -35563,19 +35364,15 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1412` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserSetPrecisionTouchPadConfiguration`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserSetPrecisionTouchPadConfiguration terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserSetPrecisionTouchPadConfiguration is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserSetPrecisionTouchPadConfiguration();
+const auto entry = CbNt::Native::ResolveNtUserSetPrecisionTouchPadConfiguration();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserSetProcessDefaultLayout`
@@ -35597,7 +35394,7 @@ Updates or configures process default layout within the USER window manager; del
 | 0 | `DefaultLayout` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying default layout. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetProcessDefaultLayout(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35623,7 +35420,7 @@ Updates or configures process dpi awareness context within the USER window manag
 | 1 | `CallbackContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying callback context. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetProcessDpiAwarenessContext(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35649,7 +35446,7 @@ Updates or configures process interaction flags within the USER window manager; 
 | 2 | `Parameter3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter3. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetProcessInteractionFlags(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35675,7 +35472,7 @@ Updates or configures process launch foreground policy within the USER window ma
 | 1 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetProcessLaunchForegroundPolicy({}, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35699,7 +35496,7 @@ Updates or configures process mousewheel routing mode within the USER window man
 | 0 | `ProcessMousewheelRoutingMode` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling process mousewheel routing mode behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetProcessMousewheelRoutingMode(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35768,7 +35565,7 @@ Updates or configures process window station within the USER window manager; del
 | 0 | `WinSta` | `HWINSTA` | `in` | `8/4B` | Value parameter (`HWINSTA`) specifying win sta. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetProcessWindowStation(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35793,7 +35590,7 @@ Updates or configures progman window within the USER window manager; delegates t
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetProgmanWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35820,7 +35617,7 @@ Updates or configures prop within the USER window manager; delegates to `win32kf
 | 2 | `hData` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetProp(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35846,7 +35643,7 @@ Updates or configures prop2 within the USER window manager; delegates to `win32k
 | 2 | `Data` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetProp2(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35874,7 +35671,7 @@ Updates or configures scroll info within the USER window manager; delegates to `
 | 3 | `redraw` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying redraw. |
 
 - **Returns:** `int`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetScrollInfo(nullptr, {}, nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -35899,7 +35696,7 @@ Updates or configures sensor presence within the USER window manager; delegates 
 | 0 | `SensorPresence` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying sensor presence. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetSensorPresence(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35924,7 +35721,7 @@ Updates or configures shared window data within the USER window manager; delegat
 | 2 | `UnusedArg3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg3. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetSharedWindowData(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35949,7 +35746,7 @@ Updates or configures shell change notify hwnd within the USER window manager; d
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetShellChangeNotifyHWND(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -35975,7 +35772,7 @@ Updates or configures shell special window within the USER window manager; deleg
 | 1 | `OptionValue` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option value. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetShellSpecialWindow(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36001,7 +35798,7 @@ Updates or configures shell window ex within the USER window manager; delegates 
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetShellWindowEx(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36053,7 +35850,7 @@ Updates or configures sys menu within the USER window manager; delegates to `win
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetSysMenu(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36077,7 +35874,7 @@ Updates or configures system content rects within the USER window manager; deleg
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetSystemContentRects(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36103,7 +35900,7 @@ Updates or configures system cursor within the USER window manager; delegates to
 | 1 | `id` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying id. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetSystemCursor(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36129,7 +35926,7 @@ Updates or configures system menu within the USER window manager; delegates to `
 | 1 | `MenuHandle` | `HMENU` | `in` | `8/4B` | Handle (`HMENU`) identifying the target menu handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetSystemMenu(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36156,7 +35953,7 @@ Updates or configures system timer within the USER window manager; delegates to 
 | 2 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetSystemTimer(nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36181,7 +35978,7 @@ Updates or configures tsf event state within the USER window manager; delegates 
 | 0 | `TSFEventState` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying tsf event state. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetTSFEventState(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36206,7 +36003,7 @@ Updates or configures target for resource brokering within the USER window manag
 | 1 | `processId` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying process id. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetTargetForResourceBrokering(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36231,7 +36028,7 @@ Updates or configures taskman window within the USER window manager; delegates t
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetTaskmanWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36256,7 +36053,7 @@ Updates or configures thread desktop within the USER window manager; delegates t
 | 0 | `Desktop` | `HDESK` | `in` | `8/4B` | Handle (`HDESK`) identifying the target desktop. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetThreadDesktop(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36282,7 +36079,7 @@ Updates or configures thread input blocked within the USER window manager; deleg
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetThreadInputBlocked(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36308,7 +36105,7 @@ Updates or configures thread layout handles within the USER window manager; dele
 | 1 | `Count` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of count. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetThreadLayoutHandles(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36334,7 +36131,7 @@ Updates or configures thread queue merge setting within the USER window manager;
 | 1 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetThreadQueueMergeSetting(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36389,7 +36186,7 @@ Updates or configures timer within the USER window manager; delegates to `win32k
 | 4 | `BufferSize` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of buffer size. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetTimer(nullptr, 0ULL, 0U, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36417,7 +36214,7 @@ Updates or configures user object capability within the USER window manager; del
 | 3 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetUserObjectCapability(nullptr, 0U, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36443,7 +36240,7 @@ Updates or configures visible within the USER window manager; delegates to `win3
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetVisible(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36467,7 +36264,7 @@ Updates or configures wait for queue attach within the USER window manager; dele
 | 0 | `WaitForQueueAttach` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying wait for queue attach. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWaitForQueueAttach(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36492,7 +36289,7 @@ Updates or configures watermark strings within the USER window manager; delegate
 | 0 | `OptionValue` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying option value. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWatermarkStrings(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36523,7 +36320,7 @@ Updates or configures win event hook within the USER window manager; delegates t
 | 7 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWinEventHook(0U, 0U, {}, 0ULL, 0ULL, 0U, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36533,22 +36330,15 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1450` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserSetWindowArrangement`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserSetWindowArrangement terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 2 | `reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 3 | `reserved4` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserSetWindowArrangement is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserSetWindowArrangement();
+const auto entry = CbNt::Native::ResolveNtUserSetWindowArrangement();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserSetWindowBand`
@@ -36572,7 +36362,7 @@ Updates or configures window band within the USER window manager; delegates to `
 | 2 | `Zbid` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying zbid. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowBand(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36655,7 +36445,7 @@ Updates or configures window context help id within the USER window manager; del
 | 1 | `ContextHelpId` | `DWORD` | `in, opt` | `4/4B` | Value parameter (`DWORD`) specifying context help id. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowContextHelpId(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36681,7 +36471,7 @@ Updates or configures window display affinity within the USER window manager; de
 | 1 | `Affinity` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying affinity. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowDisplayAffinity(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36707,7 +36497,7 @@ Updates or configures window fnid within the USER window manager; delegates to `
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowFNID(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36736,7 +36526,7 @@ Updates or configures window feedback setting within the USER window manager; de
 | 4 | `configuration` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying configuration input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowFeedbackSetting(nullptr, {}, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36764,7 +36554,7 @@ Updates or configures window long within the USER window manager; delegates to `
 | 3 | `Value` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowLong(nullptr, 0ULL, {}, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36791,7 +36581,7 @@ Updates or configures window long ptr within the USER window manager; delegates 
 | 2 | `NewLong` | `LONG_PTR` | `in` | `8/4B` | Value parameter (`LONG_PTR`) specifying new long. |
 
 - **Returns:** `LONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowLongPtr(nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -36819,7 +36609,7 @@ Updates or configures window message capability within the USER window manager; 
 | 3 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowMessageCapability(nullptr, 0U, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36845,7 +36635,7 @@ Updates or configures window placement within the USER window manager; delegates
 | 1 | `lpwndpl` | `const WINDOWPLACEMENT*` | `in` | `8/4B` | Read-only pointer (`const WINDOWPLACEMENT*`) supplying lpwndpl input data. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowPlacement(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36903,7 +36693,7 @@ Updates or configures window rgn within the USER window manager; delegates to `w
 | 2 | `Redraw` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying redraw. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowRgn(nullptr, nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -36930,7 +36720,7 @@ Updates or configures window rgn ex within the USER window manager; delegates to
 | 2 | `Redraw` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying redraw. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowRgnEx(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36958,7 +36748,7 @@ Updates or configures window show state within the USER window manager; delegate
 | 3 | `Rect` | `RECT*` | `in` | `8/4B` | Pointer (`RECT*`) referencing rect storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowShowState(nullptr, {}, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -36984,7 +36774,7 @@ Updates or configures window state within the USER window manager; delegates to 
 | 1 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowState(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37012,7 +36802,7 @@ Updates or configures window station user within the USER window manager; delega
 | 3 | `InputBufferLength` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of input buffer length. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowStationUser(nullptr, 0ULL, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37039,7 +36829,7 @@ Updates or configures window word within the USER window manager; delegates to `
 | 2 | `NewWord` | `WORD` | `in` | `2/2B` | Value parameter (`WORD`) specifying new word. |
 
 - **Returns:** Returns `WORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowWord(nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -37066,7 +36856,7 @@ Updates or configures windows hook aw within the USER window manager; delegates 
 | 2 | `HookFlags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling hook flags behavior. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowsHookAW(0ULL, {}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37095,7 +36885,7 @@ Updates or configures windows hook ex within the USER window manager; delegates 
 | 5 | `HookFlags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling hook flags behavior. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSetWindowsHookEx({}, nullptr, 0U, 0ULL, {}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37121,7 +36911,7 @@ Executes USER window manager `shell foreground boost process` operation in `win3
 | 1 | `CallbackContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying callback context. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShellForegroundBoostProcess(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -37148,7 +36938,7 @@ Executes USER window manager `shell handwriting delegate input` operation in `wi
 | 2 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShellHandwritingDelegateInput(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -37174,7 +36964,7 @@ Executes USER window manager `shell handwriting handle delegated input` operatio
 | 1 | `Hdioption` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying hdioption. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShellHandwritingHandleDelegatedInput(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -37200,7 +36990,7 @@ Executes USER window manager `shell handwriting undelegate input` operation in `
 | 1 | `Hdioption` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying hdioption. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShellHandwritingUndelegateInput(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -37227,7 +37017,7 @@ Executes USER window manager `shell migrate window` operation in `win32u.dll`; d
 | 2 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShellMigrateWindow(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -37256,7 +37046,7 @@ Executes USER window manager `shell register hot key` operation in `win32u.dll`;
 | 4 | `WindowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShellRegisterHotKey(nullptr, 0, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -37286,7 +37076,7 @@ Executes USER window manager `shell set window pos` operation in `win32u.dll`; d
 | 5 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShellSetWindowPos(nullptr, nullptr, 0ULL, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -37311,7 +37101,7 @@ Shows caret within the USER window manager; delegates to `win32kfull!zzzShowCare
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShowCaret(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37336,7 +37126,7 @@ Shows cursor within the USER window manager; delegates to `win32kfull!zzzShowCur
 | 0 | `Show` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying show. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShowCursor(0);
 if (res.has_value()) { /* consume *res */ }
@@ -37362,7 +37152,7 @@ Shows owned popups within the USER window manager; delegates to `win32kfull!Vali
 | 1 | `Show` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying show. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShowOwnedPopups(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37389,7 +37179,7 @@ Shows scroll bar within the USER window manager; delegates to `win32kfull!Win32H
 | 2 | `Show` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying show. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShowScrollBar(nullptr, {}, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37414,7 +37204,7 @@ Shows start glass within the USER window manager; delegates to `win32kfull!Featu
 | 0 | `StartGlassContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying start glass context. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShowStartGlass(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37439,7 +37229,7 @@ Shows system cursor within the USER window manager; delegates to `win32kfull!Che
 | 0 | `SystemCursorContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying system cursor context. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShowSystemCursor(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37465,7 +37255,7 @@ Shows window within the USER window manager; delegates to `win32kfull!xxxShowWin
 | 1 | `CmdShow` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying cmd show. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShowWindow(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37491,7 +37281,7 @@ Shows window async within the USER window manager; delegates to `win32kfull!Win3
 | 1 | `CmdShow` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying cmd show. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShowWindowAsync(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37544,7 +37334,7 @@ Shuts down block reason query within the USER window manager; delegates to `win3
 | 2 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShutdownBlockReasonQuery(nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -37569,7 +37359,7 @@ Shuts down reason destroy within the USER window manager; delegates to `win32kfu
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserShutdownReasonDestroy(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -37638,7 +37428,7 @@ Executes USER window manager `sound sentry` operation in `win32u.dll`; delegates
 - **Signature:** `BOOL NTAPI NtUserSoundSentry()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSoundSentry();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37663,7 +37453,7 @@ Stops and end inertia within the USER window manager; delegates to `win32kbase!U
 | 1 | `Value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserStopAndEndInertia(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -37673,20 +37463,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1493` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserSuppressWindowActions`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserSuppressWindowActions terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserSuppressWindowActions is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserSuppressWindowActions();
+const auto entry = CbNt::Native::ResolveNtUserSuppressWindowActions();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserSuppressWindowDisplayChange`
@@ -37709,7 +37494,7 @@ Executes USER window manager `suppress window display change` operation in `win3
 | 1 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSuppressWindowDisplayChange(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -37734,7 +37519,7 @@ Swaps mouse button within the USER window manager; delegates to `win32kfull!_Swa
 | 0 | `Swap` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying swap. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSwapMouseButton(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37761,7 +37546,7 @@ Switches desktop within the USER window manager; delegates to `win32kfull!PtiCur
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSwitchDesktop(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -37787,7 +37572,7 @@ Switches to this window within the USER window manager; delegates to `win32kfull
 | 1 | `AltTabSwitch` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying alt tab switch. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Native::InvokeNtUserSwitchToThisWindow(nullptr, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -37813,7 +37598,7 @@ Executes USER window manager `system parameters info` operation in `win32u.dll`;
 | 3 | `winIni` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying win ini. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserSystemParametersInfo(0U, 0U, {}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -37891,7 +37676,7 @@ Executes USER window manager `thread message queue attached` operation in `win32
 | 0 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserThreadMessageQueueAttached(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -37917,7 +37702,7 @@ Executes USER window manager `thunked menu info` operation in `win32u.dll`; dele
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserThunkedMenuInfo(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -37947,7 +37732,7 @@ Executes USER window manager `thunked menu item info` operation in `win32u.dll`;
 | 5 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserThunkedMenuItemInfo(nullptr, 0U, 0U, 0, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -37999,7 +37784,7 @@ Records trace telemetry for logging send mixed mode telemetry within the USER wi
 - **Signature:** `ULONG_PTR NTAPI NtUserTraceLoggingSendMixedModeTelemetry()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserTraceLoggingSendMixedModeTelemetry();
 if (res.has_value()) { /* consume *res */ }
@@ -38054,7 +37839,7 @@ Tracks popup menu ex within the USER window manager; delegates to `win32kfull!Ar
 | 5 | `lptpm` | `LPTPMPARAMS` | `in, opt` | `8/4B` | Pointer (`LPTPMPARAMS`) referencing lptpm storage. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserTrackPopupMenuEx(nullptr, 0U, {}, {}, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38081,7 +37866,7 @@ Transforms point within the USER window manager; delegates to `win32kfull!EnterL
 | 3 | `MonitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserTransformPoint({}, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -38108,7 +37893,7 @@ Transforms rect within the USER window manager; delegates to `win32kfull!EnterLe
 | 3 | `MonitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserTransformRect({}, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -38135,7 +37920,7 @@ Translates accelerator within the USER window manager; delegates to `win32kfull!
 | 2 | `Msg` | `LPMSG` | `in` | `8/4B` | Pointer (`LPMSG`) referencing msg storage. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserTranslateAccelerator(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -38161,7 +37946,7 @@ Translates message within the USER window manager; delegates to `win32kfull!xxxT
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserTranslateMessage(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -38187,7 +37972,7 @@ Executes USER window manager `undelegate input` operation in `win32u.dll`; deleg
 | 1 | `Hdioption` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying hdioption. |
 
 - **Returns:** `ULONG_PTR`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUndelegateInput(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -38212,7 +37997,7 @@ Unhooks win event within the USER window manager; delegates to `win32kfull!Atomi
 | 0 | `WinEventHook` | `HWINEVENTHOOK` | `in` | `8/4B` | Value parameter (`HWINEVENTHOOK`) specifying win event hook. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUnhookWinEvent({});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38238,7 +38023,7 @@ Unhooks windows hook within the USER window manager; delegates to `win32kfull!zz
 | 1 | `FilterProc` | `HOOKPROC` | `in` | `4/4B` | Value parameter (`HOOKPROC`) specifying filter proc. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUnhookWindowsHook({}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38263,7 +38048,7 @@ Unhooks windows hook ex within the USER window manager; delegates to `win32kfull
 | 0 | `hhk` | `HHOOK` | `in` | `8/4B` | Value parameter (`HHOOK`) specifying hhk. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUnhookWindowsHookEx(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38287,7 +38072,7 @@ Unloads keyboard layout within the USER window manager; delegates to `win32kbase
 | 0 | `hkl` | `HKL` | `in` | `8/4B` | Value parameter (`HKL`) specifying hkl. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUnloadKeyboardLayout(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38312,7 +38097,7 @@ Unlocks window station within the USER window manager; delegates to `win32kfull!
 | 0 | `WindowStationHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target window station handle. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUnlockWindowStation(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -38339,7 +38124,7 @@ Unregisters class within the USER window manager; delegates to `win32kfull!Micro
 | 2 | `OutputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output buffer. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUnregisterClass(0ULL, {}, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38365,7 +38150,7 @@ Unregisters hot key within the USER window manager; delegates to `win32kfull!Ato
 | 1 | `id` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying id. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUnregisterHotKey(nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38385,7 +38170,7 @@ Unregisters session port within the USER window manager; delegates to `win32kbas
 - **Signature:** `BOOL NTAPI NtUserUnregisterSessionPort()`
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUnregisterSessionPort();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38406,7 +38191,7 @@ Unregisters user api hook within the USER window manager; delegates to `win32kfu
 - **Signature:** `BOOL NTAPI NtUserUnregisterUserApiHook()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUnregisterUserApiHook();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38431,7 +38216,7 @@ Updates client rect within the USER window manager; delegates to `win32kfull!Val
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUpdateClientRect(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38487,7 +38272,7 @@ Updates input context within the USER window manager; delegates to `win32kfull!A
 | 2 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUpdateInputContext(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38514,7 +38299,7 @@ Updates instance within the USER window manager; delegates to `win32kfull!HMVali
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUpdateInstance(nullptr, {}, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38548,7 +38333,7 @@ Updates layered window within the USER window manager; delegates to `win32kfull!
 | 9 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUpdateLayeredWindow(nullptr, nullptr, {}, {}, nullptr, {}, 0ULL, {}, 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38569,7 +38354,7 @@ Updates per user imm enabling within the USER window manager; delegates to `win3
 - **Signature:** `BOOL NTAPI NtUserUpdatePerUserImmEnabling()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUpdatePerUserImmEnabling();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38594,7 +38379,7 @@ Updates per user system parameters within the USER window manager; delegates to 
 | 0 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUpdatePerUserSystemParameters(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38619,7 +38404,7 @@ Updates window within the USER window manager; delegates to `win32kfull!Validate
 | 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUpdateWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38671,7 +38456,7 @@ Updates window tracking info within the USER window manager; delegates to `win32
 | 2 | `WindowTrackingInfoInfo2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying window tracking info info2. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUpdateWindowTrackingInfo(nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38697,7 +38482,7 @@ Updates windows within the USER window manager; delegates to `win32kfull!Win32HM
 | 1 | `RegionHandle` | `HRGN` | `in` | `8/4B` | Handle (`HRGN`) identifying the target region handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUpdateWindows(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38724,7 +38509,7 @@ Executes USER window manager `user handle grant access` operation in `win32u.dll
 | 2 | `Grant` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying grant. |
 
 - **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUserHandleGrantAccess(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38744,7 +38529,7 @@ Executes USER window manager `user power callout worker` operation in `win32u.dl
 - **Signature:** `ULONG_PTR NTAPI NtUserUserPowerCalloutWorker()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserUserPowerCalloutWorker();
 if (res.has_value()) { /* consume *res */ }
@@ -38768,7 +38553,7 @@ Validates handle secure within the USER window manager; synchronizes via `EnterC
 | 0 | `WindowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserValidateHandleSecure(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38794,7 +38579,7 @@ Validates rect within the USER window manager; delegates to `win32kfull!Win32HMT
 | 1 | `Rect` | `const RECT*` | `in, opt` | `8/4B` | Read-only pointer (`const RECT*`) supplying rect input data. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserValidateRect(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38820,7 +38605,7 @@ Validates rgn within the USER window manager; delegates to `win32kfull!ValidateR
 | 1 | `Rgn` | `HRGN` | `in` | `8/4B` | Handle (`HRGN`) identifying the target rgn. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserValidateRgn(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38844,7 +38629,7 @@ Validates timer callback within the USER window manager; synchronizes via `Enter
 | 0 | `TimerCallback` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying timer callback. |
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserValidateTimerCallback(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -38871,7 +38656,7 @@ Executes USER window manager `vk key scan ex` operation in `win32u.dll`; delegat
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserVkKeyScanEx({}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -38881,39 +38666,30 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1540` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserWOWCleanup`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserWOWCleanup terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-| 1 | `reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserWOWCleanup is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserWOWCleanup();
+const auto entry = CbNt::Native::ResolveNtUserWOWCleanup();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserWOWModuleUnload`
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1541` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserWOWModuleUnload`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserWOWModuleUnload terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserWOWModuleUnload is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserWOWModuleUnload();
+const auto entry = CbNt::Native::ResolveNtUserWOWModuleUnload();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserWaitAvailableMessageEx`
@@ -38936,7 +38712,7 @@ Waits on available message ex within the USER window manager; delegates to `win3
 | 1 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserWaitAvailableMessageEx(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -38973,19 +38749,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1544` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserWaitForMsgAndEvent`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserWaitForMsgAndEvent terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-| # | Parameter | Type | Dir | Size (x64/x86) | Description |
-| ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `reserved1` | `ULONG_PTR` | `in, opt` | `8/4B` | Reserved tombstone slot; ignored because the stub immediately fails fast. |
-
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserWaitForMsgAndEvent is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserWaitForMsgAndEvent();
+const auto entry = CbNt::Native::ResolveNtUserWaitForMsgAndEvent();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserWaitForRedirectionStartComplete`
@@ -39003,7 +38775,7 @@ Waits on for redirection start complete within the USER window manager; delegate
 - **Signature:** `ULONG_PTR NTAPI NtUserWaitForRedirectionStartComplete()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserWaitForRedirectionStartComplete();
 if (res.has_value()) { /* consume *res */ }
@@ -39024,7 +38796,7 @@ Waits on message within the USER window manager; delegates to `win32kfull!Client
 - **Signature:** `BOOL NTAPI NtUserWaitMessage()`
 
 - **Returns:** Returns `BOOL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserWaitMessage();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -39045,7 +38817,7 @@ Wakes rit for shutdown within the USER window manager; delegates to `win32kfull!
 - **Signature:** `ULONG_PTR NTAPI NtUserWakeRITForShutdown()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserWakeRITForShutdown();
 if (res.has_value()) { /* consume *res */ }
@@ -39069,7 +38841,7 @@ Executes USER window manager `window from dc` operation in `win32u.dll`; synchro
 | 0 | `DC` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserWindowFromDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -39093,7 +38865,7 @@ Executes USER window manager `window from physical point` operation in `win32u.d
 | 0 | `Point` | `POINT` | `in` | `8/8B` | By-value 2D integer screen/client coordinate (`POINT`, `point`, 8 bytes). |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserWindowFromPhysicalPoint({});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -39118,7 +38890,7 @@ Executes USER window manager `window from point` operation in `win32u.dll`; dele
 | 0 | `Point` | `POINT` | `in` | `8/8B` | By-value 2D integer screen/client coordinate (`POINT`, `point`, 8 bytes). |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserWindowFromPoint({});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -39128,15 +38900,15 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `FailfastTombstone` | **Ordinal:** `1551` | **RVA:** `0x1010`
 
-Retired Win32k syscall tombstone `win32u!NtUserYieldTask`: removed from `W32pServiceTable`; invokes `__fastfail` (`int 0x29`, `FAST_FAIL_DEPRECATED_SERVICE_INVOKED`) if called.
+On x64 build 26340, NtUserYieldTask terminates the caller by raising a fail-fast exception before inspecting any incoming arguments. The name aliases the common retired entry at RVA 0x1010. It also resolves to the common retired entry on build 26100.
 
-- **Internal Behavior / Modes:** Terminates calling process immediately via `int 0x29` (`STATUS_STACK_BUFFER_OVERRUN` / `0xC0000409`)..
+- **Internal Behavior / Modes:** The x64 entry passes three zeros to RaiseFailFastException. No result buffer or last-error value is produced..
 
-- **Returns:** Does not return (triggers non-continuable fail-fast exception `0xC0000409`).
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`
+- **Returns:** There is no normal return. The process termination status is STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
+- **Status and boundary behavior** STATUS_FAIL_FAST_EXCEPTION (0xC0000602).
 ```cpp
-// Do NOT invoke in-process: win32u!NtUserYieldTask is a retired failfast tombstone (run only in isolated child probe).
-const auto fn = CbNt::Native::ResolveNtUserYieldTask();
+const auto entry = CbNt::Native::ResolveNtUserYieldTask();
+// Inspect availability only. Calling this address ends the process.
 ```
 
 ### `win32u!NtUserZapActiveAndFocus`
@@ -39154,7 +38926,7 @@ Executes USER window manager `zap active and focus` operation in `win32u.dll`; d
 - **Signature:** `ULONG_PTR NTAPI NtUserZapActiveAndFocus()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtUserZapActiveAndFocus();
 if (res.has_value()) { /* consume *res */ }
@@ -39221,12 +38993,12 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `1555` | **RVA:** `0xCE68`
 
-Exported data symbol `win32u!gDispatchTableValues` (shared Win32u ABI/state block).
+Exposes compact dispatch metadata in the image. The first four bytes precede alignment padding, so treating the export as a sequence of function pointers would read past the observed data.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `win32u.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** On x64 build 26340 the bytes in address order are DD 05 46 0E. Their interpretation as individual fields is unconfirmed..
 
-- **Returns:** Exported data address (not callable).
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-// Resolve via GetProcAddress(GetModuleHandleW(L"win32u.dll"), "gDispatchTableValues");
+const auto address = CbNt::Native::ResolvegDispatchTableValues().value();
 ```

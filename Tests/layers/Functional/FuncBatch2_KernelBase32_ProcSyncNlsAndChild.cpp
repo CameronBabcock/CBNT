@@ -260,25 +260,25 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         static_cast<void>(KB::InvokeReleaseSRWLockShared(&srw));
 
         CRITICAL_SECTION cs{};
-        CbNt::Testing::ExpectVoidAbiCall(KB::InvokeInitializeCriticalSection(&cs), "InvokeInitializeCriticalSection");
+        CbNt::Testing::ExpectVoidOk(KB::InvokeInitializeCriticalSection(&cs), "InvokeInitializeCriticalSection");
         EXPECT_NE(KB::InvokeTryEnterCriticalSection(&cs).value(), 0);
-        CbNt::Testing::ExpectVoidAbiCall(K32::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
+        CbNt::Testing::ExpectVoidOk(K32::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
         CbNt::Testing::ExpectWin32Err(K32::InvokeSetCriticalSectionSpinCount(&cs, 400U), "InvokeSetCriticalSectionSpinCount");
-        CbNt::Testing::ExpectVoidAbiCall(K32::InvokeEnterCriticalSection(&cs), "InvokeEnterCriticalSection");
+        CbNt::Testing::ExpectVoidOk(K32::InvokeEnterCriticalSection(&cs), "InvokeEnterCriticalSection");
         CONDITION_VARIABLE cv{};
         static_cast<void>(KB::InvokeInitializeConditionVariable(&cv));
         static_cast<void>(KB::InvokeWakeConditionVariable(&cv));
         static_cast<void>(K32::InvokeWakeAllConditionVariable(&cv));
         EXPECT_EQ(KB::InvokeSleepConditionVariableCS(&cv, &cs, 0U).value(), 0);
-        CbNt::Testing::ExpectVoidAbiCall(KB::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
-        CbNt::Testing::ExpectVoidAbiCall(KB::InvokeDeleteCriticalSection(&cs), "InvokeDeleteCriticalSection");
+        CbNt::Testing::ExpectVoidOk(KB::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
+        CbNt::Testing::ExpectVoidOk(KB::InvokeDeleteCriticalSection(&cs), "InvokeDeleteCriticalSection");
 
         CRITICAL_SECTION cs2{};
         EXPECT_NE(K32::InvokeInitializeCriticalSectionAndSpinCount(&cs2, 200U).value(), 0);
-        CbNt::Testing::ExpectVoidAbiCall(K32::InvokeDeleteCriticalSection(&cs2), "InvokeDeleteCriticalSection");
+        CbNt::Testing::ExpectVoidOk(K32::InvokeDeleteCriticalSection(&cs2), "InvokeDeleteCriticalSection");
         CRITICAL_SECTION cs3{};
         EXPECT_NE(KB::InvokeInitializeCriticalSectionEx(&cs3, 100U, 0U).value(), 0);
-        CbNt::Testing::ExpectVoidAbiCall(KB::InvokeDeleteCriticalSection(&cs3), "InvokeDeleteCriticalSection");
+        CbNt::Testing::ExpectVoidOk(KB::InvokeDeleteCriticalSection(&cs3), "InvokeDeleteCriticalSection");
 
         static_cast<void>(KB::InvokeAcquireSRWLockExclusive(&srw));
         EXPECT_EQ(K32::InvokeSleepConditionVariableSRW(&cv, &srw, 0U, 0U).value(), 0);
@@ -680,7 +680,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, NlsTimeSystemModuleAtomIniRegistrySe
         EXPECT_NE(KB::InvokeSetSecurityDescriptorDacl(&sd, TRUE, pAcl, FALSE).value(), 0);
         EXPECT_NE(KB::InvokeIsValidSecurityDescriptor(&sd).value(), 0);
         EXPECT_GT(KB::InvokeGetSecurityDescriptorLength(&sd).value(), 0U);
-        CbNt::Testing::ExpectVoidAbiCall(KB::InvokeFreeSid(worldSid), "InvokeFreeSid");
+        CbNt::Testing::ExpectPtrNull(KB::InvokeFreeSid(worldSid), "InvokeFreeSid");
     }
 
     // 4. Child-isolated global state & ExitProcess probes (KB + K32)

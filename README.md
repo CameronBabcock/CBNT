@@ -5,7 +5,7 @@
 It provides typed bindings for `ntdll.dll`, `win32u.dll`, 20 core Windows user-mode DLLs, Hyper-V hypercalls, VTL1 secure calls, and `ntoskrnl.exe` exports, paired with offline function reference docs and live Google Tests.
 
 - **Companion reference & call-graph browser:** <https://windows.cameronbabcock.net/>
-- **Reference OS baseline:** Windows 11 Build `10.0.26340.10032` (26H2, x64) | Live-tested on `10.0.26100.6584` (x64 & Win32/WoW64)
+- The current x64 and Win32 traces use Windows 11 build 10.0.26340.10032. The PE comparison baseline is 10.0.26100.6584.
 - **Toolset:** Visual Studio 2026 (`v145` / MSVC `14.52+`, `/std:c++latest /W4 /WX /permissive-`) with Windows 11 SDK `10.0.26100.0`
 
 ## Quick Start
@@ -64,7 +64,7 @@ nuget pack Packaging\cbnt.nuspec
 | User-mode DLL layers | `Include/Layers/` | 20 DLLs (14,764 exports): `kernelbase`, `kernel32`, `user32`, `advapi32`, `sechost`, `bcrypt`, `crypt32`, `ole32`, `ucrtbase`, `ws2_32`, `rpcrt4`, `combase`, `ncrypt`, `dbghelp`, `gdi32full`, `cfgmgr32`, `dnsapi`, `winhttp`, `shlwapi`, `shell32` |
 | Kernel, Hyper-V & VTL1 | `Include/Native/` | `ntoskrnl.exe` (3,398 exports), Ring -1 hypercalls (`NtHypercalls.h`), VTL1 secure calls & IUM (`NtSecureCalls.h`, `NtIum.h`), `_KERNEL_MODE` support (`WindowsKernelNative.h`), 24H2-to-26H2 drift (`NtBuildDrift.h`) |
 | C++23 named modules | `Include/Modules/` | 25 `.ixx` modules (`cbnt`, `cbnt.core`, `cbnt.native`, `cbnt.layers`, `cbnt.layers.core`, plus 20 per-DLL modules) |
-| Offline function reference | `Documentation/Reference/` | 25,566 documented functions across 27 domains, searchable via `Tools/cbnt_doc.py` |
+| Offline function reference | `Documentation/Reference/` | 25,566 reference entries across 28 domains, searchable via `Tools/cbnt_doc.py` |
 | Automated tests | `Tests/` | Compile-time MSVC ABI proofs (x64 & Win32), live per-export tests, RAII functional suites, and enum drift checks |
 
 ### Core Design Choices
@@ -72,7 +72,7 @@ nuget pack Packaging\cbnt.nuspec
 - **Typed dynamic resolution:** Every binding returns `std::expected`, caches resolved pointers atomically, pins loaded system DLLs, and preserves `GetLastError()` across lazy loads.
 - **No macro leakage:** Modules export C++ types, `constexpr` constants, and strong Windows handles (`HWND`, `HKEY`, `SC_HANDLE`, `HDC`) without leaking `<Windows.h>` preprocessor macros.
 - **Verified against Microsoft sources:** Signatures and struct layouts are validated against the Windows 11 SDK, Microsoft public PDBs, SysWOW64 stack-cleanup tables, and compile-time `static_assert` checks on both x64 and Win32.
-- **Explicit test boundaries:** Live tests verify actual behavior on Windows; exports that cannot run safely in an unprivileged process check PE resolution and ABI assertions, then call `GTEST_SKIP()` rather than reporting fake passes.
+- Across 18,842 exports in 22 DLLs, 18,417 eligible exports were observed and 425 had explicit barriers. 1,426 have reviewed functional contracts. Of the 16,991 still under review, 2,849 ran only in calibration. The [checklist](Audit/TEST_COVERAGE_CHECKLIST.md) separates positive, boundary, sizing, flag and optional-argument evidence.
 
 ## Build & Test
 
@@ -127,7 +127,7 @@ CBNT/
 ├── ThirdParty/googletest/   # Bundled GoogleTest (BSD-3-Clause)
 ├── Tools/                   # Offline docs CLI, baseline differ, and baseline updater
 ├── Audit/                   # Provenance report, test coverage checklist, and manifests
-├── Documentation/           # SDK guide and 27-domain function reference
+├── Documentation/           # SDK guide and 28-domain function reference
 ├── Packaging/               # NuGet nuspec
 └── ports/cbnt/              # vcpkg overlay port
 ```

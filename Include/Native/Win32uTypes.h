@@ -12,6 +12,26 @@
 
 namespace CbNt::Native::Win32u
 {
+/// @brief Input to NtDxgkDispMgrOperation. Only the x64 layout has been verified.
+/// @note Field names describe reads in build 26340.10032, not a public SDK definition.
+#if defined(_WIN64)
+struct DisplayManagerOperationInput
+{
+    std::uint32_t operation;
+    std::uint32_t padding0;
+    NtHandle displayManager;
+    NtHandle brokerPort;
+    std::uint32_t connectBroker;
+    std::uint32_t padding1;
+};
+static_assert(sizeof(DisplayManagerOperationInput) == 32U);
+static_assert(offsetof(DisplayManagerOperationInput, displayManager) == 8U);
+static_assert(offsetof(DisplayManagerOperationInput, brokerPort) == 16U);
+static_assert(offsetof(DisplayManagerOperationInput, connectBroker) == 24U);
+#else
+struct DisplayManagerOperationInput;
+#endif
+
 /// @brief Common routine selector constants for NtUserGetThreadState (SSN 0x1000 on Build 26340).
 struct ThreadStateRoutine
 {

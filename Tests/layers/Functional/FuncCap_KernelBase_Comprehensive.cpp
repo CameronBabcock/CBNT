@@ -241,8 +241,8 @@ TEST(Func_CapKernelBase, SyncBarrierWaitOnAddrSListFibersTimerQueueThreadpoolAnd
 
     CRITICAL_SECTION cs{};
     ASSERT_NE(KB::InvokeInitializeCriticalSectionAndSpinCount(&cs, 400U).value_or(0), 0);
-    CbNt::Testing::ExpectVoidAbiCall(KB::InvokeEnterCriticalSection(&cs), "InvokeEnterCriticalSection");
-    CbNt::Testing::ExpectVoidAbiCall(KB::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
+    CbNt::Testing::ExpectVoidOk(KB::InvokeEnterCriticalSection(&cs), "InvokeEnterCriticalSection");
+    CbNt::Testing::ExpectVoidOk(KB::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
     ::DeleteCriticalSection(&cs);
 
     // B. SynchronizationBarrier (single-thread phase) + WaitOnAddress/WakeByAddress

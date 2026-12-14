@@ -1,7 +1,6 @@
 /// @file LayersTestMain.cpp
-/// @brief 3-tier Google Test runner for all 10 intermediate DLL layers above ntdll/win32u
-///        (20 DLLs, 14,764 exports; 14,483/14,747 callable typed = 98.21% [100.00% live callable]:
-///         14,483 semantic + 0 guarded oracle slot-count; 264 retired shell forwarders, 0 untyped):
+/// @brief Google Test runner for the 20 layer DLLs. Per-export evidence is
+///        recorded separately from this runner's test counts.
 ///          - Tier 1 (`--mode=light`)         : `Light_*` catalog, ABI, undocumented chains, & parity
 ///          - Tier 2 (`--mode=per-function`)  : `PerFunction_*` 14,764 dedicated per-export tests
 ///          - Tier 3 (`--mode=deep`)          : `Deep_*` calibrated enum sweeps, bounds, & NIST/RFC matrices
@@ -11,6 +10,7 @@
 #include "../Common/TestAutoUpdate.h"
 
 #include "../Common/TestFixtures.h"
+#include "../Common/ChildProbeCheck.h"
 
 #include <gtest/gtest.h>
 
@@ -153,6 +153,8 @@ public:
     {
         g_activeSuiteName.store(info.test_suite_name(), std::memory_order_relaxed);
         g_activeTestName.store(info.name(), std::memory_order_relaxed);
+        EXPECT_TRUE(CbNt::Testing::ChildTransportReady(info.test_suite_name()))
+            << "Child transport handshake failed or a repeat launch leaked handles";
     }
 
     void OnTestEnd(const ::testing::TestInfo& info) override
@@ -188,7 +190,9 @@ int main(int argc, char** argv)
 {
     if (const int childRc = CbNt::Testing::MaybeDispatchChildProbe(argc, argv); childRc >= 0)
     {
-        return childRc;
+        // Registered workers may use the ordinary RAII helpers. Propagate
+        // any failed assertion, including those run by cleanup destructors.
+        return ::testing::Test::HasFailure() ? 126 : childRc;
     }
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
     _set_invalid_parameter_handler(SuppressInvalidParameter);
@@ -309,7 +313,7 @@ int main(int argc, char** argv)
     {
         if (mode == "light")
         {
-            ::testing::GTEST_FLAG(filter) = "Light_*";
+            ::testing::GTEST_FLAG(filter) = "Light_*:Func_Instrumented*";
         }
         else if (mode == "functional")
         {
@@ -346,12 +350,17 @@ int main(int argc, char** argv)
             const int passed = ut->successful_test_count();
             const int failed = ut->failed_test_count();
             const int total = ut->test_to_run_count();
+            const auto lookupOnly = c.verifiedLookupOnly.load(std::memory_order_relaxed);
+            if (lookupOnly != 0U)
+            {
+                std::fprintf(stdout, "[LayersTests] Win32 PE lookup checks only = %u\n", lookupOnly);
+            }
             std::fprintf(
                 stdout,
                 "[LayersTests] Honest accounting: passed_live=%d | skipped_total=%d "
                 "(abi_verified_only=%u, newer_build=%u, cross_build_drift=%u, arch_unsupported=%u) "
                 "| failed=%d | total_ran=%d\n",
-                passed,
+                passed - static_cast<int>(lookupOnly),
                 skipped,
                 c.skippedAbiOnly.load(std::memory_order_relaxed),
                 c.skippedNewerBuild.load(std::memory_order_relaxed),

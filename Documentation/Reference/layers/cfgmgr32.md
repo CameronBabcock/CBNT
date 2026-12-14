@@ -75,7 +75,7 @@ Retrieves device id list within the PnP Configuration Manager internal; delegate
 | 3 | `ulFlags` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t sourceStringBuf[64]{};
 wchar_t bufferBuf[64]{};
@@ -101,7 +101,7 @@ Retrieves device id list size within the PnP Configuration Manager internal; del
 | 2 | `ulFlags` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pulLenVal{};
 wchar_t sourceStringBuf[64]{};
@@ -196,7 +196,7 @@ Reports log on within the PnP Configuration Manager internal; operates directly 
 | 1 | `processId` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying process id. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCMP_Report_LogOn(0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -270,7 +270,7 @@ Adds driver package w within the PnP Configuration Manager (UTF-16 wide-characte
 | 8 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t targetDriverInfPathBuf[64]{};
 std::uint32_t targetDriverInfPathLengthVal{};
@@ -303,7 +303,7 @@ Adds driver package ex w within the PnP Configuration Manager (UTF-16 wide-chara
 | 9 | `machine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t targetDriverInfPathBuf[64]{};
 std::uint32_t targetDriverInfPathLengthVal{};
@@ -367,23 +367,23 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `cfgmgr32!CM_Add_IDA`
 
-**Kind:** `Function` | **Ordinal:** `15` | **RVA:** `0x28460` | **CC:** `stdcall` | **x86 stack:** `12B`
+**Kind:** `Function` | **Ordinal:** `15` | **RVA:** `0x28460` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_add_ida)
 
-Adds ida within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Add_ID_ExA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Appends a new ANSI identifier to the hardware or compatible ID list of a root-enumerated device. An existing identifier is left in place.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Select either the hardware ID list or the compatible ID list.
 - **Direct Callees:** `cfgmgr32!CM_Add_ID_ExA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Signature:** `std::uint32_t CBNT_WINAPI CM_Add_IDA(std::uint32_t dnDevInst, char* pszID, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying dn dev inst. |
-| 1 | `pszID` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for id. |
-| 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Local device instance of the root-enumerated device. |
+| 1 | `pszID` | `char*` | `in` | `8/4B` | Null-terminated ANSI identifier to append. |
+| 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | CM_ADD_ID_HARDWARE selects hardware IDs. CM_ADD_ID_COMPATIBLE selects compatible IDs. |
 
-- **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `S_OK`, `CR_INVALID_POINTER`, `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** CR_SUCCESS indicates success. Other CONFIGRET values identify the Configuration Manager error.
+- **Status and boundary behavior** CR_SUCCESS. Other CONFIGRET values indicate a Configuration Manager failure.
 ```cpp
 char pszIDBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Add_IDA(0U, pszIDBuf, 0U);
@@ -394,21 +394,21 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `16` | **RVA:** `0x28470` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_add_idw)
 
-The CM_Add_ID function appends a specified device ID (if not already present) to a device instance's hardware ID list or compatible ID list.
+Appends a new UTF-16 identifier to the hardware or compatible ID list of a root-enumerated device. An existing identifier is left in place.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0xFFFFFFFE`; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Select either the hardware ID list or the compatible ID list.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Add_ID`, `cfgmgr32!CfgMgrExceptionHandler`
 - **Callers (1 across corpus):** `cfgmgr32!CM_Add_ID_ExW`
 - **Signature:** `std::uint32_t CBNT_WINAPI CM_Add_IDW(std::uint32_t dnDevInst, wchar_t* pszID, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Caller-supplied device instance handle that is bound to the local machine. |
-| 1 | `pszID` | `wchar_t*` | `in` | `8/4B` | Caller-supplied pointer to a NULL-terminated device ID string. |
-| 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Caller-supplied flag constant that specifies the list onto which the supplied device ID should be appended. The following flag constants are valid. |
+| 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Local device instance of the root-enumerated device. |
+| 1 | `pszID` | `wchar_t*` | `in` | `8/4B` | Null-terminated UTF-16 identifier to append. |
+| 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | CM_ADD_ID_HARDWARE selects hardware IDs. CM_ADD_ID_COMPATIBLE selects compatible IDs. |
 
-- **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_INVALID_DEVNODE`, `CR_INVALID_POINTER`, `CR_INVALID_FLAG`
+- **Returns:** CR_SUCCESS indicates success. Other CONFIGRET values identify the Configuration Manager error.
+- **Status and boundary behavior** CR_SUCCESS. Other CONFIGRET values indicate a Configuration Manager failure.
 ```cpp
 wchar_t pszIDBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Add_IDW(0U, pszIDBuf, 0U);
@@ -961,7 +961,7 @@ Deletes driver package w within the PnP Configuration Manager (UTF-16 wide-chara
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t needRebootVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Delete_Driver_PackageW(L"", nullptr, 0ULL, &needRebootVal, 0U);
@@ -988,7 +988,7 @@ Deletes driver package ex w within the PnP Configuration Manager (UTF-16 wide-ch
 | 5 | `machine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t needRebootVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Delete_Driver_Package_ExW(L"", nullptr, 0ULL, &needRebootVal, 0U, nullptr);
@@ -1034,7 +1034,7 @@ Deletes range within the PnP Configuration Manager; delegates to `cfgmgr32!IsVal
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Delete_Range(0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1182,7 +1182,7 @@ Executes PnP Configuration Manager `dup range list` operation in `cfgmgr32.dll`;
 | 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Dup_Range_List(0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1436,7 +1436,7 @@ Exports pnp state w within the PnP Configuration Manager (UTF-16 wide-character 
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Export_Pnp_StateW(L"", nullptr, 0U, 0ULL, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1454,7 +1454,7 @@ Searches for range within the PnP Configuration Manager; delegates to `cfgmgr32!
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pullStart` | `void*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving pull start on output. |
+| 0 | `pullStart` | `std::uint64_t*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving pull start on output. |
 | 1 | `ullStart` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying start. |
 | 2 | `ulLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of length. |
 | 3 | `ullAlignment` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying alignment. |
@@ -1463,9 +1463,9 @@ Searches for range within the PnP Configuration Manager; delegates to `cfgmgr32!
 | 6 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Find_Range(std::uint64_t* pullStart, std::uint64_t ullStart, std::uint32_t ulLength, std::uint64_t ullAlignment, std::uint64_t ullEnd, std::uintptr_t rlh, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Find_Range(nullptr, 0ULL, 0U, 0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1482,16 +1482,16 @@ Executes PnP Configuration Manager `first range` operation in `cfgmgr32.dll`; de
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `rlh` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying rlh. |
-| 1 | `pullStart` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving pull start on output. |
-| 2 | `pullEnd` | `void*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving pull end on output. |
+| 1 | `pullStart` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving pull start on output. |
+| 2 | `pullEnd` | `std::uint64_t*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving pull end on output. |
 | 3 | `preElement` | `std::uintptr_t*` | `out` | `8/4B` | Pointer (`std::uintptr_t*`) to caller-supplied storage receiving pre element on output. |
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uintptr_t preElementVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_First_Range(std::uintptr_t rlh, std::uint64_t* pullStart, std::uint64_t* pullEnd, std::uintptr_t* preElement, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_First_Range(0ULL, nullptr, nullptr, &preElementVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1546,23 +1546,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `62` | **RVA:** `0x20150` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_free_log_conf_handle)
 
-The CM_Free_Log_Conf_Handle function invalidates a logical configuration handle and frees its associated memory allocation.
+Frees the process allocation that represents a logical configuration handle. This operation leaves the device's resource assignments in place.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
+- **Internal Behavior / Modes:** Release two live configuration handles in a native process; Reject null and a readable non-handle without writing to it.
 - **Direct Callees:** `cfgmgr32!ValidateLogConfHandle`, `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`, `cfgmgr32!CfgMgrExceptionHandler`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (13 across corpus):** `devmgr!CResourceList::CreateSubtreeResourceList`, `devobj!DevObjRegisterDeviceInfo`, `devobj!pSetupDupDevCompare`, `etwrundown!sub_180003F24`, `msports!DetermineComNumberFromResources`, `msports!DetermineLptNumberFromResources`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Free_Log_Conf_Handle(std::uintptr_t lcLogConf)`
+- **Signature:** `CONFIGRET CBNT_WINAPI CM_Free_Log_Conf_Handle(LOG_CONF lcLogConf)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lcLogConf` | `std::uintptr_t` | `in` | `8/4B` | Caller-supplied logical configuration handle. This handle must have been previously obtained by calling one of the following functions: CM_Add_Empty_Log_Conf CM_Add_Empty_Log_Conf_Ex CM_Get_First_Log_Conf CM_Get_First_Log_Conf_Ex CM_Get_Next_Log_Conf... |
+| 0 | `lcLogConf` | `LOG_CONF` | `in` | `8/4B` | Live configuration handle from a successful enumeration. Do not use the handle after release. |
 
-- **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns CR_SUCCESS after release. A null or unrecognized handle returns CR_INVALID_LOG_CONF (7).
+- **Status and boundary behavior** CR_INVALID_LOG_CONF (7).
 ```cpp
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Free_Log_Conf_Handle(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::CfgMgr32::ResolveCM_Free_Log_Conf_Handle();
 ```
 
 ### `cfgmgr32!CM_Free_Range_List`
@@ -1749,7 +1748,7 @@ Retrieves class key name a within the PnP Configuration Manager (ANSI narrow-cha
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `classGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
+| 0 | `classGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
 | 1 | `pszKeyName` | `char*` | `in, opt` | `8/4B` | Pointer to a writable narrow character buffer for key name. |
 | 2 | `pulLength` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul length storage. |
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
@@ -1759,7 +1758,7 @@ Retrieves class key name a within the PnP Configuration Manager (ANSI narrow-cha
 ```cpp
 char pszKeyNameBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_NameA(GUID* classGuid, char* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_NameA(nullptr, pszKeyNameBuf, &pulLengthVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1776,17 +1775,17 @@ Retrieves class key name w within the PnP Configuration Manager (UTF-16 wide-cha
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `classGuid` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
+| 0 | `classGuid` | `GUID*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
 | 1 | `pszKeyName` | `wchar_t*` | `in, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for key name. |
 | 2 | `pulLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving pul length on output. |
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszKeyNameBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_NameW(GUID* classGuid, wchar_t* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_NameW(nullptr, pszKeyNameBuf, &pulLengthVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1803,7 +1802,7 @@ Retrieves class key name ex a within the PnP Configuration Manager (ANSI narrow-
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `classGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
+| 0 | `classGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
 | 1 | `pszKeyName` | `char*` | `in, opt` | `8/4B` | Pointer to a writable narrow character buffer for key name. |
 | 2 | `pulLength` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul length storage. |
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
@@ -1814,7 +1813,7 @@ Retrieves class key name ex a within the PnP Configuration Manager (ANSI narrow-
 ```cpp
 char pszKeyNameBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_Name_ExA(GUID* classGuid, char* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_Name_ExA(nullptr, pszKeyNameBuf, &pulLengthVal, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1831,18 +1830,18 @@ Retrieves class key name ex w within the PnP Configuration Manager (UTF-16 wide-
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `classGuid` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
+| 0 | `classGuid` | `GUID*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
 | 1 | `pszKeyName` | `wchar_t*` | `in, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for key name. |
 | 2 | `pulLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving pul length on output. |
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `hMachine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszKeyNameBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_Name_ExW(GUID* classGuid, wchar_t* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_Name_ExW(nullptr, pszKeyNameBuf, &pulLengthVal, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1858,7 +1857,7 @@ Retrieves class name a within the PnP Configuration Manager (ANSI narrow-charact
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `classGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
+| 0 | `classGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 | 2 | `pulLength` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul length storage. |
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
@@ -1868,7 +1867,7 @@ Retrieves class name a within the PnP Configuration Manager (ANSI narrow-charact
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_NameA(GUID* classGuid, char* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_NameA(nullptr, bufferBuf, &pulLengthVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1885,17 +1884,17 @@ Retrieves class name w within the PnP Configuration Manager (UTF-16 wide-charact
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `classGuid` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
+| 0 | `classGuid` | `GUID*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
 | 1 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 2 | `pulLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving pul length on output. |
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_NameW(GUID* classGuid, wchar_t* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_NameW(nullptr, bufferBuf, &pulLengthVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1912,7 +1911,7 @@ Retrieves class name ex a within the PnP Configuration Manager (ANSI narrow-char
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `classGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
+| 0 | `classGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
 | 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 | 2 | `pulLength` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul length storage. |
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
@@ -1923,7 +1922,7 @@ Retrieves class name ex a within the PnP Configuration Manager (ANSI narrow-char
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Name_ExA(GUID* classGuid, char* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Name_ExA(nullptr, bufferBuf, &pulLengthVal, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1940,7 +1939,7 @@ Retrieves class name ex w within the PnP Configuration Manager (UTF-16 wide-char
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `classGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
+| 0 | `classGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing class guid storage. |
 | 1 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 2 | `pulLength` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul length storage. |
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
@@ -1951,7 +1950,7 @@ Retrieves class name ex w within the PnP Configuration Manager (UTF-16 wide-char
 ```cpp
 wchar_t bufferBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Name_ExW(GUID* classGuid, wchar_t* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Name_ExW(nullptr, bufferBuf, &pulLengthVal, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2111,7 +2110,7 @@ The CM_Get_Class_Registry_Property function retrieves a device setup class prope
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `classGuid` | `void*` | `in` | `8/4B` | A pointer to the GUID that represents the device setup class for which to retrieve a property. |
+| 0 | `classGuid` | `GUID*` | `in` | `8/4B` | A pointer to the GUID that represents the device setup class for which to retrieve a property. |
 | 1 | `ulProperty` | `std::uint32_t` | `in` | `4/4B` | A value of type ULONG that identifies the property to be retrieved. This value must be one of the following CM_CRP_ Xxx values that are defined in Cfgmgr32.h : CM_CRP_UPPERFILTERS Represents a REG_MULTI_SZ-type list of strings, where each string contains the... |
 | 2 | `pulRegDataType` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable of type ULONG that receives the REG_ Xxx constant that represents the data type of the requested property. |
 | 3 | `buffer` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the requested property data. For more information about this parameter and the buffer-size parameter pulLength , see the following Remarks section. |
@@ -2124,7 +2123,7 @@ The CM_Get_Class_Registry_Property function retrieves a device setup class prope
 ```cpp
 std::uint32_t pulRegDataTypeVal{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Registry_PropertyW(GUID* classGuid, std::uint32_t ulProperty, std::uint32_t* pulRegDataType, void* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Registry_PropertyW(nullptr, 0U, &pulRegDataTypeVal, nullptr, &pulLengthVal, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2585,23 +2584,23 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `cfgmgr32!CM_Get_Device_IDA`
 
-**Kind:** `Function` | **Ordinal:** `100` | **RVA:** `0x6880` | **CC:** `stdcall` | **x86 stack:** `16B`
+**Kind:** `Function` | **Ordinal:** `100` | **RVA:** `0x6880` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_ida)
 
-Retrieves device ida within the PnP Configuration Manager; delegates to `cfgmgr32!CM_Get_Device_ID_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`.
+Copies the ANSI device instance ID to the caller's buffer. Use CM_Get_Device_ID_Size and add one character for the terminator.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Size the buffer in characters and reserve space for the terminating null.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_ID_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`
 - **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Device_IDA(std::uint32_t dnDevInst, char* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying dn dev inst. |
-| 1 | `buffer` | `char*` | `inout, opt` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `bufferLen` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying buffer len. |
-| 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Device instance bound to the local machine. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the null-terminated ANSI device instance ID. |
+| 2 | `bufferLen` | `std::uint32_t` | `in` | `4/4B` | Buffer capacity in characters, including room for the terminator. |
+| 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved. Pass zero. |
 
-- **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `CR_INVALID_POINTER`, `CR_FAILURE`, `CR_SUCCESS`, `CR_BUFFER_SMALL`, `ERROR_ARITHMETIC_OVERFLOW`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `CR_INVALID_DATA`
+- **Returns:** CR_SUCCESS indicates success. Other CONFIGRET values identify the Configuration Manager error.
+- **Status and boundary behavior** CR_SUCCESS. Other CONFIGRET values indicate a Configuration Manager failure.
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_IDA(0U, bufferBuf, 0U, 0U);
@@ -2612,22 +2611,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `101` | **RVA:** `0x21000` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_idw)
 
-The CM_Get_Device_ID function retrieves the device instance ID for a specified device instance on the local machine.
+Copies the UTF-16 device instance ID to the caller's buffer. Use CM_Get_Device_ID_Size and add one character for the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Size the buffer in characters and reserve space for the terminating null.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_ID_ExW`
 - **Callers (61 across corpus):** `audioendpointbuilder!CAvEndpointBuilder::LinkApoDevices`, `certprop!I_ScPnPCreateNewListNode`, `certprop!ScPnPSmartCardDeviceArrival`, `clipsvc!sub_1800B48C8`, `deskmon!sub_1800022A8`, `devobj!CheckIfDevNeedsReboot`
 - **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Device_IDW(std::uint32_t dnDevInst, wchar_t* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Caller-supplied device instance handle that is bound to the local machine. |
-| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Address of a buffer to receive a device instance ID string. The required buffer size can be obtained by calling CM_Get_Device_ID_Size , then incrementing the received value to allow room for the string's terminating NULL . |
-| 2 | `bufferLen` | `std::uint32_t` | `in` | `4/4B` | Caller-supplied length, in characters, of the buffer specified by Buffer . |
-| 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Not used, must be zero. |
+| 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Device instance bound to the local machine. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the null-terminated UTF-16 device instance ID. |
+| 2 | `bufferLen` | `std::uint32_t` | `in` | `4/4B` | Buffer capacity in characters, including room for the terminator. |
+| 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved. Pass zero. |
 
-- **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_BUFFER_SMALL`, `ERROR_ARITHMETIC_OVERFLOW`, `CR_INVALID_POINTER`, `CR_INVALID_DEVNODE`, `CR_INVALID_FLAG`, `CR_INVALID_DATA`, `CR_FAILURE`
+- **Returns:** CR_SUCCESS indicates success. Other CONFIGRET values identify the Configuration Manager error.
+- **Status and boundary behavior** CR_SUCCESS. Other CONFIGRET values indicate a Configuration Manager failure.
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_IDW(0U, bufferBuf, 0U, 0U);
@@ -2962,7 +2961,7 @@ Retrieves device interface alias a within the PnP Configuration Manager (ANSI na
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszDeviceInterface` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying device interface. |
-| 1 | `aliasInterfaceGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing alias interface guid storage. |
+| 1 | `aliasInterfaceGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing alias interface guid storage. |
 | 2 | `pszAliasDeviceInterface` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for alias device interface. |
 | 3 | `pulLength` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul length storage. |
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
@@ -2972,7 +2971,7 @@ Retrieves device interface alias a within the PnP Configuration Manager (ANSI na
 ```cpp
 char pszAliasDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_AliasA(const char* pszDeviceInterface, GUID* aliasInterfaceGuid, char* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_AliasA("", nullptr, pszAliasDeviceInterfaceBuf, &pulLengthVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2990,7 +2989,7 @@ The CM_Get_Device_Interface_Alias function returns the alias of the specified de
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszDeviceInterface` | `const wchar_t*` | `in` | `8/4B` | Pointer to the name of the device interface instance for which to retrieve an alias. The caller typically received this string from a call to CM_Get_Device_Interface_List , or in a PnP notification structure. |
-| 1 | `aliasInterfaceGuid` | `void*` | `in` | `8/4B` | Pointer to a GUID specifying the interface class of the alias to retrieve. |
+| 1 | `aliasInterfaceGuid` | `GUID*` | `in` | `8/4B` | Pointer to a GUID specifying the interface class of the alias to retrieve. |
 | 2 | `pszAliasDeviceInterface` | `wchar_t*` | `out` | `8/4B` | Specifies a pointer to a buffer, that upon successful return, points to a string containing the name of the alias. The caller must free this string when it is no longer needed. A buffer is required. Otherwise, the call will fail. |
 | 3 | `pulLength` | `std::uint32_t*` | `inout` | `8/4B` | Supplies the count of characters in pszAliasDeviceInterface and receives the number of characters required to hold the alias device interface. On input, this parameter must be greater than 0. |
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved. Do not use. |
@@ -3000,7 +2999,7 @@ The CM_Get_Device_Interface_Alias function returns the alias of the specified de
 ```cpp
 wchar_t pszAliasDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_AliasW(const wchar_t* pszDeviceInterface, GUID* aliasInterfaceGuid, wchar_t* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_AliasW(L"", nullptr, pszAliasDeviceInterfaceBuf, &pulLengthVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3019,7 +3018,7 @@ Retrieves device interface alias ex a within the PnP Configuration Manager (ANSI
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszDeviceInterface` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying device interface. |
-| 1 | `aliasInterfaceGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing alias interface guid storage. |
+| 1 | `aliasInterfaceGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing alias interface guid storage. |
 | 2 | `pszAliasDeviceInterface` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for alias device interface. |
 | 3 | `pulLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving pul length on output. |
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
@@ -3030,7 +3029,7 @@ Retrieves device interface alias ex a within the PnP Configuration Manager (ANSI
 ```cpp
 char pszAliasDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_Alias_ExA(const char* pszDeviceInterface, GUID* aliasInterfaceGuid, char* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_Alias_ExA("", nullptr, pszAliasDeviceInterfaceBuf, &pulLengthVal, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3048,7 +3047,7 @@ Retrieves device interface alias ex w within the PnP Configuration Manager (UTF-
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszDeviceInterface` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying device interface. |
-| 1 | `aliasInterfaceGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing alias interface guid storage. |
+| 1 | `aliasInterfaceGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing alias interface guid storage. |
 | 2 | `pszAliasDeviceInterface` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for alias device interface. |
 | 3 | `pulLength` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul length storage. |
 | 4 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
@@ -3059,7 +3058,7 @@ Retrieves device interface alias ex w within the PnP Configuration Manager (UTF-
 ```cpp
 wchar_t pszAliasDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_Alias_ExW(const wchar_t* pszDeviceInterface, GUID* aliasInterfaceGuid, wchar_t* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_Alias_ExW(L"", nullptr, pszAliasDeviceInterfaceBuf, &pulLengthVal, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3405,51 +3404,47 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `130` | **RVA:** `0x6700` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_first_log_conf)
 
-The CM_Get_First_Log_Conf function obtains the first logical configuration , of a specified configuration type, associated with a specified device instance on the local machine.
+Finds the first resource configuration of the selected type on a device. Release any returned handle with CM_Free_Log_Conf_Handle.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0xFFFFFFF8`; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Query the first configuration without changing the device; Use a native process to enumerate hardware resources.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Get_First_Log_Conf`, `cfgmgr32!CreateLogConfHandle`, `cfgmgr32!CfgMgrExceptionHandler`
 - **Callers (4 across corpus):** `cfgmgr32!CM_Get_First_Log_Conf_Ex`, `msports!DetermineComNumberFromResources`, `msports!DetermineLptNumberFromResources`, `msports!RegisterDetectedSerialPort`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_First_Log_Conf(std::uintptr_t* plcLogConf, std::uint32_t dnDevInst, std::uint32_t ulFlags)`
+- **Signature:** `CONFIGRET CBNT_WINAPI CM_Get_First_Log_Conf(PLOG_CONF plcLogConf, DEVINST dnDevInst, ULONG ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `plcLogConf` | `std::uintptr_t*` | `out, opt` | `8/4B` | Address of a location to receive the handle to a logical configuration, or NULL . See the following Remarks section. |
-| 1 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Caller-supplied device instance handle that is bound to the local machine. |
-| 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Caller-supplied flag value indicating the type of logical configuration being requested. One of the flags in the following table must be specified. |
+| 0 | `plcLogConf` | `PLOG_CONF` | `out, opt` | `8/4B` | Receives the first logical configuration. A null address only checks availability. |
+| 1 | `dnDevInst` | `DEVINST` | `in` | `4/4B` | Local device instance to inspect. |
+| 2 | `ulFlags` | `ULONG` | `in` | `4/4B` | Selects the resource configuration, such as ALLOC_LOG_CONF or BOOT_LOG_CONF. |
 
-- **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`
+- **Returns:** Returns CR_SUCCESS on a match or CR_NO_MORE_LOG_CONF if there is none. A WoW64 resource query returns CR_CALL_NOT_IMPLEMENTED (52).
+- **Possible Error / Status Codes:** `CR_NO_MORE_LOG_CONF`, `CR_CALL_NOT_IMPLEMENTED`
 ```cpp
-std::uintptr_t plcLogConfVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_First_Log_Conf(&plcLogConfVal, 0U, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::CfgMgr32::ResolveCM_Get_First_Log_Conf();
 ```
 
 ### `cfgmgr32!CM_Get_First_Log_Conf_Ex`
 
 **Kind:** `Function` | **Ordinal:** `131` | **RVA:** `0x5DA0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_first_log_conf_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_First_Log_Conf instead.] The CM_Get_First_Log_Conf_Ex function obtains the first logical configuration associated with a specified device instance on a local or a remote machine.
+Finds the first resource configuration of the selected type on a device. Release any returned handle with CM_Free_Log_Conf_Handle.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Query the first configuration without changing the device; Use a native process to enumerate hardware resources.
 - **Direct Callees:** `cfgmgr32!CM_Get_First_Log_Conf`
 - **Callers (14 across corpus):** `devmgr!CMachine::CmGetFirstLogConf`, `devmgr!CResultView::CreatePropertyPages`, `devmgr!DevicePropertiesEx`, `devobj!DevObjRegisterDeviceInfo`, `devobj!pSetupDupDevCompare`, `etwrundown!sub_180003F24`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_First_Log_Conf_Ex(std::uintptr_t* plcLogConf, std::uint32_t dnDevInst, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `CONFIGRET CBNT_WINAPI CM_Get_First_Log_Conf_Ex(PLOG_CONF plcLogConf, DEVINST dnDevInst, ULONG ulFlags, HMACHINE hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `plcLogConf` | `std::uintptr_t*` | `out, opt` | `8/4B` | Address of a location to receive the handle to a logical configuration, or NULL . See the Remarks section. |
-| 1 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Caller-supplied device instance handle that is bound to the machine handle supplied by hMachine . |
-| 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Caller-supplied flag value indicating the type of logical configuration being requested. For a list of flags, see the ulFlags description for CM_Get_First_Log_Conf . |
-| 3 | `hMachine` | `void*` | `in, opt` | `8/4B` | Caller-supplied machine handle to which the caller-supplied device instance handle is bound. Note Using this function to access remote machines is not supported beginning with Windows 8 and Windows Server 2012, as this functionality has been removed. |
+| 0 | `plcLogConf` | `PLOG_CONF` | `out, opt` | `8/4B` | Receives the first logical configuration. A null address only checks availability. |
+| 1 | `dnDevInst` | `DEVINST` | `in` | `4/4B` | Local device instance to inspect. |
+| 2 | `ulFlags` | `ULONG` | `in` | `4/4B` | Selects the resource configuration, such as ALLOC_LOG_CONF or BOOT_LOG_CONF. |
+| 3 | `hMachine` | `HMACHINE` | `in, opt` | `8/4B` | Pass null for the local computer. |
 
-- **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `CR_INVALID_POINTER`
+- **Returns:** Returns CR_SUCCESS on a match or CR_NO_MORE_LOG_CONF if there is none. A WoW64 resource query returns CR_CALL_NOT_IMPLEMENTED (52).
+- **Possible Error / Status Codes:** `CR_NO_MORE_LOG_CONF`, `CR_CALL_NOT_IMPLEMENTED`
 ```cpp
-std::uintptr_t plcLogConfVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_First_Log_Conf_Ex(&plcLogConfVal, 0U, 0U, nullptr);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::CfgMgr32::ResolveCM_Get_First_Log_Conf_Ex();
 ```
 
 ### `cfgmgr32!CM_Get_Global_State`
@@ -3763,51 +3758,47 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `144` | **RVA:** `0x28250` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_next_log_conf)
 
-The CM_Get_Next_Log_Conf function obtains the next logical configuration associated with a specific device instance on the local machine.
+Advances from a logical configuration to the next configuration for the same device. Each returned handle must be released individually.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** An enumeration starts with CM_Get_First_Log_Conf.
 - **Direct Callees:** `cfgmgr32!ValidateLogConfHandle`, `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Get_Next_Log_Conf`, `cfgmgr32!CreateLogConfHandle`, `cfgmgr32!CfgMgrExceptionHandler`
 - **Callers (1 across corpus):** `cfgmgr32!CM_Get_Next_Log_Conf_Ex`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Next_Log_Conf(std::uintptr_t* plcLogConf, std::uintptr_t lcLogConf, std::uint32_t ulFlags)`
+- **Signature:** `CONFIGRET CBNT_WINAPI CM_Get_Next_Log_Conf(PLOG_CONF plcLogConf, LOG_CONF lcLogConf, ULONG ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `plcLogConf` | `std::uintptr_t*` | `out, opt` | `8/4B` | Address of a location to receive the handle to a logical configuration, or NULL . (See the following Remarks section. |
-| 1 | `lcLogConf` | `std::uintptr_t` | `in` | `8/4B` | Caller-supplied handle to a logical configuration. This handle must have been previously obtained by calling one of the following functions: CM_Get_First_Log_Conf CM_Get_Next_Log_Conf |
-| 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Not used, must be zero. |
+| 0 | `plcLogConf` | `PLOG_CONF` | `out, opt` | `8/4B` | Receives the next configuration handle, if requested. |
+| 1 | `lcLogConf` | `LOG_CONF` | `in` | `8/4B` | Currently selected logical configuration. |
+| 2 | `ulFlags` | `ULONG` | `in` | `4/4B` | Reserved. Pass zero. |
 
-- **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `CR_NO_MORE_LOG_CONF`, `CR_INVALID_LOG_CONF`, `CR_INVALID_FLAG`, `CR_INVALID_DEVNODE`
+- **Returns:** Returns CR_SUCCESS when another configuration exists or CR_NO_MORE_LOG_CONF at the end of the list.
+- **Possible Error / Status Codes:** `CR_NO_MORE_LOG_CONF`, `CR_INVALID_LOG_CONF`
 ```cpp
-std::uintptr_t plcLogConfVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Next_Log_Conf(&plcLogConfVal, 0ULL, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::CfgMgr32::ResolveCM_Get_Next_Log_Conf();
 ```
 
 ### `cfgmgr32!CM_Get_Next_Log_Conf_Ex`
 
 **Kind:** `Function` | **Ordinal:** `145` | **RVA:** `0x283A0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_next_log_conf_ex)
 
-[Beginning with Windows 8 and Windows Server 2012, this function has been deprecated. Please use CM_Get_Next_Log_Conf instead.] The CM_Get_Next_Log_Conf_Ex function obtains the next logical configuration associated with a specific device instance on a local or a remote machine.
+Advances from a logical configuration to the next configuration for the same device. Each returned handle must be released individually.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** An enumeration starts with CM_Get_First_Log_Conf.
 - **Direct Callees:** `cfgmgr32!CM_Get_Next_Log_Conf`
 - **Callers (2 across corpus):** `setupapi!pGetMinLCPriority`, `setupapi!pInitDevResourceDlg`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Next_Log_Conf_Ex(std::uintptr_t* plcLogConf, std::uintptr_t lcLogConf, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `CONFIGRET CBNT_WINAPI CM_Get_Next_Log_Conf_Ex(PLOG_CONF plcLogConf, LOG_CONF lcLogConf, ULONG ulFlags, HMACHINE hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `plcLogConf` | `std::uintptr_t*` | `out, opt` | `8/4B` | Address of a location to receive the handle to a logical configuration, or NULL . (See the following Remarks section. |
-| 1 | `lcLogConf` | `std::uintptr_t` | `in` | `8/4B` | Caller-supplied handle to a logical configuration. This handle must have been previously obtained by calling one of the following functions: CM_Get_First_Log_Conf_Ex CM_Get_Next_Log_Conf_Ex |
-| 2 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Not used, must be zero. |
-| 3 | `hMachine` | `void*` | `in, opt` | `8/4B` | Caller-supplied machine handle, obtained from a previous call to CM_Connect_Machine . Note Using this function to access remote machines is not supported beginning with Windows 8 and Windows Server 2012, as this functionality has been removed. |
+| 0 | `plcLogConf` | `PLOG_CONF` | `out, opt` | `8/4B` | Receives the next configuration handle, if requested. |
+| 1 | `lcLogConf` | `LOG_CONF` | `in` | `8/4B` | Currently selected logical configuration. |
+| 2 | `ulFlags` | `ULONG` | `in` | `4/4B` | Reserved. Pass zero. |
+| 3 | `hMachine` | `HMACHINE` | `in, opt` | `8/4B` | Pass null for the local computer. |
 
-- **Returns:** If the operation succeeds, the function returns CR_SUCCESS. Otherwise, it returns one of the CR_-prefixed error codes defined in Cfgmgr32.h .
-- **Possible Error / Status Codes:** `CR_SUCCESS`, `CR_CALL_NOT_IMPLEMENTED`, `CR_NO_MORE_LOG_CONF`, `CR_INVALID_POINTER`, `CR_INVALID_LOG_CONF`, `CR_INVALID_FLAG`, `CR_INVALID_DEVNODE`
+- **Returns:** Returns CR_SUCCESS when another configuration exists or CR_NO_MORE_LOG_CONF at the end of the list.
+- **Possible Error / Status Codes:** `CR_NO_MORE_LOG_CONF`, `CR_INVALID_LOG_CONF`
 ```cpp
-std::uintptr_t plcLogConfVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Next_Log_Conf_Ex(&plcLogConfVal, 0ULL, 0U, nullptr);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::CfgMgr32::ResolveCM_Get_Next_Log_Conf_Ex();
 ```
 
 ### `cfgmgr32!CM_Get_Next_Res_Des`
@@ -4156,7 +4147,7 @@ if (res.has_value()) { /* consume *res */ }
 - **Signature:** `std::uint16_t CBNT_WINAPI CM_Get_Version()`
 
 - **Returns:** If the function succeeds, it returns the major revision number in the high-order byte, and the minor revision number in the low-order byte.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Version();
 if (res.has_value()) { /* consume *res */ }
@@ -4226,7 +4217,7 @@ Installs dev node w within the PnP Configuration Manager (UTF-16 wide-character 
 | 6 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t needRebootVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Install_DevNodeW(0U, L"", L"", nullptr, 0ULL, &needRebootVal, 0U);
@@ -4256,7 +4247,7 @@ Installs dev node ex w within the PnP Configuration Manager (UTF-16 wide-charact
 | 7 | `machine` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing machine storage. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t needRebootVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Install_DevNode_ExW(0U, L"", L"", nullptr, 0ULL, &needRebootVal, 0U, nullptr);
@@ -4284,7 +4275,7 @@ Installs driver w within the PnP Configuration Manager (UTF-16 wide-character va
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t needRebootVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Install_DriverW(L"", L"", nullptr, 0ULL, &needRebootVal, 0U);
@@ -4309,7 +4300,7 @@ Intersects range list within the PnP Configuration Manager; delegates to `cfgmgr
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Intersect_Range_List(0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4333,7 +4324,7 @@ Executes PnP Configuration Manager `invert range list` operation in `cfgmgr32.dl
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Invert_Range_List(0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4401,7 +4392,7 @@ if (res.has_value()) { /* consume *res */ }
 | 0 | `wVersion` | `std::uint16_t` | `in` | `2/2B` | Identifies a version of the configuration manager. The supported version of the configuration manager corresponds directly to the operating system version. |
 
 - **Returns:** The function returns TRUE if the local machine supports the specified version of the configuration manager. Otherwise, the function returns FALSE .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Is_Version_Available(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4423,7 +4414,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 1 | `hMachine` | `void*` | `in, opt` | `8/4B` | Supplies a machine handle that is returned by CM_Connect_Machine . Note Using this function to access remote machines is not supported beginning with Windows 8 and Windows Server 2012, as this functionality has been removed. |
 
 - **Returns:** The function returns TRUE if the function can connect to the specified machine and if the machine supports the specified version. Otherwise, the function returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Is_Version_Available_Ex(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4599,7 +4590,7 @@ Merges range list within the PnP Configuration Manager; delegates to `cfgmgr32!I
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Merge_Range_List(0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4721,15 +4712,15 @@ Executes PnP Configuration Manager `next range` operation in `cfgmgr32.dll`; del
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `preElement` | `std::uintptr_t*` | `out, opt` | `8/4B` | Pointer (`std::uintptr_t*`) to caller-supplied storage receiving pre element on output. |
-| 1 | `pullStart` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving pull start on output. |
-| 2 | `pullEnd` | `void*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving pull end on output. |
+| 1 | `pullStart` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving pull start on output. |
+| 2 | `pullEnd` | `std::uint64_t*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving pull end on output. |
 | 3 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uintptr_t preElementVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Next_Range(std::uintptr_t* preElement, std::uint64_t* pullStart, std::uint64_t* pullEnd, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Next_Range(&preElementVal, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -5401,7 +5392,7 @@ Registers device interface a within the PnP Configuration Manager (ANSI narrow-c
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying dn dev inst. |
-| 1 | `interfaceClassGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing interface class guid storage. |
+| 1 | `interfaceClassGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing interface class guid storage. |
 | 2 | `pszReference` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying reference. |
 | 3 | `pszDeviceInterface` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for device interface. |
 | 4 | `pulLength` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul length storage. |
@@ -5412,7 +5403,7 @@ Registers device interface a within the PnP Configuration Manager (ANSI narrow-c
 ```cpp
 char pszDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_InterfaceA(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const char* pszReference, char* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_InterfaceA(0U, nullptr, "", pszDeviceInterfaceBuf, &pulLengthVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -5430,7 +5421,7 @@ Registers device interface w within the PnP Configuration Manager (UTF-16 wide-c
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dnDevInst` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying dn dev inst. |
-| 1 | `interfaceClassGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing interface class guid storage. |
+| 1 | `interfaceClassGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing interface class guid storage. |
 | 2 | `pszReference` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying reference. |
 | 3 | `pszDeviceInterface` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for device interface. |
 | 4 | `pulLength` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul length storage. |
@@ -5441,7 +5432,7 @@ Registers device interface w within the PnP Configuration Manager (UTF-16 wide-c
 ```cpp
 wchar_t pszDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_InterfaceW(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const wchar_t* pszReference, wchar_t* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_InterfaceW(0U, nullptr, L"", pszDeviceInterfaceBuf, &pulLengthVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -5460,7 +5451,7 @@ Registers device interface ex a within the PnP Configuration Manager (ANSI narro
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying dn dev inst. |
-| 1 | `interfaceClassGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing interface class guid storage. |
+| 1 | `interfaceClassGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing interface class guid storage. |
 | 2 | `pszReference` | `const char*` | `in, opt` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying reference. |
 | 3 | `pszDeviceInterface` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for device interface. |
 | 4 | `pulLength` | `std::uint32_t*` | `inout, opt` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving pul length on output. |
@@ -5472,7 +5463,7 @@ Registers device interface ex a within the PnP Configuration Manager (ANSI narro
 ```cpp
 char pszDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_Interface_ExA(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const char* pszReference, char* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_Interface_ExA(0U, nullptr, "", pszDeviceInterfaceBuf, &pulLengthVal, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -5490,7 +5481,7 @@ Registers device interface ex w within the PnP Configuration Manager (UTF-16 wid
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dnDevInst` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying dn dev inst. |
-| 1 | `interfaceClassGuid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing interface class guid storage. |
+| 1 | `interfaceClassGuid` | `GUID*` | `in` | `8/4B` | Pointer (`void*`) referencing interface class guid storage. |
 | 2 | `pszReference` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying reference. |
 | 3 | `pszDeviceInterface` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for device interface. |
 | 4 | `pulLength` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul length storage. |
@@ -5502,7 +5493,7 @@ Registers device interface ex w within the PnP Configuration Manager (UTF-16 wid
 ```cpp
 wchar_t pszDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_Interface_ExW(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const wchar_t* pszReference, wchar_t* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_Interface_ExW(0U, nullptr, L"", pszDeviceInterfaceBuf, &pulLengthVal, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -5781,7 +5772,7 @@ Runs detection within the PnP Configuration Manager; operates directly in `cfgmg
 | 0 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Run_Detection(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6222,7 +6213,7 @@ Updates or configures hw prof within the PnP Configuration Manager; operates dir
 | 1 | `ulFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Set_HW_Prof(0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6496,7 +6487,7 @@ Uninstalls driver w within the PnP Configuration Manager (UTF-16 wide-character 
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t needRebootVal{};
 const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Uninstall_DriverW(L"", L"", nullptr, 0ULL, &needRebootVal, 0U);
@@ -6633,9 +6624,9 @@ Writes user power key within the PnP Configuration Manager; operates directly in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
-| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
+| 0 | `unused1` | `const GUID*` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
+| 1 | `unused2` | `const GUID*` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 2 | `unused3` | `const GUID*` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 | 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
 | 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
 | 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
@@ -6645,7 +6636,7 @@ Writes user power key within the PnP Configuration Manager; operates directly in
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
 - **Possible Error / Status Codes:** `CR_CALL_NOT_IMPLEMENTED`
 ```cpp
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Write_UserPowerKey(const GUID* unused1, const GUID* unused2, const GUID* unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Write_UserPowerKey(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -6664,7 +6655,7 @@ Closes object query within the Windows Device Query; invoked by `apmon!APMon::Po
 | 0 | `hDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing dev query storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::CfgMgr32::InvokeDevCloseObjectQuery(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6693,7 +6684,7 @@ Creates object query within the Windows Device Query; delegates to `cfgmgr32!Dev
 | 8 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeDevCreateObjectQuery(0U, 0U, 0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6725,7 +6716,7 @@ Creates object query ex within the Windows Device Query; delegates to `cfgmgr32!
 | 10 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeDevCreateObjectQueryEx(0U, 0U, 0U, nullptr, 0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6756,7 +6747,7 @@ Creates object query from id within the Windows Device Query; delegates to `cfgm
 | 9 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeDevCreateObjectQueryFromId(0U, L"", 0U, 0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6789,7 +6780,7 @@ Creates object query from id ex within the Windows Device Query; delegates to `c
 | 11 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeDevCreateObjectQueryFromIdEx(0U, L"", 0U, 0U, nullptr, 0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6819,7 +6810,7 @@ Creates object query from ids within the Windows Device Query; delegates to `cfg
 | 9 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeDevCreateObjectQueryFromIds(0U, L"", 0U, 0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6852,7 +6843,7 @@ Creates object query from ids ex within the Windows Device Query; delegates to `
 | 11 | `phDevQuery` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ph dev query storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeDevCreateObjectQueryFromIdsEx(0U, L"", 0U, 0U, nullptr, 0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6878,7 +6869,7 @@ Searches for property within the Windows Device Query; delegates to `ntdll!_wcsi
 | 4 | `pProperties` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying properties input data. |
 
 - **Returns:** `const void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::CfgMgr32::InvokeDevFindProperty(nullptr, 0U, L"", 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6901,7 +6892,7 @@ Releases object properties within the Windows Device Query; delegates to `cfgmgr
 | 1 | `pProperties` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying properties input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::CfgMgr32::InvokeDevFreeObjectProperties(0U, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6923,7 +6914,7 @@ Releases objects within the Windows Device Query; delegates to `cfgmgr32!operato
 | 1 | `pObjects` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying objects input data. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::CfgMgr32::InvokeDevFreeObjects(0U, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7227,12 +7218,12 @@ Registers a device interface for a software device and optionally sets propertie
 | 3 | `cPropertyCount` | `std::uint32_t` | `in` | `4/4B` | The number of DEVPROPERTY structures in the pProperties array. |
 | 4 | `pProperties` | `const void*` | `in, opt` | `8/4B` | An optional array of DEVPROPERTY structures for the properties to set on the interface. |
 | 5 | `fEnabled` | `std::int32_t` | `in` | `4/4B` | A Boolean value that indicates whether to either enable or disable the interface. TRUE to enable; FALSE to disable. |
-| 6 | `ppszDeviceInterfaceId` | `void*` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the device interface ID for the interface. The caller must free this value with SwMemFree . This value can be NULL if the client app doesn't need to retrieve the name. |
+| 6 | `ppszDeviceInterfaceId` | `wchar_t**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the device interface ID for the interface. The caller must free this value with SwMemFree . This value can be NULL if the client app doesn't need to retrieve the name. |
 
 - **Returns:** S_OK is returned if SwDeviceInterfaceRegister successfully registered the interface; otherwise, an appropriate error value.
 - **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceInterfaceRegister(void* hSwDevice, const GUID* pInterfaceClassGuid, const wchar_t* pszReferenceString, std::uint32_t cPropertyCount, const void* pProperties, std::int32_t fEnabled, wchar_t** ppszDeviceInterfaceId);
+const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceInterfaceRegister(nullptr, nullptr, L"", 0U, nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -7303,7 +7294,7 @@ Executes PnP Configuration Manager `sw device set attributes` operation in `cfgm
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceSetAttributes(&outPointerOut, 0);

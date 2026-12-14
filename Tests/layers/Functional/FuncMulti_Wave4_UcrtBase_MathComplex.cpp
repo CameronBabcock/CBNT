@@ -102,7 +102,7 @@ public:
         if (m_fd >= 0)
         {
             const auto rClose = UCRT::Invoke_close(m_fd);
-            static_cast<void>(rClose);
+            CbNt::Testing::ExpectValEq(rClose, 0, "_close[owned descriptor]");
         }
         m_fd = newFd;
     }

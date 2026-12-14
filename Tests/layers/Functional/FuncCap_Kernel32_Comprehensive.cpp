@@ -451,8 +451,8 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
 
     CRITICAL_SECTION cs{};
     ASSERT_NE(K32::InvokeInitializeCriticalSectionAndSpinCount(&cs, 200U).value_or(0), 0);
-    CbNt::Testing::ExpectVoidAbiCall(K32::InvokeEnterCriticalSection(&cs), "InvokeEnterCriticalSection");
-    CbNt::Testing::ExpectVoidAbiCall(K32::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
+    CbNt::Testing::ExpectVoidOk(K32::InvokeEnterCriticalSection(&cs), "InvokeEnterCriticalSection");
+    CbNt::Testing::ExpectVoidOk(K32::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
     ::DeleteCriticalSection(&cs);
 
     SYNCHRONIZATION_BARRIER bar{};

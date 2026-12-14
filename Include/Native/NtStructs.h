@@ -113,6 +113,48 @@ struct IoStatusBlock
     ULongPtr information{ 0U };
 };
 
+/// @brief SID storage and six-byte authority layouts are defined in NtRuntimeStructs.h.
+struct SidBuffer;
+struct SidIdentifierAuthority;
+#if CBNT_KERNEL_MODE && !defined(_NTDEF_) && !defined(_WINNT_)
+using PSID = void*;
+#endif
+
+/// @brief The table-specific callback ABI. The complete table layouts are in NtRuntimeStructs.h.
+struct RtlAvlTable;
+struct RtlGenericTable;
+enum class RtlTableSearchResult : std::uint32_t
+{
+    EmptyTree = 0U,
+    FoundNode = 1U,
+    InsertAsLeft = 2U,
+    InsertAsRight = 3U
+};
+using RtlGenericCompareRoutine = RtlGenericCompareResults(CBNT_NTAPI*)(RtlGenericTable*, void*, void*);
+using RtlAvlCompareRoutine = RtlGenericCompareResults(CBNT_NTAPI*)(RtlAvlTable*, void*, void*);
+using RtlGenericAllocateRoutine = void*(CBNT_NTAPI*)(RtlGenericTable*, std::int32_t);
+using RtlAvlAllocateRoutine = void*(CBNT_NTAPI*)(RtlAvlTable*, std::int32_t);
+using RtlGenericFreeRoutine = void(CBNT_NTAPI*)(RtlGenericTable*, void*);
+using RtlAvlFreeRoutine = void(CBNT_NTAPI*)(RtlAvlTable*, void*);
+using RtlAvlMatchFunction = NtStatus(CBNT_NTAPI*)(RtlAvlTable*, void*, void*);
+static_assert(sizeof(RtlTableSearchResult) == 4U && sizeof(RtlGenericCompareResults) == 4U);
+
+/// @brief Calendar fields used by the native RTL clock conversion routines.
+/// @note January is month 1. Sunday is weekday 0. Times are in milliseconds.
+struct RtlTimeFields
+{
+    std::int16_t year{};
+    std::int16_t month{};
+    std::int16_t day{};
+    std::int16_t hour{};
+    std::int16_t minute{};
+    std::int16_t second{};
+    std::int16_t milliseconds{};
+    std::int16_t weekday{};
+};
+static_assert(sizeof(RtlTimeFields) == 16U && alignof(RtlTimeFields) == 2U);
+static_assert(offsetof(RtlTimeFields, milliseconds) == 12U && offsetof(RtlTimeFields, weekday) == 14U);
+
 /// @brief ABI-exact mirror of KSYSTEM_TIME (`ntdll!_KSYSTEM_TIME`, sizeof = 0x0C).
 struct KsystemTime
 {

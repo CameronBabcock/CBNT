@@ -32,56 +32,88 @@ using TFnDbgBreakPoint = void(CBNT_NTAPI*)();
     return {};
 }
 
-/// @brief Exported ntdll routine `DbgPrint` (PDB-IPI-verified, ordinal 45, RVA 0xA0E0).
-/// @param string [in] Source type `PCSTR`.
-/// @param exceptionPointers [in] Source type `VOID`.
+/// @brief Exported ntdll routine `DbgPrint` (manual-audited, ordinal 45, RVA 0xA0E0).
+/// @param format [in] Source type `PCSTR`.
 /// @return `std::uint32_t`.
+/// @note Formats a debug message from the supplied format string and trailing arguments. The observed implementation uses the default component and information level. Both x86 images use caller cleanup for the variable argument list.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 /// @note Win32 callers: `kernelbase!CreateProcessInternalW`, `kernelbase!CreateRemoteThreadEx`, `kernelbase!QueueUserAPC`, `kernelbase!QueueUserAPC2`, `kernelbase!UnhandledExceptionFilter`, `ntdll!RtlNtStatusToDosError`
-using TFnDbgPrint = std::uint32_t(__cdecl*)(const char* string, void* exceptionPointers);
+using TFnDbgPrint = std::uint32_t(__cdecl*)(const char* format, ...);
 /// @brief Dynamically resolves `DbgPrint` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnDbgPrint, NativeError> ResolveDbgPrint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnDbgPrint>(s_cache, ModuleNames::NtDll, "DbgPrint");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeDbgPrint(const char* string, void* exceptionPointers) noexcept
+template<class... TArgs>
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeDbgPrint(
+    const char* format,
+    TArgs... arguments) noexcept
 {
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
     const auto fn = ResolveDbgPrint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(string, exceptionPointers);
+    return (*fn)(format, arguments...);
 }
 
-/// @brief Exported ntdll routine `DbgPrintEx` (clean-room binary inference, ordinal 46, RVA 0x43D50).
-/// @param string [in] Source type `PCSTR`.
-/// @param exceptionPointers [in] Source type `VOID`.
-/// @param charconst2 [in] Source type `PSTR`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=0B, callconv=__cdecl).
+/// @brief Exported ntdll routine `DbgPrintEx` (manual-audited, ordinal 46, RVA 0x43D50).
+/// @param componentId [in] Source type `ULONG`.
+/// @param level [in] Source type `ULONG`.
+/// @param format [in] Source type `PCSTR`.
+/// @return `std::uint32_t`.
+/// @note Submits a formatted diagnostic to the selected component and importance filter. The format determines the number and types of trailing arguments. Both x86 images use caller cleanup for the variable argument list.
 /// @note Kernel path: `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceEvent`
 /// @note Win32 callers: `kernel32!CreateActCtxA`, `kernelbase!ReadFileEx`
-using TFnDbgPrintEx = ULongPtr(__cdecl*)(const char* string, void* exceptionPointers, char* charconst2);
+using TFnDbgPrintEx = std::uint32_t(__cdecl*)(std::uint32_t componentId, std::uint32_t level, const char* format, ...);
 /// @brief Dynamically resolves `DbgPrintEx` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnDbgPrintEx, NativeError> ResolveDbgPrintEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnDbgPrintEx>(s_cache, ModuleNames::NtDll, "DbgPrintEx");
 }
+template<class... TArgs>
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeDbgPrintEx(
+    std::uint32_t componentId,
+    std::uint32_t level,
+    const char* format,
+    TArgs... arguments) noexcept
+{
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
+    const auto fn = ResolveDbgPrintEx();
+    if (!fn)
+    {
+        return std::unexpected{ fn.error() };
+    }
+    return (*fn)(componentId, level, format, arguments...);
+}
 
-/// @brief Exported ntdll routine `DbgPrintReturnControlC` (clean-room binary inference, ordinal 47, RVA 0x13BC30).
-/// @param charconst2 [in] Source type `PSTR`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=0B, callconv=__cdecl).
+/// @brief Exported ntdll routine `DbgPrintReturnControlC` (manual-audited, ordinal 47, RVA 0x13BC30).
+/// @param format [in] Source type `PCSTR`.
+/// @return `std::uint32_t`.
+/// @note Passes a narrow format string and trailing arguments to the internal debug output routine using component 101 and level zero on this build. Its control flag differs from DbgPrintEx. Both x86 images use caller cleanup for the variable argument list.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-using TFnDbgPrintReturnControlC = ULongPtr(__cdecl*)(char* charconst2);
+using TFnDbgPrintReturnControlC = std::uint32_t(__cdecl*)(const char* format, ...);
 /// @brief Dynamically resolves `DbgPrintReturnControlC` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnDbgPrintReturnControlC, NativeError> ResolveDbgPrintReturnControlC() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnDbgPrintReturnControlC>(s_cache, ModuleNames::NtDll, "DbgPrintReturnControlC");
+}
+template<class... TArgs>
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeDbgPrintReturnControlC(
+    const char* format,
+    TArgs... arguments) noexcept
+{
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
+    const auto fn = ResolveDbgPrintReturnControlC();
+    if (!fn)
+    {
+        return std::unexpected{ fn.error() };
+    }
+    return (*fn)(format, arguments...);
 }
 
 /// @brief Exported ntdll routine `DbgPrompt` (clean-room binary inference, ordinal 48, RVA 0x13BC80).
@@ -541,75 +573,73 @@ using TFnKiUserExceptionDispatcher = void(CBNT_NTAPI*)(ULongPtr unusedParam1, UL
     return {};
 }
 
-/// @brief Exported ntdll routine `vDbgPrintEx` (clean-room binary inference, ordinal 2504, RVA 0x13BCF0).
-/// @param vDbgPrintContext [in] Source type `ULONG_PTR`.
-/// @param parameter [in] Source type `ULONG_PTR`.
-/// @param string2 [in] Source type `PCSTR`.
-/// @param string3 [in,out] Source type `PSTR`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=16B, callconv=NTAPI).
+/// @brief Exported ntdll routine `vDbgPrintEx` (manual-audited, ordinal 2504, RVA 0x13BCF0).
+/// @param componentId [in] Source type `ULONG`.
+/// @param level [in] Source type `ULONG`.
+/// @param format [in] Source type `PCSTR`.
+/// @param argList [in] Source type `va_list`.
+/// @return `std::uint32_t`.
+/// @note Filters a debug message by component and importance and formats its text from an initialized variable argument list. Both x86 images have a 16-byte argument area.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-using TFnvDbgPrintEx = void(CBNT_NTAPI*)(
-    ULongPtr vDbgPrintContext,
-    ULongPtr parameter,
-    const char* string2,
-    char* string3);
+using TFnvDbgPrintEx = std::uint32_t(CBNT_NTAPI*)(
+    std::uint32_t componentId,
+    std::uint32_t level,
+    const char* format,
+    std::va_list argList);
 /// @brief Dynamically resolves `vDbgPrintEx` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnvDbgPrintEx, NativeError> ResolvevDbgPrintEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnvDbgPrintEx>(s_cache, ModuleNames::NtDll, "vDbgPrintEx");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokevDbgPrintEx(
-    ULongPtr vDbgPrintContext,
-    ULongPtr parameter,
-    const char* string2,
-    char* string3) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokevDbgPrintEx(
+    std::uint32_t componentId,
+    std::uint32_t level,
+    const char* format,
+    std::va_list argList) noexcept
 {
     const auto fn = ResolvevDbgPrintEx();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(vDbgPrintContext, parameter, string2, string3);
-    return {};
+    return (*fn)(componentId, level, format, argList);
 }
 
-/// @brief Exported ntdll routine `vDbgPrintExWithPrefix` (clean-room binary inference, ordinal 2505, RVA 0x13BD20).
-/// @param source [in] Source type `const void*`.
-/// @param parameter [in] Source type `ULONG_PTR`.
-/// @param parameter2 [in] Source type `ULONG_PTR`.
-/// @param string2 [in] Source type `PCSTR`.
-/// @param string3 [in,out] Source type `PSTR`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=20B, callconv=NTAPI).
+/// @brief Exported ntdll routine `vDbgPrintExWithPrefix` (manual-audited, ordinal 2505, RVA 0x13BD20).
+/// @param prefix [in] Source type `PCSTR`.
+/// @param componentId [in] Source type `ULONG`.
+/// @param level [in] Source type `ULONG`.
+/// @param format [in] Source type `PCSTR`.
+/// @param argList [in] Source type `va_list`.
+/// @return `std::uint32_t`.
+/// @note Combines a caller-provided prefix with a formatted debug message. The component and importance determine whether the output is enabled. Both x86 images have a 20-byte argument area.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-using TFnvDbgPrintExWithPrefix = void(CBNT_NTAPI*)(
-    const void* source,
-    ULongPtr parameter,
-    ULongPtr parameter2,
-    const char* string2,
-    char* string3);
+using TFnvDbgPrintExWithPrefix = std::uint32_t(CBNT_NTAPI*)(
+    const char* prefix,
+    std::uint32_t componentId,
+    std::uint32_t level,
+    const char* format,
+    std::va_list argList);
 /// @brief Dynamically resolves `vDbgPrintExWithPrefix` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnvDbgPrintExWithPrefix, NativeError> ResolvevDbgPrintExWithPrefix() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnvDbgPrintExWithPrefix>(s_cache, ModuleNames::NtDll, "vDbgPrintExWithPrefix");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokevDbgPrintExWithPrefix(
-    const void* source,
-    ULongPtr parameter,
-    ULongPtr parameter2,
-    const char* string2,
-    char* string3) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokevDbgPrintExWithPrefix(
+    const char* prefix,
+    std::uint32_t componentId,
+    std::uint32_t level,
+    const char* format,
+    std::va_list argList) noexcept
 {
     const auto fn = ResolvevDbgPrintExWithPrefix();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(source, parameter, parameter2, string2, string3);
-    return {};
+    return (*fn)(prefix, componentId, level, format, argList);
 }
 
 } // namespace CbNt::Native

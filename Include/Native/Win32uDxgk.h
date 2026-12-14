@@ -265,24 +265,24 @@ using TFnNtDxgkDisableProcessDebugBlobCollection = NtStatus(CBNT_NTAPI*)();
 }
 
 /// @brief Win32k/DXGK system call `NtDxgkDispMgrOperation` (clean-room kernel binary inference, Build 10.0.26340.10032 ref SSN 0x1151, `sa=0`).
-/// @param dispMgrOperationData [in] Source type `ULONG_PTR`.
+/// @param request [in] Source type `const DXGK_DISPLAY_MANAGER_OPERATION_INPUT*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkDispMgrOperation` (0x4161B0), ordinal 82, source `kernel_binary_inferred:dxgkrnl.sys`.
-using TFnNtDxgkDispMgrOperation = NtStatus(CBNT_NTAPI*)(ULongPtr dispMgrOperationData);
+using TFnNtDxgkDispMgrOperation = NtStatus(CBNT_NTAPI*)(const Win32u::DisplayManagerOperationInput* request);
 /// @brief Dynamically resolves `NtDxgkDispMgrOperation` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtDxgkDispMgrOperation, NativeError> ResolveNtDxgkDispMgrOperation() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtDxgkDispMgrOperation>(s_cache, ModuleNames::Win32u, "NtDxgkDispMgrOperation");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtDxgkDispMgrOperation(ULongPtr dispMgrOperationData) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtDxgkDispMgrOperation(const Win32u::DisplayManagerOperationInput* request) noexcept
 {
     const auto fn = ResolveNtDxgkDispMgrOperation();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dispMgrOperationData);
+    return (*fn)(request);
 }
 
 /// @brief Win32k/DXGK system call `NtDxgkDisplayMuxSwitchExecute` (clean-room kernel binary inference, Build 10.0.26340.10032 ref SSN 0x1152, `sa=0`).

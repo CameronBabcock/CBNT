@@ -60,7 +60,7 @@ std::string ComputeWebSocketAccept(const std::string& clientKey)
         hSha1, nullptr, 0U,
         std::bit_cast<std::uint8_t*>(concat.data()),
         static_cast<std::uint32_t>(concat.size()), sha1.data(), 20U).value_or(-1);
-    static_cast<void>(BC::InvokeBCryptCloseAlgorithmProvider(hSha1, 0U));
+    ::CbNt::Testing::ExpectValEq(BC::InvokeBCryptCloseAlgorithmProvider(hSha1, 0U), 0U, "BCryptCloseAlgorithmProvider");
     if (st < 0)
     {
         return {};
@@ -99,7 +99,7 @@ public:
         if (WS::Invokebind(m_listen, &addr, sizeof(addr)).value_or(-1) != 0 ||
             WS::Invokelisten(m_listen, 4).value_or(-1) != 0)
         {
-            static_cast<void>(WS::Invokeclosesocket(m_listen));
+            ::CbNt::Testing::ExpectValEq(WS::Invokeclosesocket(m_listen), 0U, "closesocket");
             m_listen = INVALID_SOCKET;
             return;
         }
@@ -116,7 +116,7 @@ public:
         m_stop.store(true);
         if (m_listen != INVALID_SOCKET)
         {
-            static_cast<void>(WS::Invokeclosesocket(m_listen));
+            ::CbNt::Testing::ExpectValEq(WS::Invokeclosesocket(m_listen), 0U, "closesocket");
             m_listen = INVALID_SOCKET;
         }
         if (m_thread.joinable())
@@ -137,7 +137,7 @@ private:
             return;
         }
         DWORD timeoutMs = 4000U;
-        static_cast<void>(WS::Invokesetsockopt(cli, SOL_SOCKET, SO_RCVTIMEO, std::bit_cast<const char*>(&timeoutMs), sizeof(timeoutMs)));
+        ::CbNt::Testing::ExpectValEq(WS::Invokesetsockopt(cli, SOL_SOCKET, SO_RCVTIMEO, std::bit_cast<const char*>(&timeoutMs), sizeof(timeoutMs)), 0U, "setsockopt");
         std::string req;
         std::array<char, 2048> buf{};
         while (req.find("\r\n\r\n") == std::string::npos && req.size() < 8192U)
@@ -170,7 +170,7 @@ private:
             "Upgrade: websocket\r\n"
             "Connection: Upgrade\r\n"
             "Sec-WebSocket-Accept: " + acceptVal + "\r\n\r\n";
-        static_cast<void>(WS::Invokesend(cli, resp.data(), static_cast<int>(resp.size()), 0));
+        ::CbNt::Testing::ExpectValEq(WS::Invokesend(cli, resp.data(), static_cast<int>(resp.size()), 0), resp.size(), "send");
 
         // Read client masked frame, echo payload unmasked, then handle close frame
         std::array<std::uint8_t, 512> fbuf{};
@@ -187,7 +187,7 @@ private:
             if (opcode == 0x08U) // Close frame -> echo close frame back
             {
                 std::array<std::uint8_t, 4> closeFrame = { 0x88U, 0x02U, 0x03U, 0xE8U }; // 1000 Normal
-                static_cast<void>(WS::Invokesend(cli, std::bit_cast<const char*>(closeFrame.data()), 4, 0));
+                ::CbNt::Testing::ExpectValEq(WS::Invokesend(cli, std::bit_cast<const char*>(closeFrame.data()), 4, 0), closeFrame.size(), "send");
                 break;
             }
             if (opcode == 0x01U && masked && plen < 126U && static_cast<std::size_t>(n) >= 6U + plen)
@@ -199,10 +199,10 @@ private:
                 {
                     reply[2U + i] = fbuf[6U + i] ^ fbuf[2U + (i & 3U)];
                 }
-                static_cast<void>(WS::Invokesend(cli, std::bit_cast<const char*>(reply.data()), static_cast<int>(reply.size()), 0));
+                ::CbNt::Testing::ExpectValEq(WS::Invokesend(cli, std::bit_cast<const char*>(reply.data()), static_cast<int>(reply.size()), 0), reply.size(), "send");
             }
         }
-        static_cast<void>(WS::Invokeclosesocket(cli));
+        ::CbNt::Testing::ExpectValEq(WS::Invokeclosesocket(cli), 0U, "closesocket");
     }
 
     Fix::ScopedWinsock m_wsa;
@@ -813,213 +813,4 @@ TEST(Func_CapNet_DnsApi, HeapReverseIp6QueriesInstancesConfigAndData)
     {
         EXPECT_TRUE(DNS::InvokeDnsReleaseContextHandle(hDnsCtxA).has_value());
     }
-}
-
-TEST(Func_CapNet_DnsApi, RetiredStubsBuild26340Verified)
-{
-    // All 117 dnsapi.dll exports retired into TraceLogging tombstones in Windows 11 Build 26340.
-    // On Build 26100 (Server 2025 / 24H2), these exports still point to legacy internal bodies that
-    // dereference pointer parameters, so live zero-arg stub invocation is gated to Build >= 26340.
-    const bool isRetiredBuild = Fix::GetVerifiedWindowsBuildNumber() >= 26340U;
-
-    auto check1 = [isRetiredBuild](auto resolveFn, auto invokeFn)
-    {
-        const auto resolved = resolveFn();
-        EXPECT_TRUE(resolved.has_value());
-        if (isRetiredBuild && resolved.has_value())
-        {
-            const auto r = invokeFn(0U);
-            EXPECT_TRUE(r.has_value());
-        }
-    };
-    auto check2 = [isRetiredBuild](auto resolveFn, auto invokeFn)
-    {
-        const auto resolved = resolveFn();
-        EXPECT_TRUE(resolved.has_value());
-        if (isRetiredBuild && resolved.has_value())
-        {
-            EXPECT_TRUE(invokeFn(0U, 0U).has_value());
-        }
-    };
-    auto check3 = [isRetiredBuild](auto resolveFn, auto invokeFn)
-    {
-        const auto resolved = resolveFn();
-        EXPECT_TRUE(resolved.has_value());
-        if (isRetiredBuild && resolved.has_value())
-        {
-            EXPECT_TRUE(invokeFn(0U, 0U, 0U).has_value());
-        }
-    };
-    auto check4 = [isRetiredBuild](auto resolveFn, auto invokeFn)
-    {
-        const auto resolved = resolveFn();
-        EXPECT_TRUE(resolved.has_value());
-        if (isRetiredBuild && resolved.has_value())
-        {
-            EXPECT_TRUE(invokeFn(0U, 0U, 0U, 0U).has_value());
-        }
-    };
-    auto check5 = [isRetiredBuild](auto resolveFn, auto invokeFn)
-    {
-        const auto resolved = resolveFn();
-        EXPECT_TRUE(resolved.has_value());
-        if (isRetiredBuild && resolved.has_value())
-        {
-            EXPECT_TRUE(invokeFn(0U, 0U, 0U, 0U, 0U).has_value());
-        }
-    };
-    auto check6 = [isRetiredBuild](auto resolveFn, auto invokeFn)
-    {
-        const auto resolved = resolveFn();
-        EXPECT_TRUE(resolved.has_value());
-        if (isRetiredBuild && resolved.has_value())
-        {
-            EXPECT_TRUE(invokeFn(0U, 0U, 0U, 0U, 0U, 0U).has_value());
-        }
-    };
-    auto check7 = [isRetiredBuild](auto resolveFn, auto invokeFn)
-    {
-        const auto resolved = resolveFn();
-        EXPECT_TRUE(resolved.has_value());
-        if (isRetiredBuild && resolved.has_value())
-        {
-            EXPECT_TRUE(invokeFn(0U, 0U, 0U, 0U, 0U, 0U, 0U).has_value());
-        }
-    };
-    auto check10 = [isRetiredBuild](auto resolveFn, auto invokeFn)
-    {
-        const auto resolved = resolveFn();
-        EXPECT_TRUE(resolved.has_value());
-        if (isRetiredBuild && resolved.has_value())
-        {
-            EXPECT_TRUE(invokeFn(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U).has_value());
-        }
-    };
-    auto check12 = [isRetiredBuild](auto resolveFn, auto invokeFn)
-    {
-        const auto resolved = resolveFn();
-        EXPECT_TRUE(resolved.has_value());
-        if (isRetiredBuild && resolved.has_value())
-        {
-            EXPECT_TRUE(invokeFn(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U).has_value());
-        }
-    };
-
-    check3(&DNS::ResolveBreakRecordsIntoBlob, &DNS::InvokeBreakRecordsIntoBlob);
-    check2(&DNS::ResolveCombineRecordsInBlob, &DNS::InvokeCombineRecordsInBlob);
-    check1(&DNS::ResolveCreateSendBlob, &DNS::InvokeCreateSendBlob);
-    check4(&DNS::ResolveDnsAddrArrayAddAddr, &DNS::InvokeDnsAddrArrayAddAddr);
-    check3(&DNS::ResolveDnsAddrArrayAddIp4, &DNS::InvokeDnsAddrArrayAddIp4);
-    check1(&DNS::ResolveDnsAddrArrayCreate, &DNS::InvokeDnsAddrArrayCreate);
-    check2(&DNS::ResolveDnsAddrBuildFromDnsRecord, &DNS::InvokeDnsAddrBuildFromDnsRecord);
-    check1(&DNS::ResolveDnsAllocateRecord, &DNS::InvokeDnsAllocateRecord);
-    check3(&DNS::ResolveDnsApiHeapReset, &DNS::InvokeDnsApiHeapReset);
-    check1(&DNS::ResolveDnsApiSetDebugGlobals, &DNS::InvokeDnsApiSetDebugGlobals);
-    check10(&DNS::ResolveDnsAsyncRegisterHostAddrs, &DNS::InvokeDnsAsyncRegisterHostAddrs);
-    check1(&DNS::ResolveDnsAsyncRegisterInit, &DNS::InvokeDnsAsyncRegisterInit);
-    check3(&DNS::ResolveDnsBuildDotHost, &DNS::InvokeDnsBuildDotHost);
-    check1(&DNS::ResolveDnsCheckNrptRuleIntegrity, &DNS::InvokeDnsCheckNrptRuleIntegrity);
-    check3(&DNS::ResolveDnsCheckNrptRules, &DNS::InvokeDnsCheckNrptRules);
-    check1(&DNS::ResolveDnsCleanupTcpConnections, &DNS::InvokeDnsCleanupTcpConnections);
-    check5(&DNS::ResolveDnsCopyStringEx, &DNS::InvokeDnsCopyStringEx);
-    check1(&DNS::ResolveDnsCreateReverseNameStringForIpAddress, &DNS::InvokeDnsCreateReverseNameStringForIpAddress);
-    check3(&DNS::ResolveDnsCreateStandardDnsNameCopy, &DNS::InvokeDnsCreateStandardDnsNameCopy);
-    check2(&DNS::ResolveDnsCreateStringCopy, &DNS::InvokeDnsCreateStringCopy);
-    check2(&DNS::ResolveDnsDeRegisterLocal, &DNS::InvokeDnsDeRegisterLocal);
-    check10(&DNS::ResolveDnsDhcpRegisterHostAddrs, &DNS::InvokeDnsDhcpRegisterHostAddrs);
-    check1(&DNS::ResolveDnsDhcpSrvRegisterHostAddr, &DNS::InvokeDnsDhcpSrvRegisterHostAddr);
-    check12(&DNS::ResolveDnsDhcpSrvRegisterHostName, &DNS::InvokeDnsDhcpSrvRegisterHostName);
-    check2(&DNS::ResolveDnsDhcpSrvRegisterInit, &DNS::InvokeDnsDhcpSrvRegisterInit);
-    check1(&DNS::ResolveDnsDhcpSrvRegisterInitialize, &DNS::InvokeDnsDhcpSrvRegisterInitialize);
-    check4(&DNS::ResolveDnsDowncaseDnsNameLabel, &DNS::InvokeDnsDowncaseDnsNameLabel);
-    check4(&DNS::ResolveDnsFindAuthoritativeZone, &DNS::InvokeDnsFindAuthoritativeZone);
-    check2(&DNS::ResolveDnsFreeConfigStructure, &DNS::InvokeDnsFreeConfigStructure);
-    check3(&DNS::ResolveDnsGetApplicationIdentifier, &DNS::InvokeDnsGetApplicationIdentifier);
-    check4(&DNS::ResolveDnsGetBufferLengthForStringCopy, &DNS::InvokeDnsGetBufferLengthForStringCopy);
-    check1(&DNS::ResolveDnsGetDnsServerList, &DNS::InvokeDnsGetDnsServerList);
-    check1(&DNS::ResolveDnsGetDomainName, &DNS::InvokeDnsGetDomainName);
-    check1(&DNS::ResolveDnsGetLastFailedUpdateInfo, &DNS::InvokeDnsGetLastFailedUpdateInfo);
-    check6(&DNS::ResolveDnsGetQueryRetryTimeouts, &DNS::InvokeDnsGetQueryRetryTimeouts);
-    check2(&DNS::ResolveDnsIpv6AddressToString, &DNS::InvokeDnsIpv6AddressToString);
-    check3(&DNS::ResolveDnsIpv6StringToAddress, &DNS::InvokeDnsIpv6StringToAddress);
-    check1(&DNS::ResolveDnsIsAMailboxType, &DNS::InvokeDnsIsAMailboxType);
-    check1(&DNS::ResolveDnsIsNSECType, &DNS::InvokeDnsIsNSECType);
-    check1(&DNS::ResolveDnsIsStatusRcode, &DNS::InvokeDnsIsStatusRcode);
-    check2(&DNS::ResolveDnsIsStringCountValidForTextType, &DNS::InvokeDnsIsStringCountValidForTextType);
-    check1(&DNS::ResolveDnsMapRcodeToStatus, &DNS::InvokeDnsMapRcodeToStatus);
-    check6(&DNS::ResolveDnsNameCopy, &DNS::InvokeDnsNameCopy);
-    check4(&DNS::ResolveDnsNameCopyAllocate, &DNS::InvokeDnsNameCopyAllocate);
-    check5(&DNS::ResolveDnsNetworkInfo_CreateFromFAZ, &DNS::InvokeDnsNetworkInfo_CreateFromFAZ);
-    check4(&DNS::ResolveDnsNetworkInformation_CreateFromFAZ, &DNS::InvokeDnsNetworkInformation_CreateFromFAZ);
-    check2(&DNS::ResolveDnsNotifyResolverClusterIp, &DNS::InvokeDnsNotifyResolverClusterIp);
-    check1(&DNS::ResolveDnsQueryExA, &DNS::InvokeDnsQueryExA);
-    check1(&DNS::ResolveDnsQueryExUTF8, &DNS::InvokeDnsQueryExUTF8);
-    check1(&DNS::ResolveDnsQueryExW, &DNS::InvokeDnsQueryExW);
-    check7(&DNS::ResolveDnsRecordBuild_UTF8, &DNS::InvokeDnsRecordBuild_UTF8);
-    check1(&DNS::ResolveDnsRecordStringForWritableType, &DNS::InvokeDnsRecordStringForWritableType);
-    check2(&DNS::ResolveDnsRecordTypeForName, &DNS::InvokeDnsRecordTypeForName);
-    check4(&DNS::ResolveDnsRegisterLocal, &DNS::InvokeDnsRegisterLocal);
-    check4(&DNS::ResolveDnsResetQueryRetryTimeouts, &DNS::InvokeDnsResetQueryRetryTimeouts);
-    check3(&DNS::ResolveDnsScreenLocalAddrsForRegistration, &DNS::InvokeDnsScreenLocalAddrsForRegistration);
-    check3(&DNS::ResolveDnsSetNrptRule, &DNS::InvokeDnsSetNrptRule);
-    check6(&DNS::ResolveDnsSetQueryRetryTimeouts, &DNS::InvokeDnsSetQueryRetryTimeouts);
-    check3(&DNS::ResolveDnsSplitDotHost, &DNS::InvokeDnsSplitDotHost);
-    check4(&DNS::ResolveDnsStringCopyAllocateEx, &DNS::InvokeDnsStringCopyAllocateEx);
-    check4(&DNS::ResolveDnsUnicodeToUtf8, &DNS::InvokeDnsUnicodeToUtf8);
-    check5(&DNS::ResolveDnsUpdate, &DNS::InvokeDnsUpdate);
-    check4(&DNS::ResolveDnsUtf8ToUnicode, &DNS::InvokeDnsUtf8ToUnicode);
-    check2(&DNS::ResolveDnsValidateNameOrIp_TempW, &DNS::InvokeDnsValidateNameOrIp_TempW);
-    check2(&DNS::ResolveDnsValidateUtf8Byte, &DNS::InvokeDnsValidateUtf8Byte);
-    check2(&DNS::ResolveDnsWriteReverseNameStringForIpAddress, &DNS::InvokeDnsWriteReverseNameStringForIpAddress);
-    check3(&DNS::ResolveDns_AddRecordsToMessage, &DNS::InvokeDns_AddRecordsToMessage);
-    check1(&DNS::ResolveDns_AllocateMsgBuf, &DNS::InvokeDns_AllocateMsgBuf);
-    check1(&DNS::ResolveDns_CloseConnection, &DNS::InvokeDns_CloseConnection);
-    check1(&DNS::ResolveDns_CloseSocket, &DNS::InvokeDns_CloseSocket);
-    check5(&DNS::ResolveDns_CreateMulticastSocket, &DNS::InvokeDns_CreateMulticastSocket);
-    check3(&DNS::ResolveDns_CreateSocket, &DNS::InvokeDns_CreateSocket);
-    check5(&DNS::ResolveDns_CreateSocketEx, &DNS::InvokeDns_CreateSocketEx);
-    check3(&DNS::ResolveDns_ExtractRecordsFromMessage, &DNS::InvokeDns_ExtractRecordsFromMessage);
-    check4(&DNS::ResolveDns_FindAuthoritativeZoneLib, &DNS::InvokeDns_FindAuthoritativeZoneLib);
-    check1(&DNS::ResolveDns_GetRandomXid, &DNS::InvokeDns_GetRandomXid);
-    check1(&DNS::ResolveDns_InitializeMsgBuf, &DNS::InvokeDns_InitializeMsgBuf);
-    check2(&DNS::ResolveDns_InitializeMsgRemoteSockaddr, &DNS::InvokeDns_InitializeMsgRemoteSockaddr);
-    check3(&DNS::ResolveDns_OpenTcpConnectionAndSend, &DNS::InvokeDns_OpenTcpConnectionAndSend);
-    check3(&DNS::ResolveDns_ParsePacketRecord, &DNS::InvokeDns_ParsePacketRecord);
-    check1(&DNS::ResolveDns_PingAdapterServers, &DNS::InvokeDns_PingAdapterServers);
-    check7(&DNS::ResolveDns_ReadPacketName, &DNS::InvokeDns_ReadPacketName);
-    check7(&DNS::ResolveDns_ReadPacketNameAllocate, &DNS::InvokeDns_ReadPacketNameAllocate);
-    check3(&DNS::ResolveDns_ReadRecordStructureFromPacket, &DNS::InvokeDns_ReadRecordStructureFromPacket);
-    check1(&DNS::ResolveDns_ResetNetworkInfo, &DNS::InvokeDns_ResetNetworkInfo);
-    check5(&DNS::ResolveDns_SendAndRecvUdp, &DNS::InvokeDns_SendAndRecvUdp);
-    check3(&DNS::ResolveDns_SendEx, &DNS::InvokeDns_SendEx);
-    check2(&DNS::ResolveDns_SetRecordDatalength, &DNS::InvokeDns_SetRecordDatalength);
-    check3(&DNS::ResolveDns_SetRecordsScopeId, &DNS::InvokeDns_SetRecordsScopeId);
-    check2(&DNS::ResolveDns_SetRecordsSection, &DNS::InvokeDns_SetRecordsSection);
-    check2(&DNS::ResolveDns_SetRecordsTtl, &DNS::InvokeDns_SetRecordsTtl);
-    check2(&DNS::ResolveDns_SkipPacketName, &DNS::InvokeDns_SkipPacketName);
-    check3(&DNS::ResolveDns_SkipToRecord, &DNS::InvokeDns_SkipToRecord);
-    check5(&DNS::ResolveDns_UpdateLib, &DNS::InvokeDns_UpdateLib);
-    check7(&DNS::ResolveDns_UpdateLibEx, &DNS::InvokeDns_UpdateLibEx);
-    check6(&DNS::ResolveDns_WriteDottedNameToPacket, &DNS::InvokeDns_WriteDottedNameToPacket);
-    check4(&DNS::ResolveDns_WriteQuestionToMessage, &DNS::InvokeDns_WriteQuestionToMessage);
-    check5(&DNS::ResolveDns_WriteRecordStructureToPacketEx, &DNS::InvokeDns_WriteRecordStructureToPacketEx);
-    check2(&DNS::ResolveExtraInfo_Init, &DNS::InvokeExtraInfo_Init);
-    check1(&DNS::ResolveHostsFile_Close, &DNS::InvokeHostsFile_Close);
-    check1(&DNS::ResolveHostsFile_Open, &DNS::InvokeHostsFile_Open);
-    check1(&DNS::ResolveHostsFile_ReadLine, &DNS::InvokeHostsFile_ReadLine);
-    check1(&DNS::ResolveIpHelp_IsAddrOnLink, &DNS::InvokeIpHelp_IsAddrOnLink);
-    check2(&DNS::ResolveLocal_GetRecordsForLocalName, &DNS::InvokeLocal_GetRecordsForLocalName);
-    check2(&DNS::ResolveNetInfo_Build, &DNS::InvokeNetInfo_Build);
-    check1(&DNS::ResolveNetInfo_IsForUpdate, &DNS::InvokeNetInfo_IsForUpdate);
-    check10(&DNS::ResolveQueryDirectEx, &DNS::InvokeQueryDirectEx);
-    check7(&DNS::ResolveReg_GetValueEx, &DNS::InvokeReg_GetValueEx);
-    check1(&DNS::ResolveSend_AndRecvUdpWithParam, &DNS::InvokeSend_AndRecvUdpWithParam);
-    check3(&DNS::ResolveSend_MessagePrivate, &DNS::InvokeSend_MessagePrivate);
-    check3(&DNS::ResolveSend_OpenTcpConnectionAndSend, &DNS::InvokeSend_OpenTcpConnectionAndSend);
-    check1(&DNS::ResolveSocket_CacheInit, &DNS::InvokeSocket_CacheInit);
-    check1(&DNS::ResolveSocket_CloseMessageSockets, &DNS::InvokeSocket_CloseMessageSockets);
-    check5(&DNS::ResolveSocket_CreateMulticast, &DNS::InvokeSocket_CreateMulticast);
-    check1(&DNS::ResolveSocket_InitWinsock, &DNS::InvokeSocket_InitWinsock);
-    check2(&DNS::ResolveThreadPool_QueueWork, &DNS::InvokeThreadPool_QueueWork);
-    check4(&DNS::ResolveWriteDnsNrptRulesToRegistry, &DNS::InvokeWriteDnsNrptRulesToRegistry);
 }

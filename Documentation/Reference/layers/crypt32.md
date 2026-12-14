@@ -20,7 +20,7 @@ Build 26340 `crypt32` constant-return stub for `unicode dll main` in `crypt32.dl
 | 0 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeOrdinal_1001(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -36,7 +36,7 @@ Build 26340 `Debug Support` constant-return stub for `printf` in `crypt32.dll` (
 - **Signature:** `std::int32_t __cdecl Ordinal_1002()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeOrdinal_1002();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -624,7 +624,7 @@ The CertAddRefServerOcspResponse function increments the reference count for an 
 | 0 | `hServerOcspResponse` | `void*` | `in` | `8/4B` | A handle to an HCERT_SERVER_OCSP_RESPONSE returned by CertOpenServerOcspResponse . |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCertAddRefServerOcspResponse(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -645,7 +645,7 @@ The CertAddRefServerOcspResponseContext function increments the reference count 
 | 0 | `pServerOcspResponseContext` | `const void*` | `in` | `8/4B` | A pointer to a CERT_SERVER_OCSP_RESPONSE_CONTEXT returned by CertGetServerOcspResponseContext . |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCertAddRefServerOcspResponseContext(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -798,7 +798,7 @@ The CertCompareCertificate function determines whether two certificates are iden
 | 2 | `pCertId2` | `const void*` | `in` | `8/4B` | A pointer to the CERT_INFO for the second certificate in the comparison. |
 
 - **Returns:** If the certificates are identical and the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertCompareCertificate(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -822,7 +822,7 @@ The CertCompareCertificateName function compares two certificate CERT_NAME_BLOB 
 | 2 | `pCertName2` | `const void*` | `in` | `8/4B` | A pointer to a CERT_NAME_BLOB for the second name in the comparison. |
 
 - **Returns:** If the names are identical and the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertCompareCertificateName(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -845,7 +845,7 @@ The CertCompareIntegerBlob function compares two integer BLOBs to determine whet
 | 1 | `pInt2` | `const void*` | `in` | `8/4B` | A pointer to a CRYPT_INTEGER_BLOB structure that contains the second integer in the comparison. |
 
 - **Returns:** If the representations of the integer BLOBs are identical and the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertCompareIntegerBlob(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1167,7 +1167,7 @@ The CertDuplicateCRLContext function duplicates a certificate revocation list (C
 | 0 | `pCrlContext` | `const void*` | `in` | `8/4B` | A pointer to the CRL_CONTEXT structure for which the reference count is being incremented. |
 
 - **Returns:** Currently, a copy is not made of the context, and the returned context is the same as the context that was input. If the pointer passed into this function is NULL , NULL is returned.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertDuplicateCRLContext(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1189,7 +1189,7 @@ The CertDuplicateCTLContext function duplicates a certificate trust list (CTL) c
 | 0 | `pCtlContext` | `const void*` | `in` | `8/4B` | A pointer to the CTL_CONTEXT structure for which the reference count is being incremented. |
 
 - **Returns:** Currently, a copy is not made of the context, and the returned pointer to CTL_CONTEXT is the same as pointer input. If the pointer passed into this function is NULL , NULL is returned.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertDuplicateCTLContext(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1211,7 +1211,7 @@ The CertDuplicateCertificateChain function duplicates a pointer to a certificate
 | 0 | `pChainContext` | `const void*` | `in` | `8/4B` | A pointer to a CERT_CHAIN_CONTEXT chain context to be duplicated. |
 
 - **Returns:** If the function succeeds, a pointer is returned to the chain context. This pointer has the same value as the pChainContext passed into the function.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertDuplicateCertificateChain(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1233,7 +1233,7 @@ The CertDuplicateCertificateContext function duplicates a certificate context by
 | 0 | `pCertContext` | `const void*` | `in` | `8/4B` | A pointer to the CERT_CONTEXT structure for which the reference count is incremented. |
 
 - **Returns:** Currently, a copy is not made of the context , and the returned pointer to a context has the same value as the pointer to a context that was input.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertDuplicateCertificateContext(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1255,7 +1255,7 @@ The CertDuplicateStore function duplicates a store handle by incrementing the st
 | 0 | `hCertStore` | `void*` | `in` | `8/4B` | A handle of the certificate store for which the reference count is being incremented. |
 
 - **Returns:** Currently, a copy is not made of the handle, and the returned handle is the same as the handle that was input. If NULL is passed in, the called function will raise an access violation exception.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertDuplicateStore(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1278,7 +1278,7 @@ The CertEnumCRLContextProperties function retrieves the first or next extended p
 | 1 | `dwPropId` | `std::uint32_t` | `in` | `4/4B` | Property number of the last property enumerated. To get the first property, dwPropId is zero. |
 
 - **Returns:** The return value is a DWORD value that identifies a CRL context's property. The DWORD value returned by one call of the function can be supplied as the dwPropId in a subsequent call to the function. If there are no more properties to be enumerated or if the function fails, zero is returned.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertEnumCRLContextProperties(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1324,7 +1324,7 @@ The CertEnumCTLContextProperties function retrieves the first or next extended p
 | 1 | `dwPropId` | `std::uint32_t` | `in` | `4/4B` | Property number of the last property enumerated. To get the first property, dwPropId is zero. |
 
 - **Returns:** The return value is a DWORD value that identifies a CTL context's property. The DWORD value returned by one call of the function can be supplied as the dwPropId in a subsequent call to the function. If there are no more properties to be enumerated or if the function fails, zero is returned.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertEnumCTLContextProperties(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1370,7 +1370,7 @@ The CertEnumCertificateContextProperties function retrieves the first or next ex
 | 1 | `dwPropId` | `std::uint32_t` | `in` | `4/4B` | Property number of the last property enumerated. To get the first property, dwPropId is zero. |
 
 - **Returns:** The return value is a DWORD value that identifies a certificate context's property. The DWORD value returned by one call of the function can be supplied as the dwPropId in a subsequent call to the function. If there are no more properties to be enumerated or if the function fails, zero is returned.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertEnumCertificateContextProperties(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1518,7 +1518,7 @@ The CertFindAttribute function finds the first attribute in the CRYPT_ATTRIBUTE 
 | 2 | `rgAttr` | `void*` | `in` | `8/4B` | Array of CRYPT_ATTRIBUTE structures. |
 
 - **Returns:** Returns a pointer to the attribute, if one is found. Otherwise, NULL is returned.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFindAttribute("", 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1679,7 +1679,7 @@ The CertFindExtension function finds the first extension in the CERT_EXTENSION a
 | 2 | `rgExtensions` | `void*` | `in` | `8/4B` | Array of CERT_EXTENSION structures. |
 
 - **Returns:** Returns a pointer to the extension, if one is found. Otherwise, NULL is returned.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFindExtension("", 0U, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1701,7 +1701,7 @@ The CertFindRDNAttr function finds the first RDN attribute identified by its obj
 | 1 | `pName` | `const void*` | `in` | `8/4B` | A pointer to a CERT_NAME_INFO structure containing the list of the Relative Distinguished Names to be searched. |
 
 - **Returns:** Returns a pointer to the attribute, if one is found. Otherwise, NULL is returned.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFindRDNAttr("", nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1778,7 +1778,7 @@ The CertFreeCRLContext function frees a certificate revocation list (CRL) contex
 | 0 | `pCrlContext` | `const void*` | `in` | `8/4B` | A pointer to the CRL_CONTEXT to be freed. |
 
 - **Returns:** The function always returns TRUE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFreeCRLContext(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1800,7 +1800,7 @@ The CertFreeCTLContext function frees a certificate trust list (CTL) context by 
 | 0 | `pCtlContext` | `const void*` | `in` | `8/4B` | A pointer to the CTL_CONTEXT to be freed. |
 
 - **Returns:** The function always returns TRUE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFreeCTLContext(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1822,7 +1822,7 @@ The CertFreeCertificateChain function frees a certificate chain by reducing its 
 | 0 | `pChainContext` | `const void*` | `in` | `8/4B` | A pointer to a CERT_CHAIN_CONTEXT certificate chain context to be freed. If the reference count on the context reaches zero, the storage allocated for the context is freed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCertFreeCertificateChain(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1843,7 +1843,7 @@ The CertFreeCertificateChainEngine function frees a certificate trust engine.
 | 0 | `hChainEngine` | `void*` | `in` | `8/4B` | Handle of the chain engine to be freed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCertFreeCertificateChainEngine(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1886,7 +1886,7 @@ The CertFreeCertificateContext function frees a certificate context by decrement
 | 0 | `pCertContext` | `const void*` | `in` | `8/4B` | A pointer to the CERT_CONTEXT to be freed. |
 
 - **Returns:** The function always returns nonzero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertFreeCertificateContext(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1909,7 +1909,7 @@ The CertFreeServerOcspResponseContext function decrements the reference count fo
 | 0 | `pServerOcspResponseContext` | `const void*` | `in` | `8/4B` | A pointer to a CERT_SERVER_OCSP_RESPONSE_CONTEXT structure that contains a value returned by the CertGetServerOcspResponseContext function. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeCertFreeServerOcspResponseContext(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2650,7 +2650,7 @@ The CertRDNValueToStr function converts a name in a CERT_RDN_VALUE_BLOB to a nul
 | 3 | `csz` | `std::uint32_t` | `in` | `4/4B` | Size, in characters, allocated for the returned string. The size must include the terminating NULL character. |
 
 - **Returns:** Returns the number of characters converted, including the terminating NULL character. If psz is NULL or csz is zero, returns the required size of the destination string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBuf[64]{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertRDNValueToStrW(0U, nullptr, pszBuf, 0U);
@@ -2864,7 +2864,7 @@ The CertSelectCertificateChains function retrieves certificate chains based on s
 | 7 | `outPointer` | `void**` | `out` | `8/4B` | A pointer to a pointer to a location to receive an array of CERT_CHAIN_CONTEXT structure. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns zero (FALSE).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 void* outPointerOut = nullptr;
@@ -2891,7 +2891,7 @@ The CertSerializeCRLStoreElement function serializes an encoded certificate revo
 | 3 | `outValue` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value specifying the size, in bytes, of the buffer pointed to by the pbElement parameter. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertSerializeCRLStoreElement(nullptr, 0U, nullptr, &outValueVal);
@@ -2917,7 +2917,7 @@ The CertSerializeCTLStoreElement function serializes an encoded certificate trus
 | 3 | `outValue` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value that specifies the size, in bytes, of the buffer that is pointed to by the pbElement parameter. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertSerializeCTLStoreElement(nullptr, 0U, nullptr, &outValueVal);
@@ -2943,7 +2943,7 @@ The CertSerializeCertificateStoreElement function serializes a certificate conte
 | 3 | `outValue` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD value specifying the size, in bytes, of the buffer pointed to by the pbElement parameter. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Crypt32::InvokeCertSerializeCertificateStoreElement(nullptr, 0U, nullptr, &outValueVal);
@@ -3121,13 +3121,13 @@ The CertStrToName function converts a null-terminated X.500 string to an encoded
 | 3 | `pvReserved` | `void*` | `in, opt` | `8/4B` | Reserved for future use and must be NULL . |
 | 4 | `pbEncoded` | `std::uint8_t*` | `out` | `8/4B` | A pointer to a buffer that receives the encoded structure. The size of this buffer is specified in the pcbEncoded parameter. |
 | 5 | `pcbEncoded` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that, before calling the function, contains the size, in bytes, of the buffer pointed to by the pbEncoded parameter. |
-| 6 | `ppszError` | `void*` | `out, opt` | `8/4B` | A pointer to a string pointer that receives additional error information about an input string that is not valid. |
+| 6 | `ppszError` | `const char**` | `out, opt` | `8/4B` | A pointer to a string pointer that receives additional error information about an input string that is not valid. |
 
 - **Returns:** Returns nonzero if successful or zero otherwise. For extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `E_PENDING`, `S_OK`, `E_INVALIDARG`, `E_UNEXPECTED`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
-const auto res = CbNt::Layers::Crypt32::InvokeCertStrToNameA(std::uint32_t dwCertEncodingType, const char* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, const char** ppszError);
+const auto res = CbNt::Layers::Crypt32::InvokeCertStrToNameA(0U, "", 0U, nullptr, nullptr, &pcbEncodedVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3151,13 +3151,13 @@ The CertStrToName function converts a null-terminated X.500 string to an encoded
 | 3 | `pvReserved` | `void*` | `in, opt` | `8/4B` | Reserved for future use and must be NULL . |
 | 4 | `pbEncoded` | `std::uint8_t*` | `out` | `8/4B` | A pointer to a buffer that receives the encoded structure. The size of this buffer is specified in the pcbEncoded parameter. |
 | 5 | `pcbEncoded` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that, before calling the function, contains the size, in bytes, of the buffer pointed to by the pbEncoded parameter. |
-| 6 | `ppszError` | `void*` | `out, opt` | `8/4B` | A pointer to a string pointer that receives additional error information about an input string that is not valid. |
+| 6 | `ppszError` | `const wchar_t**` | `out, opt` | `8/4B` | A pointer to a string pointer that receives additional error information about an input string that is not valid. |
 
 - **Returns:** Returns nonzero if successful or zero otherwise. For extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `E_PENDING`, `S_OK`, `E_INVALIDARG`, `E_UNEXPECTED`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
-const auto res = CbNt::Layers::Crypt32::InvokeCertStrToNameW(std::uint32_t dwCertEncodingType, const wchar_t* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, const wchar_t** ppszError);
+const auto res = CbNt::Layers::Crypt32::InvokeCertStrToNameW(0U, L"", 0U, nullptr, nullptr, &pcbEncodedVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3229,7 +3229,7 @@ The CertVerifyCRLRevocation function check a certificate revocation list (CRL) t
 | 3 | `rgpCrlInfo` | `void*` | `in` | `8/4B` | Array of pointers to CRL_INFO structures. |
 
 - **Returns:** Returns TRUE if the certificate is not on the CRL and therefore is valid. It returns FALSE if the certificate is on the list and therefore has been revoked and is not valid.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertVerifyCRLRevocation(0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3409,7 +3409,7 @@ The CertVerifyValidityNesting function verifies that a subject certificate's tim
 | 1 | `pIssuerInfo` | `const void*` | `in` | `8/4B` | A pointer to the CERT_INFO structure of the issuer certificate. |
 
 - **Returns:** Returns TRUE if the NotBefore time of the subject's certificate is after the NotBefore time of the issuer's certificate and the NotAfter time of the subject's certificate is not after the NotAfter time of the issuer's certificate. Otherwise, returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCertVerifyValidityNesting(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3899,7 +3899,7 @@ The CryptEnumOIDInfo function enumerates predefined and registered object identi
 | 3 | `pfnEnumOIDInfo` | `void*` | `in` | `8/4B` | A pointer to the callback function that is executed for each OID information entry enumerated. For information about the callback parameters, see CRYPT_ENUM_OID_INFO . |
 
 - **Returns:** If the callback function completes the enumeration, this function returns TRUE . If the callback function has stopped the enumeration, this function returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptEnumOIDInfo(0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4017,7 +4017,7 @@ The CryptExportPublicKeyInfoFromBCryptKeyHandle function exports the public key 
 | 6 | `pcbInfo` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a DWORD that contains the size, in bytes, of the buffer pointed to by the pInfo parameter. When the function returns, the DWORD contains the number of bytes stored in the buffer. |
 
 - **Returns:** The function returns TRUE if it succeeds; otherwise, it returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszPublicKeyObjIdBuf[64]{};
 std::uint32_t pcbInfoVal{};
@@ -4815,7 +4815,7 @@ The CryptMemRealloc function frees the memory currently allocated for a buffer a
 | 1 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | Number of bytes to be allocated. |
 
 - **Returns:** Returns a pointer to the buffer allocated. If the function fails, NULL is returned. When you have finished using the buffer, free the memory by calling the CryptMemFree function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMemRealloc(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4972,7 +4972,7 @@ The CryptMsgDuplicate function duplicates a cryptographic message handle by incr
 | 0 | `hCryptMsg` | `void*` | `in` | `8/4B` | Handle of the cryptographic message to be duplicated. Duplication is done by incrementing the reference count of the message. A copy of the message is not made. |
 
 - **Returns:** The returned handle is the same as the handle input. A copy of the message is not created. When you have finished using the duplicated message handle, decrease the reference count by calling the CryptMsgClose function.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptMsgDuplicate(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5375,7 +5375,7 @@ Executes CryptoAPI cryptographic `object locator is changed` operation in `crypt
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptObjectLocatorIsChanged(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6239,7 +6239,7 @@ The CryptUnprotectData function decrypts and does an integrity check of the data
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pDataIn` | `void*` | `in` | `8/4B` | A pointer to a DATA_BLOB structure that holds the encrypted data. The DATA_BLOB structure's cbData member holds the length of the pbData member's byte string that contains the text to be encrypted. |
-| 1 | `ppszDataDescr` | `void*` | `out, opt` | `8/4B` | A pointer to a string-readable description of the encrypted data included with the encrypted data. This parameter can be set to NULL . When you have finished using ppszDataDescr , free it by calling the LocalFree function. |
+| 1 | `ppszDataDescr` | `wchar_t**` | `out, opt` | `8/4B` | A pointer to a string-readable description of the encrypted data included with the encrypted data. This parameter can be set to NULL . When you have finished using ppszDataDescr , free it by calling the LocalFree function. |
 | 2 | `pOptionalEntropy` | `void*` | `in, opt` | `8/4B` | A pointer to a DATA_BLOB structure that contains a password or other additional entropy used when the data was encrypted. |
 | 3 | `pvReserved` | `void*` | `in` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
 | 4 | `pPromptStruct` | `void*` | `in, opt` | `8/4B` | A pointer to a CRYPTPROTECT_PROMPTSTRUCT structure that provides information about where and when prompts are to be displayed and what the content of those prompts should be. This parameter can be set to NULL . |
@@ -6249,7 +6249,7 @@ The CryptUnprotectData function decrypts and does an integrity check of the data
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError.
 - **Possible Error / Status Codes:** `ERROR_INVALID_DATA`, `ERROR_INVALID_PARAMETER`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::Crypt32::InvokeCryptUnprotectData(void* pDataIn, wchar_t** ppszDataDescr, void* pOptionalEntropy, void* pvReserved, void* pPromptStruct, std::uint32_t dwFlags, void* pDataOut);
+const auto res = CbNt::Layers::Crypt32::InvokeCryptUnprotectData(nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6270,7 +6270,7 @@ The CryptUnprotectMemory function decrypts memory that was encrypted using the C
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be one of the following flags. You must specify the same flag when encrypting and decrypting the memory. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptUnprotectMemory(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6601,7 +6601,7 @@ The CryptVerifyTimeStampSignature function validates the time stamp signature on
 | 7 | `phStore` | `void*` | `out, opt` | `8/4B` | A pointer to a handle that receives the certificate store opened on CMS to search for supporting certificates. |
 
 - **Returns:** If the function succeeds, the function returns TRUE . For extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeCryptVerifyTimeStampSignature(nullptr, 0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6793,7 +6793,7 @@ Executes CryptoAPI X.509/ASN.1 `i cert sync store` operation in `crypt32.dll`; d
 | 1 | `hCertStore` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing cert store storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CertSyncStore(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6861,7 +6861,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt add ref lru entry` operation in `crypt32
 | 0 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::int32_t outIntVal{};
 if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptAddRefLruEntry(&outIntVal); !res.has_value()) { /* handle load error */ }
@@ -7024,7 +7024,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt disable lru of entries` operation in `cr
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptDisableLruOfEntries(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7045,7 +7045,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt enable lru of entries` operation in `cry
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptEnableLruOfEntries(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7066,7 +7066,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt enum matching lru entries` operation in 
 | 0 | `entry` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned entry. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* entryOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptEnumMatchingLruEntries(&entryOut);
@@ -7117,7 +7117,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt find lru entry data` operation in `crypt
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptFindLruEntryData(nullptr, nullptr, &outPointerOut);
@@ -7192,7 +7192,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt free lru cache` operation in `crypt32.dl
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptFreeLruCache(nullptr, 0, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7362,7 +7362,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt get lru entry data` operation in `crypt3
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptGetLruEntryData(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7382,7 +7382,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt get lru entry identifier` operation in `
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptGetLruEntryIdentifier(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7577,7 +7577,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt release lru entry` operation in `crypt32
 | 0 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptReleaseLruEntry(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7600,7 +7600,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt remove lru entry` operation in `crypt32.
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     void* outPointerOut = nullptr;
 if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptRemoveLruEntry(&outPointerOut, char{}, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7648,7 +7648,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt touch lru entry` operation in `crypt32.d
 | 1 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Crypt32::InvokeI_CryptTouchLruEntry(nullptr, char{}); !res.has_value()) { /* handle load error */ }
 ```
@@ -7737,7 +7737,7 @@ Executes CryptoAPI X.509/ASN.1 `i crypt walk all lru cache entries` operation in
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `void**`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokeI_CryptWalkAllLruCacheEntries(0ULL, nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7854,7 +7854,7 @@ The PFXExportCertStore function exports the certificates and, if available, the 
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flag values can be set to any combination of the following. |
 
 - **Returns:** Returns TRUE (nonzero) if the function succeeds, and FALSE (zero) if the function fails. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokePFXExportCertStore(nullptr, nullptr, L"", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7878,7 +7878,7 @@ Exports cert store2 within the PKCS#12/PFX key-exchange; delegates to `crypt32!P
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokePFXExportCertStore2(nullptr, nullptr, nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -7929,7 +7929,7 @@ The PFXImportCertStore function imports a PFX BLOB and returns the handle of a s
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The *dwFlags* parameter can be one of the following values: |
 
 - **Returns:** If the function succeeds, the function returns a handle to a certificate store that contains the imported certificates, including available private keys.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokePFXImportCertStore(nullptr, L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7951,7 +7951,7 @@ The PFXIsPFXBlob function attempts to decode the outer layer of a BLOB as a PFX 
 | 0 | `pPFX` | `void*` | `in` | `8/4B` | A pointer to a CRYPT_DATA_BLOB structure that the function will attempt to decode as a PFX packet. |
 
 - **Returns:** The function returns TRUE if the BLOB can be decoded as a PFX packet. If the outer layer of the BLOB cannot be decoded as a PFX packet, the function returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokePFXIsPFXBlob(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7975,7 +7975,7 @@ The PFXVerifyPassword function attempts to decode the outer layer of a BLOB as a
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use. |
 
 - **Returns:** The function return TRUE if the password appears correct; otherwise, it returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Crypt32::InvokePFXVerifyPassword(nullptr, L"", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }

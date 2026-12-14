@@ -751,28 +751,28 @@ using TFnRtlCopySecurityDescriptor = NtStatus(CBNT_NTAPI*)(const void* source, v
     return (*fn)(source, outputPointer);
 }
 
-/// @brief Exported ntdll routine `RtlCopySid` (clean-room binary inference, ordinal 855, RVA 0xAB880).
+/// @brief Exported ntdll routine `RtlCopySid` (manual-audited, ordinal 855, RVA 0xAB880).
 /// @param destinationSidLength [in] Source type `ULONG`.
-/// @param emSid [in,out] Source type `PVOID`.
+/// @param destinationSid [out] Source type `PSID`.
 /// @param sourceSid [in] Source type `PSID`.
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=12B, callconv=NTAPI).
+/// @note Copies the header and subauthorities from an existing SID into caller storage when the destination has sufficient capacity. Both x86 images have a 12-byte argument area.
 /// @note Win32 callers: `advapi32!AddConditionalAce`, `advapi32!ConvertStringSidToSidW`, `kernelbase!CopySid`, `sechost!ConvertStringSidToSidW`, `sechost!LsaICLookupNames`
-using TFnRtlCopySid = NtStatus(CBNT_NTAPI*)(std::uint32_t destinationSidLength, void* emSid, void* sourceSid);
+using TFnRtlCopySid = NtStatus(CBNT_NTAPI*)(std::uint32_t destinationSidLength, PSID destinationSid, PSID sourceSid);
 /// @brief Dynamically resolves `RtlCopySid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlCopySid, NativeError> ResolveRtlCopySid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlCopySid>(s_cache, ModuleNames::NtDll, "RtlCopySid");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlCopySid(std::uint32_t destinationSidLength, void* emSid, void* sourceSid) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlCopySid(std::uint32_t destinationSidLength, PSID destinationSid, PSID sourceSid) noexcept
 {
     const auto fn = ResolveRtlCopySid();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(destinationSidLength, emSid, sourceSid);
+    return (*fn)(destinationSidLength, destinationSid, sourceSid);
 }
 
 /// @brief Exported ntdll routine `RtlCopySidAndAttributesArray` (clean-room binary inference, ordinal 856, RVA 0x13E2D0).
@@ -1213,70 +1213,70 @@ using TFnRtlDeleteCriticalSection = NtStatus(CBNT_NTAPI*)(RtlCriticalSection* rt
     return (*fn)(rtlCriticalSection);
 }
 
-/// @brief Exported ntdll routine `RtlDeleteElementGenericTable` (clean-room binary inference, ordinal 919, RVA 0xC4600).
-/// @param outputValue64 [in,out] Source type `PULONG64`.
-/// @param buffer [in] Source type `ULONG_PTR`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlDeleteElementGenericTable = NtStatus(CBNT_NTAPI*)(std::uint64_t* outputValue64, ULongPtr buffer);
+/// @brief Exported ntdll routine `RtlDeleteElementGenericTable` (manual-audited, ordinal 919, RVA 0xC4600).
+/// @param table [in,out] Source type `PRTL_GENERIC_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @return `NtBoolean`.
+/// @note Uses the comparison callback to find a record in the splay table. A match removes the node, updates the count and invokes the release callback. Both x86 images have a 8-byte argument area.
+using TFnRtlDeleteElementGenericTable = NtBoolean(CBNT_NTAPI*)(RtlGenericTable* table, void* buffer);
 /// @brief Dynamically resolves `RtlDeleteElementGenericTable` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlDeleteElementGenericTable, NativeError> ResolveRtlDeleteElementGenericTable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlDeleteElementGenericTable>(s_cache, ModuleNames::NtDll, "RtlDeleteElementGenericTable");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlDeleteElementGenericTable(std::uint64_t* outputValue64, ULongPtr buffer) noexcept
+[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlDeleteElementGenericTable(RtlGenericTable* table, void* buffer) noexcept
 {
     const auto fn = ResolveRtlDeleteElementGenericTable();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputValue64, buffer);
+    return (*fn)(table, buffer);
 }
 
-/// @brief Exported ntdll routine `RtlDeleteElementGenericTableAvl` (clean-room binary inference, ordinal 920, RVA 0x17DC0).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param objUuid [in] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlDeleteElementGenericTableAvl = NtStatus(CBNT_NTAPI*)(ULongPtr table, void* objUuid);
+/// @brief Exported ntdll routine `RtlDeleteElementGenericTableAvl` (manual-audited, ordinal 920, RVA 0x17DC0).
+/// @param table [in,out] Source type `PRTL_AVL_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @return `NtBoolean`.
+/// @note Uses the comparison callback to find a record in the AVL table. A match removes the node, updates the count and invokes the release callback. Both x86 images have a 8-byte argument area.
+using TFnRtlDeleteElementGenericTableAvl = NtBoolean(CBNT_NTAPI*)(RtlAvlTable* table, void* buffer);
 /// @brief Dynamically resolves `RtlDeleteElementGenericTableAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlDeleteElementGenericTableAvl, NativeError> ResolveRtlDeleteElementGenericTableAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlDeleteElementGenericTableAvl>(s_cache, ModuleNames::NtDll, "RtlDeleteElementGenericTableAvl");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlDeleteElementGenericTableAvl(ULongPtr table, void* objUuid) noexcept
+[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlDeleteElementGenericTableAvl(RtlAvlTable* table, void* buffer) noexcept
 {
     const auto fn = ResolveRtlDeleteElementGenericTableAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(table, objUuid);
+    return (*fn)(table, buffer);
 }
 
-/// @brief Exported ntdll routine `RtlDeleteElementGenericTableAvlEx` (clean-room binary inference, ordinal 921, RVA 0x18920).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param objUuid [in] Source type `PVOID`.
+/// @brief Exported ntdll routine `RtlDeleteElementGenericTableAvlEx` (manual-audited, ordinal 921, RVA 0x18920).
+/// @param table [in,out] Source type `PRTL_AVL_TABLE`.
+/// @param nodeOrParent [in] Source type `PVOID`.
 /// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlDeleteElementGenericTableAvlEx = void(CBNT_NTAPI*)(ULongPtr table, void* objUuid);
+/// @note Removes a known AVL node without a second key search. The routine adjusts the count and releases the node through the table's free callback. Both x86 images have a 8-byte argument area.
+using TFnRtlDeleteElementGenericTableAvlEx = void(CBNT_NTAPI*)(RtlAvlTable* table, void* nodeOrParent);
 /// @brief Dynamically resolves `RtlDeleteElementGenericTableAvlEx` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlDeleteElementGenericTableAvlEx, NativeError> ResolveRtlDeleteElementGenericTableAvlEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlDeleteElementGenericTableAvlEx>(s_cache, ModuleNames::NtDll, "RtlDeleteElementGenericTableAvlEx");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlDeleteElementGenericTableAvlEx(ULongPtr table, void* objUuid) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlDeleteElementGenericTableAvlEx(RtlAvlTable* table, void* nodeOrParent) noexcept
 {
     const auto fn = ResolveRtlDeleteElementGenericTableAvlEx();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(table, objUuid);
+    (*fn)(table, nodeOrParent);
     return {};
 }
 
@@ -1620,134 +1620,133 @@ using TFnRtlEnumerateEntryHashTable = NtStatus(CBNT_NTAPI*)(void* objectPointer,
     return (*fn)(objectPointer, objectPointer2);
 }
 
-/// @brief Exported ntdll routine `RtlEnumerateGenericTable` (clean-room binary inference, ordinal 984, RVA 0xC44C0).
-/// @param inputBuffer [in] Source type `const ULONG64*`.
-/// @param restart [in,optional] Source type `ULONG_PTR`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlEnumerateGenericTable = NtStatus(CBNT_NTAPI*)(const std::uint64_t* inputBuffer, ULongPtr restart);
+/// @brief Exported ntdll routine `RtlEnumerateGenericTable` (manual-audited, ordinal 984, RVA 0xC44C0).
+/// @param table [in,out] Source type `PRTL_GENERIC_TABLE`.
+/// @param restart [in] Source type `BOOLEAN`.
+/// @return `void*`.
+/// @note Walks records of a splay table in key order using traversal state held by the table. Restart the traversal after changing its contents. Both x86 images have a 8-byte argument area.
+using TFnRtlEnumerateGenericTable = void*(CBNT_NTAPI*)(RtlGenericTable* table, NtBoolean restart);
 /// @brief Dynamically resolves `RtlEnumerateGenericTable` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlEnumerateGenericTable, NativeError> ResolveRtlEnumerateGenericTable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlEnumerateGenericTable>(s_cache, ModuleNames::NtDll, "RtlEnumerateGenericTable");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlEnumerateGenericTable(const std::uint64_t* inputBuffer, ULongPtr restart) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlEnumerateGenericTable(RtlGenericTable* table, NtBoolean restart) noexcept
 {
     const auto fn = ResolveRtlEnumerateGenericTable();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(inputBuffer, restart);
+    return (*fn)(table, restart);
 }
 
-/// @brief Exported ntdll routine `RtlEnumerateGenericTableAvl` (clean-room binary inference, ordinal 985, RVA 0xF44D0).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param restart [in] Source type `ULONG_PTR`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlEnumerateGenericTableAvl = void(CBNT_NTAPI*)(ULongPtr table, ULongPtr restart);
+/// @brief Exported ntdll routine `RtlEnumerateGenericTableAvl` (manual-audited, ordinal 985, RVA 0xF44D0).
+/// @param table [in,out] Source type `PRTL_AVL_TABLE`.
+/// @param restart [in] Source type `BOOLEAN`.
+/// @return `void*`.
+/// @note Walks records of a AVL table in key order using traversal state held by the table. Restart the traversal after changing its contents. Both x86 images have a 8-byte argument area.
+using TFnRtlEnumerateGenericTableAvl = void*(CBNT_NTAPI*)(RtlAvlTable* table, NtBoolean restart);
 /// @brief Dynamically resolves `RtlEnumerateGenericTableAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlEnumerateGenericTableAvl, NativeError> ResolveRtlEnumerateGenericTableAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlEnumerateGenericTableAvl>(s_cache, ModuleNames::NtDll, "RtlEnumerateGenericTableAvl");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlEnumerateGenericTableAvl(ULongPtr table, ULongPtr restart) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlEnumerateGenericTableAvl(RtlAvlTable* table, NtBoolean restart) noexcept
 {
     const auto fn = ResolveRtlEnumerateGenericTableAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(table, restart);
-    return {};
+    return (*fn)(table, restart);
 }
 
-/// @brief Exported ntdll routine `RtlEnumerateGenericTableLikeADirectory` (clean-room binary inference, ordinal 986, RVA 0x149BE0).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param count [in,optional] Source type `ULONG_PTR`.
-/// @param parameter [in] Source type `ULONG_PTR`.
-/// @param enabled [in,optional] Source type `ULONG_PTR`.
-/// @param outputPointer [out,optional] Source type `PVOID`.
-/// @param outputPointer2 [out] Source type `PVOID`.
-/// @param inputBuffer [in] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=28B, callconv=NTAPI).
-using TFnRtlEnumerateGenericTableLikeADirectory = NtStatus(CBNT_NTAPI*)(
-    ULongPtr table,
-    ULongPtr count,
-    ULongPtr parameter,
-    ULongPtr enabled,
-    void* outputPointer,
-    void* outputPointer2,
-    void* inputBuffer);
+/// @brief Exported ntdll routine `RtlEnumerateGenericTableLikeADirectory` (manual-audited, ordinal 986, RVA 0x149BE0).
+/// @param table [in] Source type `PRTL_AVL_TABLE`.
+/// @param matchFunction [in,optional] Source type `PRTL_AVL_MATCH_FUNCTION`.
+/// @param matchData [in,optional] Source type `PVOID`.
+/// @param nextFlag [in] Source type `ULONG`.
+/// @param restartKey [in,out] Source type `PVOID*`.
+/// @param deleteCount [in,out] Source type `PULONG`.
+/// @param buffer [in] Source type `PVOID`.
+/// @return `void*`.
+/// @note Enumerates AVL records starting at a supplied key or cursor. The deletion count lets the routine detect when it must search again. A callback can restrict the returned records. Both x86 images have a 28-byte argument area.
+using TFnRtlEnumerateGenericTableLikeADirectory = void*(CBNT_NTAPI*)(
+    RtlAvlTable* table,
+    RtlAvlMatchFunction matchFunction,
+    void* matchData,
+    std::uint32_t nextFlag,
+    void** restartKey,
+    std::uint32_t* deleteCount,
+    void* buffer);
 /// @brief Dynamically resolves `RtlEnumerateGenericTableLikeADirectory` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlEnumerateGenericTableLikeADirectory, NativeError> ResolveRtlEnumerateGenericTableLikeADirectory() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlEnumerateGenericTableLikeADirectory>(s_cache, ModuleNames::NtDll, "RtlEnumerateGenericTableLikeADirectory");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlEnumerateGenericTableLikeADirectory(
-    ULongPtr table,
-    ULongPtr count,
-    ULongPtr parameter,
-    ULongPtr enabled,
-    void* outputPointer,
-    void* outputPointer2,
-    void* inputBuffer) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlEnumerateGenericTableLikeADirectory(
+    RtlAvlTable* table,
+    RtlAvlMatchFunction matchFunction,
+    void* matchData,
+    std::uint32_t nextFlag,
+    void** restartKey,
+    std::uint32_t* deleteCount,
+    void* buffer) noexcept
 {
     const auto fn = ResolveRtlEnumerateGenericTableLikeADirectory();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(table, count, parameter, enabled, outputPointer, outputPointer2, inputBuffer);
+    return (*fn)(table, matchFunction, matchData, nextFlag, restartKey, deleteCount, buffer);
 }
 
-/// @brief Exported ntdll routine `RtlEnumerateGenericTableWithoutSplaying` (clean-room binary inference, ordinal 987, RVA 0xDA920).
-/// @param outputValue64 [in,out] Source type `PULONG64`.
-/// @param infoBuffer [out] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlEnumerateGenericTableWithoutSplaying = NtStatus(CBNT_NTAPI*)(std::uint64_t* outputValue64, void* infoBuffer);
+/// @brief Exported ntdll routine `RtlEnumerateGenericTableWithoutSplaying` (manual-audited, ordinal 987, RVA 0xDA920).
+/// @param table [in] Source type `PRTL_GENERIC_TABLE`.
+/// @param restartKey [in,out] Source type `PVOID*`.
+/// @return `void*`.
+/// @note Walks the splay table in key order using a cursor owned by the caller. Independent cursors can enumerate the same unchanged table. Both x86 images have a 8-byte argument area.
+using TFnRtlEnumerateGenericTableWithoutSplaying = void*(CBNT_NTAPI*)(RtlGenericTable* table, void** restartKey);
 /// @brief Dynamically resolves `RtlEnumerateGenericTableWithoutSplaying` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlEnumerateGenericTableWithoutSplaying, NativeError> ResolveRtlEnumerateGenericTableWithoutSplaying() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlEnumerateGenericTableWithoutSplaying>(s_cache, ModuleNames::NtDll, "RtlEnumerateGenericTableWithoutSplaying");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlEnumerateGenericTableWithoutSplaying(std::uint64_t* outputValue64, void* infoBuffer) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlEnumerateGenericTableWithoutSplaying(RtlGenericTable* table, void** restartKey) noexcept
 {
     const auto fn = ResolveRtlEnumerateGenericTableWithoutSplaying();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputValue64, infoBuffer);
+    return (*fn)(table, restartKey);
 }
 
-/// @brief Exported ntdll routine `RtlEnumerateGenericTableWithoutSplayingAvl` (clean-room binary inference, ordinal 988, RVA 0xE6BE0).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param outputPointer [out] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlEnumerateGenericTableWithoutSplayingAvl = NtStatus(CBNT_NTAPI*)(ULongPtr table, void* outputPointer);
+/// @brief Exported ntdll routine `RtlEnumerateGenericTableWithoutSplayingAvl` (manual-audited, ordinal 988, RVA 0xE6BE0).
+/// @param table [in] Source type `PRTL_AVL_TABLE`.
+/// @param restartKey [in,out] Source type `PVOID*`.
+/// @return `void*`.
+/// @note Walks the AVL table in key order using a cursor owned by the caller. Independent cursors can enumerate the same unchanged table. Both x86 images have a 8-byte argument area.
+using TFnRtlEnumerateGenericTableWithoutSplayingAvl = void*(CBNT_NTAPI*)(RtlAvlTable* table, void** restartKey);
 /// @brief Dynamically resolves `RtlEnumerateGenericTableWithoutSplayingAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlEnumerateGenericTableWithoutSplayingAvl, NativeError> ResolveRtlEnumerateGenericTableWithoutSplayingAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlEnumerateGenericTableWithoutSplayingAvl>(s_cache, ModuleNames::NtDll, "RtlEnumerateGenericTableWithoutSplayingAvl");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlEnumerateGenericTableWithoutSplayingAvl(ULongPtr table, void* outputPointer) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlEnumerateGenericTableWithoutSplayingAvl(RtlAvlTable* table, void** restartKey) noexcept
 {
     const auto fn = ResolveRtlEnumerateGenericTableWithoutSplayingAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(table, outputPointer);
+    return (*fn)(table, restartKey);
 }
 
 /// @brief Exported ntdll routine `RtlEqualComputerName` (clean-room binary inference, ordinal 989, RVA 0x141950).
@@ -2255,19 +2254,19 @@ using TFnRtlGetCriticalSectionRecursionCount = void(CBNT_NTAPI*)(ULongPtr critic
     return {};
 }
 
-/// @brief Exported ntdll routine `RtlGetElementGenericTable` (clean-room binary inference, ordinal 1090, RVA 0xF3220).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param index [in] Source type `ULONG_PTR`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlGetElementGenericTable = NtStatus(CBNT_NTAPI*)(ULongPtr table, ULongPtr index);
+/// @brief Exported ntdll routine `RtlGetElementGenericTable` (manual-audited, ordinal 1090, RVA 0xF3220).
+/// @param table [in,out] Source type `PRTL_GENERIC_TABLE`.
+/// @param index [in] Source type `ULONG`.
+/// @return `void*`.
+/// @note Retrieves a record by its zero-based position in the splay table. On this build the index follows insertion order. Deletions can shift the positions of other records. Both x86 images have a 8-byte argument area.
+using TFnRtlGetElementGenericTable = void*(CBNT_NTAPI*)(RtlGenericTable* table, std::uint32_t index);
 /// @brief Dynamically resolves `RtlGetElementGenericTable` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlGetElementGenericTable, NativeError> ResolveRtlGetElementGenericTable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlGetElementGenericTable>(s_cache, ModuleNames::NtDll, "RtlGetElementGenericTable");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlGetElementGenericTable(ULongPtr table, ULongPtr index) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlGetElementGenericTable(RtlGenericTable* table, std::uint32_t index) noexcept
 {
     const auto fn = ResolveRtlGetElementGenericTable();
     if (!fn)
@@ -2277,26 +2276,26 @@ using TFnRtlGetElementGenericTable = NtStatus(CBNT_NTAPI*)(ULongPtr table, ULong
     return (*fn)(table, index);
 }
 
-/// @brief Exported ntdll routine `RtlGetElementGenericTableAvl` (clean-room binary inference, ordinal 1091, RVA 0x149CF0).
-/// @param inputBuffer [in] Source type `PVOID`.
-/// @param index [in,optional] Source type `ULONG_PTR`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlGetElementGenericTableAvl = NtStatus(CBNT_NTAPI*)(void* inputBuffer, ULongPtr index);
+/// @brief Exported ntdll routine `RtlGetElementGenericTableAvl` (manual-audited, ordinal 1091, RVA 0x149CF0).
+/// @param table [in,out] Source type `PRTL_AVL_TABLE`.
+/// @param index [in] Source type `ULONG`.
+/// @return `void*`.
+/// @note Retrieves a record by its zero-based position in the AVL table. On this build the index follows the comparison callback's order. Deletions can shift the positions of other records. Both x86 images have a 8-byte argument area.
+using TFnRtlGetElementGenericTableAvl = void*(CBNT_NTAPI*)(RtlAvlTable* table, std::uint32_t index);
 /// @brief Dynamically resolves `RtlGetElementGenericTableAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlGetElementGenericTableAvl, NativeError> ResolveRtlGetElementGenericTableAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlGetElementGenericTableAvl>(s_cache, ModuleNames::NtDll, "RtlGetElementGenericTableAvl");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlGetElementGenericTableAvl(void* inputBuffer, ULongPtr index) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlGetElementGenericTableAvl(RtlAvlTable* table, std::uint32_t index) noexcept
 {
     const auto fn = ResolveRtlGetElementGenericTableAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(inputBuffer, index);
+    return (*fn)(table, index);
 }
 
 /// @brief Exported ntdll routine `RtlGetNextEntryHashTable` (clean-room binary inference, ordinal 1117, RVA 0xEEB10).
@@ -2612,20 +2611,20 @@ using TFnRtlInitializeCriticalSectionEx = NtStatus(CBNT_NTAPI*)(
     return (*fn)(rtlCriticalSection, spinCount, flags);
 }
 
-/// @brief Exported ntdll routine `RtlInitializeGenericTable` (clean-room binary inference, ordinal 1198, RVA 0xF4ED0).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param compareRoutine [in] Source type `ULONG_PTR`.
-/// @param allocateRoutine [in] Source type `ULONG_PTR`.
-/// @param freeRoutine [in] Source type `ULONG_PTR`.
-/// @param tableContext [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `RtlInitializeGenericTable` (manual-audited, ordinal 1198, RVA 0xF4ED0).
+/// @param table [out] Source type `PRTL_GENERIC_TABLE`.
+/// @param compareRoutine [in] Source type `PRTL_GENERIC_COMPARE_ROUTINE`.
+/// @param allocateRoutine [in] Source type `PRTL_GENERIC_ALLOCATE_ROUTINE`.
+/// @param freeRoutine [in] Source type `PRTL_GENERIC_FREE_ROUTINE`.
+/// @param tableContext [in,optional] Source type `PVOID`.
 /// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=20B, callconv=NTAPI).
+/// @note Initializes an empty splay table with comparison, allocation and release callbacks. The caller owns the table and must remove its entries before discarding it. Both x86 images have a 20-byte argument area.
 using TFnRtlInitializeGenericTable = void(CBNT_NTAPI*)(
-    ULongPtr table,
-    ULongPtr compareRoutine,
-    ULongPtr allocateRoutine,
-    ULongPtr freeRoutine,
-    ULongPtr tableContext);
+    RtlGenericTable* table,
+    RtlGenericCompareRoutine compareRoutine,
+    RtlGenericAllocateRoutine allocateRoutine,
+    RtlGenericFreeRoutine freeRoutine,
+    void* tableContext);
 /// @brief Dynamically resolves `RtlInitializeGenericTable` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlInitializeGenericTable, NativeError> ResolveRtlInitializeGenericTable() noexcept
 {
@@ -2633,11 +2632,11 @@ using TFnRtlInitializeGenericTable = void(CBNT_NTAPI*)(
     return ResolveExportCached<TFnRtlInitializeGenericTable>(s_cache, ModuleNames::NtDll, "RtlInitializeGenericTable");
 }
 [[nodiscard]] inline std::expected<void, NativeError> InvokeRtlInitializeGenericTable(
-    ULongPtr table,
-    ULongPtr compareRoutine,
-    ULongPtr allocateRoutine,
-    ULongPtr freeRoutine,
-    ULongPtr tableContext) noexcept
+    RtlGenericTable* table,
+    RtlGenericCompareRoutine compareRoutine,
+    RtlGenericAllocateRoutine allocateRoutine,
+    RtlGenericFreeRoutine freeRoutine,
+    void* tableContext) noexcept
 {
     const auto fn = ResolveRtlInitializeGenericTable();
     if (!fn)
@@ -2648,20 +2647,20 @@ using TFnRtlInitializeGenericTable = void(CBNT_NTAPI*)(
     return {};
 }
 
-/// @brief Exported ntdll routine `RtlInitializeGenericTableAvl` (clean-room binary inference, ordinal 1199, RVA 0xF7950).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param compareRoutine [in] Source type `ULONG_PTR`.
-/// @param allocateRoutine [in] Source type `ULONG_PTR`.
-/// @param freeRoutine [in] Source type `ULONG_PTR`.
-/// @param providerHandle [in] Source type `HANDLE`.
+/// @brief Exported ntdll routine `RtlInitializeGenericTableAvl` (manual-audited, ordinal 1199, RVA 0xF7950).
+/// @param table [out] Source type `PRTL_AVL_TABLE`.
+/// @param compareRoutine [in] Source type `PRTL_AVL_COMPARE_ROUTINE`.
+/// @param allocateRoutine [in] Source type `PRTL_AVL_ALLOCATE_ROUTINE`.
+/// @param freeRoutine [in] Source type `PRTL_AVL_FREE_ROUTINE`.
+/// @param tableContext [in,optional] Source type `PVOID`.
 /// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=20B, callconv=NTAPI).
+/// @note Initializes an empty AVL table with comparison, allocation and release callbacks. The caller owns the table and must remove its entries before discarding it. Both x86 images have a 20-byte argument area.
 using TFnRtlInitializeGenericTableAvl = void(CBNT_NTAPI*)(
-    ULongPtr table,
-    ULongPtr compareRoutine,
-    ULongPtr allocateRoutine,
-    ULongPtr freeRoutine,
-    NtHandle providerHandle);
+    RtlAvlTable* table,
+    RtlAvlCompareRoutine compareRoutine,
+    RtlAvlAllocateRoutine allocateRoutine,
+    RtlAvlFreeRoutine freeRoutine,
+    void* tableContext);
 /// @brief Dynamically resolves `RtlInitializeGenericTableAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlInitializeGenericTableAvl, NativeError> ResolveRtlInitializeGenericTableAvl() noexcept
 {
@@ -2669,18 +2668,18 @@ using TFnRtlInitializeGenericTableAvl = void(CBNT_NTAPI*)(
     return ResolveExportCached<TFnRtlInitializeGenericTableAvl>(s_cache, ModuleNames::NtDll, "RtlInitializeGenericTableAvl");
 }
 [[nodiscard]] inline std::expected<void, NativeError> InvokeRtlInitializeGenericTableAvl(
-    ULongPtr table,
-    ULongPtr compareRoutine,
-    ULongPtr allocateRoutine,
-    ULongPtr freeRoutine,
-    NtHandle providerHandle) noexcept
+    RtlAvlTable* table,
+    RtlAvlCompareRoutine compareRoutine,
+    RtlAvlAllocateRoutine allocateRoutine,
+    RtlAvlFreeRoutine freeRoutine,
+    void* tableContext) noexcept
 {
     const auto fn = ResolveRtlInitializeGenericTableAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(table, compareRoutine, allocateRoutine, freeRoutine, providerHandle);
+    (*fn)(table, compareRoutine, allocateRoutine, freeRoutine, tableContext);
     return {};
 }
 
@@ -2705,133 +2704,149 @@ using TFnRtlInitializeSListHead = void(CBNT_NTAPI*)(void* listHead);
     return {};
 }
 
-/// @brief Exported ntdll routine `RtlInsertElementGenericTable` (clean-room binary inference, ordinal 1208, RVA 0xC4930).
-/// @param heapHandle [out] Source type `PVOID`.
-/// @param source [in] Source type `const void*`.
-/// @param length [in] Source type `SIZE_T`.
-/// @param outputPointer [out,optional] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=16B, callconv=NTAPI).
+/// @brief Exported ntdll routine `RtlInsertElementGenericTable` (manual-audited, ordinal 1208, RVA 0xC4930).
+/// @param table [in,out] Source type `PRTL_GENERIC_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @param bufferSize [in] Source type `CLONG`.
+/// @param newElement [out,optional] Source type `PBOOLEAN`.
+/// @return `void*`.
+/// @note Searches for the key and inserts a copy of the record into the splay table when the key is absent. An equal key preserves the existing record. Both x86 images have a 16-byte argument area.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`
-using TFnRtlInsertElementGenericTable = NtStatus(CBNT_NTAPI*)(void* heapHandle, const void* source, SizeT length, void* outputPointer);
+using TFnRtlInsertElementGenericTable = void*(CBNT_NTAPI*)(
+    RtlGenericTable* table,
+    void* buffer,
+    std::int32_t bufferSize,
+    NtBoolean* newElement);
 /// @brief Dynamically resolves `RtlInsertElementGenericTable` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlInsertElementGenericTable, NativeError> ResolveRtlInsertElementGenericTable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlInsertElementGenericTable>(s_cache, ModuleNames::NtDll, "RtlInsertElementGenericTable");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlInsertElementGenericTable(void* heapHandle, const void* source, SizeT length, void* outputPointer) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlInsertElementGenericTable(
+    RtlGenericTable* table,
+    void* buffer,
+    std::int32_t bufferSize,
+    NtBoolean* newElement) noexcept
 {
     const auto fn = ResolveRtlInsertElementGenericTable();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(heapHandle, source, length, outputPointer);
+    return (*fn)(table, buffer, bufferSize, newElement);
 }
 
-/// @brief Exported ntdll routine `RtlInsertElementGenericTableAvl` (clean-room binary inference, ordinal 1209, RVA 0x17EB0).
-/// @param heapHandle [out,optional] Source type `PVOID`.
-/// @param source [in] Source type `const void*`.
-/// @param length [in] Source type `SIZE_T`.
-/// @param outputPointer [out,optional] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=16B, callconv=NTAPI).
+/// @brief Exported ntdll routine `RtlInsertElementGenericTableAvl` (manual-audited, ordinal 1209, RVA 0x17EB0).
+/// @param table [in,out] Source type `PRTL_AVL_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @param bufferSize [in] Source type `CLONG`.
+/// @param newElement [out,optional] Source type `PBOOLEAN`.
+/// @return `void*`.
+/// @note Searches for the key and inserts a copy of the record into the AVL table when the key is absent. An equal key preserves the existing record. Both x86 images have a 16-byte argument area.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`
 /// @note Win32 callers: `rpcrt4!NDRSContextMarshall2`
-using TFnRtlInsertElementGenericTableAvl = NtStatus(CBNT_NTAPI*)(void* heapHandle, const void* source, SizeT length, void* outputPointer);
+using TFnRtlInsertElementGenericTableAvl = void*(CBNT_NTAPI*)(
+    RtlAvlTable* table,
+    void* buffer,
+    std::int32_t bufferSize,
+    NtBoolean* newElement);
 /// @brief Dynamically resolves `RtlInsertElementGenericTableAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlInsertElementGenericTableAvl, NativeError> ResolveRtlInsertElementGenericTableAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlInsertElementGenericTableAvl>(s_cache, ModuleNames::NtDll, "RtlInsertElementGenericTableAvl");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlInsertElementGenericTableAvl(void* heapHandle, const void* source, SizeT length, void* outputPointer) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlInsertElementGenericTableAvl(
+    RtlAvlTable* table,
+    void* buffer,
+    std::int32_t bufferSize,
+    NtBoolean* newElement) noexcept
 {
     const auto fn = ResolveRtlInsertElementGenericTableAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(heapHandle, source, length, outputPointer);
+    return (*fn)(table, buffer, bufferSize, newElement);
 }
 
-/// @brief Exported ntdll routine `RtlInsertElementGenericTableFull` (clean-room binary inference, ordinal 1210, RVA 0xC4AB0).
-/// @param heapHandle [out] Source type `PVOID`.
-/// @param source [in] Source type `const void*`.
-/// @param length [in] Source type `SIZE_T`.
-/// @param outputPointer [out,optional] Source type `PVOID`.
-/// @param outputValue64 [in,out] Source type `PULONG64`.
-/// @param parameter [in] Source type `ULONG_PTR`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
+/// @brief Exported ntdll routine `RtlInsertElementGenericTableFull` (manual-audited, ordinal 1210, RVA 0xC4AB0).
+/// @param table [in,out] Source type `PRTL_GENERIC_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @param bufferSize [in] Source type `CLONG`.
+/// @param newElement [out,optional] Source type `PBOOLEAN`.
+/// @param nodeOrParent [in,out,optional] Source type `PVOID`.
+/// @param searchResult [in] Source type `TABLE_SEARCH_RESULT`.
+/// @return `void*`.
+/// @note Uses a previous full lookup to insert a copy of the record into the splay table when the key is absent. An equal key preserves the existing record. The x86 inventory also contains another epilogue. The expected 24-byte cleanup is present in both images.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`
-using TFnRtlInsertElementGenericTableFull = NtStatus(CBNT_NTAPI*)(
-    void* heapHandle,
-    const void* source,
-    SizeT length,
-    void* outputPointer,
-    std::uint64_t* outputValue64,
-    ULongPtr parameter);
+using TFnRtlInsertElementGenericTableFull = void*(CBNT_NTAPI*)(
+    RtlGenericTable* table,
+    void* buffer,
+    std::int32_t bufferSize,
+    NtBoolean* newElement,
+    void* nodeOrParent,
+    RtlTableSearchResult searchResult);
 /// @brief Dynamically resolves `RtlInsertElementGenericTableFull` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlInsertElementGenericTableFull, NativeError> ResolveRtlInsertElementGenericTableFull() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlInsertElementGenericTableFull>(s_cache, ModuleNames::NtDll, "RtlInsertElementGenericTableFull");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlInsertElementGenericTableFull(
-    void* heapHandle,
-    const void* source,
-    SizeT length,
-    void* outputPointer,
-    std::uint64_t* outputValue64,
-    ULongPtr parameter) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlInsertElementGenericTableFull(
+    RtlGenericTable* table,
+    void* buffer,
+    std::int32_t bufferSize,
+    NtBoolean* newElement,
+    void* nodeOrParent,
+    RtlTableSearchResult searchResult) noexcept
 {
     const auto fn = ResolveRtlInsertElementGenericTableFull();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(heapHandle, source, length, outputPointer, outputValue64, parameter);
+    return (*fn)(table, buffer, bufferSize, newElement, nodeOrParent, searchResult);
 }
 
-/// @brief Exported ntdll routine `RtlInsertElementGenericTableFullAvl` (clean-room binary inference, ordinal 1211, RVA 0x17760).
-/// @param heapHandle [in] Source type `PVOID`.
-/// @param source [in] Source type `const void*`.
-/// @param length [in] Source type `SIZE_T`.
-/// @param outputPointer [out,optional] Source type `PVOID`.
-/// @param outputValue64 [in,out,optional] Source type `PULONG64`.
-/// @param parameter [in] Source type `ULONG_PTR`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=24B, callconv=NTAPI).
+/// @brief Exported ntdll routine `RtlInsertElementGenericTableFullAvl` (manual-audited, ordinal 1211, RVA 0x17760).
+/// @param table [in,out] Source type `PRTL_AVL_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @param bufferSize [in] Source type `CLONG`.
+/// @param newElement [out,optional] Source type `PBOOLEAN`.
+/// @param nodeOrParent [in,out,optional] Source type `PVOID`.
+/// @param searchResult [in] Source type `TABLE_SEARCH_RESULT`.
+/// @return `void*`.
+/// @note Uses a previous full lookup to insert a copy of the record into the AVL table when the key is absent. An equal key preserves the existing record. Both x86 images have a 24-byte argument area.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`
-using TFnRtlInsertElementGenericTableFullAvl = NtStatus(CBNT_NTAPI*)(
-    void* heapHandle,
-    const void* source,
-    SizeT length,
-    void* outputPointer,
-    std::uint64_t* outputValue64,
-    ULongPtr parameter);
+using TFnRtlInsertElementGenericTableFullAvl = void*(CBNT_NTAPI*)(
+    RtlAvlTable* table,
+    void* buffer,
+    std::int32_t bufferSize,
+    NtBoolean* newElement,
+    void* nodeOrParent,
+    RtlTableSearchResult searchResult);
 /// @brief Dynamically resolves `RtlInsertElementGenericTableFullAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlInsertElementGenericTableFullAvl, NativeError> ResolveRtlInsertElementGenericTableFullAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlInsertElementGenericTableFullAvl>(s_cache, ModuleNames::NtDll, "RtlInsertElementGenericTableFullAvl");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlInsertElementGenericTableFullAvl(
-    void* heapHandle,
-    const void* source,
-    SizeT length,
-    void* outputPointer,
-    std::uint64_t* outputValue64,
-    ULongPtr parameter) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlInsertElementGenericTableFullAvl(
+    RtlAvlTable* table,
+    void* buffer,
+    std::int32_t bufferSize,
+    NtBoolean* newElement,
+    void* nodeOrParent,
+    RtlTableSearchResult searchResult) noexcept
 {
     const auto fn = ResolveRtlInsertElementGenericTableFullAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(heapHandle, source, length, outputPointer, outputValue64, parameter);
+    return (*fn)(table, buffer, bufferSize, newElement, nodeOrParent, searchResult);
 }
 
 /// @brief Exported ntdll routine `RtlInsertEntryHashTable` (clean-room binary inference, ordinal 1212, RVA 0xDBAD0).
@@ -3088,19 +3103,19 @@ using TFnRtlIsCriticalSectionLockedByThread = NtBoolean(CBNT_NTAPI*)(ULongPtr cr
     return (*fn)(criticalSection);
 }
 
-/// @brief Exported ntdll routine `RtlIsGenericTableEmpty` (clean-room binary inference, ordinal 1257, RVA 0xE1640).
-/// @param table [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `RtlIsGenericTableEmpty` (manual-audited, ordinal 1257, RVA 0xE1640).
+/// @param table [in] Source type `PRTL_GENERIC_TABLE`.
 /// @return `NtBoolean`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @note Checks whether the splay table contains any records. Inserting the first record clears the empty condition and deleting the last restores it. Both x86 images have a 4-byte argument area.
 /// @note Win32 callers: `advapi32!IdentifyCodeAuthzLevelW`
-using TFnRtlIsGenericTableEmpty = NtBoolean(CBNT_NTAPI*)(ULongPtr table);
+using TFnRtlIsGenericTableEmpty = NtBoolean(CBNT_NTAPI*)(RtlGenericTable* table);
 /// @brief Dynamically resolves `RtlIsGenericTableEmpty` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlIsGenericTableEmpty, NativeError> ResolveRtlIsGenericTableEmpty() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlIsGenericTableEmpty>(s_cache, ModuleNames::NtDll, "RtlIsGenericTableEmpty");
 }
-[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlIsGenericTableEmpty(ULongPtr table) noexcept
+[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlIsGenericTableEmpty(RtlGenericTable* table) noexcept
 {
     const auto fn = ResolveRtlIsGenericTableEmpty();
     if (!fn)
@@ -3110,18 +3125,18 @@ using TFnRtlIsGenericTableEmpty = NtBoolean(CBNT_NTAPI*)(ULongPtr table);
     return (*fn)(table);
 }
 
-/// @brief Exported ntdll routine `RtlIsGenericTableEmptyAvl` (clean-room binary inference, ordinal 1258, RVA 0x103F50).
-/// @param table [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `RtlIsGenericTableEmptyAvl` (manual-audited, ordinal 1258, RVA 0x103F50).
+/// @param table [in] Source type `PRTL_AVL_TABLE`.
 /// @return `NtBoolean`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnRtlIsGenericTableEmptyAvl = NtBoolean(CBNT_NTAPI*)(ULongPtr table);
+/// @note Checks whether the AVL table contains any records. Inserting the first record clears the empty condition and deleting the last restores it. Both x86 images have a 4-byte argument area.
+using TFnRtlIsGenericTableEmptyAvl = NtBoolean(CBNT_NTAPI*)(RtlAvlTable* table);
 /// @brief Dynamically resolves `RtlIsGenericTableEmptyAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlIsGenericTableEmptyAvl, NativeError> ResolveRtlIsGenericTableEmptyAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlIsGenericTableEmptyAvl>(s_cache, ModuleNames::NtDll, "RtlIsGenericTableEmptyAvl");
 }
-[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlIsGenericTableEmptyAvl(ULongPtr table) noexcept
+[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlIsGenericTableEmptyAvl(RtlAvlTable* table) noexcept
 {
     const auto fn = ResolveRtlIsGenericTableEmptyAvl();
     if (!fn)
@@ -3340,113 +3355,113 @@ using TFnRtlLockModuleSection = NtStatus(CBNT_NTAPI*)(ULongPtr moduleSection);
     return (*fn)(moduleSection);
 }
 
-/// @brief Exported ntdll routine `RtlLookupElementGenericTable` (clean-room binary inference, ordinal 1308, RVA 0xC4CA0).
-/// @param outputValue64 [in,out] Source type `PULONG64`.
-/// @param codeProperties [in] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
-using TFnRtlLookupElementGenericTable = NtStatus(CBNT_NTAPI*)(std::uint64_t* outputValue64, void* codeProperties);
+/// @brief Exported ntdll routine `RtlLookupElementGenericTable` (manual-audited, ordinal 1308, RVA 0xC4CA0).
+/// @param table [in,out] Source type `PRTL_GENERIC_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @return `void*`.
+/// @note Searches the splay table for a record equal to the supplied key using the comparison callback. The result remains owned by the table and must not be freed by the caller. Both x86 images have a 8-byte argument area.
+using TFnRtlLookupElementGenericTable = void*(CBNT_NTAPI*)(RtlGenericTable* table, void* buffer);
 /// @brief Dynamically resolves `RtlLookupElementGenericTable` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlLookupElementGenericTable, NativeError> ResolveRtlLookupElementGenericTable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlLookupElementGenericTable>(s_cache, ModuleNames::NtDll, "RtlLookupElementGenericTable");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlLookupElementGenericTable(std::uint64_t* outputValue64, void* codeProperties) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlLookupElementGenericTable(RtlGenericTable* table, void* buffer) noexcept
 {
     const auto fn = ResolveRtlLookupElementGenericTable();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputValue64, codeProperties);
+    return (*fn)(table, buffer);
 }
 
-/// @brief Exported ntdll routine `RtlLookupElementGenericTableAvl` (clean-room binary inference, ordinal 1309, RVA 0x182C0).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param buff [in] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
+/// @brief Exported ntdll routine `RtlLookupElementGenericTableAvl` (manual-audited, ordinal 1309, RVA 0x182C0).
+/// @param table [in,out] Source type `PRTL_AVL_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @return `void*`.
+/// @note Searches the AVL table for a record equal to the supplied key using the comparison callback. The result remains owned by the table and must not be freed by the caller. Both x86 images have a 8-byte argument area.
 /// @note Win32 callers: `rpcrt4!NDRSContextUnmarshall2`
-using TFnRtlLookupElementGenericTableAvl = NtStatus(CBNT_NTAPI*)(ULongPtr table, void* buff);
+using TFnRtlLookupElementGenericTableAvl = void*(CBNT_NTAPI*)(RtlAvlTable* table, void* buffer);
 /// @brief Dynamically resolves `RtlLookupElementGenericTableAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlLookupElementGenericTableAvl, NativeError> ResolveRtlLookupElementGenericTableAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlLookupElementGenericTableAvl>(s_cache, ModuleNames::NtDll, "RtlLookupElementGenericTableAvl");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlLookupElementGenericTableAvl(ULongPtr table, void* buff) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlLookupElementGenericTableAvl(RtlAvlTable* table, void* buffer) noexcept
 {
     const auto fn = ResolveRtlLookupElementGenericTableAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(table, buff);
+    return (*fn)(table, buffer);
 }
 
-/// @brief Exported ntdll routine `RtlLookupElementGenericTableFull` (clean-room binary inference, ordinal 1310, RVA 0xC4BD0).
-/// @param outputValue64 [in,out] Source type `PULONG64`.
-/// @param parameter [in] Source type `ULONG_PTR`.
-/// @param outputPointer [out] Source type `PVOID`.
-/// @param outputPointer2 [out] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=16B, callconv=NTAPI).
-using TFnRtlLookupElementGenericTableFull = NtStatus(CBNT_NTAPI*)(
-    std::uint64_t* outputValue64,
-    ULongPtr parameter,
-    void* outputPointer,
-    void* outputPointer2);
+/// @brief Exported ntdll routine `RtlLookupElementGenericTableFull` (manual-audited, ordinal 1310, RVA 0xC4BD0).
+/// @param table [in,out] Source type `PRTL_GENERIC_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @param nodeOrParent [out] Source type `PVOID*`.
+/// @param searchResult [out] Source type `TABLE_SEARCH_RESULT*`.
+/// @return `void*`.
+/// @note Searches the splay table for a record equal to the supplied key using the comparison callback. It also describes the node or insertion position for a subsequent operation on the unchanged table. Both x86 images have a 16-byte argument area.
+using TFnRtlLookupElementGenericTableFull = void*(CBNT_NTAPI*)(
+    RtlGenericTable* table,
+    void* buffer,
+    void** nodeOrParent,
+    RtlTableSearchResult* searchResult);
 /// @brief Dynamically resolves `RtlLookupElementGenericTableFull` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlLookupElementGenericTableFull, NativeError> ResolveRtlLookupElementGenericTableFull() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlLookupElementGenericTableFull>(s_cache, ModuleNames::NtDll, "RtlLookupElementGenericTableFull");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlLookupElementGenericTableFull(
-    std::uint64_t* outputValue64,
-    ULongPtr parameter,
-    void* outputPointer,
-    void* outputPointer2) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlLookupElementGenericTableFull(
+    RtlGenericTable* table,
+    void* buffer,
+    void** nodeOrParent,
+    RtlTableSearchResult* searchResult) noexcept
 {
     const auto fn = ResolveRtlLookupElementGenericTableFull();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputValue64, parameter, outputPointer, outputPointer2);
+    return (*fn)(table, buffer, nodeOrParent, searchResult);
 }
 
-/// @brief Exported ntdll routine `RtlLookupElementGenericTableFullAvl` (clean-room binary inference, ordinal 1311, RVA 0x181C0).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param inputData [in] Source type `ULONG_PTR`.
-/// @param outputPointer [out] Source type `PVOID`.
-/// @param outputPointer2 [out] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=16B, callconv=NTAPI).
-using TFnRtlLookupElementGenericTableFullAvl = NtStatus(CBNT_NTAPI*)(
-    ULongPtr table,
-    ULongPtr inputData,
-    void* outputPointer,
-    void* outputPointer2);
+/// @brief Exported ntdll routine `RtlLookupElementGenericTableFullAvl` (manual-audited, ordinal 1311, RVA 0x181C0).
+/// @param table [in,out] Source type `PRTL_AVL_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @param nodeOrParent [out] Source type `PVOID*`.
+/// @param searchResult [out] Source type `TABLE_SEARCH_RESULT*`.
+/// @return `void*`.
+/// @note Searches the AVL table for a record equal to the supplied key using the comparison callback. It also describes the node or insertion position for a subsequent operation on the unchanged table. Both x86 images have a 16-byte argument area.
+using TFnRtlLookupElementGenericTableFullAvl = void*(CBNT_NTAPI*)(
+    RtlAvlTable* table,
+    void* buffer,
+    void** nodeOrParent,
+    RtlTableSearchResult* searchResult);
 /// @brief Dynamically resolves `RtlLookupElementGenericTableFullAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlLookupElementGenericTableFullAvl, NativeError> ResolveRtlLookupElementGenericTableFullAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlLookupElementGenericTableFullAvl>(s_cache, ModuleNames::NtDll, "RtlLookupElementGenericTableFullAvl");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlLookupElementGenericTableFullAvl(
-    ULongPtr table,
-    ULongPtr inputData,
-    void* outputPointer,
-    void* outputPointer2) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlLookupElementGenericTableFullAvl(
+    RtlAvlTable* table,
+    void* buffer,
+    void** nodeOrParent,
+    RtlTableSearchResult* searchResult) noexcept
 {
     const auto fn = ResolveRtlLookupElementGenericTableFullAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(table, inputData, outputPointer, outputPointer2);
+    return (*fn)(table, buffer, nodeOrParent, searchResult);
 }
 
 /// @brief Exported ntdll routine `RtlLookupEntryHashTable` (clean-room binary inference, ordinal 1312, RVA 0xE05B0).
@@ -3472,27 +3487,27 @@ using TFnRtlLookupEntryHashTable = NtStatus(CBNT_NTAPI*)(void* objectPointer, co
     return (*fn)(objectPointer, string, objectPointer2);
 }
 
-/// @brief Exported ntdll routine `RtlLookupFirstMatchingElementGenericTableAvl` (clean-room binary inference, ordinal 1313, RVA 0xF4630).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @param inputBuffer [in] Source type `PVOID`.
-/// @param outputPointer [out] Source type `PVOID`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=12B, callconv=NTAPI).
-using TFnRtlLookupFirstMatchingElementGenericTableAvl = NtStatus(CBNT_NTAPI*)(ULongPtr table, void* inputBuffer, void* outputPointer);
+/// @brief Exported ntdll routine `RtlLookupFirstMatchingElementGenericTableAvl` (manual-audited, ordinal 1313, RVA 0xF4630).
+/// @param table [in] Source type `PRTL_AVL_TABLE`.
+/// @param buffer [in] Source type `PVOID`.
+/// @param restartKey [out] Source type `PVOID*`.
+/// @return `void*`.
+/// @note Finds the first AVL record matching a key and initializes the caller's cursor so enumeration can continue from the match. Both x86 images have a 12-byte argument area.
+using TFnRtlLookupFirstMatchingElementGenericTableAvl = void*(CBNT_NTAPI*)(RtlAvlTable* table, void* buffer, void** restartKey);
 /// @brief Dynamically resolves `RtlLookupFirstMatchingElementGenericTableAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlLookupFirstMatchingElementGenericTableAvl, NativeError> ResolveRtlLookupFirstMatchingElementGenericTableAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlLookupFirstMatchingElementGenericTableAvl>(s_cache, ModuleNames::NtDll, "RtlLookupFirstMatchingElementGenericTableAvl");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlLookupFirstMatchingElementGenericTableAvl(ULongPtr table, void* inputBuffer, void* outputPointer) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlLookupFirstMatchingElementGenericTableAvl(RtlAvlTable* table, void* buffer, void** restartKey) noexcept
 {
     const auto fn = ResolveRtlLookupFirstMatchingElementGenericTableAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(table, inputBuffer, outputPointer);
+    return (*fn)(table, buffer, restartKey);
 }
 
 /// @brief Exported ntdll routine `RtlMoveMemory` (manual-audited, ordinal 1319, RVA 0x16BBC0).
@@ -3588,48 +3603,46 @@ using TFnRtlMultipleFreeHeap = NtStatus(CBNT_NTAPI*)(
     return (*fn)(heapHandle, flags, count, parameter);
 }
 
-/// @brief Exported ntdll routine `RtlNumberGenericTableElements` (clean-room binary inference, ordinal 1339, RVA 0xFA4D0).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnRtlNumberGenericTableElements = void(CBNT_NTAPI*)(ULongPtr table);
+/// @brief Exported ntdll routine `RtlNumberGenericTableElements` (manual-audited, ordinal 1339, RVA 0xFA4D0).
+/// @param table [in] Source type `PRTL_GENERIC_TABLE`.
+/// @return `std::uint32_t`.
+/// @note Reads the number of records currently stored in the splay table. An insertion with an existing key leaves this count unchanged. Both x86 images have a 4-byte argument area.
+using TFnRtlNumberGenericTableElements = std::uint32_t(CBNT_NTAPI*)(RtlGenericTable* table);
 /// @brief Dynamically resolves `RtlNumberGenericTableElements` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlNumberGenericTableElements, NativeError> ResolveRtlNumberGenericTableElements() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlNumberGenericTableElements>(s_cache, ModuleNames::NtDll, "RtlNumberGenericTableElements");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlNumberGenericTableElements(ULongPtr table) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeRtlNumberGenericTableElements(RtlGenericTable* table) noexcept
 {
     const auto fn = ResolveRtlNumberGenericTableElements();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(table);
-    return {};
+    return (*fn)(table);
 }
 
-/// @brief Exported ntdll routine `RtlNumberGenericTableElementsAvl` (clean-room binary inference, ordinal 1340, RVA 0xF9630).
-/// @param table [in] Source type `ULONG_PTR`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnRtlNumberGenericTableElementsAvl = void(CBNT_NTAPI*)(ULongPtr table);
+/// @brief Exported ntdll routine `RtlNumberGenericTableElementsAvl` (manual-audited, ordinal 1340, RVA 0xF9630).
+/// @param table [in] Source type `PRTL_AVL_TABLE`.
+/// @return `std::uint32_t`.
+/// @note Reads the number of records currently stored in the AVL table. An insertion with an existing key leaves this count unchanged. Both x86 images have a 4-byte argument area.
+using TFnRtlNumberGenericTableElementsAvl = std::uint32_t(CBNT_NTAPI*)(RtlAvlTable* table);
 /// @brief Dynamically resolves `RtlNumberGenericTableElementsAvl` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlNumberGenericTableElementsAvl, NativeError> ResolveRtlNumberGenericTableElementsAvl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlNumberGenericTableElementsAvl>(s_cache, ModuleNames::NtDll, "RtlNumberGenericTableElementsAvl");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlNumberGenericTableElementsAvl(ULongPtr table) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeRtlNumberGenericTableElementsAvl(RtlAvlTable* table) noexcept
 {
     const auto fn = ResolveRtlNumberGenericTableElementsAvl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(table);
-    return {};
+    return (*fn)(table);
 }
 
 /// @brief Exported ntdll routine `RtlProtectHeap` (clean-room binary inference, ordinal 1363, RVA 0x66CA0).

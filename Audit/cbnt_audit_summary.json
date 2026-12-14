@@ -1,8 +1,8 @@
 {
-  "schema": "cbnt.audit_manifest.v4",
+  "schema": "cbnt.audit_manifest.v5",
   "target_build": "10.0.26340.10032",
   "third_party_sources": 0,
-  "provenance_statement": "100% genuine clean-room reconstruction from first-party Microsoft sources only (Windows 11 SDK 10.0.26100.0, UCRT/MSVC 14.52, MicrosoftDocs/win32, 55 RSDS-matched Build 10.0.26340.10032 public PDBs, 5 WoW64 w*.pdb S_PUB32 streams, x86 COFF import .libs, KiArgumentTable/W32pArgumentTable, SysWOW64 ret imm16, and strict Rule-0 anonymous-param SSA taint & body invariants).",
+  "provenance_statement": "Declaration evidence includes Microsoft SDK and MSVC headers, Microsoft Learn, import libraries, system images and 50 matched public symbol records. Functional verification is tracked independently.",
   "total_exports": 18842,
   "dll_counts": {
     "advapi32.dll": 854,
@@ -51,8 +51,8 @@
     },
     "ntdll_non_syscall": {
       "functions": 1534,
-      "total_params": 4034,
-      "named_params": 4034,
+      "total_params": 4031,
+      "named_params": 4031,
       "argn_params": 0,
       "named_pct": 100.0
     },
@@ -65,14 +65,14 @@
     },
     "layer_exports": {
       "functions": 14483,
-      "total_params": 41970,
-      "named_params": 41970,
+      "total_params": 41974,
+      "named_params": 41974,
       "argn_params": 0,
       "anonymous_params": 0,
       "named_pct": 100.0
     },
-    "all_22_dlls_total_params": 51673,
-    "all_22_dlls_named_params": 51673,
+    "all_22_dlls_total_params": 51674,
+    "all_22_dlls_named_params": 51674,
     "all_22_dlls_named_pct": 100.0
   },
   "kernel_stub_verification": {
@@ -181,21 +181,21 @@
     "pdb_enums_harvested_total": 8084,
     "pdb_structs_harvested_total": 3486,
     "structs_emitted_by_header": {
-      "NtStructs.h": 69,
+      "NtStructs.h": 70,
       "NtPebTeb.h": 12,
       "NtKernelStructs.h": 23,
       "NtInfoStructs.h": 441,
       "NtRuntimeStructs.h": 1002
     },
-    "structs_emitted_total": 1547,
+    "structs_emitted_total": 1548,
     "layout_static_asserts_by_header": {
-      "NtStructs.h": 84,
+      "NtStructs.h": 87,
       "NtPebTeb.h": 410,
       "NtKernelStructs.h": 287,
       "NtInfoStructs.h": 2493,
       "NtRuntimeStructs.h": 6544
     },
-    "layout_static_asserts_total": 9818,
+    "layout_static_asserts_total": 9821,
     "ntstatus_constants": 2974,
     "constexpr_nt_constants": 212
   },
@@ -206,9 +206,9 @@
       "L1_x86_stack": 17914,
       "L2_service_table_sa": 2481,
       "L3_sdk_ast": 6745,
-      "L4_pdb_tpi": 576,
-      "L5_probe_invariants": 3801,
-      "L6_live_gtest": 18842
+      "L4_pdb_tpi": 574,
+      "L5_probe_invariants": 3805,
+      "L6_live_gtest": 1426
     },
     "compile_time_sdk_ast_static_asserts": 6750,
     "compile_time_ucrt_ast_static_asserts": 451,
@@ -222,8 +222,8 @@
   },
   "function_docs": {
     "total_documented_entries": 25566,
-    "total_parameters_documented": 65370,
-    "total_msdn_backed": 8653,
+    "total_parameters_documented": 65256,
+    "total_msdn_backed": 9279,
     "domains": 28,
     "markdown_files": 29,
     "cli_tool": "Tools/cbnt_doc.py"
@@ -232,20 +232,36 @@
     "total_user_mode_exports": 18842,
     "accounted_pct": 100.0,
     "tier_counts": {
-      "roundtrip_raii_verified": 470,
-      "child_isolated_verified": 14,
-      "live_multimode_verified": 4300,
-      "live_calibrated_verified": 3420,
-      "data_or_retired_verified": 336,
-      "pe_and_abi_verified_guarded": 10302
+      "child_isolated_verified": 290,
+      "functional_review_pending": 14142,
+      "hard_barrier_verified": 425,
+      "live_calibrated_verified": 614,
+      "live_multimode_verified": 2235,
+      "roundtrip_raii_verified": 1136
     },
-    "unique_live_invoked_exports": 8204,
-    "layer_live_primary_exports": 5579,
-    "layer_extra_multimode_tests": 5306,
-    "native_multimode_unique_exports": 1790,
-    "native_multimode_tests": 4925,
-    "enum_upper_bounds_swept": 45,
-    "enum_drift_alerts_on_26100": 0
+    "unique_live_invoked_exports": 18417,
+    "functional_suite_observations": 15568,
+    "reviewed_exports": 1426,
+    "review_pending": 16991,
+    "hard_barrier_total": 425,
+    "tier2_only_total": 2849,
+    "single_mode_parameterized_total": 16021,
+    "dimension_totals": {
+      "buffer_sizing_verified": 179,
+      "flags_enum_matrix_verified": 170,
+      "negative_boundary_verified": 714,
+      "optional_param_verified": 175,
+      "positive_verified": 1238
+    },
+    "flow_coverage_totals": {
+      "data_content": 27,
+      "hard_barrier": 425,
+      "positive": 497,
+      "positive_and_negative": 714,
+      "retired_status": 143,
+      "terminal_status": 45,
+      "unproved": 16991
+    }
   },
   "retail_pe_sha256": {
     "ntdll.dll": {

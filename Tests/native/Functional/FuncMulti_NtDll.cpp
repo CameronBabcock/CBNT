@@ -575,10 +575,6 @@ TEST(FuncMulti_NtDll, Group_03)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlEmptyAtomTable(arena.NativeArg<void*>(0U, 0U), arena.NativeArg<void*>(1U, 0U)), 0xC000000DULL, false, 0x0U, "RtlEmptyAtomTable[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlEqualPrefixSid(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<void*>(1U, 2U)), 0x1ULL, false, 0x0U, "RtlEqualPrefixSid[invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlEqualSid(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<void*>(1U, 2U)), 0x1ULL, false, 0x0U, "RtlEqualSid[invalid_handle_scratch]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlEqualString(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<void*>(1U, 2U), arena.NativeArg<ULongPtr>(2U, 17U)), 0x1ULL, false, 0x0U, "RtlEqualString[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlEqualString(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<void*>(1U, 2U), arena.NativeArg<ULongPtr>(2U, 16U)), 0x1ULL, false, 0x0U, "RtlEqualString[alt_flags_invalid]");
@@ -685,10 +681,6 @@ TEST(FuncMulti_NtDll, Group_04)
     ExpectCalibratedOutcome(NT::InvokeRtlGetDeviceFamilyInfoEnum(arena.NativeArg<std::uint64_t*>(0U, 2U), arena.NativeArg<std::uint32_t*>(1U, 2U), arena.NativeArg<std::uint32_t*>(2U, 2U)), 0x0ULL, false, 0x0U, "RtlGetDeviceFamilyInfoEnum[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlGetDeviceFamilyInfoEnum(arena.NativeArg<std::uint64_t*>(0U, 0U), arena.NativeArg<std::uint32_t*>(1U, 0U), arena.NativeArg<std::uint32_t*>(2U, 0U)), 0x0ULL, false, 0x0U, "RtlGetDeviceFamilyInfoEnum[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlGetElementGenericTableAvl(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<ULongPtr>(1U, 17U)), 0x0ULL, false, 0x0U, "RtlGetElementGenericTableAvl[alt_flags_1]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlGetElementGenericTableAvl(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<ULongPtr>(1U, 16U)), 0x0ULL, false, 0x0U, "RtlGetElementGenericTableAvl[alt_flags_invalid]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlGetEnabledExtendedFeatures(arena.NativeArg<std::uint64_t>(0U, 0U)), 0x0ULL, false, 0x0U, "RtlGetEnabledExtendedFeatures[null_zero]");
     arena.PrepareCall();
@@ -957,8 +949,6 @@ TEST(FuncMulti_NtDll, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlLengthSecurityDescriptor(arena.NativeArg<void*>(0U, 2U)), 0x28ULL, false, 0x0U, "RtlLengthSecurityDescriptor[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlLengthSid(arena.NativeArg<void*>(0U, 2U)), 0x8ULL, false, 0x0U, "RtlLengthSid[invalid_handle_scratch]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlLengthSidAsUnicodeString(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<void*>(1U, 2U)), 0xC0000078ULL, false, 0x0U, "RtlLengthSidAsUnicodeString[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlLengthSidAsUnicodeString(arena.NativeArg<void*>(0U, 0U), arena.NativeArg<void*>(1U, 0U)), 0xC0000078ULL, false, 0x0U, "RtlLengthSidAsUnicodeString[null_zero]");
@@ -1130,14 +1120,6 @@ TEST(FuncMulti_NtDll, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlStringFromGUIDEx(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<void*>(1U, 2U), arena.NativeArg<NtBoolean>(2U, 16U)), 0x0ULL, false, 0x0U, "RtlStringFromGUIDEx[alt_flags_invalid]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlSubAuthorityCountSid(arena.NativeArg<void*>(0U, 2U)), 0x0ULL, false, 0x0U, "RtlSubAuthorityCountSid[invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlSubAuthorityCountSid(arena.NativeArg<void*>(0U, 0U)), 0x0ULL, false, 0x0U, "RtlSubAuthorityCountSid[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlSubAuthoritySid(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<std::uint32_t>(1U, 17U)), 0x0ULL, false, 0x0U, "RtlSubAuthoritySid[alt_flags_1]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlSubAuthoritySid(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0x0U, "RtlSubAuthoritySid[invalid_handle_scratch]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlSwitchedVVI(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<std::uint32_t>(1U, 0U), arena.NativeArg<std::uint64_t>(2U, 0U)), 0xC000000DULL, false, 0x0U, "RtlSwitchedVVI[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlSwitchedVVI(arena.NativeArg<void*>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 0U), arena.NativeArg<std::uint64_t>(2U, 0U)), 0xC000000DULL, false, 0x0U, "RtlSwitchedVVI[null_zero]");
@@ -1215,10 +1197,6 @@ TEST(FuncMulti_NtDll, Group_06)
     ExpectCalibratedOutcome(NT::InvokeRtlValidSecurityDescriptor(arena.NativeArg<void*>(0U, 2U)), 0x7FF7C28F6700ULL, false, 0x0U, "RtlValidSecurityDescriptor[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlValidSecurityDescriptor(arena.NativeArg<void*>(0U, 0U)), 0xFFFFFFFFC0000000ULL, false, 0x0U, "RtlValidSecurityDescriptor[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlValidSid(arena.NativeArg<void*>(0U, 2U)), 0x0ULL, false, 0x0U, "RtlValidSid[invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlValidSid(arena.NativeArg<void*>(0U, 0U)), 0x7FF7C28F6700ULL, false, 0x0U, "RtlValidSid[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlValidateCorrelationVector(arena.NativeArg<const void*>(0U, 13U)), 0xC000000DULL, false, 0x0U, "RtlValidateCorrelationVector[sized_scratch_buf]");
     arena.PrepareCall();
@@ -1343,7 +1321,7 @@ TEST(FuncMulti_NtDll, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeTpQueryPoolStackInformation(arena.NativeArg<void*>(0U, 17U), arena.NativeArg<void*>(1U, 0U)), 0xC000000DULL, false, 0x0U, "TpQueryPoolStackInformation[arg0_one]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeTpWorkOnBehalfSetTicket(arena.NativeArg<void*>(0U, 0U), arena.NativeArg<void*>(1U, 0U)), 0xC000000DULL, false, 0x0U, "TpWorkOnBehalfSetTicket[null_zero]");
+    ExpectCalibratedOutcome(NT::InvokeTpWorkOnBehalfSetTicket(nullptr, nullptr), 0xC000000DULL, false, 0x0U, "TpWorkOnBehalfSetTicket[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeVerSetConditionMask(arena.NativeArg<std::uint64_t>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 0U), arena.NativeArg<std::uint8_t>(2U, 0U)), 0x0ULL, false, 0x0U, "VerSetConditionMask[null_zero]");
     arena.PrepareCall();

@@ -364,7 +364,7 @@ public:
     {
         if (m_fp != nullptr)
         {
-            static_cast<void>(UCRT::Invokefclose(m_fp));
+            ::CbNt::Testing::ExpectValEq(UCRT::Invokefclose(m_fp), 0U, "fclose");
         }
         m_fp = next;
     }
@@ -393,7 +393,7 @@ public:
     {
         if (m_fd >= 0)
         {
-            static_cast<void>(UCRT::Invoke_close(m_fd));
+            ::CbNt::Testing::ExpectValEq(UCRT::Invoke_close(m_fd), 0U, "_close");
         }
         m_fd = next;
     }
@@ -422,7 +422,7 @@ public:
     {
         if (m_handle != -1)
         {
-            static_cast<void>(UCRT::Invoke_findclose(m_handle));
+            ::CbNt::Testing::ExpectValEq(UCRT::Invoke_findclose(m_handle), 0U, "_findclose");
         }
         m_handle = next;
     }
@@ -481,11 +481,20 @@ auto WithVaList(Fn fn, ...)
     return result;
 }
 
-void SuppressChildCrashDialogs() noexcept
+bool SuppressChildCrashDialogs() noexcept
 {
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
-    static_cast<void>(UCRT::Invoke_set_abort_behavior(0U, 3U));
-    static_cast<void>(UCRT::Invoke_set_error_mode(_OUT_TO_STDERR));
+    const auto before = UCRT::Invoke_set_abort_behavior(0U, 0U);
+    const auto previous = UCRT::Invoke_set_abort_behavior(0U, 3U);
+    const auto current = UCRT::Invoke_set_abort_behavior(0U, 0U);
+    if (!before || !previous || !current || *previous != *before || *current != (*before & ~3U))
+    {
+        return false;
+    }
+    const auto mode = UCRT::Invoke_set_error_mode(_REPORT_ERRMODE);
+    const auto prior = UCRT::Invoke_set_error_mode(_OUT_TO_STDERR);
+    const auto check = UCRT::Invoke_set_error_mode(_REPORT_ERRMODE);
+    return mode && prior && check && *mode != -1 && *prior == *mode && *check == _OUT_TO_STDERR;
 }
 
 // ============================================================================
@@ -551,7 +560,10 @@ bool ProbeX86CxxFrameHandler(int which, void* ctx, std::uint32_t* outCode) noexc
 
 int ChildWave4SsReportGsFailure()
 {
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_report_gsfailure(0xDEADBEEFU));
     return 0;
 }
@@ -563,7 +575,10 @@ int ChildWave4SsReportGsFailure()
 int ChildWave4SsEhRtti()
 {
     ChildOutcomeTracker v;
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
 
     // A. _CreateFrameInfo & _FindAndUnlinkFrame
     {
@@ -810,13 +825,16 @@ int ChildWave4SsEhRtti()
 int ChildWave4SsConioDetached()
 {
     ChildOutcomeTracker v;
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
 
     // Detach inherited console before first conio call so CONIN$/CONOUT$ fail immediately (zero hang in S0/S1).
     ::FreeConsole();
 
     const auto prevIph = UCRT::Invoke_set_thread_local_invalid_parameter_handler(
-        std::bit_cast<void*>(&Wave4SsInvalidParamNoop));
+        &Wave4SsInvalidParamNoop);
     v.VerifyCond(prevIph.has_value() && (*prevIph == nullptr || *prevIph != nullptr), "conio_tl_iph_install");
 
     // Pushback buffer round-trip (_ungetwch_nolock)
@@ -871,7 +889,7 @@ int ChildWave4SsConioDetached()
         &scanOut);
     v.VerifyEq(rCws, static_cast<std::uint64_t>(static_cast<std::int64_t>(EOF)), "__conio_common_vcwscanf[eof]");
 
-    static_cast<void>(UCRT::Invoke_set_thread_local_invalid_parameter_handler(prevIph.value_or(nullptr)));
+    ::CbNt::Testing::ExpectValEq(UCRT::Invoke_set_thread_local_invalid_parameter_handler(prevIph.value_or(nullptr)), &Wave4SsInvalidParamNoop, "_set_thread_local_invalid_parameter_handler");
     return v.ExitCode();
 }
 
@@ -882,7 +900,10 @@ int ChildWave4SsConioDetached()
 int ChildWave4SsStdStreamsRedirected()
 {
     ChildOutcomeTracker v;
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
 
     Fix::ScopedTempDir dir(L"w4_ss_std");
     v.VerifyCond(dir.Valid(), "std_dir_valid");
@@ -914,8 +935,8 @@ int ChildWave4SsStdStreamsRedirected()
     v.VerifyEq(UCRT::Invoke_fputwchar(L'F'), static_cast<std::uint64_t>(L'F'), "_fputwchar");
     v.VerifyEq(UCRT::Invokefflush(pStdout), 0ULL, "fflush_stdout");
 
-    static_cast<void>(UCRT::Invokefreopen("NUL", "r", pStdin));
-    static_cast<void>(UCRT::Invokefreopen("NUL", "w", pStdout));
+    ::CbNt::Testing::ExpectValEq(UCRT::Invokefreopen("NUL", "r", pStdin), pStdin, "freopen");
+    ::CbNt::Testing::ExpectValEq(UCRT::Invokefreopen("NUL", "w", pStdout), pStdout, "freopen");
 
     const auto outBytes = outFile.ReadAllBytes();
     const std::string outText(outBytes.begin(), outBytes.end());
@@ -931,7 +952,10 @@ int ChildWave4SsStdStreamsRedirected()
 int ChildWave4SsPtdAndCrtState()
 {
     ChildOutcomeTracker v;
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
 
     // A. Global CRT state mutators & queries: _callnewh, _seterrormode, _setmaxstdio, _get_*
     {
@@ -941,7 +965,7 @@ int ChildWave4SsPtdAndCrtState()
         v.VerifyCond(g_w4SsNewHandlerCount.load(std::memory_order_relaxed) == 1, "_callnewh[ran]");
         if (prevNh.has_value())
         {
-            static_cast<void>(UCRT::Invoke_set_new_handler(*prevNh));
+            ::CbNt::Testing::ExpectValEq(UCRT::Invoke_set_new_handler(*prevNh), std::bit_cast<void*>(&Wave4SsNewHandler), "_set_new_handler");
         }
 
         v.VerifyVoid(UCRT::Invoke_seterrormode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX), "_seterrormode");
@@ -2671,5 +2695,6 @@ TEST(FuncMulti_Wave4_UcrtBase_StdioString, ChildIsolatedEhRttiConioStdStreamsPtd
     const auto gsRes = Fix::RunSelfChildProbe("w4_ucrt_ss_report_gsfailure", 15000U);
     ASSERT_TRUE(gsRes.launched) << "w4_ucrt_ss_report_gsfailure: " << gsRes.output;
     EXPECT_FALSE(gsRes.timedOut) << "w4_ucrt_ss_report_gsfailure: " << gsRes.output;
+    EXPECT_NE(gsRes.exitCode, 121U) << "CRT setup failed";
     EXPECT_NE(gsRes.exitCode, 0U) << "w4_ucrt_ss_report_gsfailure: " << gsRes.output;
 }

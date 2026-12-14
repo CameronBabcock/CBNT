@@ -422,13 +422,12 @@ TEST(FuncMulti_Wave1_Raii, BCryptNCryptAndWinHttpMultiMode)
     ExpectNtErr(BC::InvokeBCryptGenRandom(nullptr, rngB.data(), static_cast<std::uint32_t>(rngB.size()), 0xFFFFFFFFU), "BCryptGenRandom[flag_invalid]");
     ExpectNtOk(BC::InvokeBCryptCloseAlgorithmProvider(hAlg, 0U), "BCryptCloseAlgorithmProvider[raii_close]");
 
-    void* hSslProvPtr = nullptr;
-    ExpectNtOk(NC::InvokeSslOpenProvider(&hSslProvPtr, L"Microsoft SSL Protocol Provider", 0U), "SslOpenProvider[raii_positive]");
-    ASSERT_NE(hSslProvPtr, nullptr);
-    const std::uintptr_t hSslProv = std::bit_cast<std::uintptr_t>(hSslProvPtr);
-    ExpectNtOk(NC::InvokeSslIncrementProviderReferenceCount(static_cast<std::uint32_t*>(hSslProvPtr)), "SslIncrementProviderReferenceCount[raii_positive]");
+    NCRYPT_PROV_HANDLE hSslProv = 0;
+    ExpectNtOk(NC::InvokeSslOpenProvider(&hSslProv, L"Microsoft SSL Protocol Provider", 0U), "SslOpenProvider[raii_positive]");
+    ASSERT_NE(hSslProv, 0U);
+    ExpectNtOk(NC::InvokeSslIncrementProviderReferenceCount(hSslProv), "SslIncrementProviderReferenceCount[raii_positive]");
     ExpectNtOk(NC::InvokeSslDecrementProviderReferenceCount(hSslProv), "SslDecrementProviderReferenceCount[raii_positive]");
-    ExpectNtOk(NC::InvokeSslIncrementProviderReferenceCount(static_cast<std::uint32_t*>(hSslProvPtr)), "SslIncrementProviderReferenceCount[repeat2]");
+    ExpectNtOk(NC::InvokeSslIncrementProviderReferenceCount(hSslProv), "SslIncrementProviderReferenceCount[repeat2]");
     ExpectNtOk(NC::InvokeSslDecrementProviderReferenceCount(hSslProv), "SslDecrementProviderReferenceCount[repeat2]");
 
     std::uint32_t hdrSz = 0U;
@@ -442,13 +441,13 @@ TEST(FuncMulti_Wave1_Raii, BCryptNCryptAndWinHttpMultiMode)
     ExpectNtErr(NC::InvokeSslProtectSessionTicket(hSslProv, 0U, ticketIn.data(), 4U, ticketOut.data(), 64U, &cbOut), "SslProtectSessionTicket[valid_prov_nonnull_bufs]");
     ExpectNtErr(NC::InvokeSslUnprotectSessionTicket(hSslProv, 0U, ticketIn.data(), 4U, ticketOut.data(), 64U, &cbOut), "SslUnprotectSessionTicket[valid_prov_nonnull_bufs]");
 
-    std::array<std::uint32_t, 4> cLenOut{};
-    ExpectNtErr(NC::InvokeSslLookupCipherLengths(hSslProv, 0x0303U, 0x002FU, 0U, std::bit_cast<std::uintptr_t>(cLenOut.data()), 0U, 0), "SslLookupCipherLengths[valid_prov_tls12]");
+    alignas(void*) std::array<std::uint32_t, 4> cLenOut{};
+    ExpectNtErr(NC::InvokeSslLookupCipherLengths(hSslProv, 0x0303U, 0x002FU, 0U, std::bit_cast<NC::NCRYPT_SSL_CIPHER_LENGTHS*>(cLenOut.data()), 0U, 0), "SslLookupCipherLengths[valid_prov_tls12]");
     ExpectNtErr(NC::InvokeSslLookupCipherLengths(0U, 0U, 0U, 0U, 0U, 1U, 1), "SslLookupCipherLengths[null_prov_flag1]");
-    std::array<std::uint8_t, 2048> csInfo{};
-    ExpectNtOk(NC::InvokeSslLookupCipherSuiteInfo(hSslProv, 0x0303U, 0x002FU, 0U, std::bit_cast<std::uintptr_t>(csInfo.data()), 0), "SslLookupCipherSuiteInfo[valid_prov_tls12]");
+    alignas(void*) std::array<std::uint8_t, 2048> csInfo{};
+    ExpectNtOk(NC::InvokeSslLookupCipherSuiteInfo(hSslProv, 0x0303U, 0x002FU, 0U, std::bit_cast<NC::NCRYPT_SSL_CIPHER_SUITE*>(csInfo.data()), 0), "SslLookupCipherSuiteInfo[valid_prov_tls12]");
     ExpectNtErr(NC::InvokeSslLookupCipherSuiteInfo(0U, 0U, 0U, 0U, 0U, 1), "SslLookupCipherSuiteInfo[null_prov_flag1]");
-    ExpectNtOk(NC::InvokeSslFreeObject(std::bit_cast<std::int32_t*>(hSslProv), 0U), "SslFreeObject[raii_close]");
+    ExpectNtOk(NC::InvokeSslFreeObject(hSslProv, 0U), "SslFreeObject[raii_close]");
 
     void* hSess = WH::InvokeWinHttpOpen(L"CbntWave1/1.0", 1U, nullptr, nullptr, 0U).value_or(nullptr);
     ASSERT_NE(hSess, nullptr);
@@ -485,9 +484,9 @@ TEST(FuncMulti_Wave1_Raii, Ws2DnsSecHostCfgMgrMultiMode)
     const auto rIp1 = WS::Invokeinet_ntoa(0x0100007FU);
     ASSERT_TRUE(rIp1.has_value() && *rIp1 != nullptr);
     EXPECT_STREQ(*rIp1, "127.0.0.1");
-    const auto rIp2 = WS::Invokeinet_ntoa(0x0201000AU);
+    const auto rIp2 = WS::Invokeinet_ntoa(0x020200C0U);
     ASSERT_TRUE(rIp2.has_value() && *rIp2 != nullptr);
-    EXPECT_STREQ(*rIp2, "10.0.1.2");
+    EXPECT_STREQ(*rIp2, "192.0.2.2");
 
     void* aiRes = nullptr;
     ExpectValEq(WS::Invokegetaddrinfo("127.0.0.1", "80", nullptr, &aiRes), 0ULL, "getaddrinfo[loopback_positive]");
@@ -521,7 +520,7 @@ TEST(FuncMulti_Wave1_Raii, Ws2DnsSecHostCfgMgrMultiMode)
     const auto cancelIf = [](const std::expected<HANDLE, CbNt::LoadError>& hRes, const char* lbl) {
         ASSERT_TRUE(hRes.has_value()) << lbl;
         EXPECT_NE(*hRes, nullptr) << lbl;
-        if (*hRes != nullptr) { static_cast<void>(WS::InvokeWSACancelAsyncRequest(*hRes)); }
+        if (*hRes != nullptr) { ::CbNt::Testing::ExpectValEq(WS::InvokeWSACancelAsyncRequest(*hRes), 0U, "WSACancelAsyncRequest"); }
     };
     cancelIf(WS::InvokeWSAAsyncGetHostByAddr(nullptr, WM_USER + 1U, std::bit_cast<const char*>(&loopAddr), 4, 2, bigAsyncBuf.data(), 1024), "WSAAsyncGetHostByAddr[loopback]");
     cancelIf(WS::InvokeWSAAsyncGetHostByName(nullptr, WM_USER + 2U, "localhost", bigAsyncBuf.data(), 1024), "WSAAsyncGetHostByName[localhost]");

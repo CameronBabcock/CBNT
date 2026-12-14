@@ -18,7 +18,7 @@ Executes DNS client resolver `adaptive timeout clear interface specific configur
 - **Signature:** `void CBNT_WINAPI AdaptiveTimeout_ClearInterfaceSpecificConfiguration()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeAdaptiveTimeout_ClearInterfaceSpecificConfiguration(); !res.has_value()) { /* handle load error */ }
 ```
@@ -62,7 +62,7 @@ Adds ref query blob ex within the DNS client resolver; delegates to `dnsapi!Dns_
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::int32_t memVal{};
 if (auto res = CbNt::Layers::DnsApi::InvokeAddRefQueryBlobEx(&memVal, "", 0ULL, 0); !res.has_value()) { /* handle load error */ }
@@ -72,23 +72,22 @@ if (auto res = CbNt::Layers::DnsApi::InvokeAddRefQueryBlobEx(&memVal, "", 0ULL, 
 
 **Kind:** `RetiredStub` | **Ordinal:** `14` | **RVA:** `0x89A40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!BreakRecordsIntoBlob` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not split a DNS record list into a packed result. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI BreakRecordsIntoBlob(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `void CBNT_WINAPI BreakRecordsIntoBlob(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeBreakRecordsIntoBlob(0ULL, 0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveBreakRecordsIntoBlob();
 ```
 
 ### `dnsapi!Coalesce_UpdateNetVersion`
@@ -104,7 +103,7 @@ Executes COM runtime `alesce update net version` operation in `dnsapi.dll`; dele
 - **Signature:** `void CBNT_WINAPI Coalesce_UpdateNetVersion()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeCoalesce_UpdateNetVersion(); !res.has_value()) { /* handle load error */ }
 ```
@@ -113,43 +112,41 @@ if (auto res = CbNt::Layers::DnsApi::InvokeCoalesce_UpdateNetVersion(); !res.has
 
 **Kind:** `RetiredStub` | **Ordinal:** `16` | **RVA:** `0x89B90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!CombineRecordsInBlob` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not merge DNS records in a packed result. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI CombineRecordsInBlob(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `void CBNT_WINAPI CombineRecordsInBlob(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeCombineRecordsInBlob(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveCombineRecordsInBlob();
 ```
 
 ### `dnsapi!CreateSendBlob`
 
 **Kind:** `RetiredStub` | **Ordinal:** `17` | **RVA:** `0x89CE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!CreateSendBlob` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not build the state for transmitting a DNS message. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI CreateSendBlob(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeCreateSendBlob(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveCreateSendBlob();
 ```
 
 ### `dnsapi!DeRefQueryBlobEx`
@@ -192,7 +189,7 @@ Delays sort da serverlist within the DNS client resolver; delegates to `dnsapi!D
 - **Signature:** `void CBNT_WINAPI DelaySortDAServerlist()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDelaySortDAServerlist(); !res.has_value()) { /* handle load error */ }
 ```
@@ -201,160 +198,151 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDelaySortDAServerlist(); !res.has_val
 
 **Kind:** `Function` | **Ordinal:** `20` | **RVA:** `0x85CC0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_a)
 
-The DnsAcquireContextHandle function type acquires a context handle to a set of credentials.
+Copies the supplied ANSI identity for a later DNS operation. Acquisition does not send a DNS update.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Acquire a context with synthetic identity text; Reject a missing output address.
 - **Direct Callees:** `dnsapi!Dns_CreateAPIContext`, `dnsapi!WPP_SF_Dqq`, `sspicli!SspiEncodeAuthIdentityAsStrings`, `sspicli!SspiEncodeStringsAsAuthIdentity`, `sspicli!SspiLocalFree`, `dnsapi!WPP_SF_d`
-- **Signature:** `std::int32_t CBNT_WINAPI DnsAcquireContextHandle_A(std::uint32_t credentialFlags, void* credentials, HANDLE* pContext)`
+- **Signature:** `LONG CBNT_WINAPI DnsAcquireContextHandle_A(DWORD credentialFlags, PVOID credentials, PHANDLE pContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `credentialFlags` | `std::uint32_t` | `in` | `4/4B` | A flag that indicates the character encoding. Set to TRUE for Unicode, FALSE for ANSI. |
-| 1 | `credentials` | `void*` | `in, opt` | `8/4B` | A pointer to a SEC_WINNT_AUTH_IDENTITY_W structure or a SEC_WINNT_AUTH_IDENTITY_A structure that contains the name, domain, and password of the account to be used in a secure dynamic update. |
-| 2 | `pContext` | `HANDLE*` | `out` | `8/4B` | A pointer to a handle pointing to the returned credentials. |
+| 0 | `credentialFlags` | `DWORD` | `in` | `4/4B` | Use TRUE for Unicode credentials and FALSE for ANSI credentials. |
+| 1 | `credentials` | `PVOID` | `in, opt` | `8/4B` | Optional authentication identity in the selected encoding. |
+| 2 | `pContext` | `PHANDLE` | `out` | `8/4B` | Receives the context to release with DnsReleaseContextHandle. |
 
-- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns ERROR_SUCCESS for a valid local copy or ERROR_INVALID_PARAMETER if the output address is missing.
+- **Status and boundary behavior** ERROR_INVALID_PARAMETER (87).
 ```cpp
-HANDLE pContextVal{};
-const auto res = CbNt::Layers::DnsApi::InvokeDnsAcquireContextHandle_A(0U, nullptr, &pContextVal);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsAcquireContextHandle_A();
 ```
 
 ### `dnsapi!DnsAcquireContextHandle_W`
 
 **Kind:** `Function` | **Ordinal:** `21` | **RVA:** `0x85E40` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_w)
 
-The DnsAcquireContextHandle function type acquires a context handle to a set of credentials.
+Copies the supplied Unicode identity for a later DNS operation. Acquisition does not send a DNS update.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Acquire a context with synthetic identity text; Reject a missing output address.
 - **Direct Callees:** `dnsapi!Dns_CreateAPIContext`, `dnsapi!WPP_SF_Dqq`, `sspicli!SspiCopyAuthIdentity`, `dnsapi!WPP_SF_d`
 - **Callers (1 across corpus):** `dnsapi!DnsDhcpSrvRegisterInitEx`
-- **Signature:** `std::int32_t CBNT_WINAPI DnsAcquireContextHandle_W(std::uint32_t credentialFlags, void* credentials, HANDLE* pContext)`
+- **Signature:** `LONG CBNT_WINAPI DnsAcquireContextHandle_W(DWORD credentialFlags, PVOID credentials, PHANDLE pContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `credentialFlags` | `std::uint32_t` | `in` | `4/4B` | A flag that indicates the character encoding. Set to TRUE for Unicode, FALSE for ANSI. |
-| 1 | `credentials` | `void*` | `in, opt` | `8/4B` | A pointer to a SEC_WINNT_AUTH_IDENTITY_W structure or a SEC_WINNT_AUTH_IDENTITY_A structure that contains the name, domain, and password of the account to be used in a secure dynamic update. |
-| 2 | `pContext` | `HANDLE*` | `out` | `8/4B` | A pointer to a handle pointing to the returned credentials. |
+| 0 | `credentialFlags` | `DWORD` | `in` | `4/4B` | Use TRUE for Unicode credentials and FALSE for ANSI credentials. |
+| 1 | `credentials` | `PVOID` | `in, opt` | `8/4B` | Optional authentication identity in the selected encoding. |
+| 2 | `pContext` | `PHANDLE` | `out` | `8/4B` | Receives the context to release with DnsReleaseContextHandle. |
 
-- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns ERROR_SUCCESS for a valid local copy or ERROR_INVALID_PARAMETER if the output address is missing.
+- **Status and boundary behavior** ERROR_INVALID_PARAMETER (87).
 ```cpp
-HANDLE pContextVal{};
-const auto res = CbNt::Layers::DnsApi::InvokeDnsAcquireContextHandle_W(0U, nullptr, &pContextVal);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsAcquireContextHandle_W();
 ```
 
 ### `dnsapi!DnsAddrArrayAddAddr`
 
 **Kind:** `RetiredStub` | **Ordinal:** `22` | **RVA:** `0x89E30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAddrArrayAddAddr` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not append a DNS address to a caller-supplied array. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsAddrArrayAddAddr(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsAddrArrayAddAddr(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsAddrArrayAddAddr();
 ```
 
 ### `dnsapi!DnsAddrArrayAddIp4`
 
 **Kind:** `RetiredStub` | **Ordinal:** `23` | **RVA:** `0x89F80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAddrArrayAddIp4` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not append an IPv4 address to a DNS address array. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsAddrArrayAddIp4(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsAddrArrayAddIp4(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsAddrArrayAddIp4();
 ```
 
 ### `dnsapi!DnsAddrArrayCreate`
 
 **Kind:** `RetiredStub` | **Ordinal:** `24` | **RVA:** `0x8A0D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAddrArrayCreate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not allocate an array for DNS addresses. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsAddrArrayCreate(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsAddrArrayCreate(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsAddrArrayCreate();
 ```
 
 ### `dnsapi!DnsAddrBuildFromDnsRecord`
 
 **Kind:** `RetiredStub` | **Ordinal:** `25` | **RVA:** `0x8A220` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAddrBuildFromDnsRecord` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not extract an address from a DNS resource record. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsAddrBuildFromDnsRecord(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsAddrBuildFromDnsRecord(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsAddrBuildFromDnsRecord();
 ```
 
 ### `dnsapi!DnsAllocateRecord`
 
 **Kind:** `RetiredStub` | **Ordinal:** `26` | **RVA:** `0x8A370` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAllocateRecord` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not allocate a DNS resource record. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsAllocateRecord(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsAllocateRecord(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsAllocateRecord();
 ```
 
 ### `dnsapi!DnsApiAlloc`
@@ -429,23 +417,22 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsApiFree(nullptr); !res.has_value()
 
 **Kind:** `RetiredStub` | **Ordinal:** `30` | **RVA:** `0x8A4C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsApiHeapReset` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not reset the DNS API's allocation heap. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsApiHeapReset(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `void CBNT_WINAPI DnsApiHeapReset(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsApiHeapReset(0ULL, 0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsApiHeapReset();
 ```
 
 ### `dnsapi!DnsApiOnNetworkChange`
@@ -465,7 +452,7 @@ Executes DNS client resolver `api on network change` operation in `dnsapi.dll`; 
 | 0 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsApiOnNetworkChange(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -498,72 +485,69 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `33` | **RVA:** `0x8A610` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsApiSetDebugGlobals` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not change DNS diagnostic settings. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsApiSetDebugGlobals(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsApiSetDebugGlobals(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsApiSetDebugGlobals();
 ```
 
 ### `dnsapi!DnsAsyncRegisterHostAddrs`
 
 **Kind:** `RetiredStub` | **Ordinal:** `34` | **RVA:** `0x8A760` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAsyncRegisterHostAddrs` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `40B`).
+On Build 26340, this entry does not queue asynchronous registration of host addresses. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 40 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsAsyncRegisterHostAddrs(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 7 | `unused8` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 8 | `unused9` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 9 | `unused10` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 7 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 7 | `unused8` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 8 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 8 | `unused9` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 9 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 9 | `unused10` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 10 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsAsyncRegisterHostAddrs(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsAsyncRegisterHostAddrs();
 ```
 
 ### `dnsapi!DnsAsyncRegisterInit`
 
 **Kind:** `RetiredStub` | **Ordinal:** `35` | **RVA:** `0x8A8B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAsyncRegisterInit` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not initialize asynchronous DNS registration. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsAsyncRegisterInit(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsAsyncRegisterInit(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsAsyncRegisterInit();
 ```
 
 ### `dnsapi!DnsAsyncRegisterTerm`
@@ -577,7 +561,7 @@ Executes DNS client resolver `async register term` operation in `dnsapi.dll`; de
 - **Signature:** `std::uintptr_t CBNT_WINAPI DnsAsyncRegisterTerm()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsAsyncRegisterTerm();
 if (res.has_value()) { /* consume *res */ }
@@ -587,23 +571,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `37` | **RVA:** `0x8AB50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsBuildDotHost` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not combine a host label and suffix into a dotted name. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsBuildDotHost(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsBuildDotHost(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsBuildDotHost();
 ```
 
 ### `dnsapi!DnsCancelQuery`
@@ -657,65 +640,62 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `40` | **RVA:** `0x8ACA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCheckNrptRuleIntegrity` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not validate the integrity of a name-resolution policy rule. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsCheckNrptRuleIntegrity(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsCheckNrptRuleIntegrity(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsCheckNrptRuleIntegrity();
 ```
 
 ### `dnsapi!DnsCheckNrptRules`
 
 **Kind:** `RetiredStub` | **Ordinal:** `41` | **RVA:** `0x8ADF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCheckNrptRules` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not evaluate the configured name-resolution policy rules. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsCheckNrptRules(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsCheckNrptRules(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsCheckNrptRules();
 ```
 
 ### `dnsapi!DnsCleanupTcpConnections`
 
 **Kind:** `RetiredStub` | **Ordinal:** `42` | **RVA:** `0x8AF40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCleanupTcpConnections` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not release cached DNS TCP connections. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsCleanupTcpConnections(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI DnsCleanupTcpConnections(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsCleanupTcpConnections(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsCleanupTcpConnections();
 ```
 
 ### `dnsapi!DnsConnectionDeletePolicyEntries`
@@ -734,7 +714,7 @@ Executes DNS client resolver `connection delete policy entries` operation in `dn
 | 0 | `policyEntryTag` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying policy entry tag. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionDeletePolicyEntries(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -780,7 +760,7 @@ Executes DNS client resolver `connection delete policy entries private` operatio
 | 1 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionDeletePolicyEntriesPrivate(0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -825,7 +805,7 @@ Executes DNS client resolver `connection free name list` operation in `dnsapi.dl
 | 0 | `pNameList` | `void*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving name list on output. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeNameList(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -845,7 +825,7 @@ Executes DNS client resolver `connection free proxy info` operation in `dnsapi.d
 | 0 | `pProxyInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeProxyInfo(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -887,7 +867,7 @@ Executes DNS client resolver `connection free proxy list` operation in `dnsapi.d
 | 0 | `pProxyList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy list storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeProxyList(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1084,7 +1064,7 @@ Executes DNS client resolver `connection set policy entries private` operation i
 | 2 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionSetPolicyEntriesPrivate(0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1140,113 +1120,108 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `61` | **RVA:** `0x8B090` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCopyStringEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+On Build 26340, this entry does not copy or convert a DNS string into the destination. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsCopyStringEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsCopyStringEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsCopyStringEx();
 ```
 
 ### `dnsapi!DnsCreateReverseNameStringForIpAddress`
 
 **Kind:** `RetiredStub` | **Ordinal:** `62` | **RVA:** `0x8B1E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCreateReverseNameStringForIpAddress` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not construct a reverse lookup name for an IP address. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsCreateReverseNameStringForIpAddress(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsCreateReverseNameStringForIpAddress(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsCreateReverseNameStringForIpAddress();
 ```
 
 ### `dnsapi!DnsCreateStandardDnsNameCopy`
 
 **Kind:** `RetiredStub` | **Ordinal:** `63` | **RVA:** `0x8B330` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCreateStandardDnsNameCopy` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not allocate a normalized copy of a DNS name. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsCreateStandardDnsNameCopy(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsCreateStandardDnsNameCopy(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsCreateStandardDnsNameCopy();
 ```
 
 ### `dnsapi!DnsCreateStringCopy`
 
 **Kind:** `RetiredStub` | **Ordinal:** `64` | **RVA:** `0x8B480` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCreateStringCopy` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not allocate a copy of the input text. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsCreateStringCopy(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsCreateStringCopy(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsCreateStringCopy();
 ```
 
 ### `dnsapi!DnsDeRegisterLocal`
 
 **Kind:** `RetiredStub` | **Ordinal:** `65` | **RVA:** `0x8B5D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDeRegisterLocal` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not remove a local DNS registration. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsDeRegisterLocal(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsDeRegisterLocal(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsDeRegisterLocal();
 ```
 
 ### `dnsapi!DnsDeleteSettings`
@@ -1265,7 +1240,7 @@ Deletes settings within the DNS client resolver; delegates to `dnsapi!GetDnsRpcB
 | 0 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsDeleteSettings(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1288,7 +1263,7 @@ Deletes well known server property within the DNS client resolver; delegates to 
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsDeleteWellKnownServerProperty(0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -1322,30 +1297,29 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `69` | **RVA:** `0x8B720` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDhcpRegisterHostAddrs` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `40B`).
+On Build 26340, this entry does not register host addresses on behalf of a DHCP client. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 40 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpRegisterHostAddrs(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 7 | `unused8` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 8 | `unused9` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 9 | `unused10` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 7 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 7 | `unused8` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 8 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 8 | `unused9` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 9 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 9 | `unused10` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 10 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpRegisterHostAddrs(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsDhcpRegisterHostAddrs();
 ```
 
 ### `dnsapi!DnsDhcpRegisterInit`
@@ -1360,7 +1334,7 @@ Executes DNS client resolver `dhcp register init` operation in `dnsapi.dll`; del
 - **Signature:** `std::uintptr_t CBNT_WINAPI DnsDhcpRegisterInit()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpRegisterInit();
 if (res.has_value()) { /* consume *res */ }
@@ -1377,7 +1351,7 @@ Build 26340 `DNS client resolver` constant-return stub for `dhcp register term` 
 - **Signature:** `std::uintptr_t CBNT_WINAPI DnsDhcpRegisterTerm()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpRegisterTerm();
 if (res.has_value()) { /* consume *res */ }
@@ -1395,7 +1369,7 @@ Executes DNS client resolver `dhcp remove registrations` operation in `dnsapi.dl
 - **Signature:** `std::uintptr_t CBNT_WINAPI DnsDhcpRemoveRegistrations()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpRemoveRegistrations();
 if (res.has_value()) { /* consume *res */ }
@@ -1405,21 +1379,20 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `73` | **RVA:** `0x8B870` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDhcpSrvRegisterHostAddr` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not submit a DHCP server's host-address registration. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpSrvRegisterHostAddr(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterHostAddr(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsDhcpSrvRegisterHostAddr();
 ```
 
 ### `dnsapi!DnsDhcpSrvRegisterHostAddrEx`
@@ -1448,32 +1421,31 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `75` | **RVA:** `0x8B9C0` | **CC:** `stdcall` | **x86 stack:** `48B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDhcpSrvRegisterHostName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `48B`).
+On Build 26340, this entry does not submit a DHCP server's host-name registration. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 48 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpSrvRegisterHostName(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10, std::uintptr_t unused11, std::uintptr_t unused12)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 7 | `unused8` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 8 | `unused9` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 9 | `unused10` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 10 | `unused11` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 11 | `unused12` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 7 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 7 | `unused8` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 8 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 8 | `unused9` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 9 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 9 | `unused10` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 10 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 10 | `unused11` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 11 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 11 | `unused12` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 12 of 12, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterHostName(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsDhcpSrvRegisterHostName();
 ```
 
 ### `dnsapi!DnsDhcpSrvRegisterHostNameEx`
@@ -1513,22 +1485,21 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `77` | **RVA:** `0x8BB10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDhcpSrvRegisterInit` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not initialize registration on behalf of a DHCP server. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpSrvRegisterInit(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterInit(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsDhcpSrvRegisterInit();
 ```
 
 ### `dnsapi!DnsDhcpSrvRegisterInitEx`
@@ -1561,21 +1532,20 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `79` | **RVA:** `0x8BC60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDhcpSrvRegisterInitialize` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not prepare the DHCP server's DNS update state. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpSrvRegisterInitialize(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterInitialize(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsDhcpSrvRegisterInitialize();
 ```
 
 ### `dnsapi!DnsDhcpSrvRegisterTerm`
@@ -1626,24 +1596,23 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `82` | **RVA:** `0x8BDB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDowncaseDnsNameLabel` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not convert a DNS name label to lowercase. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsDowncaseDnsNameLabel(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsDowncaseDnsNameLabel(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsDowncaseDnsNameLabel();
 ```
 
 ### `dnsapi!DnsExtractRecordsFromMessage_UTF8`
@@ -1663,7 +1632,7 @@ The DnsExtractRecordsFromMessage function type extracts resource records (RR) fr
 | 2 | `ppRecord` | `void*` | `out` | `8/4B` | A pointer to a DNS_RECORD structure that contains the list of extracted RRs. To free these records, use the DnsRecordListFree function. |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsExtractRecordsFromMessage_UTF8(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1686,7 +1655,7 @@ The DnsExtractRecordsFromMessage function type extracts resource records (RR) fr
 | 2 | `ppRecord` | `void*` | `out` | `8/4B` | A pointer to a DNS_RECORD structure that contains the list of extracted RRs. To free these records, use the DnsRecordListFree function. |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsExtractRecordsFromMessage_W(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1696,24 +1665,23 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `85` | **RVA:** `0x8BF00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsFindAuthoritativeZone` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not look up the authoritative zone for a DNS name. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsFindAuthoritativeZone(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsFindAuthoritativeZone(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsFindAuthoritativeZone();
 ```
 
 ### `dnsapi!DnsFlushResolverCache`
@@ -1728,7 +1696,7 @@ Flushes resolver cache within the DNS client resolver; delegates to `dnsapi!GetD
 - **Signature:** `std::uintptr_t CBNT_WINAPI DnsFlushResolverCache()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsFlushResolverCache();
 if (res.has_value()) { /* consume *res */ }
@@ -1750,7 +1718,7 @@ Flushes resolver cache entry a within the DNS client resolver; delegates to `dns
 | 0 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsFlushResolverCacheEntry_A("");
 if (res.has_value()) { /* consume *res */ }
@@ -1771,7 +1739,7 @@ Flushes resolver cache entry utf8 within the DNS client resolver; delegates to `
 | 0 | `pszDest` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying dest. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsFlushResolverCacheEntry_UTF8("");
 if (res.has_value()) { /* consume *res */ }
@@ -1793,7 +1761,7 @@ Flushes resolver cache entry w within the DNS client resolver; delegates to `dns
 | 0 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsFlushResolverCacheEntry_W(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -1850,22 +1818,21 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeAdaptersInfo(0U, &outPointerOu
 
 **Kind:** `RetiredStub` | **Ordinal:** `92` | **RVA:** `0x8C050` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsFreeConfigStructure` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not release a DNS configuration structure. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsFreeConfigStructure(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `void CBNT_WINAPI DnsFreeConfigStructure(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsFreeConfigStructure(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsFreeConfigStructure();
 ```
 
 ### `dnsapi!DnsFreeCustomServers`
@@ -1989,23 +1956,22 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreePolicyConfig(0ULL); !res.has_v
 
 **Kind:** `Function` | **Ordinal:** `98` | **RVA:** `0x7D360` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsfreeproxyname)
 
-The DnsFreeProxyName function frees memory allocated for the proxyName member of a DNS_PROXY_INFORMATION structure obtained using the DnsGetProxyInformation function.
+Releases a proxy name allocated by the DNS service library. The inspected implementation ignores null.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Release strings from ordinary and zero-initialized DNS allocations; A null pointer has no effect.
 - **Direct Callees:** `dnsapi!DnsApiFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (6 across corpus):** `dnsapi!DnsGetProxyInformationEx`, `mpssvc!FwMoneisDiagOperationGetEnterpriseId`, `winethc!sub_180003014`, `winethc!sub_18000D7A0`, `winethc!sub_18000E660`, `winhttp!DaAsyncContext::~DaAsyncContext`
-- **Signature:** `void CBNT_WINAPI DnsFreeProxyName(wchar_t* proxyName)`
+- **Signature:** `void CBNT_WINAPI DnsFreeProxyName(PWSTR proxyName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `proxyName` | `wchar_t*` | `inout` | `8/4B` | A pointer to the proxyName string to be freed. |
+| 0 | `proxyName` | `PWSTR` | `in, opt` | `8/4B` | DNS-allocated wide string to release. Do not supply a pointer to string literal storage. |
 
-- **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** No return value. A non-null string must no longer be accessed after this call.
+- **Status and boundary behavior** No error code is returned. Pass only a proxy name allocated by the DNS API.
 ```cpp
-    wchar_t proxyNameBuf[64]{};
-if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeProxyName(proxyNameBuf); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsFreeProxyName();
 ```
 
 ### `dnsapi!DnsFreeWellKnownServerProperty`
@@ -2024,7 +1990,7 @@ Releases well known server property within the DNS client resolver; delegates to
 | 0 | `mem` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned mem. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     void* memOut = nullptr;
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeWellKnownServerProperty(&memOut); !res.has_value()) { /* handle load error */ }
@@ -2047,7 +2013,7 @@ Releases well known server property ex within the DNS client resolver; delegates
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     void* memOut = nullptr;
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeWellKnownServerPropertyEx(&memOut, 0); !res.has_value()) { /* handle load error */ }
@@ -2234,7 +2200,7 @@ Retrieves adapters info within the DNS client resolver; delegates to `dnsapi!Get
 | 4 | `outAdapters` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out adapters. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outAdaptersOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetAdaptersInfo(0U, 0ULL, 0U, nullptr, &outAdaptersOut);
@@ -2245,23 +2211,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `109` | **RVA:** `0x8C1A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetApplicationIdentifier` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not return an application identifier for a resolver request. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsGetApplicationIdentifier(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsGetApplicationIdentifier(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetApplicationIdentifier();
 ```
 
 ### `dnsapi!DnsGetApplicationSettings`
@@ -2295,24 +2260,23 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `111` | **RVA:** `0x8C2F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetBufferLengthForStringCopy` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not compute the storage required to copy the DNS string. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsGetBufferLengthForStringCopy(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsGetBufferLengthForStringCopy(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetBufferLengthForStringCopy();
 ```
 
 ### `dnsapi!DnsGetCacheDataTable`
@@ -2331,7 +2295,7 @@ Retrieves cache data table within the DNS client resolver; delegates to `dnsapi!
 | 0 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetCacheDataTable(&outQwordVal);
@@ -2355,7 +2319,7 @@ Retrieves cache data table ex within the DNS client resolver; delegates to `dnsa
 | 1 | `outTable` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out table. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outTableOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetCacheDataTableEx(0ULL, &outTableOut);
@@ -2378,7 +2342,7 @@ Retrieves cache records within the DNS client resolver; delegates to `dnsapi!Dns
 | 1 | `outRecords` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out records. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outRecordsOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetCacheRecords(0ULL, &outRecordsOut);
@@ -2463,42 +2427,40 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `118` | **RVA:** `0x8C440` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetDnsServerList` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not return a list of configured DNS servers. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsGetDnsServerList(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsGetDnsServerList(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetDnsServerList();
 ```
 
 ### `dnsapi!DnsGetDomainName`
 
 **Kind:** `RetiredStub` | **Ordinal:** `119` | **RVA:** `0x8C590` | **CC:** `fastcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetDomainName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not write a configured domain name to the caller's buffer. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 0 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL DnsGetDomainName(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t __fastcall DnsGetDomainName(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the first register on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsGetDomainName(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetDomainName();
 ```
 
 ### `dnsapi!DnsGetInterfaceSettings`
@@ -2518,7 +2480,7 @@ Retrieves interface settings within the DNS client resolver; delegates to `dnsap
 | 1 | `settings` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing settings storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetInterfaceSettings(GUID{}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2541,7 +2503,7 @@ Retrieves interface settings in proc within the DNS client resolver; delegates t
 | 1 | `settings` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing settings storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetInterfaceSettingsInProc(GUID{}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2551,21 +2513,20 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `122` | **RVA:** `0x8C6E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetLastFailedUpdateInfo` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not retrieve details about the most recent failed DNS update. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetLastFailedUpdateInfo(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI DnsGetLastFailedUpdateInfo(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsGetLastFailedUpdateInfo(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetLastFailedUpdateInfo();
 ```
 
 ### `dnsapi!DnsGetNetworkServers`
@@ -2586,7 +2547,7 @@ Retrieves network servers within the DNS client resolver; delegates to `dnsapi!G
 | 2 | `outServers` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out servers. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outCountVal{};
 void* outServersOut = nullptr;
@@ -2690,7 +2651,7 @@ Retrieves policy table info private within the DNS client resolver; delegates to
 | 3 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t srcBuf[64]{};
 void* outPointerOut = nullptr;
@@ -2710,7 +2671,7 @@ Retrieves primary domain name a within the DNS client resolver; delegates to `uc
 - **Signature:** `std::uintptr_t CBNT_WINAPI DnsGetPrimaryDomainName_A()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetPrimaryDomainName_A();
 if (res.has_value()) { /* consume *res */ }
@@ -2803,26 +2764,25 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `132` | **RVA:** `0x8C980` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetQueryRetryTimeouts` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `24B`).
+On Build 26340, this entry does not read the resolver's retry intervals. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 24 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsGetQueryRetryTimeouts(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsGetQueryRetryTimeouts(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsGetQueryRetryTimeouts();
 ```
 
 ### `dnsapi!DnsGetSettings`
@@ -2841,7 +2801,7 @@ Retrieves settings within the DNS client resolver; delegates to `dnsapi!GetDnsRp
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetSettings(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2865,7 +2825,7 @@ Retrieves well known server property within the DNS client resolver; delegates t
 | 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetWellKnownServerProperty(0ULL, 0, &outQwordVal);
@@ -2890,7 +2850,7 @@ Retrieves well known servers within the DNS client resolver; delegates to `dnsap
 | 2 | `outServers` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out servers. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outCountVal{};
 void* outServersOut = nullptr;
@@ -2917,7 +2877,7 @@ Retrieves zt client cert config within the DNS client resolver; delegates to `uc
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtClientCertConfig(0, 0U, 0U, &outQwordVal);
@@ -2966,7 +2926,7 @@ Retrieves zt filter ids within the DNS client resolver; delegates to `dnsapi!Get
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtFilterIds(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2992,7 +2952,7 @@ Retrieves zt rules within the DNS client resolver; delegates to `ucrtbase!memset
 | 4 | `outRules` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out rules. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outCountVal{};
 void* outRulesOut = nullptr;
@@ -3020,7 +2980,7 @@ Retrieves zt settings within the DNS client resolver; delegates to `dnsapi!GetDn
 | 4 | `outSettings` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out settings on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtSettings(0U, 0ULL, 0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3045,7 +3005,7 @@ Retrieves zt trusted ca within the DNS client resolver; delegates to `ucrtbase!m
 | 3 | `outTrustedCa` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out trusted ca. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outTrustedCaOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtTrustedCa(0U, 0ULL, 0U, &outTrustedCaOut);
@@ -3072,7 +3032,7 @@ Retrieves zt trusted servers within the DNS client resolver; delegates to `ucrtb
 | 4 | `outServers` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out servers. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outCountVal{};
 void* outServersOut = nullptr;
@@ -3084,14 +3044,14 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `143` | **RVA:** `0x12B6C0`
 
-Exported data global `dnsapi!DnsGlobals` (ordinal `#143`). Not a callable function entry point.
+Identifies the resolver's process-wide state block. Initialization and configuration changes can update it during the process lifetime.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `dnsapi.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** The first four bytes are compared. No DNS query is made and the runtime owns the storage..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::DnsApi::kExports, 143U);
+const auto address = CbNt::Layers::DnsApi::ResolveDnsGlobalsData().value();
 ```
 
 ### `dnsapi!DnsIp6AddressToReverseNameW`
@@ -3111,7 +3071,7 @@ Executes DNS client resolver `ip6 address to reverse name w` operation in `dnsap
 | 1 | `ip6Address` | `GUID` | `in` | `16/16B` | By-value 128-bit globally unique identifier (`GUID`, `ip6 address`, 16 bytes). |
 
 - **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsIp6AddressToReverseNameW(bufferBuf, GUID{});
@@ -3145,66 +3105,63 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `146` | **RVA:** `0x8CAD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIpv6AddressToString` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not format an IPv6 address as text. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsIpv6AddressToString(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `void CBNT_WINAPI DnsIpv6AddressToString(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsIpv6AddressToString(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsIpv6AddressToString();
 ```
 
 ### `dnsapi!DnsIpv6StringToAddress`
 
 **Kind:** `RetiredStub` | **Ordinal:** `147` | **RVA:** `0x8CC20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIpv6StringToAddress` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not parse an IPv6 address from text. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsIpv6StringToAddress(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsIpv6StringToAddress(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsIpv6StringToAddress();
 ```
 
 ### `dnsapi!DnsIsAMailboxType`
 
 **Kind:** `RetiredStub` | **Ordinal:** `148` | **RVA:** `0x8CD70` | **CC:** `fastcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIsAMailboxType` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not classify the supplied record type as a mailbox record. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 0 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory.; The earlier classifier tests whether the record type falls between 7 and 9..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL DnsIsAMailboxType(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t __fastcall DnsIsAMailboxType(std::uint16_t recordType)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `recordType` | `std::uint16_t` | `in` | `2/2B` | DNS record type. The 26100 classifier reads the low 16 bits. This build ignores the value. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsIsAMailboxType(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsIsAMailboxType();
 ```
 
 ### `dnsapi!DnsIsFlatRecord`
@@ -3225,7 +3182,7 @@ Tests whether flat record within the DNS client resolver; invoked by `dnsrslvr!D
 | 2 | `pfFlat` | `std::int32_t*` | `out, opt` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving pf flat on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t pfFlatVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsIsFlatRecord(nullptr, 0ULL, &pfFlatVal);
@@ -3236,64 +3193,61 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `150` | **RVA:** `0x8CEC0` | **CC:** `fastcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIsNSECType` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not recognize NSEC or NSEC3 record types. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 0 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory.; The earlier classifier checks for NSEC (47) and NSEC3 (50)..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL DnsIsNSECType(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t __fastcall DnsIsNSECType(std::uint16_t recordType)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `recordType` | `std::uint16_t` | `in` | `2/2B` | DNS record type. The 26100 classifier reads the low 16 bits. This build ignores the value. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsIsNSECType(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsIsNSECType();
 ```
 
 ### `dnsapi!DnsIsStatusRcode`
 
 **Kind:** `RetiredStub` | **Ordinal:** `151` | **RVA:** `0x8D010` | **CC:** `fastcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIsStatusRcode` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not classify a DNS status as a response-code status. It can report a diagnostic event without consuming the legacy arguments. Returns FALSE in the low byte. The rest of the return register has no defined meaning.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 0 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory.; The earlier routine applies a range test to the status and returns a byte..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL DnsIsStatusRcode(std::uintptr_t unused1)`
+- **Signature:** `std::uint8_t __fastcall DnsIsStatusRcode(std::int32_t status)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `status` | `std::int32_t` | `in` | `4/4B` | DNS status to classify. The 26340 implementation always reports a false result. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns FALSE in the low byte. The rest of the return register has no defined meaning.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsIsStatusRcode(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsIsStatusRcode();
 ```
 
 ### `dnsapi!DnsIsStringCountValidForTextType`
 
 **Kind:** `RetiredStub` | **Ordinal:** `152` | **RVA:** `0x8D160` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIsStringCountValidForTextType` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not validate the number of strings in a text record. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsIsStringCountValidForTextType(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsIsStringCountValidForTextType(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsIsStringCountValidForTextType();
 ```
 
 ### `dnsapi!DnsIsZtEnabled`
@@ -3344,21 +3298,20 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsLogEvent(nullptr, 0U, &outInt64Val
 
 **Kind:** `RetiredStub` | **Ordinal:** `154` | **RVA:** `0x8D2B0` | **CC:** `fastcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsMapRcodeToStatus` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not map a DNS response code to a Windows DNS status. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 0 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory.; The 26100 path maps response code 3 to DNS_ERROR_RCODE_NAME_ERROR (9003)..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL DnsMapRcodeToStatus(std::uintptr_t unused1)`
+- **Signature:** `std::int32_t __fastcall DnsMapRcodeToStatus(std::uint8_t responseCode)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `responseCode` | `std::uint8_t` | `in` | `1/1B` | DNS response code. A legacy value of 3 represents a missing name. This build does not translate it. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsMapRcodeToStatus(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsMapRcodeToStatus();
 ```
 
 ### `dnsapi!DnsModifyRecordsInSet_A`
@@ -3381,7 +3334,7 @@ The DnsModifyRecordsInSet function adds, modifies or removes a Resource Record (
 | 5 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, it returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsModifyRecordsInSet_A(nullptr, nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3408,7 +3361,7 @@ The DnsModifyRecordsInSet function adds, modifies or removes a Resource Record (
 | 5 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, it returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsModifyRecordsInSet_UTF8(nullptr, nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3435,7 +3388,7 @@ The DnsModifyRecordsInSet function adds, modifies or removes a Resource Record (
 | 5 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, it returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsModifyRecordsInSet_W(nullptr, nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3458,7 +3411,7 @@ Executes DNS client resolver `name compare ex a` operation in `dnsapi.dll`; dele
 | 2 | `reserved` | `std::uint32_t` | `in, opt` | `4/4B` | Reserved ABI parameter (`std::uint32_t`); ignored by the retired stub. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompareEx_A("", "", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3481,7 +3434,7 @@ Executes DNS client resolver `name compare ex utf8` operation in `dnsapi.dll`; d
 | 2 | `reserved` | `std::uint32_t` | `in, opt` | `4/4B` | Reserved ABI parameter (`std::uint32_t`); ignored by the retired stub. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompareEx_UTF8("", "", 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3505,7 +3458,7 @@ Executes DNS client resolver `name compare ex w` operation in `dnsapi.dll`; dele
 | 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompareEx_W(L"", L"", 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3527,7 +3480,7 @@ The DnsNameCompare function compares two DNS names. Like many DNS functions, the
 | 1 | `pName2` | `const char*` | `in` | `8/4B` | A pointer to a string that represents the second DNS name of the comparison pair. |
 
 - **Returns:** Returns TRUE if the compared names are equivalent, FALSE if they are not.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompare_A("", "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3584,99 +3537,95 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `164` | **RVA:** `0x8D400` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsNameCopy` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `24B`).
+On Build 26340, this entry does not copy a DNS name into caller-owned storage. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 24 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsNameCopy(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCopy(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsNameCopy();
 ```
 
 ### `dnsapi!DnsNameCopyAllocate`
 
 **Kind:** `RetiredStub` | **Ordinal:** `165` | **RVA:** `0x8D550` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsNameCopyAllocate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not allocate and return a copy of a DNS name. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsNameCopyAllocate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCopyAllocate(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsNameCopyAllocate();
 ```
 
 ### `dnsapi!DnsNetworkInfo_CreateFromFAZ`
 
 **Kind:** `RetiredStub` | **Ordinal:** `166` | **RVA:** `0x8D6A0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsNetworkInfo_CreateFromFAZ` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+On Build 26340, this entry does not build a network description from authoritative-zone results. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsNetworkInfo_CreateFromFAZ(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsNetworkInfo_CreateFromFAZ(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsNetworkInfo_CreateFromFAZ();
 ```
 
 ### `dnsapi!DnsNetworkInformation_CreateFromFAZ`
 
 **Kind:** `RetiredStub` | **Ordinal:** `167` | **RVA:** `0x8D7F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsNetworkInformation_CreateFromFAZ` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not create the network-information object for an authoritative-zone lookup. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsNetworkInformation_CreateFromFAZ(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsNetworkInformation_CreateFromFAZ(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsNetworkInformation_CreateFromFAZ();
 ```
 
 ### `dnsapi!DnsNotifyProxyConfigChangePrivate`
@@ -3727,22 +3676,21 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `170` | **RVA:** `0x8D940` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsNotifyResolverClusterIp` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not notify the resolver of a cluster address change. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI DnsNotifyResolverClusterIp(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `void CBNT_WINAPI DnsNotifyResolverClusterIp(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsNotifyResolverClusterIp(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsNotifyResolverClusterIp();
 ```
 
 ### `dnsapi!DnsNotifyResolverEx`
@@ -3764,7 +3712,7 @@ Delivers notification for resolver ex within the DNS client resolver; delegates 
 | 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsNotifyResolverEx(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3841,7 +3789,7 @@ Queries config dword within the DNS client resolver; delegates to `dnsapi!Reg_Ge
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryConfigDword(0U, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3876,63 +3824,60 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `176` | **RVA:** `0x8DA90` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsqueryex)
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsQueryExA` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not start a DNS lookup for an ANSI query name. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsQueryExA(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryExA(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsQueryExA();
 ```
 
 ### `dnsapi!DnsQueryExUTF8`
 
 **Kind:** `RetiredStub` | **Ordinal:** `177` | **RVA:** `0x8DBE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsQueryExUTF8` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not start a DNS lookup for a UTF-8 query name. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsQueryExUTF8(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryExUTF8(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsQueryExUTF8();
 ```
 
 ### `dnsapi!DnsQueryExW`
 
 **Kind:** `RetiredStub` | **Ordinal:** `178` | **RVA:** `0x8DD30` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsqueryex)
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsQueryExW` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not start a DNS lookup for a UTF-16 query name. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsQueryExW(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryExW(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsQueryExW();
 ```
 
 ### `dnsapi!DnsQueryRaw`
@@ -4002,7 +3947,7 @@ The DnsQuery function type is the generic query interface to the DNS namespace, 
 | 5 | `pReserved` | `void**` | `out, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* pReservedOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeDnsQuery_A("", 0U, 0U, nullptr, nullptr, &pReservedOut);
@@ -4030,7 +3975,7 @@ The DnsQuery function type is the generic query interface to the DNS namespace, 
 | 5 | `pReserved` | `void**` | `out, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* pReservedOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeDnsQuery_UTF8("", 0U, 0U, nullptr, nullptr, &pReservedOut);
@@ -4070,27 +4015,26 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `184` | **RVA:** `0x8DE80` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsRecordBuild_UTF8` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `28B`).
+On Build 26340, this entry does not construct a record from UTF-8 DNS data. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 28 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsRecordBuild_UTF8(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 7 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordBuild_UTF8(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsRecordBuild_UTF8();
 ```
 
 ### `dnsapi!DnsRecordBuild_W`
@@ -4137,7 +4081,7 @@ The DnsRecordCompare function compares two DNS resource records (RR).
 | 1 | `pRecord2` | `void*` | `in` | `8/4B` | A pointer to a DNS_RECORD structure that contains the second DNS RR of the comparison pair. |
 
 - **Returns:** Returns TRUE if the compared records are equivalent, FALSE if they are not.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordCompare(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4160,7 +4104,7 @@ The DnsRecordCopyEx function creates a copy of a specified resource record (RR).
 | 2 | `charSetOut` | `std::uint32_t` | `in` | `4/4B` | A DNS_CHARSET value that specifies the character encoding required of the destination record. |
 
 - **Returns:** Successful execution returns a pointer to the (newly created) destination record. Otherwise, returns null.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordCopyEx(nullptr, 0U, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4182,7 +4126,7 @@ The DnsRecordListFree function frees memory allocated for DNS records obtained u
 | 1 | `freeType` | `std::uint32_t` | `in` | `4/4B` | A specifier of how the record list should be freed. The only type currently supported is a deep freeing of the entire record list. For more information and a list of values, see the DNS_FREE_TYPE enumeration. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDnsRecordListFree(nullptr, 0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -4202,7 +4146,7 @@ Records list unmap v4 mapped aaaa in place within the DNS client resolver; deleg
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordListUnmapV4MappedAAAAInPlace(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4226,7 +4170,7 @@ The DnsRecordSetCompare function compares two RR sets. In `dnsapi.dll`, it accep
 | 3 | `ppDiff2` | `void*` | `out, opt` | `8/4B` | A pointer to a DNS_RECORD pointer that contains the list of resource records built as a result of the arithmetic performed on them: pRRSet2 minus pRRSet1 . |
 
 - **Returns:** Returns TRUE if the compared record sets are equivalent, FALSE if they are not.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordSetCompare(nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4250,7 +4194,7 @@ The DnsRecordSetCopyEx function creates a copy of a specified resource record se
 | 2 | `charSetOut` | `std::uint32_t` | `in` | `4/4B` | A DNS_CHARSET value that specifies the character encoding required of the destination record set. |
 
 - **Returns:** Successful execution returns a pointer to the newly created destination record set. Otherwise, it returns null.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordSetCopyEx(nullptr, 0U, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4292,7 +4236,7 @@ Records string for type within the DNS client resolver; operates directly in `dn
 | 0 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordStringForType(0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4302,76 +4246,73 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `194` | **RVA:** `0x8DFD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsRecordStringForWritableType` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not produce text describing a writable DNS record type. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsRecordStringForWritableType(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordStringForWritableType(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsRecordStringForWritableType();
 ```
 
 ### `dnsapi!DnsRecordTypeForName`
 
 **Kind:** `RetiredStub` | **Ordinal:** `195` | **RVA:** `0x8E120` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsRecordTypeForName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not look up a numeric record type by its text name. It can report a diagnostic event without consuming the legacy arguments. Returns a zero 16-bit value. No lookup or allocation follows.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_WINAPI DnsRecordTypeForName(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::uint16_t CBNT_WINAPI DnsRecordTypeForName(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns a zero 16-bit value. No lookup or allocation follows.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordTypeForName(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsRecordTypeForName();
 ```
 
 ### `dnsapi!DnsRegisterLocal`
 
 **Kind:** `RetiredStub` | **Ordinal:** `196` | **RVA:** `0x8E270` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsRegisterLocal` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not register the local host with the DNS resolver. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsRegisterLocal(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsRegisterLocal(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsRegisterLocal();
 ```
 
 ### `dnsapi!DnsReleaseContextHandle`
 
 **Kind:** `Function` | **Ordinal:** `197` | **RVA:** `0x86F10` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsreleasecontexthandle)
 
-The DnsReleaseContextHandle function releases memory used to store the credentials of a specific account.
+Disposes of the local identity and associated resources held by a DNS update context.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Release independent contexts acquired through the ANSI and Unicode APIs.
 - **Direct Callees:** `dnsapi!WPP_SF_q`, `sspicli!SspiFreeAuthIdentity`, `dnsapi!WPP_SF_`, `dnsapi!Dns_TimeoutSecurityContextList`, `dnsapi!Dns_FreeAuthIdentityCredentials`, `dnsapi!Dns_FreeSecurityContext`, `dnsapi!DnsApiFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `dnsapi!DhcpSrv_PrivateCleanup`
@@ -4379,12 +4320,12 @@ The DnsReleaseContextHandle function releases memory used to store the credentia
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hContext` | `HANDLE` | `in` | `8/4B` | The credentials handle of a specific account. |
+| 0 | `hContext` | `HANDLE` | `in` | `8/4B` | Handle returned by either DnsAcquireContextHandle variant. Release it once. |
 
-- **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** No return value. The context is invalid after release.
+- **Status and boundary behavior** No error code is returned. The released context cannot be reused.
 ```cpp
-if (auto res = CbNt::Layers::DnsApi::InvokeDnsReleaseContextHandle(nullptr); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsReleaseContextHandle();
 ```
 
 ### `dnsapi!DnsRemoveNrptRule`
@@ -4421,7 +4362,7 @@ Removes registrations within the DNS client resolver; delegates to `ucrtbase!mem
 - **Signature:** `std::uintptr_t CBNT_WINAPI DnsRemoveRegistrations()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsRemoveRegistrations();
 if (res.has_value()) { /* consume *res */ }
@@ -4446,7 +4387,7 @@ The DnsReplaceRecordSet function type replaces an existing resource record (RR) 
 | 4 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsReplaceRecordSetA(nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4472,7 +4413,7 @@ The DnsReplaceRecordSet function type replaces an existing resource record (RR) 
 | 4 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsReplaceRecordSetUTF8(nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4498,7 +4439,7 @@ The DnsReplaceRecordSet function type replaces an existing resource record (RR) 
 | 4 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
 
 - **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsReplaceRecordSetW(nullptr, 0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4508,24 +4449,23 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `203` | **RVA:** `0x8E510` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsResetQueryRetryTimeouts` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not restore default DNS query retry intervals. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsResetQueryRetryTimeouts(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsResetQueryRetryTimeouts(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsResetQueryRetryTimeouts();
 ```
 
 ### `dnsapi!DnsResolverOp`
@@ -4546,7 +4486,7 @@ Executes DNS client resolver `resolver op` operation in `dnsapi.dll`; delegates 
 | 2 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsResolverOp(0ULL, 0ULL, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -4585,23 +4525,22 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `206` | **RVA:** `0x8E660` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsScreenLocalAddrsForRegistration` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not select local addresses for DNS registration. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsScreenLocalAddrsForRegistration(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsScreenLocalAddrsForRegistration(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsScreenLocalAddrsForRegistration();
 ```
 
 ### `dnsapi!DnsServiceBrowse`
@@ -4672,13 +4611,13 @@ Used to build a DNS_SERVICE_INSTANCE structure from data that describes it.
 | 5 | `wPriority` | `std::uint16_t` | `in` | `2/2B` | A value that represents the service priority. |
 | 6 | `wWeight` | `std::uint16_t` | `in` | `2/2B` | A value that represents the service weight. |
 | 7 | `dwPropertiesCount` | `std::uint32_t` | `in` | `4/4B` | The number of properties&mdash;defines the number of elements in the arrays of the keys and values parameters. |
-| 8 | `keys` | `void*` | `in` | `8/4B` | A pointer to an array of string values that represent the property keys. |
-| 9 | `values` | `void*` | `in` | `8/4B` | A pointer to an array of string values that represent the corresponding property values. |
+| 8 | `keys` | `const wchar_t**` | `in` | `8/4B` | A pointer to an array of string values that represent the property keys. |
+| 9 | `values` | `const wchar_t**` | `in` | `8/4B` | A pointer to an array of string values that represent the corresponding property values. |
 
 - **Returns:** A pointer to a newly allocated DNS_SERVICE_INSTANCE structure, built from the passed-in parameters. Your application is responsible for freeing the associated memory by calling DnsServiceFreeInstance.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceConstructInstance(const wchar_t* pServiceName, const wchar_t* pHostName, void* pIp4, void* pIp6, std::uint16_t wPort, std::uint16_t wPriority, std::uint16_t wWeight, std::uint32_t dwPropertiesCount, const wchar_t** keys, const wchar_t** values);
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceConstructInstance(L"", L"", nullptr, nullptr, 0U, 0U, 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4767,7 +4706,7 @@ Used to register a discoverable service on this device. In `dnsapi.dll`, it acce
 | 1 | `pCancel` | `void*` | `in, opt` | `8/4B` | An optional (it can be nullptr) pointer to a DNS_SERVICE_CANCEL structure that can be used to cancel a pending asynchronous registration operation. If not nullptr, then this handle must remain valid until the registration is canceled. |
 
 - **Returns:** If successful, returns DNS_REQUEST_PENDING; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceRegister(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4812,7 +4751,7 @@ Used to obtain more information about a service advertised on the local network.
 | 1 | `pCancel` | `void*` | `in` | `8/4B` | A pointer to a DNS_SERVICE_CANCEL structure that can be used to cancel a pending asynchronous resolve operation. This handle must remain valid until the query is canceled. |
 
 - **Returns:** If successful, returns DNS_REQUEST_PENDING; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceResolve(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4883,7 +4822,7 @@ Updates or configures config dword within the DNS client resolver; delegates to 
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsSetConfigDword(0, L"", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4909,7 +4848,7 @@ Updates or configures config value within the DNS client resolver; delegates to 
 | 4 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsSetConfigValue(0, L"", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4932,7 +4871,7 @@ Updates or configures interface settings within the DNS client resolver; delegat
 | 1 | `settings` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying settings input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsSetInterfaceSettings(GUID{}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4942,23 +4881,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `221` | **RVA:** `0x8E7B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsSetNrptRule` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not apply a name-resolution policy rule. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsSetNrptRule(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsSetNrptRule(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsSetNrptRule();
 ```
 
 ### `dnsapi!DnsSetNrptRules`
@@ -4991,26 +4929,25 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `223` | **RVA:** `0x8E900` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsSetQueryRetryTimeouts` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `24B`).
+On Build 26340, this entry does not change the DNS resolver's retry intervals. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 24 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsSetQueryRetryTimeouts(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsSetQueryRetryTimeouts(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsSetQueryRetryTimeouts();
 ```
 
 ### `dnsapi!DnsSetSettings`
@@ -5029,7 +4966,7 @@ Updates or configures settings within the DNS client resolver; delegates to `dns
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsSetSettings(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -5053,7 +4990,7 @@ Updates or configures well known server property within the DNS client resolver;
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsSetWellKnownServerProperty(0ULL, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -5076,7 +5013,7 @@ Updates or configures zt settings within the DNS client resolver; delegates to `
 | 1 | `settings` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying settings input data. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsSetZtSettings(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5086,23 +5023,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `227` | **RVA:** `0x8EA50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsSplitDotHost` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not split a dotted host name into a label and suffix. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsSplitDotHost(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsSplitDotHost(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsSplitDotHost();
 ```
 
 ### `dnsapi!DnsStartMulticastQuery`
@@ -5144,7 +5080,7 @@ Executes DNS client resolver `status string` operation in `dnsapi.dll`; invoked 
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsStatusString(0);
 if (res.has_value()) { /* consume *res */ }
@@ -5177,24 +5113,23 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `231` | **RVA:** `0x8EBA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsStringCopyAllocateEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not allocate a converted copy of a DNS string. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsStringCopyAllocateEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsStringCopyAllocateEx(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsStringCopyAllocateEx();
 ```
 
 ### `dnsapi!DnsStringToAddress`
@@ -5257,49 +5192,47 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDnsTraceServerConfig(&outPointerOut, 
 
 **Kind:** `RetiredStub` | **Ordinal:** `234` | **RVA:** `0x8ECF0` | **CC:** `fastcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsUnicodeToUtf8` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not encode UTF-16 input into a UTF-8 destination. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory.; The 26100 implementation takes UTF-16 text and a byte capacity for UTF-8 output..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL DnsUnicodeToUtf8(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+- **Signature:** `std::int32_t __fastcall DnsUnicodeToUtf8(const wchar_t* source, std::int32_t sourceCharacters, char* destination, std::int32_t capacityBytes)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `source` | `const wchar_t*` | `in` | `8/4B` | Source text for the older converter. The 26340 routine reads no text. |
+| 1 | `sourceCharacters` | `std::int32_t` | `in` | `4/4B` | Input length in UTF-16 code units on the older path. Ignored on Build 26340. |
+| 2 | `destination` | `char*` | `out` | `8/4B` | Buffer for the legacy conversion. The 26340 entry leaves its entire contents unchanged. |
+| 3 | `capacityBytes` | `std::int32_t` | `in` | `4/4B` | Size of the UTF-8 destination in bytes. This build does not attempt a conversion. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsUnicodeToUtf8(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsUnicodeToUtf8();
 ```
 
 ### `dnsapi!DnsUpdate`
 
 **Kind:** `RetiredStub` | **Ordinal:** `235` | **RVA:** `0x8EE40` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsUpdate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+On Build 26340, this entry does not submit a dynamic DNS update. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsUpdate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsUpdate(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsUpdate();
 ```
 
 ### `dnsapi!DnsUpdateCaptivePortalPresence`
@@ -5416,7 +5349,7 @@ Updates test w within the DNS client resolver; delegates to `ucrtbase!memset`, `
 | 3 | `pExtra` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing extra storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pExtraVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateTest_W(nullptr, L"", 0, &pExtraVal);
@@ -5427,46 +5360,44 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `241` | **RVA:** `0x8EF90` | **CC:** `fastcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsUtf8ToUnicode` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not decode UTF-8 bytes into a UTF-16 destination. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory.; The 26100 implementation uses the UTF-8 code page and a destination length in wide characters..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL DnsUtf8ToUnicode(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+- **Signature:** `std::int32_t __fastcall DnsUtf8ToUnicode(const char* source, std::int32_t sourceBytes, wchar_t* destination, std::int32_t capacityCharacters)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `source` | `const char*` | `in` | `8/4B` | Source text for the older converter. The 26340 routine reads no text. |
+| 1 | `sourceBytes` | `std::int32_t` | `in` | `4/4B` | Input length in UTF-8 bytes on the older path. Ignored on Build 26340. |
+| 2 | `destination` | `wchar_t*` | `out` | `8/4B` | Buffer for the legacy conversion. The 26340 entry leaves its entire contents unchanged. |
+| 3 | `capacityCharacters` | `std::int32_t` | `in` | `4/4B` | Size of the UTF-16 destination in code units. Ignored on Build 26340. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsUtf8ToUnicode(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsUtf8ToUnicode();
 ```
 
 ### `dnsapi!DnsValidateNameOrIp_TempW`
 
 **Kind:** `RetiredStub` | **Ordinal:** `242` | **RVA:** `0x8F0E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsValidateNameOrIp_TempW` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not validate a wide string as a host name or IP address. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsValidateNameOrIp_TempW(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateNameOrIp_TempW(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsValidateNameOrIp_TempW();
 ```
 
 ### `dnsapi!DnsValidateName_A`
@@ -5669,22 +5600,21 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `251` | **RVA:** `0x8F230` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsValidateUtf8Byte` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not check a byte for UTF-8 validity. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsValidateUtf8Byte(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateUtf8Byte(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsValidateUtf8Byte();
 ```
 
 ### `dnsapi!DnsWriteQuestionToBuffer_UTF8`
@@ -5707,7 +5637,7 @@ The DnsWriteQuestionToBuffer function type creates a DNS query message and store
 | 5 | `fRecursionDesired` | `std::int32_t` | `in` | `4/4B` | A BOOL that specifies whether recursive name query should be used by the DNS name server. Set to TRUE to request recursive name query, FALSE to request iterative name query. |
 
 - **Returns:** Returns TRUE upon successful execution, otherwise FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwBufferSizeVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsWriteQuestionToBuffer_UTF8(nullptr, &pdwBufferSizeVal, "", 0U, 0U, 0);
@@ -5734,7 +5664,7 @@ The DnsWriteQuestionToBuffer function type creates a DNS query message and store
 | 5 | `fRecursionDesired` | `std::int32_t` | `in` | `4/4B` | A BOOL that specifies whether recursive name query should be used by the DNS name server. Set to TRUE to request recursive name query, FALSE to request iterative name query. |
 
 - **Returns:** Returns TRUE upon successful execution, otherwise FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwBufferSizeVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsWriteQuestionToBuffer_W(nullptr, &pdwBufferSizeVal, L"", 0U, 0U, 0);
@@ -5745,22 +5675,21 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `254` | **RVA:** `0x8F380` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsWriteReverseNameStringForIpAddress` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not write the reverse DNS name for an IP address. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI DnsWriteReverseNameStringForIpAddress(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsWriteReverseNameStringForIpAddress(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDnsWriteReverseNameStringForIpAddress();
 ```
 
 ### `dnsapi!DnsWriteReverseNameStringForIpAddressW`
@@ -5779,7 +5708,7 @@ Writes reverse name string for ip address w within the DNS client resolver (UTF-
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t dstBufBuf[64]{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsWriteReverseNameStringForIpAddressW(dstBufBuf, 0U);
@@ -5806,7 +5735,7 @@ Executes DNS client resolver `zt helper get settings` operation in `dnsapi.dll`;
 | 4 | `outSettings` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out settings on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsZtHelperGetSettings(0U, 0ULL, 0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5829,7 +5758,7 @@ Executes DNS client resolver `zt helper process client certs` operation in `dnsa
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsZtHelperProcessClientCerts(0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -5852,7 +5781,7 @@ Executes DNS client resolver `zt helper promote config` operation in `dnsapi.dll
 | 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeDnsZtHelperPromoteConfig(0ULL, &outValueVal);
@@ -5877,7 +5806,7 @@ Executes DNS client resolver `zt notify dnscache` operation in `dnsapi.dll`; del
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDnsZtNotifyDnscache(0ULL, L"", 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -5887,44 +5816,42 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `260` | **RVA:** `0x8F4D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_AddRecordsToMessage` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not append resource records to a DNS message. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_AddRecordsToMessage(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_AddRecordsToMessage(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_AddRecordsToMessage();
 ```
 
 ### `dnsapi!Dns_AllocateMsgBuf`
 
 **Kind:** `RetiredStub` | **Ordinal:** `261` | **RVA:** `0x8F620` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_AllocateMsgBuf` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not allocate a DNS wire-message buffer. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_AllocateMsgBuf(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_AllocateMsgBuf(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_AllocateMsgBuf();
 ```
 
 ### `dnsapi!Dns_BuildPacket`
@@ -5949,7 +5876,7 @@ Executes DNS client resolver `dns build packet` operation in `dnsapi.dll`; deleg
 | 6 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszNameBuf[64]{};
 const auto res = CbNt::Layers::DnsApi::InvokeDns_BuildPacket(L"", 0, pszNameBuf, 0U, nullptr, 0U, 0U);
@@ -5987,7 +5914,7 @@ Executes DNS client resolver `dns cache service init` operation in `dnsapi.dll`;
 - **Signature:** `std::uintptr_t CBNT_WINAPI Dns_CacheServiceInit()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDns_CacheServiceInit();
 if (res.has_value()) { /* consume *res */ }
@@ -6031,7 +5958,7 @@ Executes DNS client resolver `dns cache service stop issued` operation in `dnsap
 - **Signature:** `void CBNT_WINAPI Dns_CacheServiceStopIssued()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeDns_CacheServiceStopIssued(); !res.has_value()) { /* handle load error */ }
 ```
@@ -6047,7 +5974,7 @@ Executes DNS client resolver `dns cleanup winsock` operation in `dnsapi.dll`; de
 - **Signature:** `std::uint32_t CBNT_WINAPI Dns_CleanupWinsock()`
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDns_CleanupWinsock();
 if (res.has_value()) { /* consume *res */ }
@@ -6057,162 +5984,155 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `268` | **RVA:** `0x8FA10` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_CloseConnection` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not close a DNS connection. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI Dns_CloseConnection(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI Dns_CloseConnection(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_CloseConnection(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_CloseConnection();
 ```
 
 ### `dnsapi!Dns_CloseSocket`
 
 **Kind:** `RetiredStub` | **Ordinal:** `269` | **RVA:** `0x8FB60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_CloseSocket` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not close the supplied DNS socket. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI Dns_CloseSocket(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI Dns_CloseSocket(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_CloseSocket(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_CloseSocket();
 ```
 
 ### `dnsapi!Dns_CreateMulticastSocket`
 
 **Kind:** `RetiredStub` | **Ordinal:** `270` | **RVA:** `0x8FCB0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_CreateMulticastSocket` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+On Build 26340, this entry does not allocate a socket for multicast DNS. It can report a diagnostic event without consuming the legacy arguments. Returns INVALID_SOCKET, with every bit of the pointer-sized socket value set.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_WINAPI Dns_CreateMulticastSocket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Dns_CreateMulticastSocket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns INVALID_SOCKET, with every bit of the pointer-sized socket value set.
+- **Status and boundary behavior** Returns INVALID_SOCKET, with every bit of the pointer-sized socket value set.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_CreateMulticastSocket(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_CreateMulticastSocket();
 ```
 
 ### `dnsapi!Dns_CreateSocket`
 
 **Kind:** `RetiredStub` | **Ordinal:** `271` | **RVA:** `0x8FE00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_CreateSocket` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not create a socket for a DNS exchange. It can report a diagnostic event without consuming the legacy arguments. Returns INVALID_SOCKET, with every bit of the pointer-sized socket value set.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_WINAPI Dns_CreateSocket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Dns_CreateSocket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns INVALID_SOCKET, with every bit of the pointer-sized socket value set.
+- **Status and boundary behavior** Returns INVALID_SOCKET, with every bit of the pointer-sized socket value set.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_CreateSocket(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_CreateSocket();
 ```
 
 ### `dnsapi!Dns_CreateSocketEx`
 
 **Kind:** `RetiredStub` | **Ordinal:** `272` | **RVA:** `0x8FF50` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_CreateSocketEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+On Build 26340, this entry does not open a socket with the requested DNS transport options. It can report a diagnostic event without consuming the legacy arguments. Returns INVALID_SOCKET, with every bit of the pointer-sized socket value set.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_WINAPI Dns_CreateSocketEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Dns_CreateSocketEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns INVALID_SOCKET, with every bit of the pointer-sized socket value set.
+- **Status and boundary behavior** Returns INVALID_SOCKET, with every bit of the pointer-sized socket value set.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_CreateSocketEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_CreateSocketEx();
 ```
 
 ### `dnsapi!Dns_ExtractRecordsFromMessage`
 
 **Kind:** `RetiredStub` | **Ordinal:** `273` | **RVA:** `0x900A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ExtractRecordsFromMessage` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not decode resource records from a DNS message. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_ExtractRecordsFromMessage(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_ExtractRecordsFromMessage(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_ExtractRecordsFromMessage();
 ```
 
 ### `dnsapi!Dns_FindAuthoritativeZoneLib`
 
 **Kind:** `RetiredStub` | **Ordinal:** `274` | **RVA:** `0x901F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_FindAuthoritativeZoneLib` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not identify the authoritative zone for a requested name. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_FindAuthoritativeZoneLib(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_FindAuthoritativeZoneLib(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_FindAuthoritativeZoneLib();
 ```
 
 ### `dnsapi!Dns_FreeMsgBuf`
@@ -6241,64 +6161,61 @@ if (auto res = CbNt::Layers::DnsApi::InvokeDns_FreeMsgBuf(memBuf); !res.has_valu
 
 **Kind:** `RetiredStub` | **Ordinal:** `276` | **RVA:** `0x90340` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_GetRandomXid` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not generate a DNS transaction identifier. It can report a diagnostic event without consuming the legacy arguments. Returns a zero 16-bit value. No lookup or allocation follows.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_WINAPI Dns_GetRandomXid(std::uintptr_t unused1)`
+- **Signature:** `std::uint16_t CBNT_WINAPI Dns_GetRandomXid(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns a zero 16-bit value. No lookup or allocation follows.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_GetRandomXid(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_GetRandomXid();
 ```
 
 ### `dnsapi!Dns_InitializeMsgBuf`
 
 **Kind:** `RetiredStub` | **Ordinal:** `277` | **RVA:** `0x90490` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_InitializeMsgBuf` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not initialize a DNS message buffer. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI Dns_InitializeMsgBuf(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI Dns_InitializeMsgBuf(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_InitializeMsgBuf(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_InitializeMsgBuf();
 ```
 
 ### `dnsapi!Dns_InitializeMsgRemoteSockaddr`
 
 **Kind:** `RetiredStub` | **Ordinal:** `278` | **RVA:** `0x905E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_InitializeMsgRemoteSockaddr` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not write the remote socket address into a DNS message. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI Dns_InitializeMsgRemoteSockaddr(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `void CBNT_WINAPI Dns_InitializeMsgRemoteSockaddr(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_InitializeMsgRemoteSockaddr(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_InitializeMsgRemoteSockaddr();
 ```
 
 ### `dnsapi!Dns_InitializeWinsock`
@@ -6312,7 +6229,7 @@ Executes DNS client resolver `dns initialize winsock` operation in `dnsapi.dll`;
 - **Signature:** `std::uintptr_t CBNT_WINAPI Dns_InitializeWinsock()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeDns_InitializeWinsock();
 if (res.has_value()) { /* consume *res */ }
@@ -6322,23 +6239,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `280` | **RVA:** `0x90880` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_OpenTcpConnectionAndSend` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not open a TCP connection and submit a DNS request. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_OpenTcpConnectionAndSend(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_OpenTcpConnectionAndSend(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_OpenTcpConnectionAndSend();
 ```
 
 ### `dnsapi!Dns_ParseMessage`
@@ -6372,121 +6288,116 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `282` | **RVA:** `0x909D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ParsePacketRecord` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not parse a single DNS wire record. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_ParsePacketRecord(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_ParsePacketRecord(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_ParsePacketRecord();
 ```
 
 ### `dnsapi!Dns_PingAdapterServers`
 
 **Kind:** `RetiredStub` | **Ordinal:** `283` | **RVA:** `0x90B20` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_PingAdapterServers` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not query the DNS servers assigned to an adapter. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_PingAdapterServers(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_PingAdapterServers(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_PingAdapterServers();
 ```
 
 ### `dnsapi!Dns_ReadPacketName`
 
 **Kind:** `RetiredStub` | **Ordinal:** `284` | **RVA:** `0x90C70` | **CC:** `fastcall` | **x86 stack:** `28B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ReadPacketName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `28B`).
+On Build 26340, this entry does not decode a name from a DNS packet into caller storage. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL Dns_ReadPacketName(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
+- **Signature:** `std::int32_t __fastcall Dns_ReadPacketName(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 7, passed in the first register on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 7, passed in the second register on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 7 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_ReadPacketName(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_ReadPacketName();
 ```
 
 ### `dnsapi!Dns_ReadPacketNameAllocate`
 
 **Kind:** `RetiredStub` | **Ordinal:** `285` | **RVA:** `0x90DC0` | **CC:** `fastcall` | **x86 stack:** `28B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ReadPacketNameAllocate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `28B`).
+On Build 26340, this entry does not allocate a decoded name from a DNS packet. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL Dns_ReadPacketNameAllocate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
+- **Signature:** `std::int32_t __fastcall Dns_ReadPacketNameAllocate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 7, passed in the first register on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 7, passed in the second register on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 7 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_ReadPacketNameAllocate(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_ReadPacketNameAllocate();
 ```
 
 ### `dnsapi!Dns_ReadRecordStructureFromPacket`
 
 **Kind:** `RetiredStub` | **Ordinal:** `286` | **RVA:** `0x90F10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ReadRecordStructureFromPacket` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not materialize a DNS record from packet bytes. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_ReadRecordStructureFromPacket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_ReadRecordStructureFromPacket(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_ReadRecordStructureFromPacket();
 ```
 
 ### `dnsapi!Dns_RecvTcp`
@@ -6516,352 +6427,337 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `288` | **RVA:** `0x91060` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ResetNetworkInfo` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not reset cached resolver network information. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI Dns_ResetNetworkInfo(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI Dns_ResetNetworkInfo(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_ResetNetworkInfo(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_ResetNetworkInfo();
 ```
 
 ### `dnsapi!Dns_SendAndRecvUdp`
 
 **Kind:** `RetiredStub` | **Ordinal:** `289` | **RVA:** `0x911B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SendAndRecvUdp` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+On Build 26340, this entry does not exchange a DNS message over UDP. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_SendAndRecvUdp(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_SendAndRecvUdp(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_SendAndRecvUdp();
 ```
 
 ### `dnsapi!Dns_SendEx`
 
 **Kind:** `RetiredStub` | **Ordinal:** `290` | **RVA:** `0x91300` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SendEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not send a message using DNS transport options. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_SendEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_SendEx(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_SendEx();
 ```
 
 ### `dnsapi!Dns_SetRecordDatalength`
 
 **Kind:** `RetiredStub` | **Ordinal:** `291` | **RVA:** `0x91450` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SetRecordDatalength` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not change the data length in a DNS record. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI Dns_SetRecordDatalength(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `void CBNT_WINAPI Dns_SetRecordDatalength(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_SetRecordDatalength(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_SetRecordDatalength();
 ```
 
 ### `dnsapi!Dns_SetRecordsScopeId`
 
 **Kind:** `RetiredStub` | **Ordinal:** `292` | **RVA:** `0x915A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SetRecordsScopeId` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not assign a scope identifier to addresses in a record list. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI Dns_SetRecordsScopeId(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+- **Signature:** `void CBNT_WINAPI Dns_SetRecordsScopeId(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_SetRecordsScopeId(0ULL, 0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_SetRecordsScopeId();
 ```
 
 ### `dnsapi!Dns_SetRecordsSection`
 
 **Kind:** `RetiredStub` | **Ordinal:** `293` | **RVA:** `0x916F0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SetRecordsSection` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not change the message section of a record list. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI Dns_SetRecordsSection(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `void CBNT_WINAPI Dns_SetRecordsSection(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_SetRecordsSection(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_SetRecordsSection();
 ```
 
 ### `dnsapi!Dns_SetRecordsTtl`
 
 **Kind:** `RetiredStub` | **Ordinal:** `294` | **RVA:** `0x91840` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SetRecordsTtl` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not update the time-to-live field of DNS records. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI Dns_SetRecordsTtl(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `void CBNT_WINAPI Dns_SetRecordsTtl(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_SetRecordsTtl(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_SetRecordsTtl();
 ```
 
 ### `dnsapi!Dns_SkipPacketName`
 
 **Kind:** `RetiredStub` | **Ordinal:** `295` | **RVA:** `0x91990` | **CC:** `fastcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SkipPacketName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not advance a packet cursor past an encoded name. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 0 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL Dns_SkipPacketName(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `std::int32_t __fastcall Dns_SkipPacketName(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the first register on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the second register on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_SkipPacketName(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_SkipPacketName();
 ```
 
 ### `dnsapi!Dns_SkipToRecord`
 
 **Kind:** `RetiredStub` | **Ordinal:** `296` | **RVA:** `0x91AE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SkipToRecord` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not locate a resource record in a DNS packet. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_SkipToRecord(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_SkipToRecord(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_SkipToRecord();
 ```
 
 ### `dnsapi!Dns_UpdateLib`
 
 **Kind:** `RetiredStub` | **Ordinal:** `297` | **RVA:** `0x91C30` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_UpdateLib` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+On Build 26340, this entry does not apply a DNS update through the resolver library. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_UpdateLib(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_UpdateLib(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_UpdateLib();
 ```
 
 ### `dnsapi!Dns_UpdateLibEx`
 
 **Kind:** `RetiredStub` | **Ordinal:** `298` | **RVA:** `0x91D80` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_UpdateLibEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `28B`).
+On Build 26340, this entry does not apply a DNS update with extra resolver options. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 28 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_UpdateLibEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 7 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_UpdateLibEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_UpdateLibEx();
 ```
 
 ### `dnsapi!Dns_WriteDottedNameToPacket`
 
 **Kind:** `RetiredStub` | **Ordinal:** `299` | **RVA:** `0x91ED0` | **CC:** `fastcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_WriteDottedNameToPacket` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not encode a dotted name in a DNS packet. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::int32_t CBNT_FASTCALL Dns_WriteDottedNameToPacket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
+- **Signature:** `std::int32_t __fastcall Dns_WriteDottedNameToPacket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 6, passed in the first register on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 6, passed in the second register on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 6, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_WriteDottedNameToPacket(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_WriteDottedNameToPacket();
 ```
 
 ### `dnsapi!Dns_WriteQuestionToMessage`
 
 **Kind:** `RetiredStub` | **Ordinal:** `300` | **RVA:** `0x92020` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_WriteQuestionToMessage` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not append a question to a DNS message. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_WriteQuestionToMessage(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_WriteQuestionToMessage(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_WriteQuestionToMessage();
 ```
 
 ### `dnsapi!Dns_WriteRecordStructureToPacketEx`
 
 **Kind:** `RetiredStub` | **Ordinal:** `301` | **RVA:** `0x92170` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_WriteRecordStructureToPacketEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+On Build 26340, this entry does not serialize a DNS resource record into packet storage. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Dns_WriteRecordStructureToPacketEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDns_WriteRecordStructureToPacketEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveDns_WriteRecordStructureToPacketEx();
 ```
 
 ### `dnsapi!ExtraInfo_Init`
 
 **Kind:** `RetiredStub` | **Ordinal:** `302` | **RVA:** `0x922C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!ExtraInfo_Init` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not initialize supplementary DNS request information. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI ExtraInfo_Init(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Signature:** `void CBNT_WINAPI ExtraInfo_Init(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeExtraInfo_Init(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveExtraInfo_Init();
 ```
 
 ### `dnsapi!Faz_AreServerListsInSameNameSpace`
@@ -6882,7 +6778,7 @@ Executes DNS client resolver `faz are server lists in same name space` operation
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t string2Buf[64]{};
 const auto res = CbNt::Layers::DnsApi::InvokeFaz_AreServerListsInSameNameSpace(string2Buf, nullptr, nullptr);
@@ -6919,7 +6815,7 @@ Retrieves current time in seconds within the DNS client resolver; delegates to `
 - **Signature:** `std::uintptr_t CBNT_WINAPI GetCurrentTimeInSeconds()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeGetCurrentTimeInSeconds();
 if (res.has_value()) { /* consume *res */ }
@@ -6929,106 +6825,101 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `306` | **RVA:** `0x92560` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!HostsFile_Close` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not release a hosts-file context. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI HostsFile_Close(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI HostsFile_Close(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeHostsFile_Close(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveHostsFile_Close();
 ```
 
 ### `dnsapi!HostsFile_Open`
 
 **Kind:** `RetiredStub` | **Ordinal:** `307` | **RVA:** `0x926B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!HostsFile_Open` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not open the system hosts file. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI HostsFile_Open(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeHostsFile_Open(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveHostsFile_Open();
 ```
 
 ### `dnsapi!HostsFile_ReadLine`
 
 **Kind:** `RetiredStub` | **Ordinal:** `308` | **RVA:** `0x92800` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!HostsFile_ReadLine` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not read the next hosts-file entry. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI HostsFile_ReadLine(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeHostsFile_ReadLine(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveHostsFile_ReadLine();
 ```
 
 ### `dnsapi!IpHelp_IsAddrOnLink`
 
 **Kind:** `RetiredStub` | **Ordinal:** `309` | **RVA:** `0x92950` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!IpHelp_IsAddrOnLink` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not determine whether an address is on a local link. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI IpHelp_IsAddrOnLink(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeIpHelp_IsAddrOnLink(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveIpHelp_IsAddrOnLink();
 ```
 
 ### `dnsapi!Local_GetRecordsForLocalName`
 
 **Kind:** `RetiredStub` | **Ordinal:** `310` | **RVA:** `0x92AA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Local_GetRecordsForLocalName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not return records for a locally known name. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Local_GetRecordsForLocalName(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeLocal_GetRecordsForLocalName(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveLocal_GetRecordsForLocalName();
 ```
 
 ### `dnsapi!Local_GetRecordsForLocalNameEx`
@@ -7051,7 +6942,7 @@ Executes DNS client resolver `local get records for local name ex` operation in 
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t memVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeLocal_GetRecordsForLocalNameEx(&memVal, wchar_t{}, L"", 0ULL, 0);
@@ -7062,22 +6953,21 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `312` | **RVA:** `0x92BF0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!NetInfo_Build` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not collect a resolver network configuration snapshot. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI NetInfo_Build(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_Build(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveNetInfo_Build();
 ```
 
 ### `dnsapi!NetInfo_BuildEx`
@@ -7098,7 +6988,7 @@ Executes DNS client resolver `net info build ex` operation in `dnsapi.dll`; dele
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_BuildEx(0U, &outValueVal, nullptr);
@@ -7122,7 +7012,7 @@ Executes DNS client resolver `net info clean` operation in `dnsapi.dll`; delegat
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `char`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_Clean(&outPointerOut, 0);
@@ -7145,7 +7035,7 @@ Executes DNS client resolver `net info copy` operation in `dnsapi.dll`; delegate
 | 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `void**`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_Copy(&outPointerOut);
@@ -7169,7 +7059,7 @@ Executes DNS client resolver `net info copy network index` operation in `dnsapi.
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `void**`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_CopyNetworkIndex(&outPointerOut, 0);
@@ -7193,7 +7083,7 @@ Executes DNS client resolver `net info create per network netinfo` operation in 
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_CreatePerNetworkNetinfo(&outPointerOut, nullptr);
@@ -7216,7 +7106,7 @@ Executes DNS client resolver `net info free` operation in `dnsapi.dll`; delegate
 | 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeNetInfo_Free(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7313,7 +7203,7 @@ Executes DNS client resolver `net info is addr config` operation in `dnsapi.dll`
 | 1 | `shortValue` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying short value. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_IsAddrConfig(&outPointerOut, 0);
@@ -7324,21 +7214,20 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `323` | **RVA:** `0x92D40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!NetInfo_IsForUpdate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not determine whether network information describes a DNS update. It can report a diagnostic event without consuming the legacy arguments. Returns zero. No caller-owned output is populated.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI NetInfo_IsForUpdate(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns zero. No caller-owned output is populated.
+- **Status and boundary behavior** Changing the arguments cannot produce an alternate error or success result on this build.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_IsForUpdate(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveNetInfo_IsForUpdate();
 ```
 
 ### `dnsapi!NetInfo_IsTcpipConfigChange`
@@ -7381,7 +7270,7 @@ Executes DNS client resolver `net info reset server priorities` operation in `dn
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `char`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_ResetServerPriorities(&outPointerOut, 0);
@@ -7404,7 +7293,7 @@ Executes DNS client resolver `net info update dns interface config change` opera
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_UpdateDnsInterfaceConfigChange(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7432,7 +7321,7 @@ Executes DNS client resolver `net info update network properties` operation in `
 | 6 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int64_t outInt64Val{};
 std::uint32_t outValueVal{};
@@ -7458,7 +7347,7 @@ Executes DNS client resolver `net info update server reachability` operation in 
 | 2 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_UpdateServerReachability(0ULL, 0ULL, bufferBuf);
@@ -7469,30 +7358,29 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `329` | **RVA:** `0x92E90` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!QueryDirectEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `40B`).
+On Build 26340, this entry does not perform a direct DNS query. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 40 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI QueryDirectEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 7 | `unused8` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 8 | `unused9` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 9 | `unused10` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 7 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 7 | `unused8` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 8 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 8 | `unused9` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 9 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 9 | `unused10` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 10 of 10, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeQueryDirectEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveQueryDirectEx();
 ```
 
 ### `dnsapi!Query_Cancel`
@@ -7597,27 +7485,26 @@ if (auto res = CbNt::Layers::DnsApi::InvokeReg_FreeUpdateInfo(nullptr, 0); !res.
 
 **Kind:** `RetiredStub` | **Ordinal:** `334` | **RVA:** `0x92FE0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Reg_GetValueEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `28B`).
+On Build 26340, this entry does not read a resolver setting from the registry. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 28 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Reg_GetValueEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 6 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 7 of 7, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeReg_GetValueEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveReg_GetValueEx();
 ```
 
 ### `dnsapi!Reg_ReadGlobalsEx`
@@ -7685,7 +7572,7 @@ Executes Security Reference Monitor `curity context list timeout` operation in `
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::DnsApi::InvokeSecurity_ContextListTimeout(0); !res.has_value()) { /* handle load error */ }
 ```
@@ -7694,44 +7581,42 @@ if (auto res = CbNt::Layers::DnsApi::InvokeSecurity_ContextListTimeout(0); !res.
 
 **Kind:** `RetiredStub` | **Ordinal:** `338` | **RVA:** `0x93130` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Send_AndRecvUdpWithParam` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not exchange a UDP DNS request with caller-supplied options. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Send_AndRecvUdpWithParam(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeSend_AndRecvUdpWithParam(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveSend_AndRecvUdpWithParam();
 ```
 
 ### `dnsapi!Send_MessagePrivate`
 
 **Kind:** `RetiredStub` | **Ordinal:** `339` | **RVA:** `0x93280` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Send_MessagePrivate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not submit an internal DNS message for delivery. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Send_MessagePrivate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeSend_MessagePrivate(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveSend_MessagePrivate();
 ```
 
 ### `dnsapi!Send_MessagePrivateEx`
@@ -7763,23 +7648,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `341` | **RVA:** `0x933D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Send_OpenTcpConnectionAndSend` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+On Build 26340, this entry does not establish a DNS TCP channel and transmit the message. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 12 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Send_OpenTcpConnectionAndSend(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 3, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeSend_OpenTcpConnectionAndSend(0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveSend_OpenTcpConnectionAndSend();
 ```
 
 ### `dnsapi!Socket_CacheCleanup`
@@ -7793,7 +7677,7 @@ Executes DNS client resolver `socket cache cleanup` operation in `dnsapi.dll`; d
 - **Signature:** `std::uint32_t CBNT_WINAPI Socket_CacheCleanup()`
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeSocket_CacheCleanup();
 if (res.has_value()) { /* consume *res */ }
@@ -7803,21 +7687,20 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `343` | **RVA:** `0x93670` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Socket_CacheInit` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not initialize the resolver socket cache. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Socket_CacheInit(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeSocket_CacheInit(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveSocket_CacheInit();
 ```
 
 ### `dnsapi!Socket_CleanupWinsock`
@@ -7831,7 +7714,7 @@ Executes DNS client resolver `socket cleanup winsock` operation in `dnsapi.dll`;
 - **Signature:** `std::uint32_t CBNT_WINAPI Socket_CleanupWinsock()`
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeSocket_CleanupWinsock();
 if (res.has_value()) { /* consume *res */ }
@@ -7853,7 +7736,7 @@ Executes DNS client resolver `socket clear message sockets` operation in `dnsapi
 | 0 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint64_t outQwordVal{};
 if (auto res = CbNt::Layers::DnsApi::InvokeSocket_ClearMessageSockets(&outQwordVal); !res.has_value()) { /* handle load error */ }
@@ -7886,21 +7769,20 @@ if (auto res = CbNt::Layers::DnsApi::InvokeSocket_CloseEx(0ULL, 0ULL); !res.has_
 
 **Kind:** `RetiredStub` | **Ordinal:** `347` | **RVA:** `0x93910` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Socket_CloseMessageSockets` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not release sockets held by a DNS message. It can report a diagnostic event without consuming the legacy arguments. There is no defined return value. Neither entry path writes to caller storage.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
-- **Signature:** `std::uint32_t CBNT_WINAPI Socket_CloseMessageSockets(std::uintptr_t unused1)`
+- **Signature:** `void CBNT_WINAPI Socket_CloseMessageSockets(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** There is no defined return value. Neither entry path writes to caller storage.
+- **Status and boundary behavior** There is no result register or supported status channel for this operation.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeSocket_CloseMessageSockets(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveSocket_CloseMessageSockets();
 ```
 
 ### `dnsapi!Socket_Create`
@@ -7923,7 +7805,7 @@ Executes DNS client resolver `socket create` operation in `dnsapi.dll`; delegate
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeSocket_Create(0U, 0U, L"", 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7933,47 +7815,45 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `349` | **RVA:** `0x93A60` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Socket_CreateMulticast` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+On Build 26340, this entry does not open a multicast endpoint for the DNS resolver. It can report a diagnostic event without consuming the legacy arguments. Sets the thread's last error to DNS_ERROR_NO_TCPIP (9851) and returns zero.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Emits ETW / TraceLogging telemetry event(s).
+- **Internal Behavior / Modes:** The Win32 epilogue removes 20 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI Socket_CreateMulticast(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 5 of 5, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Sets the thread's last error to DNS_ERROR_NO_TCPIP (9851) and returns zero.
+- **Status and boundary behavior** Sets the thread's last error to DNS_ERROR_NO_TCPIP (9851) and returns zero.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeSocket_CreateMulticast(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveSocket_CreateMulticast();
 ```
 
 ### `dnsapi!Socket_InitWinsock`
 
 **Kind:** `RetiredStub` | **Ordinal:** `350` | **RVA:** `0x93BC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!Socket_InitWinsock` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+On Build 26340, this entry does not initialize Winsock for DNS operations. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 4 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI Socket_InitWinsock(std::uintptr_t unused1)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 1, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeSocket_InitWinsock(0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveSocket_InitWinsock();
 ```
 
 ### `dnsapi!Socket_JoinMulticast`
@@ -8144,22 +8024,21 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `357` | **RVA:** `0x93D10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!ThreadPool_QueueWork` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not schedule DNS work on a thread pool. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI ThreadPool_QueueWork(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeThreadPool_QueueWork(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveThreadPool_QueueWork();
 ```
 
 ### `dnsapi!Trace_Reset`
@@ -8173,7 +8052,7 @@ Records trace telemetry for reset within the DNS client resolver; delegates to `
 - **Signature:** `std::uint32_t CBNT_WINAPI Trace_Reset()`
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeTrace_Reset();
 if (res.has_value()) { /* consume *res */ }
@@ -8199,7 +8078,7 @@ Updates replace address records w within the DNS client resolver (UTF-16 wide-ch
 | 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t pRecordSetVal{};
 std::uint32_t pExtraVal{};
@@ -8218,7 +8097,7 @@ Executes DNS client resolver `util is ip6 running` operation in `dnsapi.dll`; de
 - **Signature:** `std::uintptr_t CBNT_WINAPI Util_IsIp6Running()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeUtil_IsIp6Running();
 if (res.has_value()) { /* consume *res */ }
@@ -8235,7 +8114,7 @@ Executes DNS client resolver `util is running on xbox one` operation in `dnsapi.
 - **Signature:** `std::uintptr_t CBNT_WINAPI Util_IsRunningOnXboxOne()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::DnsApi::InvokeUtil_IsRunningOnXboxOne();
 if (res.has_value()) { /* consume *res */ }
@@ -8245,22 +8124,21 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `362` | **RVA:** `0x94250` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retired Build 26340 TraceLogging tombstone stub `dnsapi!WriteDnsNrptRulesToRegistry` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+On Build 26340, this entry does not persist DNS name-resolution policy rules in the registry. It can report a diagnostic event without consuming the legacy arguments. Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 
-- **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 16 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
 - **Signature:** `std::int32_t CBNT_WINAPI WriteDnsNrptRulesToRegistry(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 3 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 4 of 4, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+- **Returns:** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
+- **Status and boundary behavior** Returns ERROR_CALL_NOT_IMPLEMENTED (120) in the result register.
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeWriteDnsNrptRulesToRegistry(0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::DnsApi::ResolveWriteDnsNrptRulesToRegistry();
 ```

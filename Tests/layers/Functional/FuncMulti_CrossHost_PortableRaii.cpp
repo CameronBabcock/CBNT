@@ -16,6 +16,7 @@
 #define NOMINMAX
 #endif
 #include <Windows.h>
+#include <winhttp.h>
 
 #include <Layers/AdvApi32Exports.h>
 #include <Layers/CfgMgr32Exports.h>
@@ -227,7 +228,7 @@ public:
     {
         if (m_icon != nullptr)
         {
-            static_cast<void>(User32::InvokeDestroyIcon(m_icon));
+            ::CbNt::Testing::ExpectBoolTrue(User32::InvokeDestroyIcon(m_icon), "DestroyIcon");
         }
         m_icon = icon;
     }
@@ -369,7 +370,7 @@ public:
     {
         if (m_fd >= 0)
         {
-            static_cast<void>(UcrtBase::Invoke_close(m_fd));
+            ::CbNt::Testing::ExpectValEq(UcrtBase::Invoke_close(m_fd), 0U, "_close");
             m_fd = -1;
         }
     }
@@ -399,7 +400,7 @@ public:
     ScopedUcrtInvalidParamGuard() noexcept
     {
         const auto prev = UcrtBase::Invoke_set_thread_local_invalid_parameter_handler(
-            std::bit_cast<void*>(&CrossHostInvalidParamNoop));
+            &CrossHostInvalidParamNoop);
         if (prev.has_value())
         {
             m_prev = *prev;
@@ -414,12 +415,12 @@ public:
     {
         if (m_installed)
         {
-            static_cast<void>(UcrtBase::Invoke_set_thread_local_invalid_parameter_handler(m_prev));
+            ::CbNt::Testing::ExpectValEq(UcrtBase::Invoke_set_thread_local_invalid_parameter_handler(m_prev), &CrossHostInvalidParamNoop, "_set_thread_local_invalid_parameter_handler");
         }
     }
 
 private:
-    void* m_prev{ nullptr };
+    _invalid_parameter_handler m_prev{ nullptr };
     bool m_installed{ false };
 };
 
@@ -643,7 +644,7 @@ int ChildCrossHostPrivMutators()
     {
         VerifyBoolFlagOrNotFound(v, Kernel32::InvokeSetTermsrvAppInstallMode(0), "SetTermsrvAppInstallMode[0]");
         VerifyBoolFlagOrNotFound(v, Kernel32::InvokeSetTermsrvAppInstallMode(1), "SetTermsrvAppInstallMode[1]");
-        static_cast<void>(Kernel32::InvokeSetTermsrvAppInstallMode(0));
+        VerifyBoolFlagOrNotFound(v, Kernel32::InvokeSetTermsrvAppInstallMode(0), "SetTermsrvAppInstallMode[restore]");
     }
 
     // 2. AdvApi32::SetUserFileEncryptionKey (invalid malformed ENCRYPTION_CERTIFICATE structs only; never nullptr)
@@ -895,7 +896,7 @@ int ChildCrossHostUser32ThreadState()
         v,
         User32::InvokeRegisterTouchpadCapableThread(1),
         "RegisterTouchpadCapableThread[enable]");
-    static_cast<void>(User32::InvokeRegisterTouchpadCapableThread(0));
+    VerifyBoolFlagOrNotFound(v, User32::InvokeRegisterTouchpadCapableThread(0), "RegisterTouchpadCapableThread[restore]");
 
     return v.ExitCode();
 }
@@ -1123,10 +1124,29 @@ int ChildCrossHostWinHttpInternal()
 {
     ChildOutcomeTracker v;
     // Pristine uninitialized winhttp.dll state: Private1, SvchostPushServiceGlobals, WinHttpAutoProxySvcMain
-    std::array<std::uint8_t, 256U> scratch1{};
-    std::array<std::uint8_t, 256U> scratch2{};
-    v.VerifyEq(WinHttp::InvokePrivate1(nullptr, nullptr, 0U, nullptr, 0U), 87ULL, "Private1[null_zero]");
-    v.VerifyEq(WinHttp::InvokePrivate1(nullptr, scratch1.data(), 0U, scratch2.data(), 0U), 87ULL, "Private1[scratch_outs]");
+    // Private1 is WinHttpIsHostInProxyBypassList on the reference build.
+    // A fixed proxy and exact host list are evaluated locally. No request is sent.
+    static_assert(std::is_same_v<WinHttp::TFnPrivate1, DWORD(WINAPI*)(
+        const WINHTTP_PROXY_INFO*, PCWSTR, INTERNET_SCHEME, INTERNET_PORT, BOOL*)>);
+    wchar_t server[] = L"127.0.0.1:8080";
+    wchar_t bypass[] = L"direct.example.invalid";
+    const WINHTTP_PROXY_INFO cfg{ WINHTTP_ACCESS_TYPE_NAMED_PROXY, server, bypass };
+    BOOL hit = TRUE;
+    v.VerifyEq(WinHttp::InvokePrivate1(nullptr, nullptr, INTERNET_SCHEME_HTTP, 80U, &hit),
+               ERROR_INVALID_PARAMETER, "Private1[missing_config]");
+    v.VerifyCond(hit == FALSE, "Private1[clears_output_on_invalid_config]");
+    hit = TRUE;
+    v.VerifyEq(WinHttp::InvokePrivate1(&cfg, nullptr, INTERNET_SCHEME_HTTPS, 443U, &hit),
+               ERROR_INVALID_PARAMETER, "Private1[missing_host]");
+    v.VerifyCond(hit == FALSE, "Private1[clears_output_on_invalid_host]");
+    v.VerifyEq(WinHttp::InvokePrivate1(&cfg, bypass, INTERNET_SCHEME_HTTP, 80U, nullptr),
+               ERROR_INVALID_PARAMETER, "Private1[missing_result]");
+    v.VerifyEq(WinHttp::InvokePrivate1(&cfg, bypass, INTERNET_SCHEME_HTTP, 80U, &hit),
+               ERROR_SUCCESS, "Private1[direct_http]");
+    v.VerifyCond(hit == TRUE, "Private1[matched_rule]");
+    v.VerifyEq(WinHttp::InvokePrivate1(&cfg, L"proxied.example.invalid", INTERNET_SCHEME_HTTPS, 443U, &hit),
+               ERROR_SUCCESS, "Private1[proxy_https]");
+    v.VerifyCond(hit == FALSE, "Private1[unmatched_rule]");
 
     std::array<std::uint64_t, 32U> svchostGlobals{};
     v.VerifyCond(WinHttp::InvokeSvchostPushServiceGlobals(svchostGlobals.data()).has_value(), "SvchostPushServiceGlobals[zero_buf]");
@@ -2663,7 +2683,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, UcrtBaseLowIoAndDrives)
             struct ScopedUcrtFile
             {
                 FILE* p{ nullptr };
-                ~ScopedUcrtFile() noexcept { if (p != nullptr) { static_cast<void>(UcrtBase::Invokefclose(p)); } }
+                ~ScopedUcrtFile() noexcept { if (p != nullptr) { ::CbNt::Testing::ExpectValEq(UcrtBase::Invokefclose(p), 0U, "fclose"); } }
             } cFile{ fp };
 
             ExpectValEq(UcrtBase::Invoke_o_ftell_nolock(fp), 0, "_o_ftell_nolock[start]");
@@ -2727,16 +2747,16 @@ TEST(FuncMulti_CrossHost_PortableRaii, Gdi32FullAndUser32PortableRaii)
         }
         Fix::ScopedMessageWindow warmWnd(L"CbNtWarmUser32");
         static_cast<void>(warmWnd.Valid());
-        static_cast<void>(User32::InvokePrivateExtractIconExW(user32Path.c_str(), 0, nullptr, nullptr, 0U));
+        EXPECT_GT(User32::InvokePrivateExtractIconExW(user32Path.c_str(), 0, nullptr, nullptr, 0U).value(), 0U);
         {
             ScopedIconHandle warmLarge;
             ScopedIconHandle warmSmall;
-            static_cast<void>(User32::InvokePrivateExtractIconExW(
-                user32Path.c_str(), 0, warmLarge.PutVoid(), warmSmall.PutVoid(), 1U));
+            ::CbNt::Testing::ExpectValEq(User32::InvokePrivateExtractIconExW(
+                user32Path.c_str(), 0, warmLarge.PutVoid(), warmSmall.PutVoid(), 1U), 2U, "PrivateExtractIconExW");
             ScopedIconHandle warmOne;
             std::uint32_t warmIcoId = 0U;
-            static_cast<void>(User32::InvokePrivateExtractIconsW(
-                user32Path.c_str(), 0, 32, 32, warmOne.Put(), &warmIcoId, 1U, 0U));
+            ::CbNt::Testing::ExpectValEq(User32::InvokePrivateExtractIconsW(
+                user32Path.c_str(), 0, 32, 32, warmOne.Put(), &warmIcoId, 1U, 0U), 1U, "PrivateExtractIconsW");
         }
     }
 
@@ -3064,11 +3084,11 @@ TEST(FuncMulti_CrossHost_PortableRaii, Shell32AndShlwApiPortableRaii)
                 ScopedMetaFileDc warmMeta304(*rWarm304);
                 static_cast<void>(warmMeta304.CloseAndDelete());
             }
-            static_cast<void>(ShlwApi::InvokeOrdinal_337(user32PathW.c_str(), -1, nullptr, nullptr, 0U));
+            EXPECT_GT(ShlwApi::InvokeOrdinal_337(user32PathW.c_str(), -1, nullptr, nullptr, 0U).value(), 0U);
             ScopedIconHandle warmL;
             ScopedIconHandle warmS;
-            static_cast<void>(ShlwApi::InvokeOrdinal_358(
-                user32PathW.c_str(), 0, 0U, warmL.PutVoid(), warmS.PutVoid(), MAKELONG(32, 16)));
+            ::CbNt::Testing::ExpectValEq(ShlwApi::InvokeOrdinal_358(
+                user32PathW.c_str(), 0, 0U, warmL.PutVoid(), warmS.PutVoid(), MAKELONG(32, 16)), 0U, "Ordinal_358");
         }
 
         Fix::ScopedHandleLeakGuard shlwGuard;
@@ -3321,20 +3341,20 @@ TEST(FuncMulti_CrossHost_PortableRaii, AdvApi32CfgMgr32ComBaseNCryptRpcAndWs2Rea
 
     // D. CfgMgr32::CM_Get_First_Log_Conf (free via CM_Free_Log_Conf_Handle if ever 0)
     {
-        std::uintptr_t lc1 = 0U;
+        LOG_CONF lc1 = 0U;
         const auto rLc1 = CfgMgr32::InvokeCM_Get_First_Log_Conf(&lc1, 0U, 0U);
         ExpectWin32Err(rLc1, "CM_Get_First_Log_Conf[zero_devinst]");
         if (rLc1.has_value() && *rLc1 == 0U && lc1 != 0U)
         {
-            static_cast<void>(CfgMgr32::InvokeCM_Free_Log_Conf_Handle(lc1));
+            ::CbNt::Testing::ExpectValEq(CfgMgr32::InvokeCM_Free_Log_Conf_Handle(lc1), 0U, "CM_Free_Log_Conf_Handle");
         }
 
-        std::uintptr_t lc2 = 0U;
+        LOG_CONF lc2 = 0U;
         const auto rLc2 = CfgMgr32::InvokeCM_Get_First_Log_Conf(&lc2, 0xFFFF0001U, 0xFFFFFFFFU);
         ExpectWin32Err(rLc2, "CM_Get_First_Log_Conf[bogus_devinst]");
         if (rLc2.has_value() && *rLc2 == 0U && lc2 != 0U)
         {
-            static_cast<void>(CfgMgr32::InvokeCM_Free_Log_Conf_Handle(lc2));
+            ::CbNt::Testing::ExpectValEq(CfgMgr32::InvokeCM_Free_Log_Conf_Handle(lc2), 0U, "CM_Free_Log_Conf_Handle");
         }
     }
 
@@ -3773,20 +3793,20 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
         Fix::ScopedMessageWindow warmWnd(L"CbNtWarmCiPort");
         static_cast<void>(warmWnd.Valid());
         std::uint32_t warmFound = 0U;
-        static_cast<void>(KernelBase::InvokeGetCommPorts(nullptr, 0U, &warmFound));
+        ::CbNt::Testing::ExpectValIn(KernelBase::InvokeGetCommPorts(nullptr, 0U, &warmFound), { ERROR_SUCCESS, ERROR_FILE_NOT_FOUND, ERROR_MORE_DATA }, "GetCommPorts");
         constexpr std::uint32_t kWarmCertCu = 0x00010000U;
         std::uint32_t warmCnt = 0U;
-        static_cast<void>(Crypt32::InvokeCertEnumSystemStoreLocation(
-            0U, &warmCnt, std::bit_cast<void*>(&DummyCertEnumSystemStoreLocationCb)));
-        static_cast<void>(Crypt32::InvokeCertEnumSystemStore(
-            kWarmCertCu, nullptr, &warmCnt, std::bit_cast<void*>(&DummyCertEnumSystemStoreCb)));
-        static_cast<void>(Crypt32::InvokeCertEnumPhysicalStore(
-            L"MY", kWarmCertCu, &warmCnt, std::bit_cast<void*>(&DummyCertEnumPhysicalStoreCb)));
+        ::CbNt::Testing::ExpectBoolFalse(Crypt32::InvokeCertEnumSystemStoreLocation(
+            0U, &warmCnt, std::bit_cast<void*>(&DummyCertEnumSystemStoreLocationCb)), "CertEnumSystemStoreLocation");
+        ::CbNt::Testing::ExpectBoolFalse(Crypt32::InvokeCertEnumSystemStore(
+            kWarmCertCu, nullptr, &warmCnt, std::bit_cast<void*>(&DummyCertEnumSystemStoreCb)), "CertEnumSystemStore");
+        ::CbNt::Testing::ExpectBoolFalse(Crypt32::InvokeCertEnumPhysicalStore(
+            L"MY", kWarmCertCu, &warmCnt, std::bit_cast<void*>(&DummyCertEnumPhysicalStoreCb)), "CertEnumPhysicalStore");
         static constexpr GUID kWarmGuid{
             0x6D4F8A11U, 0x3C22U, 0x4E91U, { 0x9AU, 0x10U, 0x22U, 0x33U, 0x44U, 0x55U, 0x66U, 0x77U }
         };
-        static_cast<void>(AdvApi32::InvokeSetTraceCallback(&kWarmGuid, std::bit_cast<void*>(&DummyEtwEventCallback)));
-        static_cast<void>(AdvApi32::InvokeRemoveTraceCallback(&kWarmGuid));
+        ::CbNt::Testing::ExpectValEq(AdvApi32::InvokeSetTraceCallback(&kWarmGuid, std::bit_cast<void*>(&DummyEtwEventCallback)), 0U, "SetTraceCallback");
+        ::CbNt::Testing::ExpectValEq(AdvApi32::InvokeRemoveTraceCallback(&kWarmGuid), 0U, "RemoveTraceCallback");
         static_cast<void>(AdvApi32::InvokeCredProfileLoaded());
         static_cast<void>(User32::InvokeOrdinal_2518());
         if (const auto rWarmDesk = User32::InvokeOpenInputDesktop(0U, 0, DESKTOP_READOBJECTS);
@@ -3804,13 +3824,15 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
             if (warmDc.Valid())
             {
                 RECT warmRc{ 0, 0, 100, 32 };
-                static_cast<void>(ShlwApi::InvokeOrdinal_61(warmDc.Dc(), L"W", 1, &warmRc, DT_CALCRECT));
+                const auto drawnHeight = ShlwApi::InvokeOrdinal_61(warmDc.Dc(), L"W", 1, &warmRc, DT_CALCRECT);
+                EXPECT_GT(drawnHeight.value(), 0);
+                EXPECT_EQ(*drawnHeight, warmRc.bottom - warmRc.top);
             }
         }
-        static_cast<void>(DbgHelp::InvokeSymGetOptions());
+        EXPECT_EQ(DbgHelp::InvokeSymGetOptions().value(), DbgHelp::InvokeSymGetOptions().value());
         const std::wstring warmU32 = System32FilePathW(L"user32.dll");
         ScopedIconHandle warmIcon;
-        static_cast<void>(Shell32::InvokeSHDefExtractIconW(warmU32.c_str(), 0, 0U, warmIcon.Put(), nullptr, 32U));
+        ::CbNt::Testing::ExpectValEq(Shell32::InvokeSHDefExtractIconW(warmU32.c_str(), 0, 0U, warmIcon.Put(), nullptr, 32U), 0U, "SHDefExtractIconW");
         warmIcon.Reset();
     }
 
@@ -4214,11 +4236,11 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
             };
             void* const cbPtr = std::bit_cast<void*>(&DummyEtwEventCallback);
             ExpectValEq(AdvApi32::InvokeSetTraceCallback(&kTestTraceGuid, cbPtr), 0U, "AdvApi32::SetTraceCallback[valid]");
-            static_cast<void>(AdvApi32::InvokeRemoveTraceCallback(&kTestTraceGuid));
+            ::CbNt::Testing::ExpectValEq(AdvApi32::InvokeRemoveTraceCallback(&kTestTraceGuid), 0U, "RemoveTraceCallback");
             ExpectValEq(AdvApi32::InvokeSetTraceCallback(&kTestTraceGuid, nullptr), static_cast<std::uint32_t>(ERROR_INVALID_PARAMETER), "AdvApi32::SetTraceCallback[null_cb]");
 
             ExpectValEq(SecHost::InvokeSetTraceCallback(&kTestTraceGuid, cbPtr), 0U, "SecHost::SetTraceCallback[valid]");
-            static_cast<void>(SecHost::InvokeRemoveTraceCallback(&kTestTraceGuid));
+            ::CbNt::Testing::ExpectValEq(SecHost::InvokeRemoveTraceCallback(&kTestTraceGuid), 0U, "RemoveTraceCallback");
             ExpectValEq(SecHost::InvokeSetTraceCallback(&kTestTraceGuid, nullptr), static_cast<std::uint32_t>(ERROR_INVALID_PARAMETER), "SecHost::SetTraceCallback[null_cb]");
 
             ExpectBoolFlag(AdvApi32::InvokeCredProfileLoaded(), "AdvApi32::CredProfileLoaded[1]");

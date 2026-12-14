@@ -24,7 +24,7 @@ Queries realtime consumer within the ETW event tracing (exported by ordinal `#10
 | 2 | `buffersLostCount` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving buffers lost count on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t eventsLostCountVal{};
 std::uint32_t buffersLostCountVal{};
@@ -48,7 +48,7 @@ Retrieves next event offset type within the ETW event tracing (exported by ordin
 | 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::SecHost::InvokeOrdinal_1001(nullptr, 0U, &outValueVal);
@@ -74,7 +74,7 @@ Parses event record within the WMI instrumentation (exported by ordinal `#1002`;
 | 4 | `context3` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context3 storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeOrdinal_1002(nullptr, nullptr, 0, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -120,7 +120,7 @@ The AuditEnumerateCategories function enumerates the available audit-policy cate
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ppAuditCategoriesArray` | `void**` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to GUID structures and the structures themselves. |
+| 0 | `ppAuditCategoriesArray` | `GUID**` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to GUID structures and the structures themselves. |
 | 1 | `pdwCountReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the number of elements in the ppAuditCategoriesArray array. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
@@ -128,7 +128,7 @@ The AuditEnumerateCategories function enumerates the available audit-policy cate
 ```cpp
 void* ppAuditCategoriesArrayOut = nullptr;
 std::uint32_t pdwCountReturnedVal{};
-const auto res = CbNt::Layers::SecHost::InvokeAuditEnumerateCategories(GUID** ppAuditCategoriesArray, std::uint32_t* pdwCountReturned);
+const auto res = CbNt::Layers::SecHost::InvokeAuditEnumerateCategories(&ppAuditCategoriesArrayOut, &pdwCountReturnedVal);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -169,9 +169,9 @@ The AuditEnumerateSubCategories function enumerates the available audit-policy s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pAuditCategoryGuid` | `const void*` | `in` | `8/4B` | The GUID of an audit-policy category for which subcategories are enumerated. If the value of the bRetrieveAllSubCategories parameter is TRUE , this parameter is ignored. |
+| 0 | `pAuditCategoryGuid` | `const GUID*` | `in` | `8/4B` | The GUID of an audit-policy category for which subcategories are enumerated. If the value of the bRetrieveAllSubCategories parameter is TRUE , this parameter is ignored. |
 | 1 | `bRetrieveAllSubCategories` | `std::uint8_t` | `in` | `1/1B` | TRUE to enumerate all audit-policy subcategories; FALSE to enumerate only the subcategories of the audit-policy category specified by the pAuditCategoryGuid parameter. |
-| 2 | `ppAuditSubCategoriesArray` | `void**` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to GUID structures and the structures themselves. |
+| 2 | `ppAuditSubCategoriesArray` | `GUID**` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to GUID structures and the structures themselves. |
 | 3 | `pdwCountReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the number of audit-policy subcategories returned in the ppAuditSubCategoriesArray array. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
@@ -179,7 +179,7 @@ The AuditEnumerateSubCategories function enumerates the available audit-policy s
 ```cpp
 void* ppAuditSubCategoriesArrayOut = nullptr;
 std::uint32_t pdwCountReturnedVal{};
-const auto res = CbNt::Layers::SecHost::InvokeAuditEnumerateSubCategories(const GUID* pAuditCategoryGuid, std::uint8_t bRetrieveAllSubCategories, GUID** ppAuditSubCategoriesArray, std::uint32_t* pdwCountReturned);
+const auto res = CbNt::Layers::SecHost::InvokeAuditEnumerateSubCategories(nullptr, 0U, &ppAuditSubCategoriesArrayOut, &pdwCountReturnedVal);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -220,12 +220,12 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pAuditCategoryGuid` | `const GUID*` | `in` | `8/4B` | A pointer to a GUID structure that specifies an audit-policy category. |
-| 1 | `ppszCategoryName` | `void*` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy category specified by the pAuditCategoryGuid function. When you have finished using this string, free it by calling the AuditFree function. |
+| 1 | `ppszCategoryName` | `wchar_t**` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy category specified by the pAuditCategoryGuid function. When you have finished using this string, free it by calling the AuditFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeAuditLookupCategoryNameW(const GUID* pAuditCategoryGuid, wchar_t** ppszCategoryName);
+const auto res = CbNt::Layers::SecHost::InvokeAuditLookupCategoryNameW(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -244,12 +244,12 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pAuditSubCategoryGuid` | `const GUID*` | `in` | `8/4B` | A pointer to a GUID structure that specifies an audit-policy subcategory. |
-| 1 | `ppszSubCategoryName` | `void*` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy subcategory specified by the pAuditSubCategoryGuid parameter. When you have finished using this string, free it by calling the AuditFree function. |
+| 1 | `ppszSubCategoryName` | `wchar_t**` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy subcategory specified by the pAuditSubCategoryGuid parameter. When you have finished using this string, free it by calling the AuditFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeAuditLookupSubCategoryNameW(const GUID* pAuditSubCategoryGuid, wchar_t** ppszSubCategoryName);
+const auto res = CbNt::Layers::SecHost::InvokeAuditLookupSubCategoryNameW(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -268,12 +268,12 @@ The AuditQueryGlobalSacl function retrieves a global system access control list 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectTypeName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string specifying the type of object being accessed. This parameter must be either "File" or "Key", depending on whether the object is a file or registry. This string appears in any audit message that the function generates. |
-| 1 | `acl` | `void*` | `out` | `8/4B` | A pointer to an ACL structure that contains the SACL information. This should be freed later by calling the LocalFree function. |
+| 1 | `acl` | `ACL**` | `out` | `8/4B` | A pointer to an ACL structure that contains the SACL information. This should be freed later by calling the LocalFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeAuditQueryGlobalSaclW(const wchar_t* objectTypeName, ACL** acl);
+const auto res = CbNt::Layers::SecHost::InvokeAuditQueryGlobalSaclW(L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1325,7 +1325,7 @@ Encrypts and marshal binary blob within the Credential Manager; delegates to `se
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t srcBuf[64]{};
 wchar_t pszCredentialsBuf[64]{};
@@ -1627,12 +1627,12 @@ The CredMarshalCredential function transforms a credential into a text string. H
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `credType` | `std::uint32_t` | `in` | `4/4B` | Type of the credential to marshal. |
 | 1 | `credential` | `void*` | `in` | `8/4B` | Credential to marshal. This is one of the CRED_MARSHAL_TYPE values. If CredType is CertCredential , Credential points to a CERT_CREDENTIAL_INFO structure. |
-| 2 | `marshaledCredential` | `void*` | `out` | `8/4B` | Pointer to a null -terminated string that contains the marshaled credential. The caller should free the returned buffer using CredFree . |
+| 2 | `marshaledCredential` | `char**` | `out` | `8/4B` | Pointer to a null -terminated string that contains the marshaled credential. The caller should free the returned buffer using CredFree . |
 
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER CredType is not valid.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeCredMarshalCredentialA(std::uint32_t credType, void* credential, char** marshaledCredential);
+const auto res = CbNt::Layers::SecHost::InvokeCredMarshalCredentialA(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -1652,12 +1652,12 @@ The CredMarshalCredential function transforms a credential into a text string. H
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `credType` | `std::uint32_t` | `in` | `4/4B` | Type of the credential to marshal. |
 | 1 | `credential` | `void*` | `in` | `8/4B` | Credential to marshal. This is one of the CRED_MARSHAL_TYPE values. If CredType is CertCredential , Credential points to a CERT_CREDENTIAL_INFO structure. |
-| 2 | `marshaledCredential` | `void*` | `out` | `8/4B` | Pointer to a null -terminated string that contains the marshaled credential. The caller should free the returned buffer using CredFree . |
+| 2 | `marshaledCredential` | `wchar_t**` | `out` | `8/4B` | Pointer to a null -terminated string that contains the marshaled credential. The caller should free the returned buffer using CredFree . |
 
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER CredType is not valid.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeCredMarshalCredentialW(std::uint32_t credType, void* credential, wchar_t** marshaledCredential);
+const auto res = CbNt::Layers::SecHost::InvokeCredMarshalCredentialW(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -2335,7 +2335,7 @@ Decodes credential within the Credential Manager internal; delegates to `cryptba
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeCredpDecodeCredential(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2357,7 +2357,7 @@ Encodes credential within the Credential Manager internal; delegates to `cryptba
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeCredpEncodeCredential(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2383,7 +2383,7 @@ Encodes secret within the Credential Manager internal; delegates to `sechost!Cre
 | 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::SecHost::InvokeCredpEncodeSecret(0, nullptr, 0ULL, nullptr, &outValueVal);
@@ -2535,7 +2535,7 @@ Retrieves the name and status of each service that depends on the specified serv
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_ENUMERATE_DEPENDENTS access right. For more information, see Service Security and Access Rights . |
 | 1 | `dwServiceState` | `std::uint32_t` | `in` | `4/4B` | The state of the services to be enumerated. This parameter can be one of the following values. |
-| 2 | `services` | `void*` | `out, opt` | `8/4B` | A pointer to an array of ENUM_SERVICE_STATUS structures that receives the name and service status information for each dependent service in the database. |
+| 2 | `services` | `ENUM_SERVICE_STATUSW*` | `out, opt` | `8/4B` | A pointer to an array of ENUM_SERVICE_STATUS structures that receives the name and service status information for each dependent service in the database. |
 | 3 | `cbBufSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpServices parameter, in bytes. |
 | 4 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to store the array of service entries. |
 | 5 | `servicesReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of service entries returned. |
@@ -2545,7 +2545,7 @@ Retrieves the name and status of each service that depends on the specified serv
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t servicesReturnedVal{};
-const auto res = CbNt::Layers::SecHost::InvokeEnumDependentServicesW(SC_HANDLE hService, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSW* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned);
+const auto res = CbNt::Layers::SecHost::InvokeEnumDependentServicesW(nullptr, 0U, nullptr, 0U, &pcbBytesNeededVal, &servicesReturnedVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -2679,7 +2679,7 @@ Retrieves the permissions for the specified controller or provider. In `sechost.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `guid` | `void*` | `in` | `8/4B` | GUID that uniquely identifies the provider or session. |
+| 0 | `guid` | `GUID*` | `in` | `8/4B` | GUID that uniquely identifies the provider or session. |
 | 1 | `buffer` | `void*` | `inout` | `8/4B` | Application-allocated buffer that will contain the security descriptor of the controller or provider. |
 | 2 | `bufferSize` | `std::uint32_t*` | `inout` | `8/4B` | Size of the security descriptor buffer, in bytes. If the function succeeds, this parameter receives the size of the buffer used. |
 
@@ -2687,7 +2687,7 @@ Retrieves the permissions for the specified controller or provider. In `sechost.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_WRITE_PROTECT`, `ERROR_STACK_BUFFER_OVERRUN`
 ```cpp
 std::uint32_t bufferSizeVal{};
-const auto res = CbNt::Layers::SecHost::InvokeEventAccessQuery(GUID* guid, void* buffer, std::uint32_t* bufferSize);
+const auto res = CbNt::Layers::SecHost::InvokeEventAccessQuery(nullptr, nullptr, &bufferSizeVal);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2799,7 +2799,7 @@ Retrieves char from digit within the Windows Security/SCM host; invoked by `aclu
 | 1 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeGetCharFromDigit(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2821,7 +2821,7 @@ Retrieves default identity provider within the Windows Security/SCM host; delega
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeGetDefaultIdentityProvider(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2843,7 +2843,7 @@ Retrieves digit from char within the Windows Security/SCM host; invoked by `aclu
 | 1 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeGetDigitFromChar(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2916,7 +2916,7 @@ Retrieves identity provider info by guid within the Windows Security/SCM host; d
 | 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t outQwordVal{};
 std::uint32_t outValueVal{};
@@ -2942,7 +2942,7 @@ Retrieves identity provider info by name within the Windows Security/SCM host; d
 | 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t string2Buf[64]{};
 std::uint32_t outValueVal{};
@@ -2998,7 +2998,7 @@ Retrieves operator code at index within the Windows Security/SCM host; invoked b
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `char`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeGetOperatorCodeAtIndex(0);
 if (res.has_value()) { /* consume *res */ }
@@ -3019,7 +3019,7 @@ Retrieves operator index by token within the Windows Security/SCM host; invoked 
 | 0 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeGetOperatorIndexByToken(char{});
 if (res.has_value()) { /* consume *res */ }
@@ -3040,7 +3040,7 @@ Retrieves operator unary at index within the Windows Security/SCM host; invoked 
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `char`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeGetOperatorUnaryAtIndex(0);
 if (res.has_value()) { /* consume *res */ }
@@ -3092,15 +3092,15 @@ Retrieves service directory within the Windows Security/SCM host; delegates to `
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hServiceStatus` | `SERVICE_STATUS_HANDLE` | `in, opt` | `4/4B` | Value parameter (`SERVICE_STATUS_HANDLE`) specifying service status. |
 | 1 | `eDirectoryType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying e directory type. |
-| 2 | `pathBuffer` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing path buffer storage. |
+| 2 | `pathBuffer` | `wchar_t*` | `in` | `8/4B` | Pointer (`void*`) referencing path buffer storage. |
 | 3 | `cchPathBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of path buffer length. |
 | 4 | `requiredBufferLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving required buffer length on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t requiredBufferLengthVal{};
-const auto res = CbNt::Layers::SecHost::InvokeGetServiceDirectory(SERVICE_STATUS_HANDLE hServiceStatus, std::uint32_t eDirectoryType, wchar_t* pathBuffer, std::uint32_t cchPathBufferLength, std::uint32_t* requiredBufferLength);
+const auto res = CbNt::Layers::SecHost::InvokeGetServiceDirectory(SERVICE_STATUS_HANDLE{}, 0U, nullptr, 0U, &requiredBufferLengthVal);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3178,7 +3178,7 @@ Retrieves service process token within the Windows Security/SCM host; delegates 
 | 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeGetServiceProcessToken(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3203,7 +3203,7 @@ Retrieves service registry state key within the Windows Security/SCM host; deleg
 | 3 | `serviceStateKey` | `HKEY*` | `inout, opt` | `8/4B` | Pointer (`HKEY*`) referencing service state key storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeGetServiceRegistryStateKey(SERVICE_STATUS_HANDLE{}, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3223,15 +3223,15 @@ Retrieves shared service directory within the Windows Security/SCM host; delegat
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `serviceHandle` | `SC_HANDLE` | `in` | `8/4B` | Handle (`SC_HANDLE`) identifying the target service handle. |
 | 1 | `directoryType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying directory type. |
-| 2 | `pathBuffer` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing path buffer storage. |
+| 2 | `pathBuffer` | `wchar_t*` | `in` | `8/4B` | Pointer (`void*`) referencing path buffer storage. |
 | 3 | `pathBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of path buffer length. |
 | 4 | `requiredBufferLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving required buffer length on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t requiredBufferLengthVal{};
-const auto res = CbNt::Layers::SecHost::InvokeGetSharedServiceDirectory(SC_HANDLE serviceHandle, std::uint32_t directoryType, wchar_t* pathBuffer, std::uint32_t pathBufferLength, std::uint32_t* requiredBufferLength);
+const auto res = CbNt::Layers::SecHost::InvokeGetSharedServiceDirectory(nullptr, 0U, nullptr, 0U, &requiredBufferLengthVal);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3253,7 +3253,7 @@ Retrieves shared service registry state key within the Windows Security/SCM host
 | 3 | `serviceStateKey` | `HKEY*` | `inout, opt` | `8/4B` | Pointer (`HKEY*`) referencing service state key storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeGetSharedServiceRegistryStateKey(nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3277,7 +3277,7 @@ Executes Windows Security/SCM host `i query tag information` operation in `secho
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeI_QueryTagInformation(0ULL, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3297,7 +3297,7 @@ Executes Windows Security/SCM host `i register svchost notification callback` op
 | 0 | `callback1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback1 storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeI_RegisterSvchostNotificationCallback(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3340,7 +3340,7 @@ Tests whether security process within the Service Control Manager internal; invo
 - **Signature:** `void CBNT_WINAPI I_ScIsSecurityProcess()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::SecHost::InvokeI_ScIsSecurityProcess(); !res.has_value()) { /* handle load error */ }
 ```
@@ -3363,7 +3363,7 @@ Executes Service Control Manager internal `pn p get service name` operation in `
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char bufferBuf[64]{};
 char buffer2Buf[64]{};
@@ -3484,7 +3484,7 @@ Executes Service Control Manager internal `rpc bind a` operation in `sechost.dll
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeI_ScRpcBindA(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3506,7 +3506,7 @@ Executes Service Control Manager internal `rpc bind w` operation in `sechost.dll
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeI_ScRpcBindW(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3688,7 +3688,7 @@ Tests whether array type within the Windows Security/SCM host; invoked by `aclui
 | 0 | `byteValue` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying byte value. |
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeIsArrayType(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -3709,7 +3709,7 @@ Tests whether value size fixed within the Windows Security/SCM host; invoked by 
 | 0 | `byteValue` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying byte value. |
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeIsValueSizeFixed(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -3830,7 +3830,7 @@ Executes Windows Security/SCM host `local get string for condition` operation in
 | 6 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 wchar_t wideBufferBuf[64]{};
@@ -3970,7 +3970,7 @@ Looks up account name local w within the Windows Security/SCM host (UTF-16 wide-
 | 5 | `peUse` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pe use storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t cbSidVal{};
 wchar_t referencedDomainNameBuf[64]{};
@@ -4032,7 +4032,7 @@ LookupAccountSidLocalW is defined as a macro that calls LookupAccountSidW with N
 | 5 | `peUse` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a SID_NAME_USE value that indicates the type of the account. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t nameBuf[64]{};
 std::uint32_t cchNameVal{};
@@ -4394,7 +4394,7 @@ Looks up close within the Local Security Authority; delegates to `rpcrt4!NdrClie
 | 0 | `objectHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing object handle storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeLsaLookupClose(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4520,7 +4520,7 @@ Looks up open local policy within the Local Security Authority; delegates to `rp
 | 2 | `policyHandle` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving policy handle on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeLsaLookupOpenLocalPolicy(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4655,7 +4655,7 @@ Looks up user account type within the Local Security Authority; delegates to `se
 | 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::SecHost::InvokeLsaLookupUserAccountType(nullptr, &outValueVal);
@@ -4907,7 +4907,7 @@ Delivers notification for service status change within the Windows Security/SCM 
 | 2 | `pNotifyBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing notify buffer storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeNotifyServiceStatusChange(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5432,7 +5432,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_QUERY_CONFIG access right. For more information, see Service Security and Access Rights . |
-| 1 | `serviceConfig` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the service configuration information. The format of the data is a QUERY_SERVICE_CONFIG structure. |
+| 1 | `serviceConfig` | `QUERY_SERVICE_CONFIGA*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the service configuration information. The format of the data is a QUERY_SERVICE_CONFIG structure. |
 | 2 | `cbBufSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpServiceConfig parameter, in bytes. |
 | 3 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to store all the configuration information, if the function fails with ERROR_INSUFFICIENT_BUFFER. |
 
@@ -5440,7 +5440,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
-const auto res = CbNt::Layers::SecHost::InvokeQueryServiceConfigA(SC_HANDLE hService, QUERY_SERVICE_CONFIGA* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded);
+const auto res = CbNt::Layers::SecHost::InvokeQueryServiceConfigA(nullptr, nullptr, 0U, &pcbBytesNeededVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -5459,7 +5459,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_QUERY_CONFIG access right. For more information, see Service Security and Access Rights . |
-| 1 | `serviceConfig` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the service configuration information. The format of the data is a QUERY_SERVICE_CONFIG structure. |
+| 1 | `serviceConfig` | `QUERY_SERVICE_CONFIGW*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the service configuration information. The format of the data is a QUERY_SERVICE_CONFIG structure. |
 | 2 | `cbBufSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpServiceConfig parameter, in bytes. |
 | 3 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to store all the configuration information, if the function fails with ERROR_INSUFFICIENT_BUFFER. |
 
@@ -5467,7 +5467,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
-const auto res = CbNt::Layers::SecHost::InvokeQueryServiceConfigW(SC_HANDLE hService, QUERY_SERVICE_CONFIGW* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded);
+const auto res = CbNt::Layers::SecHost::InvokeQueryServiceConfigW(nullptr, nullptr, 0U, &pcbBytesNeededVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -5831,7 +5831,7 @@ Releases identity provider enum context within the Windows Security/SCM host; de
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::SecHost::InvokeReleaseIdentityProviderEnumContext(0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -5877,7 +5877,7 @@ Executes Windows Security/SCM host `reparse service config` operation in `sechos
 | 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::SecHost::InvokeReparseServiceConfig(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -6065,12 +6065,12 @@ Starts a service. In `sechost.dll`, it accepts 3 parameter(s) (`hService`, `dwNu
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_START access right. For more information, see Service Security and Access Rights . |
 | 1 | `dwNumServiceArgs` | `std::uint32_t` | `in` | `4/4B` | The number of strings in the lpServiceArgVectors array. If lpServiceArgVectors is NULL, this parameter can be zero. |
-| 2 | `serviceArgVectors` | `void*` | `in, opt` | `8/4B` | The null-terminated strings to be passed to the ServiceMain function for the service as arguments. |
+| 2 | `serviceArgVectors` | `const char**` | `in, opt` | `8/4B` | The null-terminated strings to be passed to the ServiceMain function for the service as arguments. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeStartServiceA(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const char** serviceArgVectors);
+const auto res = CbNt::Layers::SecHost::InvokeStartServiceA(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6138,12 +6138,12 @@ Starts a service. In `sechost.dll`, it accepts 3 parameter(s) (`hService`, `dwNu
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_START access right. For more information, see Service Security and Access Rights . |
 | 1 | `dwNumServiceArgs` | `std::uint32_t` | `in` | `4/4B` | The number of strings in the lpServiceArgVectors array. If lpServiceArgVectors is NULL, this parameter can be zero. |
-| 2 | `serviceArgVectors` | `void*` | `in, opt` | `8/4B` | The null-terminated strings to be passed to the ServiceMain function for the service as arguments. |
+| 2 | `serviceArgVectors` | `const wchar_t**` | `in, opt` | `8/4B` | The null-terminated strings to be passed to the ServiceMain function for the service as arguments. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeStartServiceW(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const wchar_t** serviceArgVectors);
+const auto res = CbNt::Layers::SecHost::InvokeStartServiceW(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 

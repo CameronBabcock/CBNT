@@ -41,7 +41,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAccessCheck`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x0` | **Ordinal:** `204` | **RVA:** `0x166420` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtAccessCheck`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x0` | **Ordinal:** `1857` | **RVA:** `0x166420` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtAccessCheck`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAccessCheck` (SSN `0x0`): Checks access for check within the NT executive; delegates to `ntoskrnl!SeAccessCheckByType`. *(In user mode, `ntdll!ZwAccessCheck` and `ntdll!NtAccessCheck` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -99,7 +99,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWorkerFactoryWorkerReady`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1` | **Ordinal:** `688` | **RVA:** `0x166440` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtWorkerFactoryWorkerReady`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1` | **Ordinal:** `2340` | **RVA:** `0x166440` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtWorkerFactoryWorkerReady`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWorkerFactoryWorkerReady` (SSN `0x1`): Executes NT executive `worker factory worker ready` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAcquireInStackQueuedSpinLock`, `ntoskrnl!KeReleaseInStackQueuedSpinLock`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwWorkerFactoryWorkerReady` and `ntdll!NtWorkerFactoryWorkerReady` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -154,7 +154,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAcceptConnectPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x2` | **Ordinal:** `203` | **RVA:** `0x166460` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAcceptConnectPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x2` | **Ordinal:** `1856` | **RVA:** `0x166460` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAcceptConnectPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAcceptConnectPort` (SSN `0x2`): Accepts connect port within the NT executive; delegates to `ntoskrnl!AlpcpAcceptConnectPort`, `ntoskrnl!KeLeaveCriticalRegion`. *(In user mode, `ntdll!ZwAcceptConnectPort` and `ntdll!NtAcceptConnectPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -210,7 +210,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwMapUserPhysicalPagesScatter`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x3` | **Ordinal:** `425` | **RVA:** `0x166480` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtMapUserPhysicalPagesScatter`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x3` | **Ordinal:** `2077` | **RVA:** `0x166480` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtMapUserPhysicalPagesScatter`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtMapUserPhysicalPagesScatter` (SSN `0x3`): Maps user physical pages scatter within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!Feature_Servicing_Mm_AweLazyFlushOptIn__private_IsEnable`, `ntoskrnl!MiAllocatePool`, `ntoskrnl!MiCaptureUlongPtrArray`. *(In user mode, `ntdll!ZwMapUserPhysicalPagesScatter` and `ntdll!NtMapUserPhysicalPagesScatter` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -263,7 +263,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWaitForSingleObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x4` | **Ordinal:** `684` | **RVA:** `0x1664A0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtWaitForSingleObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntwaitforsingleobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x4` | **Ordinal:** `2336` | **RVA:** `0x1664A0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtWaitForSingleObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntwaitforsingleobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWaitForSingleObject` (SSN `0x4`): Deprecated. Waits until the specified object attains a state of signaled . NtWaitForSingleObject is superseded by WaitForSingleObject . *(In user mode, `ntdll!ZwWaitForSingleObject` and `ntdll!NtWaitForSingleObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -316,7 +316,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCallbackReturn`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x5` | **Ordinal:** `260` | **RVA:** `0x1664C0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCallbackReturn`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x5` | **Ordinal:** `1913` | **RVA:** `0x1664C0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCallbackReturn`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCallbackReturn` (SSN `0x5`): Executes NT executive `callback return` operation in `ntdll.dll`; delegates to `ntoskrnl!KeBugCheckEx`. *(In user mode, `ntdll!ZwCallbackReturn` and `ntdll!NtCallbackReturn` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -375,7 +375,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReadFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x6` | **Ordinal:** `546` | **RVA:** `0x1664E0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtReadFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntreadfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x6` | **Ordinal:** `2198` | **RVA:** `0x1664E0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtReadFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntreadfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReadFile` (SSN `0x6`): The NtReadFile routine reads data from an open file. *(In user mode, `ntdll!ZwReadFile` and `ntdll!NtReadFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -442,7 +442,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeviceIoControlFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x7` | **Ordinal:** `352` | **RVA:** `0x166500` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtDeviceIoControlFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntdeviceiocontrolfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x7` | **Ordinal:** `2005` | **RVA:** `0x166500` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtDeviceIoControlFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntdeviceiocontrolfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeviceIoControlFile` (SSN `0x7`): The ZwDeviceIoControlFile routine sends a control code directly to a specified device driver, causing the corresponding driver to perform the specified operation. *(In user mode, `ntdll!ZwDeviceIoControlFile` and `ntdll!NtDeviceIoControlFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -510,7 +510,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWriteFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x8` | **Ordinal:** `689` | **RVA:** `0x166520` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtWriteFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntwritefile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x8` | **Ordinal:** `2341` | **RVA:** `0x166520` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtWriteFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntwritefile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWriteFile` (SSN `0x8`): The ZwWriteFile routine writes data to an open file. *(In user mode, `ntdll!ZwWriteFile` and `ntdll!NtWriteFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -573,7 +573,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRemoveIoCompletion`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x9` | **Ordinal:** `561` | **RVA:** `0x166540` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtRemoveIoCompletion`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x9` | **Ordinal:** `2213` | **RVA:** `0x166540` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtRemoveIoCompletion`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRemoveIoCompletion` (SSN `0x9`): Removes io completion within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!IoRemoveIoCompletion`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `IoCompletionObjectType`. *(In user mode, `ntdll!ZwRemoveIoCompletion` and `ntdll!NtRemoveIoCompletion` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -629,7 +629,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReleaseSemaphore`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA` | **Ordinal:** `559` | **RVA:** `0x166560` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtReleaseSemaphore`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA` | **Ordinal:** `2211` | **RVA:** `0x166560` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtReleaseSemaphore`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReleaseSemaphore` (SSN `0xA`): Releases semaphore within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeReleaseSemaphoreEx`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `ExSemaphoreObjectType`. *(In user mode, `ntdll!ZwReleaseSemaphore` and `ntdll!NtReleaseSemaphore` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -684,7 +684,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReplyWaitReceivePort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB` | **Ordinal:** `569` | **RVA:** `0x166580` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtReplyWaitReceivePort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB` | **Ordinal:** `2221` | **RVA:** `0x166580` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtReplyWaitReceivePort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReplyWaitReceivePort` (SSN `0xB`): Replies to wait receive port within the NT executive; delegates to `ntoskrnl!NtReplyWaitReceivePortEx`. *(In user mode, `ntdll!ZwReplyWaitReceivePort` and `ntdll!NtReplyWaitReceivePort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -738,7 +738,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReplyPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC` | **Ordinal:** `568` | **RVA:** `0x1665A0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtReplyPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC` | **Ordinal:** `2220` | **RVA:** `0x1665A0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtReplyPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReplyPort` (SSN `0xC`): Replies to port within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpReplyLegacySynchronousRequest`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwReplyPort` and `ntdll!NtReplyPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -794,7 +794,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD` | **Ordinal:** `618` | **RVA:** `0x1665C0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationThread` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetinformationthread)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD` | **Ordinal:** `2270` | **RVA:** `0x1665C0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationThread` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetinformationthread)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationThread` (SSN `0xD`): The NtSetInformationThread routine sets the priority of a thread. *(In user mode, `ntdll!ZwSetInformationThread` and `ntdll!NtSetInformationThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -851,7 +851,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE` | **Ordinal:** `601` | **RVA:** `0x1665E0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetEvent` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwsetevent)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE` | **Ordinal:** `2253` | **RVA:** `0x1665E0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetEvent` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwsetevent)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetEvent` (SSN `0xE`): The ZwSetEvent routine sets an event object to a Signaled state and attempts to satisfy as many waits as possible. *(In user mode, `ntdll!ZwSetEvent` and `ntdll!NtSetEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -903,7 +903,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwClose`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF` | **Ordinal:** `270` | **RVA:** `0x166600` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtClose` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntclose)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF` | **Ordinal:** `1923` | **RVA:** `0x166600` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtClose` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntclose)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtClose` (SSN `0xF`): The NtClose routine closes an object handle. *(In user mode, `ntdll!ZwClose` and `ntdll!NtClose` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -958,7 +958,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x10` | **Ordinal:** `517` | **RVA:** `0x166620` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x10` | **Ordinal:** `2169` | **RVA:** `0x166620` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryObject` (SSN `0x10`): The NtQueryObject routine provides information about a supplied object. *(In user mode, `ntdll!ZwQueryObject` and `ntdll!NtQueryObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1018,7 +1018,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x11` | **Ordinal:** `499` | **RVA:** `0x166640` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryinformationfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x11` | **Ordinal:** `2151` | **RVA:** `0x166640` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryinformationfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationFile` (SSN `0x11`): The NtQueryInformationFile routine returns various kinds of information about a file object. See also NtQueryInformationByName, which can be more efficiently used for a few file information classes. *(In user mode, `ntdll!ZwQueryInformationFile` and `ntdll!NtQueryInformationFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1074,7 +1074,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x12` | **Ordinal:** `443` | **RVA:** `0x166660` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenkey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x12` | **Ordinal:** `2095` | **RVA:** `0x166660` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenkey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenKey` (SSN `0x12`): The ZwOpenKey routine opens an existing registry key. *(In user mode, `ntdll!ZwOpenKey` and `ntdll!NtOpenKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1130,7 +1130,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwEnumerateValueKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x13` | **Ordinal:** `365` | **RVA:** `0x166680` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtEnumerateValueKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwenumeratevaluekey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x13` | **Ordinal:** `2018` | **RVA:** `0x166680` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtEnumerateValueKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwenumeratevaluekey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtEnumerateValueKey` (SSN `0x13`): The ZwEnumerateValueKey routine gets information about the value entries of an open key. *(In user mode, `ntdll!ZwEnumerateValueKey` and `ntdll!NtEnumerateValueKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1186,7 +1186,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFindAtom`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x14` | **Ordinal:** `370` | **RVA:** `0x1666A0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtFindAtom`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x14` | **Ordinal:** `2023` | **RVA:** `0x1666A0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtFindAtom`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFindAtom` (SSN `0x14`): Searches for atom within the NT executive; delegates to `ntoskrnl!PsInvokeWin32Callout`, `ntoskrnl!Feature_829055289__private_IsEnabledDeviceUsageNoInline`, `ntoskrnl!memmove`, `ntoskrnl!RtlLookupAtomInAtomTable`. *(In user mode, `ntdll!ZwFindAtom` and `ntdll!NtFindAtom` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1237,7 +1237,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryDefaultLocale`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x15` | **Ordinal:** `486` | **RVA:** `0x1666C0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryDefaultLocale`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x15` | **Ordinal:** `2138` | **RVA:** `0x1666C0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryDefaultLocale`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryDefaultLocale` (SSN `0x15`): Queries default locale within the NT executive; delegates to `ntoskrnl!PsGetSessionLocaleId`. *(In user mode, `ntdll!ZwQueryDefaultLocale` and `ntdll!NtQueryDefaultLocale` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1291,7 +1291,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x16` | **Ordinal:** `513` | **RVA:** `0x1666E0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwquerykey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x16` | **Ordinal:** `2165` | **RVA:** `0x1666E0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwquerykey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryKey` (SSN `0x16`): The ZwQueryKey routine provides information about the class of a registry key, and the number and sizes of its subkeys. *(In user mode, `ntdll!ZwQueryKey` and `ntdll!NtQueryKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1350,7 +1350,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryValueKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x17` | **Ordinal:** `536` | **RVA:** `0x166700` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQueryValueKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwqueryvaluekey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x17` | **Ordinal:** `2188` | **RVA:** `0x166700` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQueryValueKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwqueryvaluekey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryValueKey` (SSN `0x17`): The ZwQueryValueKey routine returns a value entry for a registry key. *(In user mode, `ntdll!ZwQueryValueKey` and `ntdll!NtQueryValueKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1411,7 +1411,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAllocateVirtualMemory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x18` | **Ordinal:** `230` | **RVA:** `0x166720` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAllocateVirtualMemory` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntallocatevirtualmemory)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x18` | **Ordinal:** `1883` | **RVA:** `0x166720` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAllocateVirtualMemory` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntallocatevirtualmemory)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAllocateVirtualMemory` (SSN `0x18`): The NtAllocateVirtualMemory routine reserves, commits, or both, a region of pages within the user-mode virtual address space of a specified process. *(In user mode, `ntdll!ZwAllocateVirtualMemory` and `ntdll!NtAllocateVirtualMemory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1471,7 +1471,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x19` | **Ordinal:** `502` | **RVA:** `0x166740` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationProcess` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntqueryinformationprocess)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x19` | **Ordinal:** `2154` | **RVA:** `0x166740` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationProcess` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntqueryinformationprocess)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationProcess` (SSN `0x19`): NtQueryInformationProcess may be altered or unavailable in future versions of Windows. Applications should use the alternate functions listed in this topic. Retrieves information about the specified process. *(In user mode, `ntdll!ZwQueryInformationProcess` and `ntdll!NtQueryInformationProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1530,7 +1530,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWaitForMultipleObjects32`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A` | **Ordinal:** `683` | **RVA:** `0x166760` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtWaitForMultipleObjects32`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A` | **Ordinal:** `2335` | **RVA:** `0x166760` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtWaitForMultipleObjects32`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWaitForMultipleObjects32` (SSN `0x1A`): Waits on for multiple objects32 within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ObWaitForMultipleObjects`. *(In user mode, `ntdll!ZwWaitForMultipleObjects32` and `ntdll!NtWaitForMultipleObjects32` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1593,7 +1593,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWriteFileGather`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B` | **Ordinal:** `690` | **RVA:** `0x166780` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtWriteFileGather`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B` | **Ordinal:** `2342` | **RVA:** `0x166780` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtWriteFileGather`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWriteFileGather` (SSN `0x1B`): Writes file gather within the NT executive; delegates to `ntoskrnl!IopReferenceFileObject`, `ntoskrnl!IopWriteFileGather`; operates on `IopReferenceFileObject`. *(In user mode, `ntdll!ZwWriteFileGather` and `ntdll!NtWriteFileGather` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1655,7 +1655,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C` | **Ordinal:** `615` | **RVA:** `0x1667A0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationProcess`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C` | **Ordinal:** `2267` | **RVA:** `0x1667A0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationProcess`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationProcess` (SSN `0x1C`): Updates or configures information process within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsChargeProcessNonPagedPoolQuota`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!KeInitializeGate`; operates on `PsProcessType`, `ObReferenceObjectByHandle`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwSetInformationProcess` and `ntdll!NtSetInformationProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1714,7 +1714,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D` | **Ordinal:** `303` | **RVA:** `0x1667C0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtCreateKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwcreatekey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D` | **Ordinal:** `1956` | **RVA:** `0x1667C0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtCreateKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwcreatekey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateKey` (SSN `0x1D`): The ZwCreateKey routine creates a new registry key or opens an existing one. *(In user mode, `ntdll!ZwCreateKey` and `ntdll!NtCreateKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1772,7 +1772,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFreeVirtualMemory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E` | **Ordinal:** `380` | **RVA:** `0x1667E0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtFreeVirtualMemory` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntfreevirtualmemory)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E` | **Ordinal:** `2033` | **RVA:** `0x1667E0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtFreeVirtualMemory` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntfreevirtualmemory)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFreeVirtualMemory` (SSN `0x1E`): The NtFreeVirtualMemory routine releases, decommits, or both releases and decommits, a region of pages within the virtual address space of a specified process. *(In user mode, `ntdll!ZwFreeVirtualMemory` and `ntdll!NtFreeVirtualMemory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1826,7 +1826,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwImpersonateClientOfPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1F` | **Ordinal:** `398` | **RVA:** `0x166800` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtImpersonateClientOfPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1F` | **Ordinal:** `2050` | **RVA:** `0x166800` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtImpersonateClientOfPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtImpersonateClientOfPort` (SSN `0x1F`): Impersonates client of port within the NT executive; delegates to `ntoskrnl!NtAlpcImpersonateClientOfPort`. *(In user mode, `ntdll!ZwImpersonateClientOfPort` and `ntdll!NtImpersonateClientOfPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1878,7 +1878,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReleaseMutant`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x20` | **Ordinal:** `558` | **RVA:** `0x166820` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtReleaseMutant`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x20` | **Ordinal:** `2210` | **RVA:** `0x166820` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtReleaseMutant`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReleaseMutant` (SSN `0x20`): Releases mutant within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeReleaseMutantEx`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!ExpReleaseCrossVmMutant`; operates on `ObReferenceObjectByHandle`, `ExMutantObjectType`. *(In user mode, `ntdll!ZwReleaseMutant` and `ntdll!NtReleaseMutant` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1934,7 +1934,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x21` | **Ordinal:** `505` | **RVA:** `0x166840` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationToken` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryinformationtoken)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x21` | **Ordinal:** `2157` | **RVA:** `0x166840` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationToken` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryinformationtoken)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationToken` (SSN `0x21`): The NtQueryInformationToken routine retrieves a specified type of information about an access token. The calling process must have appropriate access rights to obtain the information. *(In user mode, `ntdll!ZwQueryInformationToken` and `ntdll!NtQueryInformationToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -1991,7 +1991,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRequestWaitReplyPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x22` | **Ordinal:** `573` | **RVA:** `0x166860` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtRequestWaitReplyPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x22` | **Ordinal:** `2225` | **RVA:** `0x166860` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtRequestWaitReplyPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRequestWaitReplyPort` (SSN `0x22`): Requests wait reply port within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpProcessSynchronousRequest`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!KeLeaveCriticalRegion`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwRequestWaitReplyPort` and `ntdll!NtRequestWaitReplyPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2048,7 +2048,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryVirtualMemory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x23` | **Ordinal:** `537` | **RVA:** `0x166880` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQueryVirtualMemory` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryvirtualmemory)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x23` | **Ordinal:** `2189` | **RVA:** `0x166880` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQueryVirtualMemory` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryvirtualmemory)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryVirtualMemory` (SSN `0x23`): The NtQueryVirtualMemory routine determines the state, protection, and type of a region of pages within the virtual address space of the specified process. *(In user mode, `ntdll!ZwQueryVirtualMemory` and `ntdll!NtQueryVirtualMemory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2106,7 +2106,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenThreadToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x24` | **Ordinal:** `462` | **RVA:** `0x1668A0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenThreadToken`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x24` | **Ordinal:** `2114` | **RVA:** `0x1668A0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenThreadToken`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenThreadToken` (SSN `0x24`): Opens a handle or reference to thread token within the NT executive; delegates to `ntoskrnl!NtOpenThreadTokenEx` (the NtOpenThreadTokenEx routine opens the access token associated with a thread). *(In user mode, `ntdll!ZwOpenThreadToken` and `ntdll!NtOpenThreadToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2163,7 +2163,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x25` | **Ordinal:** `504` | **RVA:** `0x1668C0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationThread` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntqueryinformationthread)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x25` | **Ordinal:** `2156` | **RVA:** `0x1668C0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationThread` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntqueryinformationthread)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationThread` (SSN `0x25`): [ NtQueryInformationThread may be altered or unavailable in future versions of Windows. Applications should use the alternate functions listed in this topic.] Retrieves information about the specified thread. *(In user mode, `ntdll!ZwQueryInformationThread` and `ntdll!NtQueryInformationThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2221,7 +2221,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x26` | **Ordinal:** `452` | **RVA:** `0x1668E0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenProcess` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-ntopenprocess)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x26` | **Ordinal:** `2104` | **RVA:** `0x1668E0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenProcess` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-ntopenprocess)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenProcess` (SSN `0x26`): The ZwOpenProcess routine opens a handle to a process object and sets the access rights to this object. *(In user mode, `ntdll!ZwOpenProcess` and `ntdll!NtOpenProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2281,7 +2281,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x27` | **Ordinal:** `610` | **RVA:** `0x166900` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetinformationfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x27` | **Ordinal:** `2262` | **RVA:** `0x166900` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetinformationfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationFile` (SSN `0x27`): The NtSetInformationFile routine changes various kinds of information about a file object. *(In user mode, `ntdll!ZwSetInformationFile` and `ntdll!NtSetInformationFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2347,7 +2347,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwMapViewOfSection`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x28` | **Ordinal:** `426` | **RVA:** `0x166920` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtMapViewOfSection` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwmapviewofsection)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x28` | **Ordinal:** `2078` | **RVA:** `0x166920` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtMapViewOfSection` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwmapviewofsection)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtMapViewOfSection` (SSN `0x28`): The ZwMapViewOfSection routine maps a view of a section into the virtual address space of a subject process. *(In user mode, `ntdll!ZwMapViewOfSection` and `ntdll!NtMapViewOfSection` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2419,7 +2419,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAccessCheckAndAuditAlarm`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x29` | **Ordinal:** `205` | **RVA:** `0x166940` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckAndAuditAlarm`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x29` | **Ordinal:** `1858` | **RVA:** `0x166940` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckAndAuditAlarm`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAccessCheckAndAuditAlarm` (SSN `0x29`): Checks access for check and audit alarm within the NT executive; delegates to `ntoskrnl!SepAccessCheckAndAuditAlarm`. *(In user mode, `ntdll!ZwAccessCheckAndAuditAlarm` and `ntdll!NtAccessCheckAndAuditAlarm` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2482,7 +2482,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUnmapViewOfSection`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x2A` | **Ordinal:** `674` | **RVA:** `0x166960` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtUnmapViewOfSection` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwunmapviewofsection)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x2A` | **Ordinal:** `2326` | **RVA:** `0x166960` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtUnmapViewOfSection` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwunmapviewofsection)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUnmapViewOfSection` (SSN `0x2A`): The ZwUnmapViewOfSection routine unmaps a view of a section from the virtual address space of a subject process. *(In user mode, `ntdll!ZwUnmapViewOfSection` and `ntdll!NtUnmapViewOfSection` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2537,7 +2537,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReplyWaitReceivePortEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x2B` | **Ordinal:** `570` | **RVA:** `0x166980` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtReplyWaitReceivePortEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x2B` | **Ordinal:** `2222` | **RVA:** `0x166980` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtReplyWaitReceivePortEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReplyWaitReceivePortEx` (SSN `0x2B`): Replies to wait receive port ex within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpReceiveLegacyMessage`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwReplyWaitReceivePortEx` and `ntdll!NtReplyWaitReceivePortEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2593,7 +2593,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwTerminateProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x2C` | **Ordinal:** `659` | **RVA:** `0x1669A0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtTerminateProcess` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-zwterminateprocess)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x2C` | **Ordinal:** `2311` | **RVA:** `0x1669A0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtTerminateProcess` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-zwterminateprocess)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtTerminateProcess` (SSN `0x2C`): The ZwTerminateProcess routine terminates a process and all of its threads. *(In user mode, `ntdll!ZwTerminateProcess` and `ntdll!NtTerminateProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2646,7 +2646,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetEventBoostPriority`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x2D` | **Ordinal:** `602` | **RVA:** `0x1669C0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetEventBoostPriority`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x2D` | **Ordinal:** `2254` | **RVA:** `0x1669C0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetEventBoostPriority`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetEventBoostPriority` (SSN `0x2D`): Updates or configures event boost priority within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!KeSetEventBoostPriority`; operates on `ObReferenceObjectByHandle`, `ExEventObjectType`. *(In user mode, `ntdll!ZwSetEventBoostPriority` and `ntdll!NtSetEventBoostPriority` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2705,7 +2705,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReadFileScatter`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x2E` | **Ordinal:** `547` | **RVA:** `0x1669E0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtReadFileScatter`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x2E` | **Ordinal:** `2199` | **RVA:** `0x1669E0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtReadFileScatter`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReadFileScatter` (SSN `0x2E`): Reads file scatter within the NT executive; delegates to `ntoskrnl!IopReferenceFileObject`, `ntoskrnl!IopReadFileScatter`; operates on `IopReferenceFileObject`. *(In user mode, `ntdll!ZwReadFileScatter` and `ntdll!NtReadFileScatter` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2768,7 +2768,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenThreadTokenEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x2F` | **Ordinal:** `463` | **RVA:** `0x166A00` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtOpenThreadTokenEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntopenthreadtokenex)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x2F` | **Ordinal:** `2115` | **RVA:** `0x166A00` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtOpenThreadTokenEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntopenthreadtokenex)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenThreadTokenEx` (SSN `0x2F`): The NtOpenThreadTokenEx routine opens the access token associated with a thread. *(In user mode, `ntdll!ZwOpenThreadTokenEx` and `ntdll!NtOpenThreadTokenEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2826,7 +2826,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenProcessTokenEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x30` | **Ordinal:** `454` | **RVA:** `0x166A20` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenProcessTokenEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntopenprocesstokenex)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x30` | **Ordinal:** `2106` | **RVA:** `0x166A20` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenProcessTokenEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntopenprocesstokenex)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenProcessTokenEx` (SSN `0x30`): The NtOpenProcessTokenEx routine opens the access token associated with a process, and returns a handle that can be used to access that token. *(In user mode, `ntdll!ZwOpenProcessTokenEx` and `ntdll!NtOpenProcessTokenEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2879,7 +2879,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryPerformanceCounter`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x31` | **Ordinal:** `520` | **RVA:** `0x166A40` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryPerformanceCounter`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x31` | **Ordinal:** `2172` | **RVA:** `0x166A40` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryPerformanceCounter`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryPerformanceCounter` (SSN `0x31`): Queries performance counter within the NT executive; delegates to `ntoskrnl!KeQueryPerformanceCounter`, `ntoskrnl!ExRaiseDatatypeMisalignment`. *(In user mode, `ntdll!ZwQueryPerformanceCounter` and `ntdll!NtQueryPerformanceCounter` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2934,7 +2934,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwEnumerateKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x32` | **Ordinal:** `362` | **RVA:** `0x166A60` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtEnumerateKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwenumeratekey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x32` | **Ordinal:** `2015` | **RVA:** `0x166A60` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtEnumerateKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwenumeratekey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtEnumerateKey` (SSN `0x32`): The ZwEnumerateKey routine returns information about a subkey of an open registry key. *(In user mode, `ntdll!ZwEnumerateKey` and `ntdll!NtEnumerateKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -2994,7 +2994,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x33` | **Ordinal:** `440` | **RVA:** `0x166A80` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtOpenFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntopenfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x33` | **Ordinal:** `2092` | **RVA:** `0x166A80` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtOpenFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntopenfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenFile` (SSN `0x33`): The NtOpenFile routine opens an existing file, directory, device, or volume. *(In user mode, `ntdll!ZwOpenFile` and `ntdll!NtOpenFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3049,7 +3049,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDelayExecution`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x34` | **Ordinal:** `341` | **RVA:** `0x166AA0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtDelayExecution`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x34` | **Ordinal:** `1994` | **RVA:** `0x166AA0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtDelayExecution`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDelayExecution` (SSN `0x34`): Delays execution within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!KeDelayExecutionThread`. *(In user mode, `ntdll!ZwDelayExecution` and `ntdll!NtDelayExecution` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3109,7 +3109,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryDirectoryFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x35` | **Ordinal:** `488` | **RVA:** `0x166AC0` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtQueryDirectoryFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntquerydirectoryfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x35` | **Ordinal:** `2140` | **RVA:** `0x166AC0` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtQueryDirectoryFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntquerydirectoryfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryDirectoryFile` (SSN `0x35`): The NtQueryDirectoryFile routine returns various kinds of information about files in the directory specified by a given file handle. *(In user mode, `ntdll!ZwQueryDirectoryFile` and `ntdll!NtQueryDirectoryFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3172,7 +3172,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySystemInformation`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x36` | **Ordinal:** `531` | **RVA:** `0x166AE0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtQuerySystemInformation` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntquerysysteminformation)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x36` | **Ordinal:** `2183` | **RVA:** `0x166AE0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtQuerySystemInformation` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntquerysysteminformation)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySystemInformation` (SSN `0x36`): [ NtQuerySystemInformation may be altered or unavailable in future versions of Windows. Applications should use the alternate functions listed in this topic.] Retrieves the specified system information. *(In user mode, `ntdll!ZwQuerySystemInformation` and `ntdll!NtQuerySystemInformation` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3227,7 +3227,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenSection`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x37` | **Ordinal:** `457` | **RVA:** `0x166B00` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenSection` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopensection)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x37` | **Ordinal:** `2109` | **RVA:** `0x166B00` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenSection` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopensection)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenSection` (SSN `0x37`): The ZwOpenSection routine opens a handle for an existing section object. *(In user mode, `ntdll!ZwOpenSection` and `ntdll!NtOpenSection` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3283,7 +3283,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryTimer`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x38` | **Ordinal:** `534` | **RVA:** `0x166B20` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryTimer`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x38` | **Ordinal:** `2186` | **RVA:** `0x166B20` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryTimer`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryTimer` (SSN `0x38`): Queries timer within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeQueryTimerDueTime`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `ExTimerObjectType`. *(In user mode, `ntdll!ZwQueryTimer` and `ntdll!NtQueryTimer` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3346,7 +3346,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFsControlFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x39` | **Ordinal:** `383` | **RVA:** `0x166B40` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtFsControlFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntfscontrolfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x39` | **Ordinal:** `2036` | **RVA:** `0x166B40` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtFsControlFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntfscontrolfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFsControlFile` (SSN `0x39`): The NtFsControlFile routine sends a control code directly to a specified file system or file system filter driver, causing the corresponding driver to perform the specified action. *(In user mode, `ntdll!ZwFsControlFile` and `ntdll!NtFsControlFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3409,7 +3409,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWriteVirtualMemory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x3A` | **Ordinal:** `692` | **RVA:** `0x166B60` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtWriteVirtualMemory`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x3A` | **Ordinal:** `2344` | **RVA:** `0x166B60` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtWriteVirtualMemory`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWriteVirtualMemory` (SSN `0x3A`): Writes virtual memory within the NT executive; delegates to `ntoskrnl!MiReadWriteVirtualMemory`. *(In user mode, `ntdll!ZwWriteVirtualMemory` and `ntdll!NtWriteVirtualMemory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3465,7 +3465,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCloseObjectAuditAlarm`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x3B` | **Ordinal:** `271` | **RVA:** `0x166B80` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCloseObjectAuditAlarm`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x3B` | **Ordinal:** `1924` | **RVA:** `0x166B80` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCloseObjectAuditAlarm`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCloseObjectAuditAlarm` (SSN `0x3B`): Closes object audit alarm within the NT executive; delegates to `ntoskrnl!SeCaptureSubjectContext`, `ntoskrnl!SeCheckAuditPrivilege`, `ntoskrnl!SepProbeAndCaptureString_U`, `ntoskrnl!SepAdtCloseObjectAuditAlarm`. *(In user mode, `ntdll!ZwCloseObjectAuditAlarm` and `ntdll!NtCloseObjectAuditAlarm` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3523,7 +3523,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDuplicateObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x3C` | **Ordinal:** `357` | **RVA:** `0x166BA0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtDuplicateObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwduplicateobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x3C` | **Ordinal:** `2010` | **RVA:** `0x166BA0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtDuplicateObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwduplicateobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDuplicateObject` (SSN `0x3C`): The ZwDuplicateObject routine creates a handle that is a duplicate of the specified source handle. *(In user mode, `ntdll!ZwDuplicateObject` and `ntdll!NtDuplicateObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3580,7 +3580,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryAttributesFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x3D` | **Ordinal:** `481` | **RVA:** `0x166BC0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryAttributesFile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x3D` | **Ordinal:** `2133` | **RVA:** `0x166BC0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryAttributesFile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryAttributesFile` (SSN `0x3D`): Queries attributes file within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!PsGetCurrentSilo`, `ntoskrnl!ObOpenObjectByNameEx`; operates on `IoFileObjectType`. *(In user mode, `ntdll!ZwQueryAttributesFile` and `ntdll!NtQueryAttributesFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3631,7 +3631,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwClearEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x3E` | **Ordinal:** `269` | **RVA:** `0x166BE0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtClearEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x3E` | **Ordinal:** `1922` | **RVA:** `0x166BE0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtClearEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtClearEvent` (SSN `0x3E`): Clears event within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeResetEvent`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!ExpResetCrossVmEvent`; operates on `ObReferenceObjectByHandle`, `ExEventObjectType`. *(In user mode, `ntdll!ZwClearEvent` and `ntdll!NtClearEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3685,7 +3685,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReadVirtualMemory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x3F` | **Ordinal:** `550` | **RVA:** `0x166C00` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtReadVirtualMemory`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x3F` | **Ordinal:** `2202` | **RVA:** `0x166C00` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtReadVirtualMemory`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReadVirtualMemory` (SSN `0x3F`): Reads virtual memory within the NT executive; delegates to `ntoskrnl!MiReadWriteVirtualMemory`. *(In user mode, `ntdll!ZwReadVirtualMemory` and `ntdll!NtReadVirtualMemory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3741,7 +3741,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x40` | **Ordinal:** `438` | **RVA:** `0x166C20` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenEvent` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenevent)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x40` | **Ordinal:** `2090` | **RVA:** `0x166C20` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenEvent` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenevent)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenEvent` (SSN `0x40`): The ZwOpenEvent routine opens a handle to an existing named event object with the specified desired access. *(In user mode, `ntdll!ZwOpenEvent` and `ntdll!NtOpenEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3799,7 +3799,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAdjustPrivilegesToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x41` | **Ordinal:** `218` | **RVA:** `0x166C40` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAdjustPrivilegesToken`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x41` | **Ordinal:** `1871` | **RVA:** `0x166C40` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAdjustPrivilegesToken`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAdjustPrivilegesToken` (SSN `0x41`): Adjusts privileges token within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!SeCaptureLuidAndAttributesArray`, `ntoskrnl!ObReferenceObjectByHandle`; operates on `ObReferenceObjectByHandle`, `SeTokenObjectType`; synchronizes via `ExAcquireResourceExclusiveLite`. *(In user mode, `ntdll!ZwAdjustPrivilegesToken` and `ntdll!NtAdjustPrivilegesToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3861,7 +3861,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDuplicateToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x42` | **Ordinal:** `358` | **RVA:** `0x166C60` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtDuplicateToken` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntduplicatetoken)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x42` | **Ordinal:** `2011` | **RVA:** `0x166C60` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtDuplicateToken` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntduplicatetoken)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDuplicateToken` (SSN `0x42`): The NtDuplicateToken function creates a handle to a new access token that duplicates an existing token. This function can create either a primary token or an impersonation token. *(In user mode, `ntdll!ZwDuplicateToken` and `ntdll!NtDuplicateToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3917,7 +3917,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwContinue`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x43` | **Ordinal:** `283` | **RVA:** `0x166C80` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtContinue`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x43` | **Ordinal:** `1936` | **RVA:** `0x166C80` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtContinue`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtContinue` (SSN `0x43`): Executes NT executive `continue` operation in `ntdll.dll`; delegates to `ntoskrnl!NtContinueEx`. *(In user mode, `ntdll!ZwContinue` and `ntdll!NtContinue` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -3966,7 +3966,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryDefaultUILanguage`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x44` | **Ordinal:** `487` | **RVA:** `0x166CA0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtQueryDefaultUILanguage`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x44` | **Ordinal:** `2139` | **RVA:** `0x166CA0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtQueryDefaultUILanguage`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryDefaultUILanguage` (SSN `0x44`): Queries default ui language within the NT executive; delegates to `ntoskrnl!NtQueryInstallUILanguage`. *(In user mode, `ntdll!ZwQueryDefaultUILanguage` and `ntdll!NtQueryDefaultUILanguage` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4019,7 +4019,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueueApcThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x45` | **Ordinal:** `541` | **RVA:** `0x166CC0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueueApcThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x45` | **Ordinal:** `2193` | **RVA:** `0x166CC0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueueApcThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueueApcThread` (SSN `0x45`): Queues apc thread within the NT executive; delegates to `ntoskrnl!NtQueueApcThreadEx2`. *(In user mode, `ntdll!ZwQueueApcThread` and `ntdll!NtQueueApcThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4068,7 +4068,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwYieldExecution`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x46` | **Ordinal:** `693` | **RVA:** `0x166CE0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtYieldExecution`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x46` | **Ordinal:** `2345` | **RVA:** `0x166CE0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtYieldExecution`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtYieldExecution` (SSN `0x46`): Yields execution within the NT executive; delegates to `ntoskrnl!KeYieldExecution`. *(In user mode, `ntdll!ZwYieldExecution` and `ntdll!NtYieldExecution` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4114,7 +4114,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAddAtom`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x47` | **Ordinal:** `213` | **RVA:** `0x166D00` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAddAtom`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x47` | **Ordinal:** `1866` | **RVA:** `0x166D00` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAddAtom`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAddAtom` (SSN `0x47`): Adds atom within the NT executive; delegates to `ntoskrnl!NtAddAtomEx`. *(In user mode, `ntdll!ZwAddAtom` and `ntdll!NtAddAtom` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4170,7 +4170,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x48` | **Ordinal:** `295` | **RVA:** `0x166D20` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateEvent` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwcreateevent)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x48` | **Ordinal:** `1948` | **RVA:** `0x166D20` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateEvent` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwcreateevent)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateEvent` (SSN `0x48`): The ZwCreateEvent routine creates an event object, sets the initial state of the event to the specified value, and opens a handle to the object with the specified desired access. *(In user mode, `ntdll!ZwCreateEvent` and `ntdll!NtCreateEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4230,7 +4230,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryVolumeInformationFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x49` | **Ordinal:** `538` | **RVA:** `0x166D40` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryVolumeInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryvolumeinformationfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x49` | **Ordinal:** `2190` | **RVA:** `0x166D40` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryVolumeInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryvolumeinformationfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryVolumeInformationFile` (SSN `0x49`): The NtQueryVolumeInformationFile routine retrieves information about the volume associated with a given file, directory, storage device, or volume. *(In user mode, `ntdll!ZwQueryVolumeInformationFile` and `ntdll!NtQueryVolumeInformationFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4290,7 +4290,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateSection`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x4A` | **Ordinal:** `321` | **RVA:** `0x166D60` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtCreateSection` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatesection)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x4A` | **Ordinal:** `1974` | **RVA:** `0x166D60` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtCreateSection` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatesection)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateSection` (SSN `0x4A`): The NtCreateSection routine creates a section object. *(In user mode, `ntdll!ZwCreateSection` and `ntdll!NtCreateSection` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4346,7 +4346,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFlushBuffersFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x4B` | **Ordinal:** `371` | **RVA:** `0x166D80` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtFlushBuffersFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwflushbuffersfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x4B` | **Ordinal:** `2024` | **RVA:** `0x166D80` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtFlushBuffersFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwflushbuffersfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFlushBuffersFile` (SSN `0x4B`): The ZwFlushBuffersFile routine is called by a file system filter driver to send a flush request for the specified file to the file system. *(In user mode, `ntdll!ZwFlushBuffersFile` and `ntdll!NtFlushBuffersFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4398,7 +4398,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwApphelpCacheControl`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x4C` | **Ordinal:** `255` | **RVA:** `0x166DA0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtApphelpCacheControl`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x4C` | **Ordinal:** `1908` | **RVA:** `0x166DA0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtApphelpCacheControl`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtApphelpCacheControl` (SSN `0x4C`): Executes NT executive `apphelp cache control` operation in `ntdll.dll`; delegates to `ntoskrnl!KeInitializeEvent`, `ntoskrnl!IoBuildDeviceIoControlRequest`, `ntoskrnl!ExGetPreviousMode`, `ntoskrnl!IofCallDriver`. *(In user mode, `ntdll!ZwApphelpCacheControl` and `ntdll!NtApphelpCacheControl` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4457,7 +4457,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateProcessEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x4D` | **Ordinal:** `315` | **RVA:** `0x166DC0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtCreateProcessEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x4D` | **Ordinal:** `1968` | **RVA:** `0x166DC0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtCreateProcessEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateProcessEx` (SSN `0x4D`): Creates process ex within the NT executive; delegates to `ntoskrnl!PspCreateProcess`. *(In user mode, `ntdll!ZwCreateProcessEx` and `ntdll!NtCreateProcessEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4522,7 +4522,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x4E` | **Ordinal:** `325` | **RVA:** `0x166DE0` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtCreateThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x4E` | **Ordinal:** `1978` | **RVA:** `0x166DE0` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtCreateThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateThread` (SSN `0x4E`): Creates thread within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!RtlpSanitizeContextFlags`, `ntoskrnl!PspCreateThread`. *(In user mode, `ntdll!ZwCreateThread` and `ntdll!NtCreateThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4580,7 +4580,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwIsProcessInJob`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x4F` | **Ordinal:** `404` | **RVA:** `0x166E00` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtIsProcessInJob`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x4F` | **Ordinal:** `2056` | **RVA:** `0x166E00` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtIsProcessInJob`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtIsProcessInJob` (SSN `0x4F`): Tests whether process in job within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!PspIsProcessInJob`, `ntoskrnl!ObfDereferenceObject`; operates on `PsProcessType`, `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwIsProcessInJob` and `ntdll!NtIsProcessInJob` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4635,7 +4635,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwProtectVirtualMemory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x50` | **Ordinal:** `478` | **RVA:** `0x166E20` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtProtectVirtualMemory`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x50` | **Ordinal:** `2130` | **RVA:** `0x166E20` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtProtectVirtualMemory`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtProtectVirtualMemory` (SSN `0x50`): Changes protection for virtual memory within the NT executive; delegates to `ntoskrnl!MiMakeProtectionMask`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!MmProtectVirtualMemory`, `ntoskrnl!KiUnstackDetachProcess`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwProtectVirtualMemory` and `ntdll!NtProtectVirtualMemory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4693,7 +4693,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySection`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x51` | **Ordinal:** `523` | **RVA:** `0x166E40` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQuerySection`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x51` | **Ordinal:** `2175` | **RVA:** `0x166E40` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQuerySection`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySection` (SSN `0x51`): Queries section within the NT executive; delegates to `ntoskrnl!ExRaiseAccessViolation`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!MmGetSectionInformation`; operates on `MmSectionObjectType`. *(In user mode, `ntdll!ZwQuerySection` and `ntdll!NtQuerySection` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4748,7 +4748,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwResumeThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x52` | **Ordinal:** `578` | **RVA:** `0x166E60` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtResumeThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x52` | **Ordinal:** `2230` | **RVA:** `0x166E60` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtResumeThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtResumeThread` (SSN `0x52`): Resumes thread within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsMultiResumeThread`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `PsThreadType`. *(In user mode, `ntdll!ZwResumeThread` and `ntdll!NtResumeThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4800,7 +4800,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwTerminateThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x53` | **Ordinal:** `660` | **RVA:** `0x166E80` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtTerminateThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x53` | **Ordinal:** `2312` | **RVA:** `0x166E80` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtTerminateThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtTerminateThread` (SSN `0x53`): Terminates thread within the NT executive; delegates to `ntoskrnl!PspTerminateThreadByPointer`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `PsThreadType`. *(In user mode, `ntdll!ZwTerminateThread` and `ntdll!NtTerminateThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4855,7 +4855,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReadRequestData`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x54` | **Ordinal:** `549` | **RVA:** `0x166EA0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtReadRequestData`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x54` | **Ordinal:** `2201` | **RVA:** `0x166EA0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtReadRequestData`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReadRequestData` (SSN `0x54`): Reads request data within the NT executive; delegates to `ntoskrnl!KeLeaveCriticalRegion`. *(In user mode, `ntdll!ZwReadRequestData` and `ntdll!NtReadRequestData` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4919,7 +4919,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x55` | **Ordinal:** `297` | **RVA:** `0x166EC0` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtCreateFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatefile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x55` | **Ordinal:** `1950` | **RVA:** `0x166EC0` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtCreateFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatefile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateFile` (SSN `0x55`): The NtCreateFile routine creates a new file or opens an existing file. *(In user mode, `ntdll!ZwCreateFile` and `ntdll!NtCreateFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -4983,7 +4983,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x56` | **Ordinal:** `493` | **RVA:** `0x166EE0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x56` | **Ordinal:** `2145` | **RVA:** `0x166EE0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryEvent` (SSN `0x56`): Queries event within the NT executive; delegates to `ntoskrnl!ExRaiseAccessViolation`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `ExEventObjectType`. *(In user mode, `ntdll!ZwQueryEvent` and `ntdll!NtQueryEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5041,7 +5041,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWriteRequestData`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x57` | **Ordinal:** `691` | **RVA:** `0x166F00` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtWriteRequestData`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x57` | **Ordinal:** `2343` | **RVA:** `0x166F00` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtWriteRequestData`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWriteRequestData` (SSN `0x57`): Writes request data within the NT executive; delegates to `ntoskrnl!KeLeaveCriticalRegion`. *(In user mode, `ntdll!ZwWriteRequestData` and `ntdll!NtWriteRequestData` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5097,7 +5097,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenDirectoryObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x58` | **Ordinal:** `436` | **RVA:** `0x166F20` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenDirectoryObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwopendirectoryobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x58` | **Ordinal:** `2088` | **RVA:** `0x166F20` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenDirectoryObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwopendirectoryobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenDirectoryObject` (SSN `0x58`): The ZwOpenDirectoryObject routine opens an existing directory object. *(In user mode, `ntdll!ZwOpenDirectoryObject` and `ntdll!NtOpenDirectoryObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5166,7 +5166,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAccessCheckByTypeAndAuditAlarm`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x59` | **Ordinal:** `207` | **RVA:** `0x166F40` | **CC:** `stdcall` | **x86 stack:** `64B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckByTypeAndAuditAlarm`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x59` | **Ordinal:** `1860` | **RVA:** `0x166F40` | **CC:** `stdcall` | **x86 stack:** `64B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckByTypeAndAuditAlarm`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAccessCheckByTypeAndAuditAlarm` (SSN `0x59`): Checks access for check by type and audit alarm within the NT executive; delegates to `ntoskrnl!SepAccessCheckAndAuditAlarm`. *(In user mode, `ntdll!ZwAccessCheckByTypeAndAuditAlarm` and `ntdll!NtAccessCheckByTypeAndAuditAlarm` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5232,7 +5232,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySystemTime`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x5A` | **Ordinal:** `533` | **RVA:** `0x166F60` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtQuerySystemTime` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntquerysystemtime)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x5A` | **Ordinal:** `2185` | **RVA:** `0x166F60` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtQuerySystemTime` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntquerysystemtime)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySystemTime` (SSN `0x5A`): [ NtQuerySystemTime may be altered or unavailable in future versions of Windows. Applications should use the GetSystemTimeAsFileTime function.] Retrieves the current system time. *(In user mode, `ntdll!ZwQuerySystemTime` and `ntdll!NtQuerySystemTime` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5287,7 +5287,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWaitForMultipleObjects`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x5B` | **Ordinal:** `682` | **RVA:** `0x166F70` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtWaitForMultipleObjects`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x5B` | **Ordinal:** `2334` | **RVA:** `0x166F70` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtWaitForMultipleObjects`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWaitForMultipleObjects` (SSN `0x5B`): Waits on for multiple objects within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!memmove`, `ntoskrnl!ObWaitForMultipleObjects`; synchronizes via `NtWaitForMultipleObjects`. *(In user mode, `ntdll!ZwWaitForMultipleObjects` and `ntdll!NtWaitForMultipleObjects` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5347,7 +5347,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x5C` | **Ordinal:** `614` | **RVA:** `0x166F90` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x5C` | **Ordinal:** `2266` | **RVA:** `0x166F90` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationObject` (SSN `0x5C`): Updates or configures information object within the NT executive; delegates to `ntoskrnl!ObSetHandleAttributes`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!PsGetCurrentProcessSessionId`; operates on `ObReferenceObjectByHandle`, `ObpDirectoryObjectType`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwSetInformationObject` and `ntdll!NtSetInformationObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5402,7 +5402,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCancelIoFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x5D` | **Ordinal:** `261` | **RVA:** `0x166FB0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCancelIoFile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x5D` | **Ordinal:** `1914` | **RVA:** `0x166FB0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCancelIoFile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCancelIoFile` (SSN `0x5D`): Cancels io file within the NT executive; delegates to `ntoskrnl!IopReferenceFileObject`, `ntoskrnl!IoCancelIrp`, `ntoskrnl!KiLowerIrqlProcessIrqlFlags`, `ntoskrnl!KeDelayExecutionThread`; operates on `IopReferenceFileObject`. *(In user mode, `ntdll!ZwCancelIoFile` and `ntdll!NtCancelIoFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5457,7 +5457,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwTraceEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x5E` | **Ordinal:** `665` | **RVA:** `0x166FD0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtTraceEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x5E` | **Ordinal:** `2317` | **RVA:** `0x166FD0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtTraceEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtTraceEvent` (SSN `0x5E`): Records trace telemetry for event within the NT executive; delegates to `ntoskrnl!PsGetCurrentServerSiloGlobals`, `ntoskrnl!EtwpWriteUserEvent`, `ntoskrnl!EtwpLogSystemEventUnsafe`, `ntoskrnl!EtwTraceEvent`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwTraceEvent` and `ntdll!NtTraceEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5515,7 +5515,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPowerInformation`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x5F` | **Ordinal:** `468` | **RVA:** `0x166FF0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtPowerInformation` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntpoapi/nf-ntpoapi-ntpowerinformation)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x5F` | **Ordinal:** `2120` | **RVA:** `0x166FF0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtPowerInformation` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntpoapi/nf-ntpoapi-ntpowerinformation)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPowerInformation` (SSN `0x5F`): The ZwPowerInformation routine sets or retrieves system power information. *(In user mode, `ntdll!ZwPowerInformation` and `ntdll!NtPowerInformation` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5573,7 +5573,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetValueKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x60` | **Ordinal:** `643` | **RVA:** `0x167010` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSetValueKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwsetvaluekey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x60` | **Ordinal:** `2295` | **RVA:** `0x167010` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSetValueKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwsetvaluekey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetValueKey` (SSN `0x60`): The ZwSetValueKey routine creates or replaces a registry key's value entry. *(In user mode, `ntdll!ZwSetValueKey` and `ntdll!NtSetValueKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5629,7 +5629,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCancelTimer`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x61` | **Ordinal:** `264` | **RVA:** `0x167030` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCancelTimer`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x61` | **Ordinal:** `1917` | **RVA:** `0x167030` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCancelTimer`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCancelTimer` (SSN `0x61`): Cancels timer within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObjectWithTag`, `ntoskrnl!ExpSetTimerObject2`, `ntoskrnl!KeAcquireSpinLockRaiseToDpc`; operates on `ObReferenceObjectByHandle`, `ExTimerObjectType`. *(In user mode, `ntdll!ZwCancelTimer` and `ntdll!NtCancelTimer` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5687,7 +5687,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetTimer`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x62` | **Ordinal:** `638` | **RVA:** `0x167050` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtSetTimer`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x62` | **Ordinal:** `2290` | **RVA:** `0x167050` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtSetTimer`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetTimer` (SSN `0x62`): Updates or configures timer within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExpSetTimerObject`, `ntoskrnl!ExpSetTimerObject2`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `ObReferenceObjectByHandle`, `ExTimerObjectType`. *(In user mode, `ntdll!ZwSetTimer` and `ntdll!NtSetTimer` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5754,7 +5754,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAccessCheckByType`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x63` | **Ordinal:** `206` | **RVA:** `0x167070` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckByType`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x63` | **Ordinal:** `1859` | **RVA:** `0x167070` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckByType`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAccessCheckByType` (SSN `0x63`): Checks access for check by type within the NT executive; delegates to `ntoskrnl!SeAccessCheckByType`. *(In user mode, `ntdll!ZwAccessCheckByType` and `ntdll!NtAccessCheckByType` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5826,7 +5826,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAccessCheckByTypeResultList`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x64` | **Ordinal:** `208` | **RVA:** `0x167090` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckByTypeResultList`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x64` | **Ordinal:** `1861` | **RVA:** `0x167090` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckByTypeResultList`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAccessCheckByTypeResultList` (SSN `0x64`): Checks access for check by type result list within the NT executive; delegates to `ntoskrnl!SeAccessCheckByType`. *(In user mode, `ntdll!ZwAccessCheckByTypeResultList` and `ntdll!NtAccessCheckByTypeResultList` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5903,7 +5903,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAccessCheckByTypeResultListAndAuditAlarm`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x65` | **Ordinal:** `209` | **RVA:** `0x1670B0` | **CC:** `stdcall` | **x86 stack:** `64B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckByTypeResultListAndAuditAlarm`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x65` | **Ordinal:** `1862` | **RVA:** `0x1670B0` | **CC:** `stdcall` | **x86 stack:** `64B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckByTypeResultListAndAuditAlarm`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAccessCheckByTypeResultListAndAuditAlarm` (SSN `0x65`): Checks access for check by type result list and audit alarm within the NT executive; delegates to `ntoskrnl!SepAccessCheckAndAuditAlarm`. *(In user mode, `ntdll!ZwAccessCheckByTypeResultListAndAuditAlarm` and `ntdll!NtAccessCheckByTypeResultListAndAuditAlarm` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -5986,7 +5986,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAccessCheckByTypeResultListAndAuditAlarmByHandle`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x66` | **Ordinal:** `210` | **RVA:** `0x1670D0` | **CC:** `stdcall` | **x86 stack:** `68B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckByTypeResultListAndAuditAlarmByHandle`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x66` | **Ordinal:** `1863` | **RVA:** `0x1670D0` | **CC:** `stdcall` | **x86 stack:** `68B` | **Kernel Handler:** `ntoskrnl!NtAccessCheckByTypeResultListAndAuditAlarmByHandle`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAccessCheckByTypeResultListAndAuditAlarmByHandle` (SSN `0x66`): Checks access for check by type result list and audit alarm by handle within the NT executive; delegates to `ntoskrnl!SepAccessCheckAndAuditAlarm`. *(In user mode, `ntdll!ZwAccessCheckByTypeResultListAndAuditAlarmByHandle` and `ntdll!NtAccessCheckByTypeResultListAndAuditAlarmByHandle` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6054,7 +6054,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAcquireCrossVmMutant`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x67` | **Ordinal:** `211` | **RVA:** `0x1670F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAcquireCrossVmMutant`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x67` | **Ordinal:** `1864` | **RVA:** `0x1670F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAcquireCrossVmMutant`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAcquireCrossVmMutant` (SSN `0x67`): Acquires cross vm mutant within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExpGetExtensionHostForCrossVmObject`, `ntoskrnl!ExReleaseExtensionTable`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwAcquireCrossVmMutant` and `ntdll!NtAcquireCrossVmMutant` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6108,7 +6108,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAcquireProcessActivityReference`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x68` | **Ordinal:** `212` | **RVA:** `0x167110` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAcquireProcessActivityReference`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x68` | **Ordinal:** `1865` | **RVA:** `0x167110` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAcquireProcessActivityReference`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAcquireProcessActivityReference` (SSN `0x68`): Acquires process activity reference within the NT executive; delegates to `ntoskrnl!ExCpuSetResourceManagerAccessCheck`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PspCreateActivityReference`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwAcquireProcessActivityReference` and `ntdll!NtAcquireProcessActivityReference` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6163,7 +6163,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAddAtomEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x69` | **Ordinal:** `214` | **RVA:** `0x167130` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtAddAtomEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x69` | **Ordinal:** `1867` | **RVA:** `0x167130` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtAddAtomEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAddAtomEx` (SSN `0x69`): Adds atom ex within the NT executive; delegates to `ntoskrnl!PsInvokeWin32Callout`, `ntoskrnl!Feature_829055289__private_IsEnabledDeviceUsageNoInline`, `ntoskrnl!memmove`, `ntoskrnl!RtlAddAtomToAtomTableEx`. *(In user mode, `ntdll!ZwAddAtomEx` and `ntdll!NtAddAtomEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6216,7 +6216,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAddBootEntry`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x6A` | **Ordinal:** `215` | **RVA:** `0x167150` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAddBootEntry`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x6A` | **Ordinal:** `1868` | **RVA:** `0x167150` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAddBootEntry`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAddBootEntry` (SSN `0x6A`): Adds boot entry within the NT executive; delegates to `ntoskrnl!ExpSetBootEntry`. *(In user mode, `ntdll!ZwAddBootEntry` and `ntdll!NtAddBootEntry` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6268,7 +6268,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAddDriverEntry`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x6B` | **Ordinal:** `216` | **RVA:** `0x167170` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAddDriverEntry`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x6B` | **Ordinal:** `1869` | **RVA:** `0x167170` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAddDriverEntry`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAddDriverEntry` (SSN `0x6B`): Adds driver entry within the NT executive; delegates to `ntoskrnl!ExpSetDriverEntry`. *(In user mode, `ntdll!ZwAddDriverEntry` and `ntdll!NtAddDriverEntry` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6325,7 +6325,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAdjustGroupsToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x6C` | **Ordinal:** `217` | **RVA:** `0x167190` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAdjustGroupsToken`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x6C` | **Ordinal:** `1870` | **RVA:** `0x167190` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAdjustGroupsToken`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAdjustGroupsToken` (SSN `0x6C`): Adjusts groups token within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!SeCaptureSidAndAttributesArray`, `ntoskrnl!ObReferenceObjectByHandle`; operates on `ObReferenceObjectByHandle`, `SeTokenObjectType`; synchronizes via `ExAcquireResourceExclusiveLite`. *(In user mode, `ntdll!ZwAdjustGroupsToken` and `ntdll!NtAdjustGroupsToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6394,7 +6394,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAdjustTokenClaimsAndDeviceGroups`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x6D` | **Ordinal:** `219` | **RVA:** `0x1671B0` | **CC:** `stdcall` | **x86 stack:** `64B` | **Kernel Handler:** `ntoskrnl!NtAdjustTokenClaimsAndDeviceGroups`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x6D` | **Ordinal:** `1872` | **RVA:** `0x1671B0` | **CC:** `stdcall` | **x86 stack:** `64B` | **Kernel Handler:** `ntoskrnl!NtAdjustTokenClaimsAndDeviceGroups`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAdjustTokenClaimsAndDeviceGroups` (SSN `0x6D`): Build 26340 `NT executive` constant-return stub for `adjust token claims and device groups` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwAdjustTokenClaimsAndDeviceGroups` and `ntdll!NtAdjustTokenClaimsAndDeviceGroups` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6460,7 +6460,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlertMultipleThreadByThreadId`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x6E` | **Ordinal:** `220` | **RVA:** `0x1671D0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtAlertMultipleThreadByThreadId`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x6E` | **Ordinal:** `1873` | **RVA:** `0x1671D0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtAlertMultipleThreadByThreadId`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlertMultipleThreadByThreadId` (SSN `0x6E`): Executes NT executive `alert multiple thread by thread id` operation in `ntdll.dll`; delegates to `ntoskrnl!memset_0`, `ntoskrnl!PsGetCurrentThreadProcess`, `ntoskrnl!RtlULongLongMult`, `ntoskrnl!ExRaiseDatatypeMisalignment`; operates on `PsLookupThreadByThreadId`. *(In user mode, `ntdll!ZwAlertMultipleThreadByThreadId` and `ntdll!NtAlertMultipleThreadByThreadId` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6514,7 +6514,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlertResumeThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x6F` | **Ordinal:** `221` | **RVA:** `0x1671F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAlertResumeThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x6F` | **Ordinal:** `1874` | **RVA:** `0x1671F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAlertResumeThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlertResumeThread` (SSN `0x6F`): Executes NT executive `alert resume thread` operation in `ntdll.dll`; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!ObfDereferenceObjectWithTag`, `ntoskrnl!KeAlertResumeThread`; operates on `PsThreadType`. *(In user mode, `ntdll!ZwAlertResumeThread` and `ntdll!NtAlertResumeThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6565,7 +6565,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlertThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x70` | **Ordinal:** `222` | **RVA:** `0x167210` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtAlertThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x70` | **Ordinal:** `1875` | **RVA:** `0x167210` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtAlertThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlertThread` (SSN `0x70`): Executes NT executive `alert thread` operation in `ntdll.dll`; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!KeAlertThread`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `PsThreadType`. *(In user mode, `ntdll!ZwAlertThread` and `ntdll!NtAlertThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6614,7 +6614,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlertThreadByThreadId`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x71` | **Ordinal:** `223` | **RVA:** `0x167230` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtAlertThreadByThreadId`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x71` | **Ordinal:** `1876` | **RVA:** `0x167230` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtAlertThreadByThreadId`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlertThreadByThreadId` (SSN `0x71`): Executes NT executive `alert thread by thread id` operation in `ntdll.dll`; delegates to `ntoskrnl!NtAlertThreadByThreadIdEx`. *(In user mode, `ntdll!ZwAlertThreadByThreadId` and `ntdll!NtAlertThreadByThreadId` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6664,7 +6664,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlertThreadByThreadIdEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x72` | **Ordinal:** `224` | **RVA:** `0x167250` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAlertThreadByThreadIdEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x72` | **Ordinal:** `1877` | **RVA:** `0x167250` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAlertThreadByThreadIdEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlertThreadByThreadIdEx` (SSN `0x72`): Executes NT executive `alert thread by thread id ex` operation in `ntdll.dll`; delegates to `ntoskrnl!ExpLookupHandleTableEntry`, `ntoskrnl!ExpBlockOnLockedHandleEntry`, `ntoskrnl!ExGetHandlePointer`, `ntoskrnl!IoThreadToProcess`. *(In user mode, `ntdll!ZwAlertThreadByThreadIdEx` and `ntdll!NtAlertThreadByThreadIdEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6715,7 +6715,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAllocateLocallyUniqueId`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x73` | **Ordinal:** `225` | **RVA:** `0x167270` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtAllocateLocallyUniqueId` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-zwallocatelocallyuniqueid)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x73` | **Ordinal:** `1878` | **RVA:** `0x167270` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtAllocateLocallyUniqueId` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-zwallocatelocallyuniqueid)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAllocateLocallyUniqueId` (SSN `0x73`): The ZwAllocateLocallyUniqueId routine allocates a locally unique identifier (LUID). *(In user mode, `ntdll!ZwAllocateLocallyUniqueId` and `ntdll!NtAllocateLocallyUniqueId` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6768,7 +6768,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAllocateReserveObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x74` | **Ordinal:** `226` | **RVA:** `0x167290` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAllocateReserveObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x74` | **Ordinal:** `1879` | **RVA:** `0x167290` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAllocateReserveObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAllocateReserveObject` (SSN `0x74`): Allocates reserve object within the NT executive; delegates to `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!memset_0`, `ntoskrnl!ObInsertObjectEx`. *(In user mode, `ntdll!ZwAllocateReserveObject` and `ntdll!NtAllocateReserveObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6823,7 +6823,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAllocateUserPhysicalPages`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x75` | **Ordinal:** `227` | **RVA:** `0x1672B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAllocateUserPhysicalPages`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x75` | **Ordinal:** `1880` | **RVA:** `0x1672B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAllocateUserPhysicalPages`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAllocateUserPhysicalPages` (SSN `0x75`): Allocates user physical pages within the NT executive; delegates to `ntoskrnl!MiAllocateUserPhysicalPages`. *(In user mode, `ntdll!ZwAllocateUserPhysicalPages` and `ntdll!NtAllocateUserPhysicalPages` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6879,7 +6879,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAllocateUserPhysicalPagesEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x76` | **Ordinal:** `228` | **RVA:** `0x1672D0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtAllocateUserPhysicalPagesEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x76` | **Ordinal:** `1881` | **RVA:** `0x1672D0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtAllocateUserPhysicalPagesEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAllocateUserPhysicalPagesEx` (SSN `0x76`): Allocates user physical pages ex within the NT executive; delegates to `ntoskrnl!MiAllocateUserPhysicalPages`. *(In user mode, `ntdll!ZwAllocateUserPhysicalPagesEx` and `ntdll!NtAllocateUserPhysicalPagesEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6936,7 +6936,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAllocateUuids`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x77` | **Ordinal:** `229` | **RVA:** `0x1672F0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtAllocateUuids`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x77` | **Ordinal:** `1882` | **RVA:** `0x1672F0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtAllocateUuids`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAllocateUuids` (SSN `0x77`): Allocates uuids within the NT executive; delegates to `ntoskrnl!KeAbPreAcquire`, `ntoskrnl!ExfAcquirePushLockExclusiveEx`, `ntoskrnl!KeIsScalableAutoBoostEnabled`, `ntoskrnl!AutoBoost::KiAbpPostAcquire`. *(In user mode, `ntdll!ZwAllocateUuids` and `ntdll!NtAllocateUuids` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -6994,7 +6994,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAllocateVirtualMemoryEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x78` | **Ordinal:** `231` | **RVA:** `0x167310` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtAllocateVirtualMemoryEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x78` | **Ordinal:** `1884` | **RVA:** `0x167310` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtAllocateVirtualMemoryEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAllocateVirtualMemoryEx` (SSN `0x78`): Allocates virtual memory ex within the NT executive; delegates to `ntoskrnl!MmAllocateVirtualMemory`. *(In user mode, `ntdll!ZwAllocateVirtualMemoryEx` and `ntdll!NtAllocateVirtualMemoryEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7057,7 +7057,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcAcceptConnectPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x79` | **Ordinal:** `232` | **RVA:** `0x167330` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtAlpcAcceptConnectPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x79` | **Ordinal:** `1885` | **RVA:** `0x167330` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtAlpcAcceptConnectPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcAcceptConnectPort` (SSN `0x79`): Executes NT executive `alpc accept connect port` operation in `ntdll.dll`; delegates to `ntoskrnl!AlpcpAcceptConnectPort`, `ntoskrnl!KeLeaveCriticalRegion`. *(In user mode, `ntdll!ZwAlpcAcceptConnectPort` and `ntdll!NtAlpcAcceptConnectPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7117,7 +7117,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcCancelMessage`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x7A` | **Ordinal:** `233` | **RVA:** `0x167350` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcCancelMessage`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x7A` | **Ordinal:** `1886` | **RVA:** `0x167350` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcCancelMessage`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcCancelMessage` (SSN `0x7A`): Executes NT executive `alpc cancel message` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpLookupMessage`, `ntoskrnl!AlpcpCancelMessage`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcCancelMessage` and `ntdll!NtAlpcCancelMessage` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7178,7 +7178,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcConnectPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x7B` | **Ordinal:** `234` | **RVA:** `0x167370` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtAlpcConnectPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x7B` | **Ordinal:** `1887` | **RVA:** `0x167370` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtAlpcConnectPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcConnectPort` (SSN `0x7B`): Executes NT executive `alpc connect port` operation in `ntdll.dll`; delegates to `ntoskrnl!AlpcpConnectPort`. *(In user mode, `ntdll!ZwAlpcConnectPort` and `ntdll!NtAlpcConnectPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7246,7 +7246,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcConnectPortEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x7C` | **Ordinal:** `235` | **RVA:** `0x167390` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtAlpcConnectPortEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x7C` | **Ordinal:** `1888` | **RVA:** `0x167390` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtAlpcConnectPortEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcConnectPortEx` (SSN `0x7C`): Executes NT executive `alpc connect port ex` operation in `ntdll.dll`; delegates to `ntoskrnl!AlpcpConnectPort`. *(In user mode, `ntdll!ZwAlpcConnectPortEx` and `ntdll!NtAlpcConnectPortEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7306,7 +7306,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcCreatePort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x7D` | **Ordinal:** `236` | **RVA:** `0x1673B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcCreatePort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x7D` | **Ordinal:** `1889` | **RVA:** `0x1673B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcCreatePort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcCreatePort` (SSN `0x7D`): Executes NT executive `alpc create port` operation in `ntdll.dll`; delegates to `ntoskrnl!AlpcpCreateConnectionPort`, `ntoskrnl!KeLeaveCriticalRegion`. *(In user mode, `ntdll!ZwAlpcCreatePort` and `ntdll!NtAlpcCreatePort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7362,7 +7362,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcCreatePortSection`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x7E` | **Ordinal:** `237` | **RVA:** `0x1673D0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAlpcCreatePortSection`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x7E` | **Ordinal:** `1890` | **RVA:** `0x1673D0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAlpcCreatePortSection`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcCreatePortSection` (SSN `0x7E`): Executes NT executive `alpc create port section` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpCreateSection`, `ntoskrnl!AlpcpDereferenceBlobEx`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcCreatePortSection` and `ntdll!NtAlpcCreatePortSection` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7420,7 +7420,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcCreateResourceReserve`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x7F` | **Ordinal:** `238` | **RVA:** `0x1673F0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtAlpcCreateResourceReserve`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x7F` | **Ordinal:** `1891` | **RVA:** `0x1673F0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtAlpcCreateResourceReserve`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcCreateResourceReserve` (SSN `0x7F`): Executes NT executive `alpc create resource reserve` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpCreateReserve`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!KeLeaveCriticalRegion`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcCreateResourceReserve` and `ntdll!NtAlpcCreateResourceReserve` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7475,7 +7475,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcCreateSectionView`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x80` | **Ordinal:** `239` | **RVA:** `0x167410` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcCreateSectionView`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x80` | **Ordinal:** `1892` | **RVA:** `0x167410` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcCreateSectionView`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcCreateSectionView` (SSN `0x80`): Executes NT executive `alpc create section view` operation in `ntdll.dll`; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcReferenceBlobByHandle`, `ntoskrnl!AlpcpCreateSectionView`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcCreateSectionView` and `ntdll!NtAlpcCreateSectionView` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7529,7 +7529,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcCreateSecurityContext`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x81` | **Ordinal:** `240` | **RVA:** `0x167430` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcCreateSecurityContext`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x81` | **Ordinal:** `1893` | **RVA:** `0x167430` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcCreateSecurityContext`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcCreateSecurityContext` (SSN `0x81`): Executes NT executive `alpc create security context` operation in `ntdll.dll`; delegates to `ntoskrnl!RtlCopyVolatileMemory`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpCreateSecurityContext`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcCreateSecurityContext` and `ntdll!NtAlpcCreateSecurityContext` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7583,7 +7583,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcDeletePortSection`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x82` | **Ordinal:** `241` | **RVA:** `0x167450` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcDeletePortSection`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x82` | **Ordinal:** `1894` | **RVA:** `0x167450` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcDeletePortSection`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcDeletePortSection` (SSN `0x82`): Executes NT executive `alpc delete port section` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcReferenceBlobByHandle`, `ntoskrnl!AlpcpDeleteBlob`, `ntoskrnl!AlpcpDereferenceBlobEx`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcDeletePortSection` and `ntdll!NtAlpcDeletePortSection` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7637,7 +7637,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcDeleteResourceReserve`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x83` | **Ordinal:** `242` | **RVA:** `0x167470` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcDeleteResourceReserve`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x83` | **Ordinal:** `1895` | **RVA:** `0x167470` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcDeleteResourceReserve`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcDeleteResourceReserve` (SSN `0x83`): Executes NT executive `alpc delete resource reserve` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcReferenceBlobByHandle`, `ntoskrnl!AlpcpDeleteBlob`, `ntoskrnl!AlpcpDereferenceBlobEx`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcDeleteResourceReserve` and `ntdll!NtAlpcDeleteResourceReserve` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7692,7 +7692,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcDeleteSectionView`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x84` | **Ordinal:** `243` | **RVA:** `0x167490` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcDeleteSectionView`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x84` | **Ordinal:** `1896` | **RVA:** `0x167490` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcDeleteSectionView`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcDeleteSectionView` (SSN `0x84`): Executes NT executive `alpc delete section view` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`, `ntoskrnl!ExfAcquirePushLockSharedEx`, `ntoskrnl!KeIsScalableAutoBoostEnabled`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcDeleteSectionView` and `ntdll!NtAlpcDeleteSectionView` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7747,7 +7747,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcDeleteSecurityContext`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x85` | **Ordinal:** `244` | **RVA:** `0x1674B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcDeleteSecurityContext`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x85` | **Ordinal:** `1897` | **RVA:** `0x1674B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcDeleteSecurityContext`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcDeleteSecurityContext` (SSN `0x85`): Executes NT executive `alpc delete security context` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcReferenceBlobByHandle`, `ntoskrnl!AlpcpDeleteBlob`, `ntoskrnl!AlpcpDereferenceBlobEx`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcDeleteSecurityContext` and `ntdll!NtAlpcDeleteSecurityContext` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7800,7 +7800,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcDisconnectPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x86` | **Ordinal:** `245` | **RVA:** `0x1674D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAlpcDisconnectPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x86` | **Ordinal:** `1898` | **RVA:** `0x1674D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAlpcDisconnectPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcDisconnectPort` (SSN `0x86`): Executes NT executive `alpc disconnect port` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeLeaveCriticalRegion`, `ntoskrnl!AlpcpDisconnectPort`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcDisconnectPort` and `ntdll!NtAlpcDisconnectPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7853,7 +7853,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcImpersonateClientContainerOfPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x87` | **Ordinal:** `246` | **RVA:** `0x1674F0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcImpersonateClientContainerOfPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x87` | **Ordinal:** `1899` | **RVA:** `0x1674F0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcImpersonateClientContainerOfPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcImpersonateClientContainerOfPort` (SSN `0x87`): Executes NT executive `alpc impersonate client container of port` operation in `ntdll.dll`; delegates to `ntoskrnl!AlpcpCaptureIdMessage`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpLookupMessage`, `ntoskrnl!AlpcpUnlockMessage`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcImpersonateClientContainerOfPort` and `ntdll!NtAlpcImpersonateClientContainerOfPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7908,7 +7908,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcImpersonateClientOfPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x88` | **Ordinal:** `247` | **RVA:** `0x167510` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcImpersonateClientOfPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x88` | **Ordinal:** `1900` | **RVA:** `0x167510` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcImpersonateClientOfPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcImpersonateClientOfPort` (SSN `0x88`): Executes NT executive `alpc impersonate client of port` operation in `ntdll.dll`; delegates to `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!KiLeaveCriticalRegionUnsafe`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcReferenceBlobByHandle`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcImpersonateClientOfPort` and `ntdll!NtAlpcImpersonateClientOfPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -7967,7 +7967,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcOpenSenderProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x89` | **Ordinal:** `248` | **RVA:** `0x167530` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAlpcOpenSenderProcess`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x89` | **Ordinal:** `1901` | **RVA:** `0x167530` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAlpcOpenSenderProcess`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcOpenSenderProcess` (SSN `0x89`): Executes NT executive `alpc open sender process` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!RtlCopyVolatileMemory`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!AlpcpLookupMessage`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcOpenSenderProcess` and `ntdll!NtAlpcOpenSenderProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8028,7 +8028,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcOpenSenderThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x8A` | **Ordinal:** `249` | **RVA:** `0x167550` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAlpcOpenSenderThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x8A` | **Ordinal:** `1902` | **RVA:** `0x167550` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAlpcOpenSenderThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcOpenSenderThread` (SSN `0x8A`): Executes NT executive `alpc open sender thread` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpProbeAndCaptureMessageHeader`, `ntoskrnl!RtlCopyVolatileMemory`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcOpenSenderThread` and `ntdll!NtAlpcOpenSenderThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8087,7 +8087,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcQueryInformation`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x8B` | **Ordinal:** `250` | **RVA:** `0x167570` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtAlpcQueryInformation`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x8B` | **Ordinal:** `1903` | **RVA:** `0x167570` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtAlpcQueryInformation`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcQueryInformation` (SSN `0x8B`): Executes NT executive `alpc query information` operation in `ntdll.dll`; delegates to `ntoskrnl!ExRaiseAccessViolation`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpPortQueryBasicInfo`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcQueryInformation` and `ntdll!NtAlpcQueryInformation` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8146,7 +8146,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcQueryInformationMessage`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x8C` | **Ordinal:** `251` | **RVA:** `0x167590` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAlpcQueryInformationMessage`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x8C` | **Ordinal:** `1904` | **RVA:** `0x167590` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtAlpcQueryInformationMessage`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcQueryInformationMessage` (SSN `0x8C`): Executes NT executive `alpc query information message` operation in `ntdll.dll`; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ExRaiseAccessViolation`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpLookupMessage`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcQueryInformationMessage` and `ntdll!NtAlpcQueryInformationMessage` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8203,7 +8203,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcRevokeSecurityContext`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x8D` | **Ordinal:** `252` | **RVA:** `0x1675B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcRevokeSecurityContext`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x8D` | **Ordinal:** `1905` | **RVA:** `0x1675B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtAlpcRevokeSecurityContext`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcRevokeSecurityContext` (SSN `0x8D`): Executes NT executive `alpc revoke security context` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcReferenceBlobByHandle`, `ntoskrnl!AlpcpLockBlobExclusive`, `ntoskrnl!AlpcpUnlockBlobUncachedExclusive`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcRevokeSecurityContext` and `ntdll!NtAlpcRevokeSecurityContext` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8263,7 +8263,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcSendWaitReceivePort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x8E` | **Ordinal:** `253` | **RVA:** `0x1675D0` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtAlpcSendWaitReceivePort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x8E` | **Ordinal:** `1906` | **RVA:** `0x1675D0` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtAlpcSendWaitReceivePort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcSendWaitReceivePort` (SSN `0x8E`): Executes NT executive `alpc send wait receive port` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`, `ntoskrnl!ExfAcquirePushLockExclusiveEx`, `ntoskrnl!KeIsScalableAutoBoostEnabled`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcSendWaitReceivePort` and `ntdll!NtAlpcSendWaitReceivePort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8325,7 +8325,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAlpcSetInformation`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x8F` | **Ordinal:** `254` | **RVA:** `0x1675F0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtAlpcSetInformation`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x8F` | **Ordinal:** `1907` | **RVA:** `0x1675F0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtAlpcSetInformation`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAlpcSetInformation` (SSN `0x8F`): Executes NT executive `alpc set information` operation in `ntdll.dll`; delegates to `ntoskrnl!memset_0`, `ntoskrnl!memmove`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwAlpcSetInformation` and `ntdll!NtAlpcSetInformation` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8380,7 +8380,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAreMappedFilesTheSame`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x90` | **Ordinal:** `256` | **RVA:** `0x167610` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAreMappedFilesTheSame`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x90` | **Ordinal:** `1909` | **RVA:** `0x167610` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAreMappedFilesTheSame`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAreMappedFilesTheSame` (SSN `0x90`): Executes NT executive `are mapped files the same` operation in `ntdll.dll`; delegates to `ntoskrnl!MiObtainReferencedVadEx`, `ntoskrnl!MiUnlockVadShared`, `ntoskrnl!MiLockVadShared`, `ntoskrnl!MiUnlockAndDereferenceVadShared`. *(In user mode, `ntdll!ZwAreMappedFilesTheSame` and `ntdll!NtAreMappedFilesTheSame` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8432,7 +8432,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAssignProcessToJobObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x91` | **Ordinal:** `257` | **RVA:** `0x167630` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAssignProcessToJobObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x91` | **Ordinal:** `1910` | **RVA:** `0x167630` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtAssignProcessToJobObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAssignProcessToJobObject` (SSN `0x91`): Assigns process to job object within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsAssignProcessToJobObject`, `ntoskrnl!EtwTraceJobAssignProcess`; operates on `ObReferenceObjectByHandle`, `PsJobType`. *(In user mode, `ntdll!ZwAssignProcessToJobObject` and `ntdll!NtAssignProcessToJobObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8490,7 +8490,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwAssociateWaitCompletionPacket`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x92` | **Ordinal:** `258` | **RVA:** `0x167650` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtAssociateWaitCompletionPacket`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x92` | **Ordinal:** `1911` | **RVA:** `0x167650` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtAssociateWaitCompletionPacket`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtAssociateWaitCompletionPacket` (SSN `0x92`): Executes NT executive `associate wait completion packet` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObGetAssociatedWaitObject`, `ntoskrnl!KeAcquireSpinLockRaiseToDpc`, `ntoskrnl!KeRegisterObjectNotification`; operates on `ObReferenceObjectByHandle`, `IoCompletionObjectType`. *(In user mode, `ntdll!ZwAssociateWaitCompletionPacket` and `ntdll!NtAssociateWaitCompletionPacket` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8549,7 +8549,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCallEnclave`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x93` | **Ordinal:** `259` | **RVA:** `0x167670` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCallEnclave`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x93` | **Ordinal:** `1912` | **RVA:** `0x167670` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCallEnclave`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCallEnclave` (SSN `0x93`): Calls enclave within the NT executive; delegates to `ntoskrnl!PsCallEnclave`, `ntoskrnl!KiInitiateUserApc`, `ntoskrnl!KiSynchronizeUserIsolationDomainEntry`, `ntoskrnl!KiUpdateStibpPairing`. *(In user mode, `ntdll!ZwCallEnclave` and `ntdll!NtCallEnclave` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8603,7 +8603,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCancelIoFileEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x94` | **Ordinal:** `262` | **RVA:** `0x167690` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCancelIoFileEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x94` | **Ordinal:** `1915` | **RVA:** `0x167690` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCancelIoFileEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCancelIoFileEx` (SSN `0x94`): Cancels io file ex within the NT executive; delegates to `ntoskrnl!IopReferenceFileObject`, `ntoskrnl!IopCancelIoFile`, `ntoskrnl!ObfDereferenceObject`; operates on `IopReferenceFileObject`. *(In user mode, `ntdll!ZwCancelIoFileEx` and `ntdll!NtCancelIoFileEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8657,7 +8657,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCancelSynchronousIoFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x95` | **Ordinal:** `263` | **RVA:** `0x1676B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCancelSynchronousIoFile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x95` | **Ordinal:** `1916` | **RVA:** `0x1676B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCancelSynchronousIoFile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCancelSynchronousIoFile` (SSN `0x95`): Cancels synchronous io file within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!IopCancelSynchronousIrpsForThread`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `PsThreadType`. *(In user mode, `ntdll!ZwCancelSynchronousIoFile` and `ntdll!NtCancelSynchronousIoFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8710,7 +8710,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCancelTimer2`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x96` | **Ordinal:** `265` | **RVA:** `0x1676D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCancelTimer2`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x96` | **Ordinal:** `1918` | **RVA:** `0x1676D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCancelTimer2`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCancelTimer2` (SSN `0x96`): Cancels timer2 within the NT executive; delegates to `ntoskrnl!ExpSetTimer2`. *(In user mode, `ntdll!ZwCancelTimer2` and `ntdll!NtCancelTimer2` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8762,7 +8762,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCancelWaitCompletionPacket`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x97` | **Ordinal:** `266` | **RVA:** `0x1676F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCancelWaitCompletionPacket`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x97` | **Ordinal:** `1919` | **RVA:** `0x1676F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCancelWaitCompletionPacket`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCancelWaitCompletionPacket` (SSN `0x97`): Cancels wait completion packet within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAcquireSpinLockRaiseToDpc`, `ntoskrnl!ObfReferenceObjectWithTag`, `ntoskrnl!KeReleaseSpinLock`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwCancelWaitCompletionPacket` and `ntdll!NtCancelWaitCompletionPacket` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8819,7 +8819,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwChangeProcessState`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x98` | **Ordinal:** `267` | **RVA:** `0x167710` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtChangeProcessState`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x98` | **Ordinal:** `1920` | **RVA:** `0x167710` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtChangeProcessState`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtChangeProcessState` (SSN `0x98`): Changes process state within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!KeAbPreAcquire`, `ntoskrnl!ExfAcquirePushLockExclusiveEx`, `ntoskrnl!KeIsScalableAutoBoostEnabled`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwChangeProcessState` and `ntdll!NtChangeProcessState` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8881,7 +8881,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwChangeThreadState`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x99` | **Ordinal:** `268` | **RVA:** `0x167730` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtChangeThreadState`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x99` | **Ordinal:** `1921` | **RVA:** `0x167730` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtChangeThreadState`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtChangeThreadState` (SSN `0x99`): Changes thread state within the NT executive; delegates to `ntoskrnl!Feature_SuspendThread2__private_IsEnabledNoReportingNoIn`, `ntoskrnl!PspProcessSuspendThreadParameters`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!Feature_SuspendThread2__private_IsEnabledOtherReporting`; operates on `PsThreadType`. *(In user mode, `ntdll!ZwChangeThreadState` and `ntdll!NtChangeThreadState` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8936,7 +8936,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCommitComplete`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x9A` | **Ordinal:** `272` | **RVA:** `0x167750` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCommitComplete` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcommitcomplete)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x9A` | **Ordinal:** `1925` | **RVA:** `0x167750` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCommitComplete` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcommitcomplete)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCommitComplete` (SSN `0x9A`): The ZwCommitComplete routine notifies KTM that the calling resource manager has finished committing a transaction's data. *(In user mode, `ntdll!ZwCommitComplete` and `ntdll!NtCommitComplete` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -8984,7 +8984,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCommitEnlistment`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x9B` | **Ordinal:** `273` | **RVA:** `0x167770` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCommitEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcommitenlistment)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x9B` | **Ordinal:** `1926` | **RVA:** `0x167770` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCommitEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcommitenlistment)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCommitEnlistment` (SSN `0x9B`): The ZwCommitEnlistment routine initiates the commit operation for a specified enlistment's transaction. *(In user mode, `ntdll!ZwCommitEnlistment` and `ntdll!NtCommitEnlistment` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9034,7 +9034,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCommitRegistryTransaction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x9C` | **Ordinal:** `274` | **RVA:** `0x167790` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCommitRegistryTransaction`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x9C` | **Ordinal:** `1927` | **RVA:** `0x167790` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCommitRegistryTransaction`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCommitRegistryTransaction` (SSN `0x9C`): Commits registry transaction within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireShutdownRundown`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwCommitRegistryTransaction` and `ntdll!NtCommitRegistryTransaction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9084,7 +9084,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCommitTransaction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x9D` | **Ordinal:** `275` | **RVA:** `0x1677B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCommitTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcommittransaction)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x9D` | **Ordinal:** `1928` | **RVA:** `0x1677B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCommitTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcommittransaction)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCommitTransaction` (SSN `0x9D`): The ZwCommitTransaction routine initiates a commit operation for a specified transaction. *(In user mode, `ntdll!ZwCommitTransaction` and `ntdll!NtCommitTransaction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9134,7 +9134,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCompactKeys`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x9E` | **Ordinal:** `276` | **RVA:** `0x1677D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCompactKeys`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x9E` | **Ordinal:** `1929` | **RVA:** `0x1677D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCompactKeys`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCompactKeys` (SSN `0x9E`): Executes NT executive `compact keys` operation in `ntdll.dll`; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmCheckNoTxContext`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!CmpAllocateTransientPoolWithQuota`; checks `SeSinglePrivilegeCheck`, `SeBackupPrivilege`. *(In user mode, `ntdll!ZwCompactKeys` and `ntdll!NtCompactKeys` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9186,7 +9186,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCompareObjects`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x9F` | **Ordinal:** `277` | **RVA:** `0x1677F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCompareObjects`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x9F` | **Ordinal:** `1930` | **RVA:** `0x1677F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCompareObjects`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCompareObjects` (SSN `0x9F`): Compares objects within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwCompareObjects` and `ntdll!NtCompareObjects` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9237,7 +9237,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCompareSigningLevels`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA0` | **Ordinal:** `278` | **RVA:** `0x167810` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCompareSigningLevels`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA0` | **Ordinal:** `1931` | **RVA:** `0x167810` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtCompareSigningLevels`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCompareSigningLevels` (SSN `0xA0`): Compares signing levels within the NT executive; invoked by `appxdeploymentserver!sub_180096C0C`, `appxdeploymentserver!sub_18030D6B8`, `kernelbase!TrustLabelAceHelpers::IsFileSystemObjectTrustable`. *(In user mode, `ntdll!ZwCompareSigningLevels` and `ntdll!NtCompareSigningLevels` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9289,7 +9289,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCompareTokens`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA1` | **Ordinal:** `279` | **RVA:** `0x167830` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCompareTokens`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA1` | **Ordinal:** `1932` | **RVA:** `0x167830` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCompareTokens`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCompareTokens` (SSN `0xA1`): Compares tokens within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!SeCompareTokens`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `SeTokenObjectType`. *(In user mode, `ntdll!ZwCompareTokens` and `ntdll!NtCompareTokens` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9339,7 +9339,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCompleteConnectPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA2` | **Ordinal:** `280` | **RVA:** `0x167850` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtCompleteConnectPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA2` | **Ordinal:** `1933` | **RVA:** `0x167850` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtCompleteConnectPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCompleteConnectPort` (SSN `0xA2`): Build 26340 `NT executive` constant-return stub for `complete connect port` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwCompleteConnectPort` and `ntdll!NtCompleteConnectPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9388,7 +9388,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCompressKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA3` | **Ordinal:** `281` | **RVA:** `0x167870` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtCompressKey`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA3` | **Ordinal:** `1934` | **RVA:** `0x167870` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtCompressKey`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCompressKey` (SSN `0xA3`): Compresses key within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmCheckNoTxContext`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!CmObReferenceObjectByHandle`; checks `SeSinglePrivilegeCheck`, `SeBackupPrivilege`. *(In user mode, `ntdll!ZwCompressKey` and `ntdll!NtCompressKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9445,7 +9445,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwConnectPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA4` | **Ordinal:** `282` | **RVA:** `0x167890` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtConnectPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA4` | **Ordinal:** `1935` | **RVA:** `0x167890` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtConnectPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtConnectPort` (SSN `0xA4`): Connects port within the NT executive; delegates to `ntoskrnl!NtSecureConnectPort`. *(In user mode, `ntdll!ZwConnectPort` and `ntdll!NtConnectPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9501,7 +9501,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwContinueEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA5` | **Ordinal:** `284` | **RVA:** `0x1678B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtContinueEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA5` | **Ordinal:** `1937` | **RVA:** `0x1678B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtContinueEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtContinueEx` (SSN `0xA5`): Executes NT executive `continue ex` operation in `ntdll.dll`; delegates to `ntoskrnl!KiContinueEx`, `ntoskrnl!KiInitiateUserApc`, `ntoskrnl!KiSynchronizeUserIsolationDomainEntry`, `ntoskrnl!KiUpdateStibpPairing`. *(In user mode, `ntdll!ZwContinueEx` and `ntdll!NtContinueEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9553,7 +9553,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwConvertBetweenAuxiliaryCounterAndPerformanceCounter`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA6` | **Ordinal:** `285` | **RVA:** `0x1678D0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtConvertBetweenAuxiliaryCounterAndPerformanceCounter`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA6` | **Ordinal:** `1938` | **RVA:** `0x1678D0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtConvertBetweenAuxiliaryCounterAndPerformanceCounter`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtConvertBetweenAuxiliaryCounterAndPerformanceCounter` (SSN `0xA6`): Converts between auxiliary counter and performance counter within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!ExRaiseDatatypeMisalignment`. *(In user mode, `ntdll!ZwConvertBetweenAuxiliaryCounterAndPerformanceCounter` and `ntdll!NtConvertBetweenAuxiliaryCounterAndPerformanceCounter` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9615,7 +9615,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCopyFileChunk`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA7` | **Ordinal:** `286` | **RVA:** `0x1678F0` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtCopyFileChunk`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA7` | **Ordinal:** `1939` | **RVA:** `0x1678F0` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtCopyFileChunk`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCopyFileChunk` (SSN `0xA7`): Copies file chunk within the NT executive; delegates to `ntoskrnl!Feature_CopyFileChunk_BufferAlignment__private_IsEnabled`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!IopXxxControlFile`, `ntoskrnl!IopReferenceFileObject`; operates on `IopReferenceFileObject`, `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwCopyFileChunk` and `ntdll!NtCopyFileChunk` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9678,7 +9678,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateCpuPartition`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA8` | **Ordinal:** `287` | **RVA:** `0x167910` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateCpuPartition`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA8` | **Ordinal:** `1940` | **RVA:** `0x167910` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateCpuPartition`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateCpuPartition` (SSN `0xA8`): Creates cpu partition within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!PspReferenceCpuPartitionByHandle`, `ntoskrnl!PsCreateCpuPartition`, `ntoskrnl!PspQueryAndCheckCpuPartitionName`. *(In user mode, `ntdll!ZwCreateCpuPartition` and `ntdll!NtCreateCpuPartition` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9735,7 +9735,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateCrossVmEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xA9` | **Ordinal:** `288` | **RVA:** `0x167930` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtCreateCrossVmEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xA9` | **Ordinal:** `1941` | **RVA:** `0x167930` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtCreateCrossVmEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateCrossVmEvent` (SSN `0xA9`): Creates cross vm event within the NT executive; delegates to `ntoskrnl!ExpCreateCrossVmEvent`. *(In user mode, `ntdll!ZwCreateCrossVmEvent` and `ntdll!NtCreateCrossVmEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9793,7 +9793,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateCrossVmMutant`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xAA` | **Ordinal:** `289` | **RVA:** `0x167950` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtCreateCrossVmMutant`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xAA` | **Ordinal:** `1942` | **RVA:** `0x167950` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtCreateCrossVmMutant`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateCrossVmMutant` (SSN `0xAA`): Creates cross vm mutant within the NT executive; delegates to `ntoskrnl!ExpCreateCrossVmMutant`. *(In user mode, `ntdll!ZwCreateCrossVmMutant` and `ntdll!NtCreateCrossVmMutant` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9851,7 +9851,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateDebugObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xAB` | **Ordinal:** `290` | **RVA:** `0x167970` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateDebugObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xAB` | **Ordinal:** `1943` | **RVA:** `0x167970` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateDebugObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateDebugObject` (SSN `0xAB`): Creates debug object within the NT executive; delegates to `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!KeInitializeEvent`, `ntoskrnl!ObInsertObjectEx`; operates on `DbgkDebugObjectType`. *(In user mode, `ntdll!ZwCreateDebugObject` and `ntdll!NtCreateDebugObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9907,7 +9907,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateDirectoryObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xAC` | **Ordinal:** `291` | **RVA:** `0x167990` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateDirectoryObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwcreatedirectoryobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xAC` | **Ordinal:** `1944` | **RVA:** `0x167990` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateDirectoryObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwcreatedirectoryobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateDirectoryObject` (SSN `0xAC`): The ZwCreateDirectoryObject routine creates or opens an object-directory object. *(In user mode, `ntdll!ZwCreateDirectoryObject` and `ntdll!NtCreateDirectoryObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -9963,7 +9963,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateDirectoryObjectEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xAD` | **Ordinal:** `292` | **RVA:** `0x1679B0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateDirectoryObjectEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xAD` | **Ordinal:** `1945` | **RVA:** `0x1679B0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateDirectoryObjectEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateDirectoryObjectEx` (SSN `0xAD`): Creates directory object ex within the NT executive; delegates to `ntoskrnl!ObpCreateDirectoryObject`. *(In user mode, `ntdll!ZwCreateDirectoryObjectEx` and `ntdll!NtCreateDirectoryObjectEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10025,7 +10025,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateEnclave`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xAE` | **Ordinal:** `293` | **RVA:** `0x1679D0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtCreateEnclave`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xAE` | **Ordinal:** `1946` | **RVA:** `0x1679D0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtCreateEnclave`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateEnclave` (SSN `0xAE`): Creates enclave within the NT executive; delegates to `ntoskrnl!MiValidateZeroBits`, `ntoskrnl!MiAllocatePool`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!memmove`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwCreateEnclave` and `ntdll!NtCreateEnclave` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10088,7 +10088,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateEnlistment`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xAF` | **Ordinal:** `294` | **RVA:** `0x1679F0` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtCreateEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcreateenlistment)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xAF` | **Ordinal:** `1947` | **RVA:** `0x1679F0` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtCreateEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcreateenlistment)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateEnlistment` (SSN `0xAF`): The ZwCreateEnlistment routine creates a new enlistment object for a transaction. *(In user mode, `ntdll!ZwCreateEnlistment` and `ntdll!NtCreateEnlistment` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10143,7 +10143,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateEventPair`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB0` | **Ordinal:** `296` | **RVA:** `0x167A10` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateEventPair`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB0` | **Ordinal:** `1949` | **RVA:** `0x167A10` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateEventPair`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateEventPair` (SSN `0xB0`): Build 26340 `NT executive` constant-return stub for `create event pair` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwCreateEventPair` and `ntdll!NtCreateEventPair` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10194,7 +10194,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateIRTimer`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB1` | **Ordinal:** `298` | **RVA:** `0x167A30` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateIRTimer`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB1` | **Ordinal:** `1951` | **RVA:** `0x167A30` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateIRTimer`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateIRTimer` (SSN `0xB1`): Creates ir timer within the NT executive; delegates to `ntoskrnl!NtCreateTimer2`. *(In user mode, `ntdll!ZwCreateIRTimer` and `ntdll!NtCreateIRTimer` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10249,7 +10249,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateIoCompletion`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB2` | **Ordinal:** `299` | **RVA:** `0x167A50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateIoCompletion`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB2` | **Ordinal:** `1952` | **RVA:** `0x167A50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateIoCompletion`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateIoCompletion` (SSN `0xB2`): Creates io completion within the NT executive; delegates to `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!KeInitializeQueue`, `ntoskrnl!ObInsertObjectEx`; operates on `IoCompletionObjectType`. *(In user mode, `ntdll!ZwCreateIoCompletion` and `ntdll!NtCreateIoCompletion` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10308,7 +10308,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateIoRing`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB3` | **Ordinal:** `300` | **RVA:** `0x167A70` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateIoRing`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB3` | **Ordinal:** `1953` | **RVA:** `0x167A70` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateIoRing`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateIoRing` (SSN `0xB3`): Creates io ring within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!memset_0`, `ntoskrnl!KeInitializeEvent`; operates on `IoRingObjectType`. *(In user mode, `ntdll!ZwCreateIoRing` and `ntdll!NtCreateIoRing` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10366,7 +10366,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateJobObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB4` | **Ordinal:** `301` | **RVA:** `0x167A90` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateJobObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB4` | **Ordinal:** `1954` | **RVA:** `0x167A90` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateJobObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateJobObject` (SSN `0xB4`): Creates job object within the NT executive; delegates to `ntoskrnl!PoEnergyEstimationEnabled`, `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!memset_0`, `ntoskrnl!KeInitializeEvent`; operates on `PsJobType`. *(In user mode, `ntdll!ZwCreateJobObject` and `ntdll!NtCreateJobObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10419,7 +10419,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateJobSet`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB5` | **Ordinal:** `302` | **RVA:** `0x167AB0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateJobSet`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB5` | **Ordinal:** `1955` | **RVA:** `0x167AB0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateJobSet`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateJobSet` (SSN `0xB5`): Build 26340 `NT executive` constant-return stub for `create job set` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwCreateJobSet` and `ntdll!NtCreateJobSet` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10476,7 +10476,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateKeyTransacted`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB6` | **Ordinal:** `304` | **RVA:** `0x167AD0` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtCreateKeyTransacted` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwcreatekeytransacted)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB6` | **Ordinal:** `1957` | **RVA:** `0x167AD0` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtCreateKeyTransacted` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwcreatekeytransacted)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateKeyTransacted` (SSN `0xB6`): The ZwCreateKeyTransacted routine creates a new registry key or opens an existing one, and it associates the key with a transaction. *(In user mode, `ntdll!ZwCreateKeyTransacted` and `ntdll!NtCreateKeyTransacted` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10537,7 +10537,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateKeyedEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB7` | **Ordinal:** `305` | **RVA:** `0x167AF0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateKeyedEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB7` | **Ordinal:** `1958` | **RVA:** `0x167AF0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateKeyedEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateKeyedEvent` (SSN `0xB7`): Creates keyed event within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!ObInsertObjectEx`. *(In user mode, `ntdll!ZwCreateKeyedEvent` and `ntdll!NtCreateKeyedEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10600,7 +10600,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateLowBoxToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB8` | **Ordinal:** `306` | **RVA:** `0x167B10` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtCreateLowBoxToken`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB8` | **Ordinal:** `1959` | **RVA:** `0x167B10` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtCreateLowBoxToken`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateLowBoxToken` (SSN `0xB8`): Creates low box token within the NT executive; delegates to `ntoskrnl!Feature_DecoupleAppContainerAndIntegrityLevel__private_I`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!SeCaptureSid`, `ntoskrnl!SeCaptureSidAndAttributesArray`; operates on `ObReferenceObjectByHandle`, `SeTokenObjectType`; synchronizes via `ExAcquireResourceSharedLite`, `ExAcquireResourceExclusiveLite`. *(In user mode, `ntdll!ZwCreateLowBoxToken` and `ntdll!NtCreateLowBoxToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10666,7 +10666,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateMailslotFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xB9` | **Ordinal:** `307` | **RVA:** `0x167B30` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtCreateMailslotFile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xB9` | **Ordinal:** `1960` | **RVA:** `0x167B30` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtCreateMailslotFile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateMailslotFile` (SSN `0xB9`): Creates mailslot file within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!IopCreateFile`. *(In user mode, `ntdll!ZwCreateMailslotFile` and `ntdll!NtCreateMailslotFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10727,7 +10727,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateMutant`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xBA` | **Ordinal:** `308` | **RVA:** `0x167B50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateMutant`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xBA` | **Ordinal:** `1961` | **RVA:** `0x167B50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateMutant`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateMutant` (SSN `0xBA`): Creates mutant within the NT executive; delegates to `ntoskrnl!RtlpInterlockedPopEntrySList`, `ntoskrnl!ObpCaptureObjectCreateInformation`, `ntoskrnl!ObpAllocateObject`, `ntoskrnl!ObpFreeObjectNameBuffer`; operates on `ExMutantObjectType`; checks `SeSinglePrivilegeCheck`, `SeCreatePermanentPrivilege`. *(In user mode, `ntdll!ZwCreateMutant` and `ntdll!NtCreateMutant` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10794,7 +10794,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateNamedPipeFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xBB` | **Ordinal:** `309` | **RVA:** `0x167B70` | **CC:** `stdcall` | **x86 stack:** `56B` | **Kernel Handler:** `ntoskrnl!NtCreateNamedPipeFile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xBB` | **Ordinal:** `1962` | **RVA:** `0x167B70` | **CC:** `stdcall` | **x86 stack:** `56B` | **Kernel Handler:** `ntoskrnl!NtCreateNamedPipeFile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateNamedPipeFile` (SSN `0xBB`): Creates named pipe file within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!IopCreateFile`. *(In user mode, `ntdll!ZwCreateNamedPipeFile` and `ntdll!NtCreateNamedPipeFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10861,7 +10861,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreatePagingFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xBC` | **Ordinal:** `310` | **RVA:** `0x167B90` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreatePagingFile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xBC` | **Ordinal:** `1963` | **RVA:** `0x167B90` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreatePagingFile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreatePagingFile` (SSN `0xBC`): Creates paging file within the NT executive; delegates to `ntoskrnl!MiCreatePagingFile`. *(In user mode, `ntdll!ZwCreatePagingFile` and `ntdll!NtCreatePagingFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10918,7 +10918,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreatePartition`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xBD` | **Ordinal:** `311` | **RVA:** `0x167BB0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreatePartition`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xBD` | **Ordinal:** `1964` | **RVA:** `0x167BB0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreatePartition`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreatePartition` (SSN `0xBD`): Creates partition within the NT executive; delegates to `ntoskrnl!PsCreatePartition`. *(In user mode, `ntdll!ZwCreatePartition` and `ntdll!NtCreatePartition` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -10974,7 +10974,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreatePort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xBE` | **Ordinal:** `312` | **RVA:** `0x167BD0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreatePort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xBE` | **Ordinal:** `1965` | **RVA:** `0x167BD0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreatePort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreatePort` (SSN `0xBE`): Creates port within the NT executive; delegates to `ntoskrnl!AlpcpCreateConnectionPort`, `ntoskrnl!KeLeaveCriticalRegion`. *(In user mode, `ntdll!ZwCreatePort` and `ntdll!NtCreatePort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11032,7 +11032,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreatePrivateNamespace`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xBF` | **Ordinal:** `313` | **RVA:** `0x167BF0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreatePrivateNamespace`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xBF` | **Ordinal:** `1966` | **RVA:** `0x167BF0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreatePrivateNamespace`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreatePrivateNamespace` (SSN `0xBF`): Creates private namespace within the NT executive; delegates to `ntoskrnl!ObpCaptureBoundaryDescriptor`, `ntoskrnl!ObpVerifyCreatorAccessCheck`, `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!ExFreePoolWithTag`; operates on `ObpDirectoryObjectType`. *(In user mode, `ntdll!ZwCreatePrivateNamespace` and `ntdll!NtCreatePrivateNamespace` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11093,7 +11093,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC0` | **Ordinal:** `314` | **RVA:** `0x167C10` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtCreateProcess`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC0` | **Ordinal:** `1967` | **RVA:** `0x167C10` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtCreateProcess`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateProcess` (SSN `0xC0`): Creates process within the NT executive; delegates to `ntoskrnl!NtCreateProcessEx`. *(In user mode, `ntdll!ZwCreateProcess` and `ntdll!NtCreateProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11154,7 +11154,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateProcessStateChange`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC1` | **Ordinal:** `316` | **RVA:** `0x167C30` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateProcessStateChange`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC1` | **Ordinal:** `1969` | **RVA:** `0x167C30` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateProcessStateChange`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateProcessStateChange` (SSN `0xC1`): Creates process state change within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!ObInsertObjectEx`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwCreateProcessStateChange` and `ntdll!NtCreateProcessStateChange` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11216,7 +11216,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateProfile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC2` | **Ordinal:** `317` | **RVA:** `0x167C50` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtCreateProfile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC2` | **Ordinal:** `1970` | **RVA:** `0x167C50` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtCreateProfile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateProfile` (SSN `0xC2`): Creates profile within the NT executive; delegates to `ntoskrnl!KeQueryPrimaryGroupThread`, `ntoskrnl!KeQueryGroupAffinity`, `ntoskrnl!ExpProfileCreate`. *(In user mode, `ntdll!ZwCreateProfile` and `ntdll!NtCreateProfile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11281,7 +11281,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateProfileEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC3` | **Ordinal:** `318` | **RVA:** `0x167C70` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtCreateProfileEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC3` | **Ordinal:** `1971` | **RVA:** `0x167C70` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtCreateProfileEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateProfileEx` (SSN `0xC3`): Creates profile ex within the NT executive; delegates to `ntoskrnl!ExpProfileCreate`. *(In user mode, `ntdll!ZwCreateProfileEx` and `ntdll!NtCreateProfileEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11343,7 +11343,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateRegistryTransaction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC4` | **Ordinal:** `319` | **RVA:** `0x167C90` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateRegistryTransaction`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC4` | **Ordinal:** `1972` | **RVA:** `0x167C90` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateRegistryTransaction`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateRegistryTransaction` (SSN `0xC4`): Creates registry transaction within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireShutdownRundown`, `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!ObInsertObjectEx`. *(In user mode, `ntdll!ZwCreateRegistryTransaction` and `ntdll!NtCreateRegistryTransaction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11401,7 +11401,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateResourceManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC5` | **Ordinal:** `320` | **RVA:** `0x167CB0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtCreateResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcreateresourcemanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC5` | **Ordinal:** `1973` | **RVA:** `0x167CB0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtCreateResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcreateresourcemanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateResourceManager` (SSN `0xC5`): The ZwCreateResourceManager routine creates a resource manager object . *(In user mode, `ntdll!ZwCreateResourceManager` and `ntdll!NtCreateResourceManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11462,7 +11462,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateSectionEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC6` | **Ordinal:** `322` | **RVA:** `0x167CD0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtCreateSectionEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatesectionex)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC6` | **Ordinal:** `1975` | **RVA:** `0x167CD0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtCreateSectionEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatesectionex)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateSectionEx` (SSN `0xC6`): NtCreateSectionEx creates a section object and opens a handle to the object with the specified desired access. It is an extended version of NtCreateSection that creates a section object by specifying to indicate that this is actually an Address Windowing Extensions (AWE) section. *(In user mode, `ntdll!ZwCreateSectionEx` and `ntdll!NtCreateSectionEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11524,7 +11524,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateSemaphore`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC7` | **Ordinal:** `323` | **RVA:** `0x167CF0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateSemaphore`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC7` | **Ordinal:** `1976` | **RVA:** `0x167CF0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateSemaphore`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateSemaphore` (SSN `0xC7`): Creates semaphore within the NT executive; delegates to `ntoskrnl!RtlpInterlockedPopEntrySList`, `ntoskrnl!ObpCaptureObjectCreateInformation`, `ntoskrnl!ObpAllocateObject`, `ntoskrnl!ObpFreeObjectNameBuffer`; operates on `ExSemaphoreObjectType`; checks `SeSinglePrivilegeCheck`, `SeCreatePermanentPrivilege`. *(In user mode, `ntdll!ZwCreateSemaphore` and `ntdll!NtCreateSemaphore` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11582,7 +11582,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateSymbolicLinkObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC8` | **Ordinal:** `324` | **RVA:** `0x167D10` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateSymbolicLinkObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC8` | **Ordinal:** `1977` | **RVA:** `0x167D10` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateSymbolicLinkObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateSymbolicLinkObject` (SSN `0xC8`): Creates symbolic link object within the NT executive; delegates to `ntoskrnl!RtlInitUnicodeString`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObCreateSymbolicLink`, `ntoskrnl!EtwWrite`. *(In user mode, `ntdll!ZwCreateSymbolicLinkObject` and `ntdll!NtCreateSymbolicLinkObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11645,7 +11645,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateThreadEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xC9` | **Ordinal:** `326` | **RVA:** `0x167D30` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtCreateThreadEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xC9` | **Ordinal:** `1979` | **RVA:** `0x167D30` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtCreateThreadEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateThreadEx` (SSN `0xC9`): Creates thread ex within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!PspBuildCreateProcessContext`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!RtlGetExtendedContextLength2`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwCreateThreadEx` and `ntdll!NtCreateThreadEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11710,7 +11710,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateThreadStateChange`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xCA` | **Ordinal:** `327` | **RVA:** `0x167D50` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateThreadStateChange`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xCA` | **Ordinal:** `1980` | **RVA:** `0x167D50` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateThreadStateChange`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateThreadStateChange` (SSN `0xCA`): Creates thread state change within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!ObInsertObjectEx`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `PsThreadType`. *(In user mode, `ntdll!ZwCreateThreadStateChange` and `ntdll!NtCreateThreadStateChange` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11770,7 +11770,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateTimer`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xCB` | **Ordinal:** `328` | **RVA:** `0x167D70` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateTimer`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xCB` | **Ordinal:** `1981` | **RVA:** `0x167D70` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtCreateTimer`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateTimer` (SSN `0xCB`): Creates timer within the NT executive; delegates to `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!KeInitializeDpc`, `ntoskrnl!KeInitializeTimerEx`, `ntoskrnl!ObInsertObjectEx`; operates on `ExTimerObjectType`; synchronizes via `ExAcquireResourceExclusiveLite`. *(In user mode, `ntdll!ZwCreateTimer` and `ntdll!NtCreateTimer` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11830,7 +11830,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateTimer2`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xCC` | **Ordinal:** `329` | **RVA:** `0x167D90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateTimer2`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xCC` | **Ordinal:** `1982` | **RVA:** `0x167D90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateTimer2`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateTimer2` (SSN `0xCC`): Creates timer2 within the NT executive; delegates to `ntoskrnl!ExpExTimerAttributesAreValid`, `ntoskrnl!RtlCopyVolatileMemory`, `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!KeInitializeTimer2`. *(In user mode, `ntdll!ZwCreateTimer2` and `ntdll!NtCreateTimer2` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11897,7 +11897,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xCD` | **Ordinal:** `330` | **RVA:** `0x167DB0` | **CC:** `stdcall` | **x86 stack:** `52B` | **Kernel Handler:** `ntoskrnl!NtCreateToken`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xCD` | **Ordinal:** `1983` | **RVA:** `0x167DB0` | **CC:** `stdcall` | **x86 stack:** `52B` | **Kernel Handler:** `ntoskrnl!NtCreateToken`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateToken` (SSN `0xCD`): Creates token within the NT executive; delegates to `ntoskrnl!NtCreateTokenEx`. *(In user mode, `ntdll!ZwCreateToken` and `ntdll!NtCreateToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -11975,7 +11975,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateTokenEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xCE` | **Ordinal:** `331` | **RVA:** `0x167DD0` | **CC:** `stdcall` | **x86 stack:** `68B` | **Kernel Handler:** `ntoskrnl!NtCreateTokenEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xCE` | **Ordinal:** `1984` | **RVA:** `0x167DD0` | **CC:** `stdcall` | **x86 stack:** `68B` | **Kernel Handler:** `ntoskrnl!NtCreateTokenEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateTokenEx` (SSN `0xCE`): Creates token ex within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!SeCaptureSecurityQos`, `ntoskrnl!SeCaptureSidAndAttributesArray`; checks `SeSinglePrivilegeCheck`, `SeCreateTokenPrivilege`. *(In user mode, `ntdll!ZwCreateTokenEx` and `ntdll!NtCreateTokenEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12048,7 +12048,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateTransaction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xCF` | **Ordinal:** `332` | **RVA:** `0x167DF0` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtCreateTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcreatetransaction)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xCF` | **Ordinal:** `1985` | **RVA:** `0x167DF0` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtCreateTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcreatetransaction)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateTransaction` (SSN `0xCF`): The ZwCreateTransaction routine creates a transaction object . *(In user mode, `ntdll!ZwCreateTransaction` and `ntdll!NtCreateTransaction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12108,7 +12108,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateTransactionManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD0` | **Ordinal:** `333` | **RVA:** `0x167E10` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtCreateTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcreatetransactionmanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD0` | **Ordinal:** `1986` | **RVA:** `0x167E10` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtCreateTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntcreatetransactionmanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateTransactionManager` (SSN `0xD0`): The ZwCreateTransactionManager routine creates a new transaction manager object. *(In user mode, `ntdll!ZwCreateTransactionManager` and `ntdll!NtCreateTransactionManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12172,7 +12172,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateUserProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD1` | **Ordinal:** `334` | **RVA:** `0x167E30` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtCreateUserProcess`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD1` | **Ordinal:** `1987` | **RVA:** `0x167E30` | **CC:** `stdcall` | **x86 stack:** `44B` | **Kernel Handler:** `ntoskrnl!NtCreateUserProcess`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateUserProcess` (SSN `0xD1`): Creates user process within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!PspBuildCreateProcessContext`, `ntoskrnl!PspCaptureCreateInfo`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`; operates on `PsProcessType`, `ObReferenceObjectByHandle`; checks `SeSinglePrivilegeCheck`, `SeLockMemoryPrivilege`. *(In user mode, `ntdll!ZwCreateUserProcess` and `ntdll!NtCreateUserProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12235,7 +12235,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateWaitCompletionPacket`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD2` | **Ordinal:** `335` | **RVA:** `0x167E50` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateWaitCompletionPacket`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD2` | **Ordinal:** `1988` | **RVA:** `0x167E50` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtCreateWaitCompletionPacket`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateWaitCompletionPacket` (SSN `0xD2`): Creates wait completion packet within the NT executive; delegates to `ntoskrnl!RtlpInterlockedPopEntrySList`, `ntoskrnl!ObpCaptureObjectCreateInformation`, `ntoskrnl!ObpAllocateObject`, `ntoskrnl!ObpFreeObjectNameBuffer`; checks `SeSinglePrivilegeCheck`, `SeCreatePermanentPrivilege`. *(In user mode, `ntdll!ZwCreateWaitCompletionPacket` and `ntdll!NtCreateWaitCompletionPacket` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12290,7 +12290,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateWaitablePort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD3` | **Ordinal:** `336` | **RVA:** `0x167E70` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateWaitablePort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD3` | **Ordinal:** `1989` | **RVA:** `0x167E70` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtCreateWaitablePort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateWaitablePort` (SSN `0xD3`): Creates waitable port within the NT executive; delegates to `ntoskrnl!AlpcpCreateConnectionPort`, `ntoskrnl!KeLeaveCriticalRegion`. *(In user mode, `ntdll!ZwCreateWaitablePort` and `ntdll!NtCreateWaitablePort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12349,7 +12349,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateWnfStateName`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD4` | **Ordinal:** `337` | **RVA:** `0x167E90` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtCreateWnfStateName`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD4` | **Ordinal:** `1990` | **RVA:** `0x167E90` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtCreateWnfStateName`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateWnfStateName` (SSN `0xD4`): Creates wnf state name within the NT executive; delegates to `ntoskrnl!SeCaptureSecurityDescriptor`, `ntoskrnl!ExpWnfSpecializeSecurityDescriptor`, `ntoskrnl!ExpWnfGenerateStateName`, `ntoskrnl!ExpWnfResolveScopeInstance`; checks `SeSinglePrivilegeCheck`, `SeCreatePermanentPrivilege`. *(In user mode, `ntdll!ZwCreateWnfStateName` and `ntdll!NtCreateWnfStateName` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12414,7 +12414,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwCreateWorkerFactory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD5` | **Ordinal:** `338` | **RVA:** `0x167EB0` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtCreateWorkerFactory`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD5` | **Ordinal:** `1991` | **RVA:** `0x167EB0` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtCreateWorkerFactory`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtCreateWorkerFactory` (SSN `0xD5`): Creates worker factory within the NT executive; delegates to `ntoskrnl!ExAllocatePool2`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeDisableQueueingPriorityIncrement`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`; operates on `ObReferenceObjectByHandle`, `IoCompletionObjectType`. *(In user mode, `ntdll!ZwCreateWorkerFactory` and `ntdll!NtCreateWorkerFactory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12474,7 +12474,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDebugActiveProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD6` | **Ordinal:** `339` | **RVA:** `0x167ED0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtDebugActiveProcess`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD6` | **Ordinal:** `1992` | **RVA:** `0x167ED0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtDebugActiveProcess`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDebugActiveProcess` (SSN `0xD6`): Executes NT executive `debug active process` operation in `ntdll.dll`; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsTestProtectedProcessIncompatibility`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExAcquireRundownProtection_0`; operates on `PsProcessType`, `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwDebugActiveProcess` and `ntdll!NtDebugActiveProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12528,7 +12528,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDebugContinue`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD7` | **Ordinal:** `340` | **RVA:** `0x167EF0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtDebugContinue`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD7` | **Ordinal:** `1993` | **RVA:** `0x167EF0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtDebugContinue`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDebugContinue` (SSN `0xD7`): Executes NT executive `debug continue` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExAcquireFastMutex`, `ntoskrnl!KeSetEvent`, `ntoskrnl!KeReleaseGuardedMutex`; operates on `ObReferenceObjectByHandle`, `DbgkDebugObjectType`; synchronizes via `ExAcquireFastMutex`. *(In user mode, `ntdll!ZwDebugContinue` and `ntdll!NtDebugContinue` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12580,7 +12580,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeleteAtom`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD8` | **Ordinal:** `342` | **RVA:** `0x167F10` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteAtom`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD8` | **Ordinal:** `1995` | **RVA:** `0x167F10` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteAtom`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeleteAtom` (SSN `0xD8`): Deletes atom within the NT executive; delegates to `ntoskrnl!PsInvokeWin32Callout`, `ntoskrnl!RtlDeleteAtomFromAtomTable`, `ntoskrnl!Feature_829055289__private_IsEnabledDeviceUsageNoInline`, `ntoskrnl!RtlDereferenceAtomTable`. *(In user mode, `ntdll!ZwDeleteAtom` and `ntdll!NtDeleteAtom` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12629,7 +12629,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeleteBootEntry`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xD9` | **Ordinal:** `343` | **RVA:** `0x167F30` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteBootEntry`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xD9` | **Ordinal:** `1996` | **RVA:** `0x167F30` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteBootEntry`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeleteBootEntry` (SSN `0xD9`): Deletes boot entry within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExAcquireFastMutexUnsafe`, `ntoskrnl!swprintf_s`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwDeleteBootEntry` and `ntdll!NtDeleteBootEntry` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12679,7 +12679,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeleteDriverEntry`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xDA` | **Ordinal:** `344` | **RVA:** `0x167F50` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteDriverEntry`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xDA` | **Ordinal:** `1997` | **RVA:** `0x167F50` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteDriverEntry`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeleteDriverEntry` (SSN `0xDA`): Deletes driver entry within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExAcquireFastMutexUnsafe`, `ntoskrnl!swprintf_s`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwDeleteDriverEntry` and `ntdll!NtDeleteDriverEntry` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12729,7 +12729,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeleteFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xDB` | **Ordinal:** `345` | **RVA:** `0x167F70` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwdeletefile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xDB` | **Ordinal:** `1998` | **RVA:** `0x167F70` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwdeletefile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeleteFile` (SSN `0xDB`): The ZwDeleteFile routine deletes the specified file. *(In user mode, `ntdll!ZwDeleteFile` and `ntdll!NtDeleteFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12780,7 +12780,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeleteKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xDC` | **Ordinal:** `346` | **RVA:** `0x167F90` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwdeletekey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xDC` | **Ordinal:** `1999` | **RVA:** `0x167F90` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwdeletekey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeleteKey` (SSN `0xDC`): The ZwDeleteKey routine deletes an open key from the registry. *(In user mode, `ntdll!ZwDeleteKey` and `ntdll!NtDeleteKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12833,7 +12833,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeleteObjectAuditAlarm`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xDD` | **Ordinal:** `347` | **RVA:** `0x167FB0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtDeleteObjectAuditAlarm`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xDD` | **Ordinal:** `2000` | **RVA:** `0x167FB0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtDeleteObjectAuditAlarm`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeleteObjectAuditAlarm` (SSN `0xDD`): Deletes object audit alarm within the NT executive; delegates to `ntoskrnl!SeCaptureSubjectContext`, `ntoskrnl!SeCheckAuditPrivilege`, `ntoskrnl!SepProbeAndCaptureString_U`, `ntoskrnl!SepAdtDeleteObjectAuditAlarm`. *(In user mode, `ntdll!ZwDeleteObjectAuditAlarm` and `ntdll!NtDeleteObjectAuditAlarm` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12885,7 +12885,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeletePrivateNamespace`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xDE` | **Ordinal:** `348` | **RVA:** `0x167FD0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeletePrivateNamespace`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xDE` | **Ordinal:** `2001` | **RVA:** `0x167FD0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeletePrivateNamespace`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeletePrivateNamespace` (SSN `0xDE`): Deletes private namespace within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObpVerifyCreatorAccessCheck`, `ntoskrnl!ObpRemoveNamespaceFromTable`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `ObpDirectoryObjectType`. *(In user mode, `ntdll!ZwDeletePrivateNamespace` and `ntdll!NtDeletePrivateNamespace` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12936,7 +12936,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeleteValueKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xDF` | **Ordinal:** `349` | **RVA:** `0x167FF0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtDeleteValueKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwdeletevaluekey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xDF` | **Ordinal:** `2002` | **RVA:** `0x167FF0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtDeleteValueKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwdeletevaluekey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeleteValueKey` (SSN `0xDF`): The ZwDeleteValueKey routine deletes a value entry matching a name from an open key in the registry. If no such entry exists, an error is returned. *(In user mode, `ntdll!ZwDeleteValueKey` and `ntdll!NtDeleteValueKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -12987,7 +12987,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeleteWnfStateData`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE0` | **Ordinal:** `350` | **RVA:** `0x168010` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtDeleteWnfStateData`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE0` | **Ordinal:** `2003` | **RVA:** `0x168010` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtDeleteWnfStateData`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeleteWnfStateData` (SSN `0xE0`): Deletes wnf state data within the NT executive; delegates to `ntoskrnl!ExpNtDeleteWnfStateData`. *(In user mode, `ntdll!ZwDeleteWnfStateData` and `ntdll!NtDeleteWnfStateData` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13037,7 +13037,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDeleteWnfStateName`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE1` | **Ordinal:** `351` | **RVA:** `0x168030` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteWnfStateName`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE1` | **Ordinal:** `2004` | **RVA:** `0x168030` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDeleteWnfStateName`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDeleteWnfStateName` (SSN `0xE1`): Deletes wnf state name within the NT executive; delegates to `ntoskrnl!ExpCaptureWnfStateName`, `ntoskrnl!ExpWnfResolveScopeInstance`, `ntoskrnl!ExpWnfLookupNameInstance`, `ntoskrnl!SeCaptureSubjectContext`; checks `SeAccessCheck`. *(In user mode, `ntdll!ZwDeleteWnfStateName` and `ntdll!NtDeleteWnfStateName` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13089,7 +13089,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDirectGraphicsCall`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE2` | **Ordinal:** `353` | **RVA:** `0x168050` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtDirectGraphicsCall`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE2` | **Ordinal:** `2006` | **RVA:** `0x168050` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtDirectGraphicsCall`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDirectGraphicsCall` (SSN `0xE2`): Build 26340 `NT executive` constant-return stub for `direct graphics call` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwDirectGraphicsCall` and `ntdll!NtDirectGraphicsCall` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13137,7 +13137,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDisableLastKnownGood`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE3` | **Ordinal:** `354` | **RVA:** `0x168070` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtDisableLastKnownGood`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE3` | **Ordinal:** `2007` | **RVA:** `0x168070` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtDisableLastKnownGood`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDisableLastKnownGood` (SSN `0xE3`): Disables last known good within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!_PnpCtxGetCachedContextBaseKey`, `ntoskrnl!IopCreateRegistryKeyEx`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwDisableLastKnownGood` and `ntdll!NtDisableLastKnownGood` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13183,7 +13183,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDisplayString`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE4` | **Ordinal:** `355` | **RVA:** `0x168090` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDisplayString`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE4` | **Ordinal:** `2008` | **RVA:** `0x168090` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDisplayString`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDisplayString` (SSN `0xE4`): Displays string within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!memmove`, `ntoskrnl!ExFreePoolWithTag`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwDisplayString` and `ntdll!NtDisplayString` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13233,7 +13233,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwDrawText`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE5` | **Ordinal:** `356` | **RVA:** `0x1680B0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDrawText`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE5` | **Ordinal:** `2009` | **RVA:** `0x1680B0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtDrawText`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtDrawText` (SSN `0xE5`): Draws text within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!memmove`, `ntoskrnl!BgkDrawText`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwDrawText` and `ntdll!NtDrawText` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13279,7 +13279,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwEnableLastKnownGood`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE6` | **Ordinal:** `359` | **RVA:** `0x1680D0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtEnableLastKnownGood`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE6` | **Ordinal:** `2012` | **RVA:** `0x1680D0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtEnableLastKnownGood`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtEnableLastKnownGood` (SSN `0xE6`): Enables last known good within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!_PnpCtxGetCachedContextBaseKey`, `ntoskrnl!IopOpenRegistryKeyEx`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwEnableLastKnownGood` and `ntdll!NtEnableLastKnownGood` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13326,7 +13326,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwEnumerateBootEntries`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE7` | **Ordinal:** `360` | **RVA:** `0x1680F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtEnumerateBootEntries`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE7` | **Ordinal:** `2013` | **RVA:** `0x1680F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtEnumerateBootEntries`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtEnumerateBootEntries` (SSN `0xE7`): Enumerates boot entries within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExAcquireFastMutexUnsafe`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwEnumerateBootEntries` and `ntdll!NtEnumerateBootEntries` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13378,7 +13378,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwEnumerateDriverEntries`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE8` | **Ordinal:** `361` | **RVA:** `0x168110` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtEnumerateDriverEntries`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE8` | **Ordinal:** `2014` | **RVA:** `0x168110` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtEnumerateDriverEntries`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtEnumerateDriverEntries` (SSN `0xE8`): Enumerates driver entries within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExLockUserBuffer`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwEnumerateDriverEntries` and `ntdll!NtEnumerateDriverEntries` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13431,7 +13431,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwEnumerateSystemEnvironmentValuesEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xE9` | **Ordinal:** `363` | **RVA:** `0x168130` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtEnumerateSystemEnvironmentValuesEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xE9` | **Ordinal:** `2016` | **RVA:** `0x168130` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtEnumerateSystemEnvironmentValuesEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtEnumerateSystemEnvironmentValuesEx` (SSN `0xE9`): Enumerates system environment values ex within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExLockUserBuffer`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwEnumerateSystemEnvironmentValuesEx` and `ntdll!NtEnumerateSystemEnvironmentValuesEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13485,7 +13485,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwEnumerateTransactionObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xEA` | **Ordinal:** `364` | **RVA:** `0x168150` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtEnumerateTransactionObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntenumeratetransactionobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xEA` | **Ordinal:** `2017` | **RVA:** `0x168150` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtEnumerateTransactionObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntenumeratetransactionobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtEnumerateTransactionObject` (SSN `0xEA`): The ZwEnumerateTransactionObject routine enumerates the KTM objects on a computer. *(In user mode, `ntdll!ZwEnumerateTransactionObject` and `ntdll!NtEnumerateTransactionObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13538,7 +13538,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwExtendSection`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xEB` | **Ordinal:** `366` | **RVA:** `0x168170` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtExtendSection`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xEB` | **Ordinal:** `2019` | **RVA:** `0x168170` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtExtendSection`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtExtendSection` (SSN `0xEB`): Extends section within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!MmExtendSection`, `ntoskrnl!ObfDereferenceObjectWithTag`, `ntoskrnl!ExRaiseDatatypeMisalignment`; operates on `MmSectionObjectType`. *(In user mode, `ntdll!ZwExtendSection` and `ntdll!NtExtendSection` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13594,7 +13594,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFilterBootOption`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xEC` | **Ordinal:** `367` | **RVA:** `0x168190` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtFilterBootOption`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xEC` | **Ordinal:** `2020` | **RVA:** `0x168190` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtFilterBootOption`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFilterBootOption` (SSN `0xEC`): Filters boot option within the NT executive; delegates to `ntoskrnl!HviIsAnyHypervisorPresent`, `ntoskrnl!HviGetHypervisorFeatures`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!RtlCheckTokenMembership`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwFilterBootOption` and `ntdll!NtFilterBootOption` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13655,7 +13655,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFilterToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xED` | **Ordinal:** `368` | **RVA:** `0x1681B0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtFilterToken`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xED` | **Ordinal:** `2021` | **RVA:** `0x1681B0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtFilterToken`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFilterToken` (SSN `0xED`): Filters token within the NT executive; delegates to `ntoskrnl!SeCaptureLuidAndAttributesArray`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!SeCaptureSidAndAttributesArray`, `ntoskrnl!ObReferenceObjectByHandle`; operates on `ObReferenceObjectByHandle`, `SeTokenObjectType`. *(In user mode, `ntdll!ZwFilterToken` and `ntdll!NtFilterToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13722,7 +13722,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFilterTokenEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xEE` | **Ordinal:** `369` | **RVA:** `0x1681D0` | **CC:** `stdcall` | **x86 stack:** `56B` | **Kernel Handler:** `ntoskrnl!NtFilterTokenEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xEE` | **Ordinal:** `2022` | **RVA:** `0x1681D0` | **CC:** `stdcall` | **x86 stack:** `56B` | **Kernel Handler:** `ntoskrnl!NtFilterTokenEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFilterTokenEx` (SSN `0xEE`): Build 26340 `NT executive` constant-return stub for `filter token ex` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwFilterTokenEx` and `ntdll!NtFilterTokenEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13787,7 +13787,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFlushBuffersFileEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xEF` | **Ordinal:** `372` | **RVA:** `0x1681F0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtFlushBuffersFileEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntflushbuffersfileex)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xEF` | **Ordinal:** `2025` | **RVA:** `0x1681F0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtFlushBuffersFileEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntflushbuffersfileex)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFlushBuffersFileEx` (SSN `0xEF`): The NtFlushBuffersFileEx routine sends a flush request for a given file to the file system. An optional flush operation flag can be set to control how file data is written to storage. *(In user mode, `ntdll!ZwFlushBuffersFileEx` and `ntdll!NtFlushBuffersFileEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13843,7 +13843,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFlushInstallUILanguage`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF0` | **Ordinal:** `373` | **RVA:** `0x168210` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtFlushInstallUILanguage`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF0` | **Ordinal:** `2026` | **RVA:** `0x168210` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtFlushInstallUILanguage`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFlushInstallUILanguage` (SSN `0xF0`): Flushes install ui language within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!MUIInitializeResourceLock`, `ntoskrnl!ExAcquireResourceExclusiveLite`, `ntoskrnl!MigrateOOBELanguageToInstallationLanguage`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`; synchronizes via `ExAcquireResourceExclusiveLite`. *(In user mode, `ntdll!ZwFlushInstallUILanguage` and `ntdll!NtFlushInstallUILanguage` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13894,7 +13894,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFlushInstructionCache`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF1` | **Ordinal:** `374` | **RVA:** `0x168230` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtFlushInstructionCache`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF1` | **Ordinal:** `2027` | **RVA:** `0x168230` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtFlushInstructionCache`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFlushInstructionCache` (SSN `0xF1`): Build 26340 `NT executive` constant-return stub for `flush instruction cache` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwFlushInstructionCache` and `ntdll!NtFlushInstructionCache` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13943,7 +13943,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFlushKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF2` | **Ordinal:** `375` | **RVA:** `0x168250` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtFlushKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwflushkey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF2` | **Ordinal:** `2028` | **RVA:** `0x168250` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtFlushKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwflushkey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFlushKey` (SSN `0xF2`): The ZwFlushKey routine forces a registry key to be committed to disk. *(In user mode, `ntdll!ZwFlushKey` and `ntdll!NtFlushKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -13988,7 +13988,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFlushProcessWriteBuffers`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF3` | **Ordinal:** `376` | **RVA:** `0x168270` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtFlushProcessWriteBuffers`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF3` | **Ordinal:** `2029` | **RVA:** `0x168270` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtFlushProcessWriteBuffers`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFlushProcessWriteBuffers` (SSN `0xF3`): Flushes process write buffers within the NT executive; delegates to `ntoskrnl!KeFlushProcessWriteBuffers`. *(In user mode, `ntdll!ZwFlushProcessWriteBuffers` and `ntdll!NtFlushProcessWriteBuffers` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14036,7 +14036,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFlushVirtualMemory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF4` | **Ordinal:** `377` | **RVA:** `0x168290` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtFlushVirtualMemory` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwflushvirtualmemory)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF4` | **Ordinal:** `2030` | **RVA:** `0x168290` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtFlushVirtualMemory` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwflushvirtualmemory)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFlushVirtualMemory` (SSN `0xF4`): The ZwFlushVirtualMemory routine flushes a range of virtual addresses within the virtual address space of a specified process which map to a data file back out to the data file if they have been modified. *(In user mode, `ntdll!ZwFlushVirtualMemory` and `ntdll!NtFlushVirtualMemory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14083,7 +14083,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFlushWriteBuffer`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF5` | **Ordinal:** `378` | **RVA:** `0x1682B0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtFlushWriteBuffer`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF5` | **Ordinal:** `2031` | **RVA:** `0x1682B0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtFlushWriteBuffer`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFlushWriteBuffer` (SSN `0xF5`): Build 26340 `NT executive` constant-return stub for `flush write buffer` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwFlushWriteBuffer` and `ntdll!NtFlushWriteBuffer` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14129,7 +14129,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFreeUserPhysicalPages`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF6` | **Ordinal:** `379` | **RVA:** `0x1682D0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtFreeUserPhysicalPages`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF6` | **Ordinal:** `2032` | **RVA:** `0x1682D0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtFreeUserPhysicalPages`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFreeUserPhysicalPages` (SSN `0xF6`): Releases user physical pages within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!MiReferenceAweHandle`, `ntoskrnl!MiSectionControlArea`, `ntoskrnl!MiPageChainCount`. *(In user mode, `ntdll!ZwFreeUserPhysicalPages` and `ntdll!NtFreeUserPhysicalPages` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14181,7 +14181,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFreezeRegistry`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF7` | **Ordinal:** `381` | **RVA:** `0x1682F0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtFreezeRegistry`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF7` | **Ordinal:** `2034` | **RVA:** `0x1682F0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtFreezeRegistry`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFreezeRegistry` (SSN `0xF7`): Freezes registry within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!CmpAttachToRegistryProcess`, `ntoskrnl!CmFreezeRegistry`; checks `SeSinglePrivilegeCheck`, `SeBackupPrivilege`. *(In user mode, `ntdll!ZwFreezeRegistry` and `ntdll!NtFreezeRegistry` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14230,7 +14230,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwFreezeTransactions`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF8` | **Ordinal:** `382` | **RVA:** `0x168310` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtFreezeTransactions`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF8` | **Ordinal:** `2035` | **RVA:** `0x168310` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtFreezeTransactions`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtFreezeTransactions` (SSN `0xF8`): Freezes transactions within the NT executive; invoked by `wow64!whNtFreezeTransactions`. *(In user mode, `ntdll!ZwFreezeTransactions` and `ntdll!NtFreezeTransactions` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14284,7 +14284,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwGetCachedSigningLevel`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xF9` | **Ordinal:** `384` | **RVA:** `0x168330` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtGetCachedSigningLevel`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xF9` | **Ordinal:** `2037` | **RVA:** `0x168330` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtGetCachedSigningLevel`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetCachedSigningLevel` (SSN `0xF9`): Retrieves cached signing level within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!ProbeForWrite`; operates on `ObReferenceObjectByHandle`, `IoFileObjectType`. *(In user mode, `ntdll!ZwGetCachedSigningLevel` and `ntdll!NtGetCachedSigningLevel` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14343,7 +14343,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwGetCompleteWnfStateSubscription`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xFA` | **Ordinal:** `385` | **RVA:** `0x168350` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtGetCompleteWnfStateSubscription`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xFA` | **Ordinal:** `2038` | **RVA:** `0x168350` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtGetCompleteWnfStateSubscription`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetCompleteWnfStateSubscription` (SSN `0xFA`): Retrieves complete wnf state subscription within the NT executive; delegates to `ntoskrnl!ExRaiseAccessViolation`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ExpWnfDeliverThreadNotifications`, `ntoskrnl!KeLeaveCriticalRegionThread`. *(In user mode, `ntdll!ZwGetCompleteWnfStateSubscription` and `ntdll!NtGetCompleteWnfStateSubscription` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14398,7 +14398,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwGetContextThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xFB` | **Ordinal:** `386` | **RVA:** `0x168370` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtGetContextThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xFB` | **Ordinal:** `2039` | **RVA:** `0x168370` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtGetContextThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetContextThread` (SSN `0xFB`): Retrieves context thread within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!PspGetContextThreadInternal`; operates on `ObReferenceObjectByHandle`, `PsThreadType`. *(In user mode, `ntdll!ZwGetContextThread` and `ntdll!NtGetContextThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14444,7 +14444,7 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `ntdll!ZwGetCurrentProcessorNumber`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xFC` | **Ordinal:** `387` | **RVA:** `0x168390` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtGetCurrentProcessorNumber`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xFC` | **Ordinal:** `2040` | **RVA:** `0x168390` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtGetCurrentProcessorNumber`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetCurrentProcessorNumber` (SSN `0xFC`): Retrieves current processor number within the NT executive; delegates to `ntoskrnl!KeQueryPrimaryGroupAffinityThread`, `ntoskrnl!IoThreadToProcess`, `ntoskrnl!KeFindBiasedSetMember`. *(In user mode, `ntdll!ZwGetCurrentProcessorNumber` and `ntdll!NtGetCurrentProcessorNumber` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14488,7 +14488,7 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `ntdll!ZwGetCurrentProcessorNumberEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xFD` | **Ordinal:** `388` | **RVA:** `0x1683B0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtGetCurrentProcessorNumberEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xFD` | **Ordinal:** `2041` | **RVA:** `0x1683B0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtGetCurrentProcessorNumberEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetCurrentProcessorNumberEx` (SSN `0xFD`): Retrieves current processor number ex within the NT executive; delegates to `ntoskrnl!ProbeForWrite` (the ProbeForWrite function is not recommended for use in current software, and is included for historical compatibility only). *(In user mode, `ntdll!ZwGetCurrentProcessorNumberEx` and `ntdll!NtGetCurrentProcessorNumberEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14538,7 +14538,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwGetDevicePowerState`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xFE` | **Ordinal:** `389` | **RVA:** `0x1683D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtGetDevicePowerState`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xFE` | **Ordinal:** `2042` | **RVA:** `0x1683D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtGetDevicePowerState`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetDevicePowerState` (SSN `0xFE`): Retrieves device power state within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!PnpGetRelatedTargetDevice`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!PopLockGetDoDevicePowerState`; operates on `ObReferenceObjectByHandle`, `IoFileObjectType`. *(In user mode, `ntdll!ZwGetDevicePowerState` and `ntdll!NtGetDevicePowerState` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14591,7 +14591,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwGetMUIRegistryInfo`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0xFF` | **Ordinal:** `390` | **RVA:** `0x1683F0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtGetMUIRegistryInfo`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0xFF` | **Ordinal:** `2043` | **RVA:** `0x1683F0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtGetMUIRegistryInfo`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetMUIRegistryInfo` (SSN `0xFF`): Retrieves mui registry info within the NT executive; delegates to `ntoskrnl!ExAcquireResourceExclusiveLite`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!memset_0`, `ntoskrnl!memmove`; synchronizes via `ExAcquireResourceExclusiveLite`. *(In user mode, `ntdll!ZwGetMUIRegistryInfo` and `ntdll!NtGetMUIRegistryInfo` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14648,7 +14648,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwGetNextProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x100` | **Ordinal:** `391` | **RVA:** `0x168410` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtGetNextProcess`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x100` | **Ordinal:** `2044` | **RVA:** `0x168410` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtGetNextProcess`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetNextProcess` (SSN `0x100`): Retrieves next process within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsGetNextProcess`, `ntoskrnl!SeSinglePrivilegeCheck`; operates on `PsProcessType`; checks `SeSinglePrivilegeCheck`, `SeDebugPrivilege`. *(In user mode, `ntdll!ZwGetNextProcess` and `ntdll!NtGetNextProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14709,7 +14709,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwGetNextThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x101` | **Ordinal:** `392` | **RVA:** `0x168430` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtGetNextThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x101` | **Ordinal:** `2045` | **RVA:** `0x168430` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtGetNextThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetNextThread` (SSN `0x101`): Retrieves next thread within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsGetNextProcessThread`, `ntoskrnl!SeSinglePrivilegeCheck`; operates on `PsProcessType`, `PsThreadType`; checks `SeSinglePrivilegeCheck`, `SeDebugPrivilege`. *(In user mode, `ntdll!ZwGetNextThread` and `ntdll!NtGetNextThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14769,7 +14769,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwGetNlsSectionPtr`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x102` | **Ordinal:** `393` | **RVA:** `0x168450` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtGetNlsSectionPtr`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x102` | **Ordinal:** `2046` | **RVA:** `0x168450` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtGetNlsSectionPtr`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetNlsSectionPtr` (SSN `0x102`): Retrieves nls section ptr within the NT executive; delegates to `ntoskrnl!RtlpInitNlsSectionName`, `ntoskrnl!ZwOpenSection`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ZwClose`; operates on `ObReferenceObjectByHandle`, `MmSectionObjectType`. *(In user mode, `ntdll!ZwGetNlsSectionPtr` and `ntdll!NtGetNlsSectionPtr` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14827,7 +14827,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwGetNotificationResourceManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x103` | **Ordinal:** `394` | **RVA:** `0x168470` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtGetNotificationResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntgetnotificationresourcemanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x103` | **Ordinal:** `2047` | **RVA:** `0x168470` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtGetNotificationResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntgetnotificationresourcemanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetNotificationResourceManager` (SSN `0x103`): The ZwGetNotificationResourceManager routine retrieves the next transaction notification from a specified resource manager's notification queue. *(In user mode, `ntdll!ZwGetNotificationResourceManager` and `ntdll!NtGetNotificationResourceManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14887,7 +14887,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwGetWriteWatch`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x104` | **Ordinal:** `396` | **RVA:** `0x168490` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtGetWriteWatch`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x104` | **Ordinal:** `2048` | **RVA:** `0x168490` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtGetWriteWatch`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtGetWriteWatch` (SSN `0x104`): Retrieves write watch within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!MiObtainReferencedVadEx`, `ntoskrnl!MiGetVadMandatoryPageSize`, `ntoskrnl!MiLocateLockedVadEvent`; operates on `ObReferenceObjectByHandleWithTag`, `PsProcessType`. *(In user mode, `ntdll!ZwGetWriteWatch` and `ntdll!NtGetWriteWatch` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14944,7 +14944,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwImpersonateAnonymousToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x105` | **Ordinal:** `397` | **RVA:** `0x1684B0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtImpersonateAnonymousToken`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x105` | **Ordinal:** `2049` | **RVA:** `0x1684B0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtImpersonateAnonymousToken`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtImpersonateAnonymousToken` (SSN `0x105`): Impersonates anonymous token within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!SeCaptureSubjectContext`, `ntoskrnl!SepRegQueryDwordValue`, `ntoskrnl!SepGetAnonymousToken`; operates on `ObReferenceObjectByHandle`, `PsThreadType`; checks `PsIsCurrentThreadInServerSilo`. *(In user mode, `ntdll!ZwImpersonateAnonymousToken` and `ntdll!NtImpersonateAnonymousToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -14997,7 +14997,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwImpersonateThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x106` | **Ordinal:** `399` | **RVA:** `0x1684D0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtImpersonateThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x106` | **Ordinal:** `2051` | **RVA:** `0x1684D0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtImpersonateThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtImpersonateThread` (SSN `0x106`): Impersonates thread within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!SeCreateClientSecurity`; operates on `ObReferenceObjectByHandle`, `PsThreadType`. *(In user mode, `ntdll!ZwImpersonateThread` and `ntdll!NtImpersonateThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15053,7 +15053,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwInitializeEnclave`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x107` | **Ordinal:** `400` | **RVA:** `0x1684F0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtInitializeEnclave`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x107` | **Ordinal:** `2052` | **RVA:** `0x1684F0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtInitializeEnclave`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtInitializeEnclave` (SSN `0x107`): Initializes enclave within the NT executive; delegates to `ntoskrnl!MiAllocatePool`, `ntoskrnl!memmove`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!KiStackAttachProcess`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwInitializeEnclave` and `ntdll!NtInitializeEnclave` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15109,7 +15109,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwInitializeNlsFiles`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x108` | **Ordinal:** `401` | **RVA:** `0x168510` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtInitializeNlsFiles`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x108` | **Ordinal:** `2053` | **RVA:** `0x168510` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtInitializeNlsFiles`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtInitializeNlsFiles` (SSN `0x108`): Initializes nls files within the NT executive; delegates to `ntoskrnl!ZwQueryDefaultLocale`, `ntoskrnl!ExpGetGlobalLocaleSection`, `ntoskrnl!MmMapViewOfSection`, `ntoskrnl!ObfDereferenceObject`. *(In user mode, `ntdll!ZwInitializeNlsFiles` and `ntdll!NtInitializeNlsFiles` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15161,7 +15161,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwInitializeRegistry`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x109` | **Ordinal:** `402` | **RVA:** `0x168530` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtInitializeRegistry`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x109` | **Ordinal:** `2054` | **RVA:** `0x168530` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtInitializeRegistry`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtInitializeRegistry` (SSN `0x109`): Initializes registry within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!ZwInitializeRegistry`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!CmpSyncNextBackupHive`; checks `SeSinglePrivilegeCheck`, `SeBackupPrivilege`. *(In user mode, `ntdll!ZwInitializeRegistry` and `ntdll!NtInitializeRegistry` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15215,7 +15215,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwInitiatePowerAction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x10A` | **Ordinal:** `403` | **RVA:** `0x168550` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtInitiatePowerAction`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x10A` | **Ordinal:** `2055` | **RVA:** `0x168550` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtInitiatePowerAction`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtInitiatePowerAction` (SSN `0x10A`): Executes NT executive `initiate power action` operation in `ntdll.dll`; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!PoCaptureReasonContext`, `ntoskrnl!PopDiagTracePolicyInitiatePowerActionApiCall`; checks `SeSinglePrivilegeCheck`, `SeShutdownPrivilege`. *(In user mode, `ntdll!ZwInitiatePowerAction` and `ntdll!NtInitiatePowerAction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15263,7 +15263,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwIsSystemResumeAutomatic`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x10B` | **Ordinal:** `405` | **RVA:** `0x168570` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtIsSystemResumeAutomatic`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x10B` | **Ordinal:** `2057` | **RVA:** `0x168570` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtIsSystemResumeAutomatic`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtIsSystemResumeAutomatic` (SSN `0x10B`): Tests whether system resume automatic within the NT executive; invoked by `kernel32!IsSystemResumeAutomatic`, `schedsvc!ItSrvNotifyResume`, `usodocked!DockedPower::IsSystemResumeAutomatic`. *(In user mode, `ntdll!ZwIsSystemResumeAutomatic` and `ntdll!NtIsSystemResumeAutomatic` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15301,7 +15301,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwIsUILanguageComitted`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x10C` | **Ordinal:** `406` | **RVA:** `0x168590` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtIsUILanguageComitted`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x10C` | **Ordinal:** `2058` | **RVA:** `0x168590` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtIsUILanguageComitted`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtIsUILanguageComitted` (SSN `0x10C`): Tests whether ui language comitted within the NT executive; invoked by `ntdll!LdrpMergeLangFallbackLists`, `ntdll!RtlpAddNeutralsToMergedList`, `ntdll!RtlpCleanupRegistryKeys`. *(In user mode, `ntdll!ZwIsUILanguageComitted` and `ntdll!NtIsUILanguageComitted` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15346,7 +15346,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwListenPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x10D` | **Ordinal:** `407` | **RVA:** `0x1685B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtListenPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x10D` | **Ordinal:** `2059` | **RVA:** `0x1685B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtListenPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtListenPort` (SSN `0x10D`): Listens on port within the NT executive; delegates to `ntoskrnl!NtReplyWaitReceivePortEx`. *(In user mode, `ntdll!ZwListenPort` and `ntdll!NtListenPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15397,7 +15397,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwLoadDriver`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x10E` | **Ordinal:** `408` | **RVA:** `0x1685D0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtLoadDriver` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwloaddriver)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x10E` | **Ordinal:** `2060` | **RVA:** `0x1685D0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtLoadDriver` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwloaddriver)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtLoadDriver` (SSN `0x10E`): The ZwLoadDriver routine loads a driver into the system. *(In user mode, `ntdll!ZwLoadDriver` and `ntdll!NtLoadDriver` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15455,7 +15455,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwLoadEnclaveData`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x10F` | **Ordinal:** `409` | **RVA:** `0x1685F0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtLoadEnclaveData`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x10F` | **Ordinal:** `2061` | **RVA:** `0x1685F0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtLoadEnclaveData`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtLoadEnclaveData` (SSN `0x10F`): Loads enclave data within the NT executive; delegates to `ntoskrnl!MiAllocatePool`, `ntoskrnl!memmove`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!KiStackAttachProcess`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwLoadEnclaveData` and `ntdll!NtLoadEnclaveData` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15513,7 +15513,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwLoadKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x110` | **Ordinal:** `410` | **RVA:** `0x168610` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtLoadKey`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x110` | **Ordinal:** `2062` | **RVA:** `0x168610` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtLoadKey`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtLoadKey` (SSN `0x110`): Loads key within the NT executive; delegates to `ntoskrnl!NtLoadKeyEx`. *(In user mode, `ntdll!ZwLoadKey` and `ntdll!NtLoadKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15566,7 +15566,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwLoadKey2`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x111` | **Ordinal:** `411` | **RVA:** `0x168630` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtLoadKey2`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x111` | **Ordinal:** `2063` | **RVA:** `0x168630` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtLoadKey2`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtLoadKey2` (SSN `0x111`): Loads key2 within the NT executive; delegates to `ntoskrnl!CmLoadDifferencingKey`. *(In user mode, `ntdll!ZwLoadKey2` and `ntdll!NtLoadKey2` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15627,7 +15627,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwLoadKey3`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x112` | **Ordinal:** `412` | **RVA:** `0x168650` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtLoadKey3`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x112` | **Ordinal:** `2064` | **RVA:** `0x168650` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtLoadKey3`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtLoadKey3` (SSN `0x112`): Loads key3 within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!CmLoadDifferencingKey`. *(In user mode, `ntdll!ZwLoadKey3` and `ntdll!NtLoadKey3` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15693,7 +15693,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwLoadKeyEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x113` | **Ordinal:** `413` | **RVA:** `0x168670` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtLoadKeyEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x113` | **Ordinal:** `2065` | **RVA:** `0x168670` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtLoadKeyEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtLoadKeyEx` (SSN `0x113`): Loads key ex within the NT executive; delegates to `ntoskrnl!CmLoadDifferencingKey`. *(In user mode, `ntdll!ZwLoadKeyEx` and `ntdll!NtLoadKeyEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15761,7 +15761,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwLockFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x114` | **Ordinal:** `414` | **RVA:** `0x168690` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtLockFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntlockfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x114` | **Ordinal:** `2066` | **RVA:** `0x168690` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtLockFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntlockfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtLockFile` (SSN `0x114`): The NtLockFile routine requests a byte-range lock for the specified file. *(In user mode, `ntdll!ZwLockFile` and `ntdll!NtLockFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15822,7 +15822,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwLockProductActivationKeys`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x115` | **Ordinal:** `415` | **RVA:** `0x1686B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtLockProductActivationKeys`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x115` | **Ordinal:** `2067` | **RVA:** `0x1686B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtLockProductActivationKeys`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtLockProductActivationKeys` (SSN `0x115`): Locks product activation keys within the NT executive; delegates to `ntoskrnl!RtlInitUnicodeString`, `ntoskrnl!ZwOpenKey`, `ntoskrnl!ZwEnumerateKey`, `ntoskrnl!wcscpy_s`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwLockProductActivationKeys` and `ntdll!NtLockProductActivationKeys` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15873,7 +15873,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwLockRegistryKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x116` | **Ordinal:** `416` | **RVA:** `0x1686D0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtLockRegistryKey`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x116` | **Ordinal:** `2068` | **RVA:** `0x1686D0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtLockRegistryKey`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtLockRegistryKey` (SSN `0x116`): Locks registry key within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireShutdownRundown`, `ntoskrnl!CmObReferenceObjectByHandle`, `ntoskrnl!CmLockKeyForWrite`. *(In user mode, `ntdll!ZwLockRegistryKey` and `ntdll!NtLockRegistryKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15927,7 +15927,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwLockVirtualMemory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x117` | **Ordinal:** `417` | **RVA:** `0x1686F0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtLockVirtualMemory`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x117` | **Ordinal:** `2069` | **RVA:** `0x1686F0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtLockVirtualMemory`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtLockVirtualMemory` (SSN `0x117`): Locks virtual memory within the NT executive; delegates to `ntoskrnl!MiLockUnlockCommon`, `ntoskrnl!MiAllocatePool`, `ntoskrnl!KiStackAttachProcess`, `ntoskrnl!MiLockVadRange`. *(In user mode, `ntdll!ZwLockVirtualMemory` and `ntdll!NtLockVirtualMemory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -15983,7 +15983,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwMakePermanentObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x118` | **Ordinal:** `418` | **RVA:** `0x168710` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtMakePermanentObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x118` | **Ordinal:** `2070` | **RVA:** `0x168710` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtMakePermanentObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtMakePermanentObject` (SSN `0x118`): Constructs permanent object within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`, `ntoskrnl!ExfAcquirePushLockExclusiveEx`; operates on `ObReferenceObjectByHandle`; checks `SeSinglePrivilegeCheck`, `SeCreatePermanentPrivilege`. *(In user mode, `ntdll!ZwMakePermanentObject` and `ntdll!NtMakePermanentObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16035,7 +16035,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwMakeTemporaryObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x119` | **Ordinal:** `419` | **RVA:** `0x168730` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtMakeTemporaryObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwmaketemporaryobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x119` | **Ordinal:** `2071` | **RVA:** `0x168730` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtMakeTemporaryObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwmaketemporaryobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtMakeTemporaryObject` (SSN `0x119`): The ZwMakeTemporaryObject routine changes the attributes of an object to make it temporary. *(In user mode, `ntdll!ZwMakeTemporaryObject` and `ntdll!NtMakeTemporaryObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16088,7 +16088,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwManageHotPatch`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x11A` | **Ordinal:** `420` | **RVA:** `0x168750` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtManageHotPatch`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x11A` | **Ordinal:** `2072` | **RVA:** `0x168750` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtManageHotPatch`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtManageHotPatch` (SSN `0x11A`): Manages hot patch within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!RtlInitUnicodeString`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!PsGetCurrentServerSilo`; checks `SeSinglePrivilegeCheck`, `SeLoadDriverPrivilege`. *(In user mode, `ntdll!ZwManageHotPatch` and `ntdll!NtManageHotPatch` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16144,7 +16144,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwManagePartition`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x11B` | **Ordinal:** `421` | **RVA:** `0x168770` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtManagePartition`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x11B` | **Ordinal:** `2073` | **RVA:** `0x168770` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtManagePartition`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtManagePartition` (SSN `0x11B`): Manages partition within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!memmove`, `ntoskrnl!PsReferencePartitionByHandle`. *(In user mode, `ntdll!ZwManagePartition` and `ntdll!NtManagePartition` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16199,7 +16199,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwManageWobTicket`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x11C` | **Ordinal:** `422` | **RVA:** `0x168790` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtManageWobTicket`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x11C` | **Ordinal:** `2074` | **RVA:** `0x168790` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtManageWobTicket`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtManageWobTicket` (SSN `0x11C`): Manages wob ticket within the NT executive; delegates to `ntoskrnl!PspQueryWobTicketPriority`, `ntoskrnl!PspQueryWobTicketQos`, `ntoskrnl!RtlWriteULongToUser`. *(In user mode, `ntdll!ZwManageWobTicket` and `ntdll!NtManageWobTicket` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16257,7 +16257,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwMapCMFModule`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x11D` | **Ordinal:** `423` | **RVA:** `0x1687B0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtMapCMFModule`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x11D` | **Ordinal:** `2075` | **RVA:** `0x1687B0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtMapCMFModule`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtMapCMFModule` (SSN `0x11D`): Maps cmf module within the NT executive; delegates to `ntoskrnl!MUIInitializeResourceLock`, `ntoskrnl!ExAcquireResourceExclusiveLite`, `ntoskrnl!CMFCheckAccess`, `ntoskrnl!MmMapViewInSessionSpace`; synchronizes via `ExAcquireResourceExclusiveLite`, `ExAcquireResourceSharedLite`. *(In user mode, `ntdll!ZwMapCMFModule` and `ntdll!NtMapCMFModule` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16314,7 +16314,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwMapUserPhysicalPages`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x11E` | **Ordinal:** `424` | **RVA:** `0x1687D0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtMapUserPhysicalPages`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x11E` | **Ordinal:** `2076` | **RVA:** `0x1687D0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtMapUserPhysicalPages`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtMapUserPhysicalPages` (SSN `0x11E`): Maps user physical pages within the NT executive; delegates to `ntoskrnl!Feature_Servicing_Mm_AweLazyFlushOptIn__private_IsEnable`, `ntoskrnl!MiCaptureUlongPtrArray`, `ntoskrnl!MiLockAweVadsShared`, `ntoskrnl!MiGetAweNode`. *(In user mode, `ntdll!ZwMapUserPhysicalPages` and `ntdll!NtMapUserPhysicalPages` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16372,7 +16372,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwMapViewOfSectionEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x11F` | **Ordinal:** `427` | **RVA:** `0x1687F0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtMapViewOfSectionEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x11F` | **Ordinal:** `2079` | **RVA:** `0x1687F0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtMapViewOfSectionEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtMapViewOfSectionEx` (SSN `0x11F`): Maps view of section ex within the NT executive; delegates to `ntoskrnl!MiMapViewOfSectionExCommon`. *(In user mode, `ntdll!ZwMapViewOfSectionEx` and `ntdll!NtMapViewOfSectionEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16429,7 +16429,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwModifyBootEntry`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x120` | **Ordinal:** `428` | **RVA:** `0x168810` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtModifyBootEntry`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x120` | **Ordinal:** `2080` | **RVA:** `0x168810` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtModifyBootEntry`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtModifyBootEntry` (SSN `0x120`): Modifies boot entry within the NT executive; delegates to `ntoskrnl!ExpSetBootEntry`. *(In user mode, `ntdll!ZwModifyBootEntry` and `ntdll!NtModifyBootEntry` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16479,7 +16479,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwModifyDriverEntry`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x121` | **Ordinal:** `429` | **RVA:** `0x168830` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtModifyDriverEntry`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x121` | **Ordinal:** `2081` | **RVA:** `0x168830` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtModifyDriverEntry`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtModifyDriverEntry` (SSN `0x121`): Modifies driver entry within the NT executive; delegates to `ntoskrnl!ExpSetDriverEntry`. *(In user mode, `ntdll!ZwModifyDriverEntry` and `ntdll!NtModifyDriverEntry` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16537,7 +16537,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwNotifyChangeDirectoryFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x122` | **Ordinal:** `430` | **RVA:** `0x168850` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtNotifyChangeDirectoryFile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x122` | **Ordinal:** `2082` | **RVA:** `0x168850` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtNotifyChangeDirectoryFile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtNotifyChangeDirectoryFile` (SSN `0x122`): Delivers notification for change directory file within the NT executive; delegates to `ntoskrnl!NtNotifyChangeDirectoryFileEx`. *(In user mode, `ntdll!ZwNotifyChangeDirectoryFile` and `ntdll!NtNotifyChangeDirectoryFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16605,7 +16605,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwNotifyChangeDirectoryFileEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x123` | **Ordinal:** `431` | **RVA:** `0x168870` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtNotifyChangeDirectoryFileEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x123` | **Ordinal:** `2083` | **RVA:** `0x168870` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtNotifyChangeDirectoryFileEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtNotifyChangeDirectoryFileEx` (SSN `0x123`): Delivers notification for change directory file ex within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!IopReferenceFileObject`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeResetEvent`; operates on `IopReferenceFileObject`, `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwNotifyChangeDirectoryFileEx` and `ntdll!NtNotifyChangeDirectoryFileEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16674,7 +16674,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwNotifyChangeKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x124` | **Ordinal:** `432` | **RVA:** `0x168890` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtNotifyChangeKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwnotifychangekey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x124` | **Ordinal:** `2084` | **RVA:** `0x168890` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtNotifyChangeKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwnotifychangekey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtNotifyChangeKey` (SSN `0x124`): The ZwNotifyChangeKey routine allows a driver to request notification when a registry key changes. *(In user mode, `ntdll!ZwNotifyChangeKey` and `ntdll!NtNotifyChangeKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16745,7 +16745,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwNotifyChangeMultipleKeys`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x125` | **Ordinal:** `433` | **RVA:** `0x1688B0` | **CC:** `stdcall` | **x86 stack:** `48B` | **Kernel Handler:** `ntoskrnl!NtNotifyChangeMultipleKeys` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntnotifychangemultiplekeys)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x125` | **Ordinal:** `2085` | **RVA:** `0x1688B0` | **CC:** `stdcall` | **x86 stack:** `48B` | **Kernel Handler:** `ntoskrnl!NtNotifyChangeMultipleKeys` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntnotifychangemultiplekeys)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtNotifyChangeMultipleKeys` (SSN `0x125`): [This function may be changed or removed from Windows without further notice. ] Requests notification when a registry key or any of its subkeys changes. *(In user mode, `ntdll!ZwNotifyChangeMultipleKeys` and `ntdll!NtNotifyChangeMultipleKeys` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16815,7 +16815,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwNotifyChangeSession`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x126` | **Ordinal:** `434` | **RVA:** `0x1688D0` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtNotifyChangeSession`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x126` | **Ordinal:** `2086` | **RVA:** `0x1688D0` | **CC:** `stdcall` | **x86 stack:** `32B` | **Kernel Handler:** `ntoskrnl!NtNotifyChangeSession`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtNotifyChangeSession` (SSN `0x126`): Delivers notification for change session within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeWaitForSingleObject`, `ntoskrnl!ExAllocatePool2`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwNotifyChangeSession` and `ntdll!NtNotifyChangeSession` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16874,7 +16874,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenCpuPartition`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x127` | **Ordinal:** `435` | **RVA:** `0x1688F0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenCpuPartition`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x127` | **Ordinal:** `2087` | **RVA:** `0x1688F0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenCpuPartition`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenCpuPartition` (SSN `0x127`): Opens a handle or reference to cpu partition within the NT executive; delegates to `ntoskrnl!ObOpenObjectByName`. *(In user mode, `ntdll!ZwOpenCpuPartition` and `ntdll!NtOpenCpuPartition` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16927,7 +16927,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenEnlistment`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x128` | **Ordinal:** `437` | **RVA:** `0x168910` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtOpenEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntopenenlistment)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x128` | **Ordinal:** `2089` | **RVA:** `0x168910` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtOpenEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntopenenlistment)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenEnlistment` (SSN `0x128`): The ZwOpenEnlistment routine obtains a handle to an existing enlistment object . *(In user mode, `ntdll!ZwOpenEnlistment` and `ntdll!NtOpenEnlistment` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -16979,7 +16979,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenEventPair`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x129` | **Ordinal:** `439` | **RVA:** `0x168930` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenEventPair`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x129` | **Ordinal:** `2091` | **RVA:** `0x168930` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenEventPair`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenEventPair` (SSN `0x129`): Build 26340 `NT executive` constant-return stub for `open event pair` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwOpenEventPair` and `ntdll!NtOpenEventPair` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17031,7 +17031,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenIoCompletion`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x12A` | **Ordinal:** `441` | **RVA:** `0x168950` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenIoCompletion`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x12A` | **Ordinal:** `2093` | **RVA:** `0x168950` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenIoCompletion`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenIoCompletion` (SSN `0x12A`): Opens a handle or reference to io completion within the NT executive; delegates to `ntoskrnl!ObOpenObjectByName`; operates on `IoCompletionObjectType`. *(In user mode, `ntdll!ZwOpenIoCompletion` and `ntdll!NtOpenIoCompletion` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17085,7 +17085,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenJobObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x12B` | **Ordinal:** `442` | **RVA:** `0x168970` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenJobObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x12B` | **Ordinal:** `2094` | **RVA:** `0x168970` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenJobObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenJobObject` (SSN `0x12B`): Opens a handle or reference to job object within the NT executive; delegates to `ntoskrnl!PsGetCurrentSilo`, `ntoskrnl!ObOpenObjectByNameEx`, `ntoskrnl!EtwTraceJob`; operates on `PsJobType`. *(In user mode, `ntdll!ZwOpenJobObject` and `ntdll!NtOpenJobObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17139,7 +17139,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenKeyEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x12C` | **Ordinal:** `444` | **RVA:** `0x168990` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenKeyEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenkeyex)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x12C` | **Ordinal:** `2096` | **RVA:** `0x168990` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenKeyEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenkeyex)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenKeyEx` (SSN `0x12C`): The ZwOpenKeyEx routine opens an existing registry key. *(In user mode, `ntdll!ZwOpenKeyEx` and `ntdll!NtOpenKeyEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17194,7 +17194,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenKeyTransacted`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x12D` | **Ordinal:** `445` | **RVA:** `0x1689B0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenKeyTransacted` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenkeytransacted)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x12D` | **Ordinal:** `2097` | **RVA:** `0x1689B0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenKeyTransacted` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenkeytransacted)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenKeyTransacted` (SSN `0x12D`): The ZwOpenKeyTransacted routine opens an existing registry key and associates the key with a transaction. *(In user mode, `ntdll!ZwOpenKeyTransacted` and `ntdll!NtOpenKeyTransacted` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17251,7 +17251,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenKeyTransactedEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x12E` | **Ordinal:** `446` | **RVA:** `0x1689D0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtOpenKeyTransactedEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenkeytransactedex)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x12E` | **Ordinal:** `2098` | **RVA:** `0x1689D0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtOpenKeyTransactedEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenkeytransactedex)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenKeyTransactedEx` (SSN `0x12E`): The ZwOpenKeyTransactedEx routine opens an existing registry key and associates the key with a transaction. *(In user mode, `ntdll!ZwOpenKeyTransactedEx` and `ntdll!NtOpenKeyTransactedEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17306,7 +17306,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenKeyedEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x12F` | **Ordinal:** `447` | **RVA:** `0x1689F0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenKeyedEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x12F` | **Ordinal:** `2099` | **RVA:** `0x1689F0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenKeyedEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenKeyedEvent` (SSN `0x12F`): Opens a handle or reference to keyed event within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObOpenObjectByName`. *(In user mode, `ntdll!ZwOpenKeyedEvent` and `ntdll!NtOpenKeyedEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17359,7 +17359,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenMutant`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x130` | **Ordinal:** `448` | **RVA:** `0x168A10` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenMutant`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x130` | **Ordinal:** `2100` | **RVA:** `0x168A10` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenMutant`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenMutant` (SSN `0x130`): Opens a handle or reference to mutant within the NT executive; delegates to `ntoskrnl!PsGetCurrentSilo`, `ntoskrnl!ObOpenObjectByNameEx`, `ntoskrnl!ObOpenObjectByName`; operates on `ExMutantObjectType`. *(In user mode, `ntdll!ZwOpenMutant` and `ntdll!NtOpenMutant` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17423,7 +17423,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenObjectAuditAlarm`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x131` | **Ordinal:** `449` | **RVA:** `0x168A30` | **CC:** `stdcall` | **x86 stack:** `48B` | **Kernel Handler:** `ntoskrnl!NtOpenObjectAuditAlarm`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x131` | **Ordinal:** `2101` | **RVA:** `0x168A30` | **CC:** `stdcall` | **x86 stack:** `48B` | **Kernel Handler:** `ntoskrnl!NtOpenObjectAuditAlarm`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenObjectAuditAlarm` (SSN `0x131`): Opens a handle or reference to object audit alarm within the NT executive; delegates to `ntoskrnl!SeCaptureSubjectContext`, `ntoskrnl!SeCheckAuditPrivilege`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!SeCaptureSecurityDescriptor`; operates on `ObReferenceObjectByHandle`, `SeTokenObjectType`. *(In user mode, `ntdll!ZwOpenObjectAuditAlarm` and `ntdll!NtOpenObjectAuditAlarm` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17486,7 +17486,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenPartition`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x132` | **Ordinal:** `450` | **RVA:** `0x168A50` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenPartition`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x132` | **Ordinal:** `2102` | **RVA:** `0x168A50` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenPartition`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenPartition` (SSN `0x132`): Opens a handle or reference to partition within the NT executive; delegates to `ntoskrnl!ObOpenObjectByName`, `ntoskrnl!ObCloseHandle`. *(In user mode, `ntdll!ZwOpenPartition` and `ntdll!NtOpenPartition` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17541,7 +17541,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenPrivateNamespace`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x133` | **Ordinal:** `451` | **RVA:** `0x168A70` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenPrivateNamespace`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x133` | **Ordinal:** `2103` | **RVA:** `0x168A70` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenPrivateNamespace`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenPrivateNamespace` (SSN `0x133`): Opens a handle or reference to private namespace within the NT executive; delegates to `ntoskrnl!ObpCaptureBoundaryDescriptor`, `ntoskrnl!PsGetCurrentServerSiloGlobals`, `ntoskrnl!KeAbPreAcquire`, `ntoskrnl!ExfAcquirePushLockExclusiveEx`; operates on `ObpDirectoryObjectType`. *(In user mode, `ntdll!ZwOpenPrivateNamespace` and `ntdll!NtOpenPrivateNamespace` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17597,7 +17597,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenProcessToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x134` | **Ordinal:** `453` | **RVA:** `0x168A90` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenProcessToken` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntopenprocesstoken)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x134` | **Ordinal:** `2105` | **RVA:** `0x168A90` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenProcessToken` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntopenprocesstoken)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenProcessToken` (SSN `0x134`): The NtOpenProcessToken routine opens the access token associated with a process, and returns a handle that can be used to access that token. *(In user mode, `ntdll!ZwOpenProcessToken` and `ntdll!NtOpenProcessToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17650,7 +17650,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenRegistryTransaction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x135` | **Ordinal:** `455` | **RVA:** `0x168AB0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenRegistryTransaction`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x135` | **Ordinal:** `2107` | **RVA:** `0x168AB0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenRegistryTransaction`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenRegistryTransaction` (SSN `0x135`): Opens a handle or reference to registry transaction within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireShutdownRundown`, `ntoskrnl!ObOpenObjectByName`, `ntoskrnl!NtClose`. *(In user mode, `ntdll!ZwOpenRegistryTransaction` and `ntdll!NtOpenRegistryTransaction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17703,7 +17703,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenResourceManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x136` | **Ordinal:** `456` | **RVA:** `0x168AD0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtOpenResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntopenresourcemanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x136` | **Ordinal:** `2108` | **RVA:** `0x168AD0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtOpenResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntopenresourcemanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenResourceManager` (SSN `0x136`): The ZwOpenResourceManager routine returns a handle to an existing resource manager object . *(In user mode, `ntdll!ZwOpenResourceManager` and `ntdll!NtOpenResourceManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17757,7 +17757,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenSemaphore`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x137` | **Ordinal:** `458` | **RVA:** `0x168AF0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenSemaphore`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x137` | **Ordinal:** `2110` | **RVA:** `0x168AF0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenSemaphore`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenSemaphore` (SSN `0x137`): Opens a handle or reference to semaphore within the NT executive; delegates to `ntoskrnl!PsGetCurrentSilo`, `ntoskrnl!ObOpenObjectByNameEx`; operates on `ExSemaphoreObjectType`. *(In user mode, `ntdll!ZwOpenSemaphore` and `ntdll!NtOpenSemaphore` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17810,7 +17810,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenSession`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x138` | **Ordinal:** `459` | **RVA:** `0x168B10` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenSession`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x138` | **Ordinal:** `2111` | **RVA:** `0x168B10` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenSession`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenSession` (SSN `0x138`): Opens a handle or reference to session within the NT executive; delegates to `ntoskrnl!PsGetCurrentSilo`, `ntoskrnl!ObOpenObjectByNameEx`. *(In user mode, `ntdll!ZwOpenSession` and `ntdll!NtOpenSession` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17863,7 +17863,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenSymbolicLinkObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x139` | **Ordinal:** `460` | **RVA:** `0x168B30` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenSymbolicLinkObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopensymboliclinkobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x139` | **Ordinal:** `2112` | **RVA:** `0x168B30` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenSymbolicLinkObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopensymboliclinkobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenSymbolicLinkObject` (SSN `0x139`): The ZwOpenSymbolicLinkObject routine opens an existing symbolic link. *(In user mode, `ntdll!ZwOpenSymbolicLinkObject` and `ntdll!NtOpenSymbolicLinkObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17919,7 +17919,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x13A` | **Ordinal:** `461` | **RVA:** `0x168B50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x13A` | **Ordinal:** `2113` | **RVA:** `0x168B50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtOpenThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenThread` (SSN `0x13A`): Opens a handle or reference to thread within the NT executive; delegates to `ntoskrnl!PsOpenThread`. *(In user mode, `ntdll!ZwOpenThread` and `ntdll!NtOpenThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -17975,7 +17975,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenTimer`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x13B` | **Ordinal:** `464` | **RVA:** `0x168B70` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenTimer`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x13B` | **Ordinal:** `2116` | **RVA:** `0x168B70` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtOpenTimer`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenTimer` (SSN `0x13B`): Opens a handle or reference to timer within the NT executive; delegates to `ntoskrnl!ObOpenObjectByName`; operates on `ExTimerObjectType`. *(In user mode, `ntdll!ZwOpenTimer` and `ntdll!NtOpenTimer` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18029,7 +18029,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenTransaction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x13C` | **Ordinal:** `465` | **RVA:** `0x168B90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtOpenTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntopentransaction)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x13C` | **Ordinal:** `2117` | **RVA:** `0x168B90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtOpenTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntopentransaction)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenTransaction` (SSN `0x13C`): The ZwOpenTransaction routine obtains a handle to an existing transaction object . *(In user mode, `ntdll!ZwOpenTransaction` and `ntdll!NtOpenTransaction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18084,7 +18084,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwOpenTransactionManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x13D` | **Ordinal:** `466` | **RVA:** `0x168BB0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtOpenTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntopentransactionmanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x13D` | **Ordinal:** `2118` | **RVA:** `0x168BB0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtOpenTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntopentransactionmanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtOpenTransactionManager` (SSN `0x13D`): The ZwOpenTransactionManager routine obtains a handle to an existing transaction manager object. *(In user mode, `ntdll!ZwOpenTransactionManager` and `ntdll!NtOpenTransactionManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18139,7 +18139,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPlugPlayControl`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x13E` | **Ordinal:** `467` | **RVA:** `0x168BD0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtPlugPlayControl`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x13E` | **Ordinal:** `2119` | **RVA:** `0x168BD0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtPlugPlayControl`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPlugPlayControl` (SSN `0x13E`): Executes NT executive `plug play control` operation in `ntdll.dll`; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!PiControlGetDeviceInterfaceEnabled`, `ntoskrnl!PiControlCopyUserModeCallersBuffer`, `ntoskrnl!ExAllocatePool2`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwPlugPlayControl` and `ntdll!NtPlugPlayControl` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18190,7 +18190,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPrePrepareComplete`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x13F` | **Ordinal:** `469` | **RVA:** `0x168BF0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtPrePrepareComplete` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntprepreparecomplete)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x13F` | **Ordinal:** `2121` | **RVA:** `0x168BF0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtPrePrepareComplete` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntprepreparecomplete)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPrePrepareComplete` (SSN `0x13F`): The ZwPrePrepareComplete routine notifies KTM that the calling resource manager has finished preliminary preparation of a transaction's data. *(In user mode, `ntdll!ZwPrePrepareComplete` and `ntdll!NtPrePrepareComplete` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18238,7 +18238,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPrePrepareEnlistment`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x140` | **Ordinal:** `470` | **RVA:** `0x168C10` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtPrePrepareEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntpreprepareenlistment)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x140` | **Ordinal:** `2122` | **RVA:** `0x168C10` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtPrePrepareEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntpreprepareenlistment)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPrePrepareEnlistment` (SSN `0x140`): The ZwPrePrepareEnlistment routine initiates the pre-prepare operation for a specified enlistment's transaction. *(In user mode, `ntdll!ZwPrePrepareEnlistment` and `ntdll!NtPrePrepareEnlistment` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18286,7 +18286,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPrepareComplete`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x141` | **Ordinal:** `471` | **RVA:** `0x168C30` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtPrepareComplete` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntpreparecomplete)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x141` | **Ordinal:** `2123` | **RVA:** `0x168C30` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtPrepareComplete` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntpreparecomplete)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPrepareComplete` (SSN `0x141`): The ZwPrepareComplete routine notifies KTM that the calling resource manager has finished preparing a transaction's data. *(In user mode, `ntdll!ZwPrepareComplete` and `ntdll!NtPrepareComplete` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18334,7 +18334,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPrepareEnlistment`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x142` | **Ordinal:** `472` | **RVA:** `0x168C50` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtPrepareEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntprepareenlistment)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x142` | **Ordinal:** `2124` | **RVA:** `0x168C50` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtPrepareEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntprepareenlistment)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPrepareEnlistment` (SSN `0x142`): The ZwPrepareEnlistment routine initiates the prepare operation for a specified enlistment's transaction. *(In user mode, `ntdll!ZwPrepareEnlistment` and `ntdll!NtPrepareEnlistment` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18385,7 +18385,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPrivilegeCheck`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x143` | **Ordinal:** `473` | **RVA:** `0x168C70` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtPrivilegeCheck` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntprivilegecheck)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x143` | **Ordinal:** `2125` | **RVA:** `0x168C70` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtPrivilegeCheck` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntprivilegecheck)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPrivilegeCheck` (SSN `0x143`): NtPrivilegeCheck is reserved for system use. *(In user mode, `ntdll!ZwPrivilegeCheck` and `ntdll!NtPrivilegeCheck` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18443,7 +18443,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPrivilegeObjectAuditAlarm`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x144` | **Ordinal:** `474` | **RVA:** `0x168C90` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtPrivilegeObjectAuditAlarm`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x144` | **Ordinal:** `2126` | **RVA:** `0x168C90` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtPrivilegeObjectAuditAlarm`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPrivilegeObjectAuditAlarm` (SSN `0x144`): Executes NT executive `privilege object audit alarm` operation in `ntdll.dll`; delegates to `ntoskrnl!SeCaptureSubjectContext`, `ntoskrnl!SeCheckAuditPrivilege`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!SeReleaseSubjectContext`; operates on `ObReferenceObjectByHandle`, `SeTokenObjectType`. *(In user mode, `ntdll!ZwPrivilegeObjectAuditAlarm` and `ntdll!NtPrivilegeObjectAuditAlarm` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18504,7 +18504,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPrivilegedServiceAuditAlarm`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x145` | **Ordinal:** `475` | **RVA:** `0x168CB0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtPrivilegedServiceAuditAlarm`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x145` | **Ordinal:** `2127` | **RVA:** `0x168CB0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtPrivilegedServiceAuditAlarm`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPrivilegedServiceAuditAlarm` (SSN `0x145`): Executes NT executive `privileged service audit alarm` operation in `ntdll.dll`; delegates to `ntoskrnl!SeCaptureSubjectContext`, `ntoskrnl!SeCheckAuditPrivilege`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!SepProbeAndCaptureString_U`; operates on `ObReferenceObjectByHandle`, `SeTokenObjectType`. *(In user mode, `ntdll!ZwPrivilegedServiceAuditAlarm` and `ntdll!NtPrivilegedServiceAuditAlarm` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18560,7 +18560,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPropagationComplete`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x146` | **Ordinal:** `476` | **RVA:** `0x168CD0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtPropagationComplete`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x146` | **Ordinal:** `2128` | **RVA:** `0x168CD0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtPropagationComplete`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPropagationComplete` (SSN `0x146`): Executes NT executive `propagation complete` operation in `ntdll.dll`; invoked by `ktmw32!PrivPropagationComplete`, `wow64!whNtPropagationComplete`. *(In user mode, `ntdll!ZwPropagationComplete` and `ntdll!NtPropagationComplete` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18611,7 +18611,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPropagationFailed`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x147` | **Ordinal:** `477` | **RVA:** `0x168CF0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtPropagationFailed`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x147` | **Ordinal:** `2129` | **RVA:** `0x168CF0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtPropagationFailed`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPropagationFailed` (SSN `0x147`): Executes NT executive `propagation failed` operation in `ntdll.dll`; invoked by `ktmw32!PrivPropagationFailed`, `wow64!whNtPropagationFailed`. *(In user mode, `ntdll!ZwPropagationFailed` and `ntdll!NtPropagationFailed` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18665,7 +18665,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPssCaptureVaSpaceBulk`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x148` | **Ordinal:** `479` | **RVA:** `0x168D10` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtPssCaptureVaSpaceBulk`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x148` | **Ordinal:** `2131` | **RVA:** `0x168D10` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtPssCaptureVaSpaceBulk`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPssCaptureVaSpaceBulk` (SSN `0x148`): Executes NT executive `pss capture va space bulk` operation in `ntdll.dll`; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!IoAllocateMdl`, `ntoskrnl!MmProbeAndLockPages`, `ntoskrnl!MmMapLockedPagesSpecifyCache`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwPssCaptureVaSpaceBulk` and `ntdll!NtPssCaptureVaSpaceBulk` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18720,7 +18720,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwPulseEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x149` | **Ordinal:** `480` | **RVA:** `0x168D30` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtPulseEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x149` | **Ordinal:** `2132` | **RVA:** `0x168D30` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtPulseEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtPulseEvent` (SSN `0x149`): Executes NT executive `pulse event` operation in `ntdll.dll`; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KePulseEvent`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!ExpPulseCrossVmEvent`; operates on `ObReferenceObjectByHandle`, `ExEventObjectType`. *(In user mode, `ntdll!ZwPulseEvent` and `ntdll!NtPulseEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18770,7 +18770,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryAuxiliaryCounterFrequency`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x14A` | **Ordinal:** `482` | **RVA:** `0x168D50` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtQueryAuxiliaryCounterFrequency`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x14A` | **Ordinal:** `2134` | **RVA:** `0x168D50` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtQueryAuxiliaryCounterFrequency`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryAuxiliaryCounterFrequency` (SSN `0x14A`): Queries auxiliary counter frequency within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!KeQueryAuxiliaryCounterFrequency`. *(In user mode, `ntdll!ZwQueryAuxiliaryCounterFrequency` and `ntdll!NtQueryAuxiliaryCounterFrequency` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18820,7 +18820,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryBootEntryOrder`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x14B` | **Ordinal:** `483` | **RVA:** `0x168D70` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryBootEntryOrder`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x14B` | **Ordinal:** `2135` | **RVA:** `0x168D70` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryBootEntryOrder`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryBootEntryOrder` (SSN `0x14B`): Queries boot entry order within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExLockUserBuffer`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwQueryBootEntryOrder` and `ntdll!NtQueryBootEntryOrder` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18872,7 +18872,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryBootOptions`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x14C` | **Ordinal:** `484` | **RVA:** `0x168D90` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryBootOptions`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x14C` | **Ordinal:** `2136` | **RVA:** `0x168D90` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryBootOptions`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryBootOptions` (SSN `0x14C`): Queries boot options within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExAcquireFastMutexUnsafe`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwQueryBootOptions` and `ntdll!NtQueryBootOptions` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18922,7 +18922,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryDebugFilterState`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x14D` | **Ordinal:** `485` | **RVA:** `0x168DB0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryDebugFilterState`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x14D` | **Ordinal:** `2137` | **RVA:** `0x168DB0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryDebugFilterState`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryDebugFilterState` (SSN `0x14D`): Queries debug filter state within the NT executive; invoked by `ntdll!DbgQueryDebugFilterState`, `ntdll!vDbgPrintExWithPrefixInternalHelper`, `sxs!FusionpDbgWouldPrintAtFilterLevel`. *(In user mode, `ntdll!ZwQueryDebugFilterState` and `ntdll!NtQueryDebugFilterState` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -18980,7 +18980,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryDirectoryFileEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x14E` | **Ordinal:** `489` | **RVA:** `0x168DD0` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtQueryDirectoryFileEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x14E` | **Ordinal:** `2141` | **RVA:** `0x168DD0` | **CC:** `stdcall` | **x86 stack:** `40B` | **Kernel Handler:** `ntoskrnl!NtQueryDirectoryFileEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryDirectoryFileEx` (SSN `0x14E`): Queries directory file ex within the NT executive; delegates to `ntoskrnl!BuildQueryDirectoryIrp`, `ntoskrnl!IopSynchronousServiceTail`. *(In user mode, `ntdll!ZwQueryDirectoryFileEx` and `ntdll!NtQueryDirectoryFileEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19045,7 +19045,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryDirectoryObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x14F` | **Ordinal:** `490` | **RVA:** `0x168DF0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtQueryDirectoryObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x14F` | **Ordinal:** `2142` | **RVA:** `0x168DF0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtQueryDirectoryObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryDirectoryObject` (SSN `0x14F`): Queries directory object within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObpLockDirectoryShared`; operates on `ObReferenceObjectByHandle`, `ObpDirectoryObjectType`. *(In user mode, `ntdll!ZwQueryDirectoryObject` and `ntdll!NtQueryDirectoryObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19102,7 +19102,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryDriverEntryOrder`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x150` | **Ordinal:** `491` | **RVA:** `0x168E10` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryDriverEntryOrder`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x150` | **Ordinal:** `2143` | **RVA:** `0x168E10` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryDriverEntryOrder`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryDriverEntryOrder` (SSN `0x150`): Queries driver entry order within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExLockUserBuffer`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwQueryDriverEntryOrder` and `ntdll!NtQueryDriverEntryOrder` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19162,7 +19162,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryEaFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x151` | **Ordinal:** `492` | **RVA:** `0x168E30` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtQueryEaFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwqueryeafile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x151` | **Ordinal:** `2144` | **RVA:** `0x168E30` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtQueryEaFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwqueryeafile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryEaFile` (SSN `0x151`): ZwQueryEaFile routine returns the extended attributes (EAs) associated with the specified file. *(In user mode, `ntdll!ZwQueryEaFile` and `ntdll!NtQueryEaFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19222,7 +19222,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryFullAttributesFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x152` | **Ordinal:** `494` | **RVA:** `0x168E50` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryFullAttributesFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwqueryfullattributesfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x152` | **Ordinal:** `2146` | **RVA:** `0x168E50` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryFullAttributesFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwqueryfullattributesfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryFullAttributesFile` (SSN `0x152`): The ZwQueryFullAttributesFile routine supplies network open information for the specified file. *(In user mode, `ntdll!ZwQueryFullAttributesFile` and `ntdll!NtQueryFullAttributesFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19276,7 +19276,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationAtom`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x153` | **Ordinal:** `495` | **RVA:** `0x168E70` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationAtom`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x153` | **Ordinal:** `2147` | **RVA:** `0x168E70` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationAtom`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationAtom` (SSN `0x153`): Queries information atom within the NT executive; delegates to `ntoskrnl!PsInvokeWin32Callout`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!RtlQueryAtomsInAtomTable`, `ntoskrnl!RtlQueryAtomInAtomTable`. *(In user mode, `ntdll!ZwQueryInformationAtom` and `ntdll!NtQueryInformationAtom` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19333,7 +19333,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationByName`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x154` | **Ordinal:** `496` | **RVA:** `0x168E90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationByName` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryinformationbyname)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x154` | **Ordinal:** `2148` | **RVA:** `0x168E90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationByName` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryinformationbyname)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationByName` (SSN `0x154`): NtQueryInformationByName returns the requested information about a file specified by file name. *(In user mode, `ntdll!ZwQueryInformationByName` and `ntdll!NtQueryInformationByName` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19390,7 +19390,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationCpuPartition`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x155` | **Ordinal:** `497` | **RVA:** `0x168EB0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationCpuPartition`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x155` | **Ordinal:** `2149` | **RVA:** `0x168EB0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationCpuPartition`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationCpuPartition` (SSN `0x155`): Queries information cpu partition within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!PspReferenceCpuPartitionByHandle`, `ntoskrnl!KeQueryMaximumGroupCount`, `ntoskrnl!ExAllocatePool2`. *(In user mode, `ntdll!ZwQueryInformationCpuPartition` and `ntdll!NtQueryInformationCpuPartition` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19445,7 +19445,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationEnlistment`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x156` | **Ordinal:** `498` | **RVA:** `0x168ED0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntqueryinformationenlistment)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x156` | **Ordinal:** `2150` | **RVA:** `0x168ED0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntqueryinformationenlistment)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationEnlistment` (SSN `0x156`): The ZwQueryInformationEnlistment routine retrieves information about a specified enlistment object . *(In user mode, `ntdll!ZwQueryInformationEnlistment` and `ntdll!NtQueryInformationEnlistment` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19502,7 +19502,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationJobObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x157` | **Ordinal:** `500` | **RVA:** `0x168EF0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationJobObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x157` | **Ordinal:** `2152` | **RVA:** `0x168EF0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationJobObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationJobObject` (SSN `0x157`): Queries information job object within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PspQueryJobHierarchyAccountingInformation`; operates on `PsJobType`. *(In user mode, `ntdll!ZwQueryInformationJobObject` and `ntdll!NtQueryInformationJobObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19561,7 +19561,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x158` | **Ordinal:** `501` | **RVA:** `0x168F10` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x158` | **Ordinal:** `2153` | **RVA:** `0x168F10` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationPort` (SSN `0x158`): Queries information port within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwQueryInformationPort` and `ntdll!NtQueryInformationPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19617,7 +19617,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationResourceManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x159` | **Ordinal:** `503` | **RVA:** `0x168F30` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntqueryinformationresourcemanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x159` | **Ordinal:** `2155` | **RVA:** `0x168F30` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntqueryinformationresourcemanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationResourceManager` (SSN `0x159`): The ZwQueryInformationResourceManager routine retrieves information about a specified resource manager object . *(In user mode, `ntdll!ZwQueryInformationResourceManager` and `ntdll!NtQueryInformationResourceManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19671,7 +19671,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationTransaction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x15A` | **Ordinal:** `506` | **RVA:** `0x168F50` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntqueryinformationtransaction)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x15A` | **Ordinal:** `2158` | **RVA:** `0x168F50` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntqueryinformationtransaction)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationTransaction` (SSN `0x15A`): The ZwQueryInformationTransaction routine retrieves information about a specified transaction. *(In user mode, `ntdll!ZwQueryInformationTransaction` and `ntdll!NtQueryInformationTransaction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19725,7 +19725,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationTransactionManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x15B` | **Ordinal:** `507` | **RVA:** `0x168F70` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntqueryinformationtransactionmanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x15B` | **Ordinal:** `2159` | **RVA:** `0x168F70` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntqueryinformationtransactionmanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationTransactionManager` (SSN `0x15B`): The ZwQueryInformationTransactionManager routine retrieves information about a specified transaction manager object. *(In user mode, `ntdll!ZwQueryInformationTransactionManager` and `ntdll!NtQueryInformationTransactionManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19781,7 +19781,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInformationWorkerFactory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x15C` | **Ordinal:** `508` | **RVA:** `0x168F90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationWorkerFactory`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x15C` | **Ordinal:** `2160` | **RVA:** `0x168F90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryInformationWorkerFactory`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInformationWorkerFactory` (SSN `0x15C`): Queries information worker factory within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAcquireInStackQueuedSpinLock`, `ntoskrnl!KeReleaseInStackQueuedSpinLock`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwQueryInformationWorkerFactory` and `ntdll!NtQueryInformationWorkerFactory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19833,7 +19833,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryInstallUILanguage`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x15D` | **Ordinal:** `509` | **RVA:** `0x168FB0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtQueryInstallUILanguage`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x15D` | **Ordinal:** `2161` | **RVA:** `0x168FB0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtQueryInstallUILanguage`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryInstallUILanguage` (SSN `0x15D`): Queries install ui language within the NT executive; invoked by `kernel32!Internal_NotifyUILanguageChange`, `kernelbase!Internal_EnumUILanguages`, `ntdll!LdrpMergeLangFallbackLists`. *(In user mode, `ntdll!ZwQueryInstallUILanguage` and `ntdll!NtQueryInstallUILanguage` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19881,7 +19881,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryIntervalProfile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x15E` | **Ordinal:** `510` | **RVA:** `0x168FD0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryIntervalProfile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x15E` | **Ordinal:** `2162` | **RVA:** `0x168FD0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryIntervalProfile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryIntervalProfile` (SSN `0x15E`): Queries interval profile within the NT executive; delegates to `ntoskrnl!KeQueryIntervalProfile`. *(In user mode, `ntdll!ZwQueryIntervalProfile` and `ntdll!NtQueryIntervalProfile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19935,7 +19935,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryIoCompletion`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x15F` | **Ordinal:** `511` | **RVA:** `0x168FF0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryIoCompletion`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x15F` | **Ordinal:** `2163` | **RVA:** `0x168FF0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryIoCompletion`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryIoCompletion` (SSN `0x15F`): Queries io completion within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `IoCompletionObjectType`. *(In user mode, `ntdll!ZwQueryIoCompletion` and `ntdll!NtQueryIoCompletion` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -19989,7 +19989,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryIoRingCapabilities`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x160` | **Ordinal:** `512` | **RVA:** `0x169010` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryIoRingCapabilities`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x160` | **Ordinal:** `2164` | **RVA:** `0x169010` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryIoRingCapabilities`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryIoRingCapabilities` (SSN `0x160`): Queries io ring capabilities within the NT executive; delegates to `ntoskrnl!ProbeForWrite` (the ProbeForWrite function is not recommended for use in current software, and is included for historical compatibility only). *(In user mode, `ntdll!ZwQueryIoRingCapabilities` and `ntdll!NtQueryIoRingCapabilities` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20042,7 +20042,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryLicenseValue`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x161` | **Ordinal:** `514` | **RVA:** `0x169030` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryLicenseValue`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x161` | **Ordinal:** `2166` | **RVA:** `0x169030` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryLicenseValue`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryLicenseValue` (SSN `0x161`): Queries license value within the NT executive; delegates to `ntoskrnl!ExAllocatePool2`, `ntoskrnl!memmove`, `ntoskrnl!ExRaiseAccessViolation`, `ntoskrnl!ExRaiseDatatypeMisalignment`. *(In user mode, `ntdll!ZwQueryLicenseValue` and `ntdll!NtQueryLicenseValue` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20100,7 +20100,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryMultipleValueKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x162` | **Ordinal:** `515` | **RVA:** `0x169050` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQueryMultipleValueKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntquerymultiplevaluekey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x162` | **Ordinal:** `2167` | **RVA:** `0x169050` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQueryMultipleValueKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntquerymultiplevaluekey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryMultipleValueKey` (SSN `0x162`): [This function may be changed or removed from Windows without further notice.] Retrieves values for the specified multiple-value key. *(In user mode, `ntdll!ZwQueryMultipleValueKey` and `ntdll!NtQueryMultipleValueKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20159,7 +20159,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryMutant`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x163` | **Ordinal:** `516` | **RVA:** `0x169070` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryMutant`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x163` | **Ordinal:** `2168` | **RVA:** `0x169070` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryMutant`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryMutant` (SSN `0x163`): Queries mutant within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!KeQueryOwnerMutant`; operates on `ObReferenceObjectByHandle`, `ExMutantObjectType`. *(In user mode, `ntdll!ZwQueryMutant` and `ntdll!NtQueryMutant` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20213,7 +20213,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryOpenSubKeys`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x164` | **Ordinal:** `518` | **RVA:** `0x169090` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryOpenSubKeys`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x164` | **Ordinal:** `2170` | **RVA:** `0x169090` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtQueryOpenSubKeys`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryOpenSubKeys` (SSN `0x164`): Queries open sub keys within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!CmpInitializeParseContext`, `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireShutdownRundown`. *(In user mode, `ntdll!ZwQueryOpenSubKeys` and `ntdll!NtQueryOpenSubKeys` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20266,7 +20266,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryOpenSubKeysEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x165` | **Ordinal:** `519` | **RVA:** `0x1690B0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtQueryOpenSubKeysEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x165` | **Ordinal:** `2171` | **RVA:** `0x1690B0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtQueryOpenSubKeysEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryOpenSubKeysEx` (SSN `0x165`): Queries open sub keys ex within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!CmpInitializeParseContext`, `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireShutdownRundown`; checks `SeSinglePrivilegeCheck`, `SeRestorePrivilege`. *(In user mode, `ntdll!ZwQueryOpenSubKeysEx` and `ntdll!NtQueryOpenSubKeysEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20313,7 +20313,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryPortInformationProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x166` | **Ordinal:** `521` | **RVA:** `0x1690D0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtQueryPortInformationProcess`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x166` | **Ordinal:** `2173` | **RVA:** `0x1690D0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtQueryPortInformationProcess`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryPortInformationProcess` (SSN `0x166`): Build 26340 `NT executive` constant-return stub for `query port information process` in `ntdll.dll`: returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwQueryPortInformationProcess` and `ntdll!NtQueryPortInformationProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20366,7 +20366,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryQuotaInformationFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x167` | **Ordinal:** `522` | **RVA:** `0x1690F0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtQueryQuotaInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryquotainformationfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x167` | **Ordinal:** `2174` | **RVA:** `0x1690F0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtQueryQuotaInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntqueryquotainformationfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryQuotaInformationFile` (SSN `0x167`): The NtQueryQuotaInformationFile routine retrieves quota entries associated with the volume specified by the FileHandle parameter. *(In user mode, `ntdll!ZwQueryQuotaInformationFile` and `ntdll!NtQueryQuotaInformationFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20431,7 +20431,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySecurityAttributesToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x168` | **Ordinal:** `524` | **RVA:** `0x169110` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQuerySecurityAttributesToken`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x168` | **Ordinal:** `2176` | **RVA:** `0x169110` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQuerySecurityAttributesToken`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySecurityAttributesToken` (SSN `0x168`): Queries security attributes token within the NT executive; delegates to `ntoskrnl!ExRaiseAccessViolation`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!SepCaptureUnicodeStringArray`, `ntoskrnl!SepReferenceTokenByHandle`; synchronizes via `ExAcquireResourceSharedLite`. *(In user mode, `ntdll!ZwQuerySecurityAttributesToken` and `ntdll!NtQuerySecurityAttributesToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20491,7 +20491,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySecurityObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x169` | **Ordinal:** `525` | **RVA:** `0x169130` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQuerySecurityObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntquerysecurityobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x169` | **Ordinal:** `2177` | **RVA:** `0x169130` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQuerySecurityObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntquerysecurityobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySecurityObject` (SSN `0x169`): The NtQuerySecurityObject routine retrieves a copy of an object's security descriptor. *(In user mode, `ntdll!ZwQuerySecurityObject` and `ntdll!NtQuerySecurityObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20549,7 +20549,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySecurityPolicy`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x16A` | **Ordinal:** `526` | **RVA:** `0x169150` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQuerySecurityPolicy`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x16A` | **Ordinal:** `2178` | **RVA:** `0x169150` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQuerySecurityPolicy`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySecurityPolicy` (SSN `0x16A`): Queries security policy within the NT executive; delegates to `ntoskrnl!SepCaptureUnicodeStringArray`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ExAllocatePool2`. *(In user mode, `ntdll!ZwQuerySecurityPolicy` and `ntdll!NtQuerySecurityPolicy` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20607,7 +20607,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySemaphore`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x16B` | **Ordinal:** `527` | **RVA:** `0x169170` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQuerySemaphore`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x16B` | **Ordinal:** `2179` | **RVA:** `0x169170` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQuerySemaphore`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySemaphore` (SSN `0x16B`): Queries semaphore within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `ExSemaphoreObjectType`. *(In user mode, `ntdll!ZwQuerySemaphore` and `ntdll!NtQuerySemaphore` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20664,7 +20664,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySymbolicLinkObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x16C` | **Ordinal:** `528` | **RVA:** `0x169190` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtQuerySymbolicLinkObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwquerysymboliclinkobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x16C` | **Ordinal:** `2180` | **RVA:** `0x169190` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtQuerySymbolicLinkObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwquerysymboliclinkobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySymbolicLinkObject` (SSN `0x16C`): The ZwQuerySymbolicLinkObject routine returns a Unicode string that contains the target of a symbolic link. *(In user mode, `ntdll!ZwQuerySymbolicLinkObject` and `ntdll!NtQuerySymbolicLinkObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20720,7 +20720,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySystemEnvironmentValue`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x16D` | **Ordinal:** `529` | **RVA:** `0x1691B0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtQuerySystemEnvironmentValue`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x16D` | **Ordinal:** `2181` | **RVA:** `0x1691B0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtQuerySystemEnvironmentValue`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySystemEnvironmentValue` (SSN `0x16D`): Queries system environment value within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!SeSinglePrivilegeCheck`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwQuerySystemEnvironmentValue` and `ntdll!NtQuerySystemEnvironmentValue` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20777,7 +20777,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySystemEnvironmentValueEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x16E` | **Ordinal:** `530` | **RVA:** `0x1691D0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQuerySystemEnvironmentValueEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x16E` | **Ordinal:** `2182` | **RVA:** `0x1691D0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQuerySystemEnvironmentValueEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySystemEnvironmentValueEx` (SSN `0x16E`): Queries system environment value ex within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ProbeForWrite`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwQuerySystemEnvironmentValueEx` and `ntdll!NtQuerySystemEnvironmentValueEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20836,7 +20836,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQuerySystemInformationEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x16F` | **Ordinal:** `532` | **RVA:** `0x1691F0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQuerySystemInformationEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x16F` | **Ordinal:** `2184` | **RVA:** `0x1691F0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQuerySystemInformationEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQuerySystemInformationEx` (SSN `0x16F`): Queries system information ex within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ExpQuerySystemInformation`. *(In user mode, `ntdll!ZwQuerySystemInformationEx` and `ntdll!NtQuerySystemInformationEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20891,7 +20891,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryTimerResolution`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x170` | **Ordinal:** `535` | **RVA:** `0x169210` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtQueryTimerResolution`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x170` | **Ordinal:** `2187` | **RVA:** `0x169210` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtQueryTimerResolution`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryTimerResolution` (SSN `0x170`): Queries timer resolution within the NT executive; invoked by `combase!ClientCallRetryContext::NextAutoRetry`, `kernel32!TimeInit`, `qwave!sub_18002C3F8`. *(In user mode, `ntdll!ZwQueryTimerResolution` and `ntdll!NtQueryTimerResolution` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -20950,7 +20950,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryWnfStateData`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x171` | **Ordinal:** `539` | **RVA:** `0x169230` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQueryWnfStateData`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x171` | **Ordinal:** `2191` | **RVA:** `0x169230` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQueryWnfStateData`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryWnfStateData` (SSN `0x171`): Queries wnf state data within the NT executive; delegates to `ntoskrnl!RtlCopyVolatileMemory`, `ntoskrnl!SeCaptureSid`, `ntoskrnl!PsGetSessionById`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwQueryWnfStateData` and `ntdll!NtQueryWnfStateData` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21014,7 +21014,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueryWnfStateNameInformation`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x172` | **Ordinal:** `540` | **RVA:** `0x169250` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryWnfStateNameInformation`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x172` | **Ordinal:** `2192` | **RVA:** `0x169250` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtQueryWnfStateNameInformation`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueryWnfStateNameInformation` (SSN `0x172`): Queries wnf state name information within the NT executive; delegates to `ntoskrnl!ExpCaptureWnfStateName`, `ntoskrnl!ExpWnfCaptureScopeInstanceId`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!ExpWnfCheckCrossScopeAccess`. *(In user mode, `ntdll!ZwQueryWnfStateNameInformation` and `ntdll!NtQueryWnfStateNameInformation` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21074,7 +21074,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueueApcThreadEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x173` | **Ordinal:** `542` | **RVA:** `0x169270` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQueueApcThreadEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x173` | **Ordinal:** `2194` | **RVA:** `0x169270` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtQueueApcThreadEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueueApcThreadEx` (SSN `0x173`): Queues apc thread ex within the NT executive; delegates to `ntoskrnl!NtQueueApcThreadEx2`. *(In user mode, `ntdll!ZwQueueApcThreadEx` and `ntdll!NtQueueApcThreadEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21136,7 +21136,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwQueueApcThreadEx2`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x174` | **Ordinal:** `543` | **RVA:** `0x169290` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtQueueApcThreadEx2`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x174` | **Ordinal:** `2195` | **RVA:** `0x169290` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtQueueApcThreadEx2`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtQueueApcThreadEx2` (SSN `0x174`): Queues apc thread ex2 within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!KeInitializeApc`, `ntoskrnl!KeInsertQueueApc`; operates on `ObReferenceObjectByHandle`, `PsThreadType`. *(In user mode, `ntdll!ZwQueueApcThreadEx2` and `ntdll!NtQueueApcThreadEx2` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21194,7 +21194,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRaiseException`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x175` | **Ordinal:** `544` | **RVA:** `0x1692B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtRaiseException`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x175` | **Ordinal:** `2196` | **RVA:** `0x1692B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtRaiseException`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRaiseException` (SSN `0x175`): Raises exception within the NT executive; delegates to `ntoskrnl!KiRaiseException`, `ntoskrnl!KiInitiateUserApc`, `ntoskrnl!KiSynchronizeUserIsolationDomainEntry`, `ntoskrnl!KiUpdateStibpPairing`. *(In user mode, `ntdll!ZwRaiseException` and `ntdll!NtRaiseException` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21250,7 +21250,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRaiseHardError`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x176` | **Ordinal:** `545` | **RVA:** `0x1692D0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtRaiseHardError`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x176` | **Ordinal:** `2197` | **RVA:** `0x1692D0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtRaiseHardError`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRaiseHardError` (SSN `0x176`): Raises hard error within the NT executive; delegates to `ntoskrnl!memmove`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ExpRaiseHardError`, `ntoskrnl!ExRaiseHardError`. *(In user mode, `ntdll!ZwRaiseHardError` and `ntdll!NtRaiseHardError` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21304,7 +21304,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReadOnlyEnlistment`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x177` | **Ordinal:** `548` | **RVA:** `0x1692F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtReadOnlyEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntreadonlyenlistment)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x177` | **Ordinal:** `2200` | **RVA:** `0x1692F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtReadOnlyEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntreadonlyenlistment)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReadOnlyEnlistment` (SSN `0x177`): The ZwReadOnlyEnlistment routine sets a specified enlistment to be read-only. *(In user mode, `ntdll!ZwReadOnlyEnlistment` and `ntdll!NtReadOnlyEnlistment` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21358,7 +21358,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReadVirtualMemoryEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x178` | **Ordinal:** `551` | **RVA:** `0x169310` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtReadVirtualMemoryEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x178` | **Ordinal:** `2203` | **RVA:** `0x169310` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtReadVirtualMemoryEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReadVirtualMemoryEx` (SSN `0x178`): Reads virtual memory ex within the NT executive; delegates to `ntoskrnl!MiReadWriteVirtualMemory`. *(In user mode, `ntdll!ZwReadVirtualMemoryEx` and `ntdll!NtReadVirtualMemoryEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21412,7 +21412,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRecoverEnlistment`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x179` | **Ordinal:** `552` | **RVA:** `0x169330` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRecoverEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrecoverenlistment)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x179` | **Ordinal:** `2204` | **RVA:** `0x169330` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRecoverEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrecoverenlistment)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRecoverEnlistment` (SSN `0x179`): The ZwRecoverEnlistment routine initiates a recovery operation for the transaction that is associated with a specified enlistment. *(In user mode, `ntdll!ZwRecoverEnlistment` and `ntdll!NtRecoverEnlistment` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21459,7 +21459,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRecoverResourceManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x17A` | **Ordinal:** `553` | **RVA:** `0x169350` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtRecoverResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrecoverresourcemanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x17A` | **Ordinal:** `2205` | **RVA:** `0x169350` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtRecoverResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrecoverresourcemanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRecoverResourceManager` (SSN `0x17A`): The ZwRecoverResourceManager routine tries to recover the transaction that is associated with each enlistment of a specified resource manager object . *(In user mode, `ntdll!ZwRecoverResourceManager` and `ntdll!NtRecoverResourceManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21505,7 +21505,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRecoverTransactionManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x17B` | **Ordinal:** `554` | **RVA:** `0x169370` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtRecoverTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrecovertransactionmanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x17B` | **Ordinal:** `2206` | **RVA:** `0x169370` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtRecoverTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrecovertransactionmanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRecoverTransactionManager` (SSN `0x17B`): The ZwRecoverTransactionManager routine reconstructs the state of the transaction manager object (including all transactions, enlistments, and resource managers) from the recovery information that is in the log stream. *(In user mode, `ntdll!ZwRecoverTransactionManager` and `ntdll!NtRecoverTransactionManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21555,7 +21555,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRegisterProtocolAddressInformation`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x17C` | **Ordinal:** `555` | **RVA:** `0x169390` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtRegisterProtocolAddressInformation`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x17C` | **Ordinal:** `2207` | **RVA:** `0x169390` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtRegisterProtocolAddressInformation`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRegisterProtocolAddressInformation` (SSN `0x17C`): Registers protocol address information within the NT executive; invoked by `ktmw32!PrivRegisterProtocolAddressInformation`, `wow64!whNtRegisterProtocolAddressInformation`. *(In user mode, `ntdll!ZwRegisterProtocolAddressInformation` and `ntdll!NtRegisterProtocolAddressInformation` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21607,7 +21607,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRegisterThreadTerminatePort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x17D` | **Ordinal:** `556` | **RVA:** `0x1693B0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtRegisterThreadTerminatePort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x17D` | **Ordinal:** `2208` | **RVA:** `0x1693B0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtRegisterThreadTerminatePort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRegisterThreadTerminatePort` (SSN `0x17D`): Registers thread terminate port within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `LpcPortObjectType`. *(In user mode, `ntdll!ZwRegisterThreadTerminatePort` and `ntdll!NtRegisterThreadTerminatePort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21661,7 +21661,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReleaseKeyedEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x17E` | **Ordinal:** `557` | **RVA:** `0x1693D0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtReleaseKeyedEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x17E` | **Ordinal:** `2209` | **RVA:** `0x1693D0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtReleaseKeyedEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReleaseKeyedEvent` (SSN `0x17E`): Releases keyed event within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`, `ntoskrnl!ExfAcquirePushLockExclusiveEx`, `ntoskrnl!KeIsScalableAutoBoostEnabled`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwReleaseKeyedEvent` and `ntdll!NtReleaseKeyedEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21716,7 +21716,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReleaseWorkerFactoryWorker`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x17F` | **Ordinal:** `560` | **RVA:** `0x1693F0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtReleaseWorkerFactoryWorker`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x17F` | **Ordinal:** `2212` | **RVA:** `0x1693F0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtReleaseWorkerFactoryWorker`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReleaseWorkerFactoryWorker` (SSN `0x17F`): Releases worker factory worker within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExpLeaveWorkerFactoryAwayMode`, `ntoskrnl!KeReleaseInStackQueuedSpinLock`, `ntoskrnl!KiAcquireKobjectLockSafe`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwReleaseWorkerFactoryWorker` and `ntdll!NtReleaseWorkerFactoryWorker` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21772,7 +21772,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRemoveIoCompletionEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x180` | **Ordinal:** `562` | **RVA:** `0x169410` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtRemoveIoCompletionEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x180` | **Ordinal:** `2214` | **RVA:** `0x169410` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtRemoveIoCompletionEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRemoveIoCompletionEx` (SSN `0x180`): Removes io completion ex within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!IoRemoveIoCompletion`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!ExFreePoolWithTag`; operates on `ObReferenceObjectByHandle`, `IoCompletionObjectType`. *(In user mode, `ntdll!ZwRemoveIoCompletionEx` and `ntdll!NtRemoveIoCompletionEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21828,7 +21828,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRemoveProcessDebug`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x181` | **Ordinal:** `563` | **RVA:** `0x169430` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRemoveProcessDebug`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x181` | **Ordinal:** `2215` | **RVA:** `0x169430` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRemoveProcessDebug`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRemoveProcessDebug` (SSN `0x181`): Removes process debug within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsTestProtectedProcessIncompatibility`, `ntoskrnl!memset_0`, `ntoskrnl!VslpEnterIumSecureMode`; operates on `PsProcessType`, `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwRemoveProcessDebug` and `ntdll!NtRemoveProcessDebug` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21879,7 +21879,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRenameKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x182` | **Ordinal:** `564` | **RVA:** `0x169450` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRenameKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntrenamekey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x182` | **Ordinal:** `2216` | **RVA:** `0x169450` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRenameKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntrenamekey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRenameKey` (SSN `0x182`): [This function may be changed or removed from Windows without further notice. ] Changes the name of the specified registry key. *(In user mode, `ntdll!ZwRenameKey` and `ntdll!NtRenameKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21928,7 +21928,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRenameTransactionManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x183` | **Ordinal:** `565` | **RVA:** `0x169470` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRenameTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrenametransactionmanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x183` | **Ordinal:** `2217` | **RVA:** `0x169470` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRenameTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrenametransactionmanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRenameTransactionManager` (SSN `0x183`): The NtRenameTransactionManager routine changes the identity of the transaction manager object that is stored in the CLFS log file stream contained in the log file name. *(In user mode, `ntdll!ZwRenameTransactionManager` and `ntdll!NtRenameTransactionManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -21979,7 +21979,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReplaceKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x184` | **Ordinal:** `566` | **RVA:** `0x169490` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtReplaceKey`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x184` | **Ordinal:** `2218` | **RVA:** `0x169490` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtReplaceKey`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReplaceKey` (SSN `0x184`): Replaces key within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireHiveLoadUnloadRundown`, `ntoskrnl!CmCheckNoTxContext`, `ntoskrnl!SeSinglePrivilegeCheck`; checks `SeSinglePrivilegeCheck`, `SeRestorePrivilege`. *(In user mode, `ntdll!ZwReplaceKey` and `ntdll!NtReplaceKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22034,7 +22034,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReplacePartitionUnit`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x185` | **Ordinal:** `567` | **RVA:** `0x1694B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtReplacePartitionUnit`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x185` | **Ordinal:** `2219` | **RVA:** `0x1694B0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtReplacePartitionUnit`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReplacePartitionUnit` (SSN `0x185`): Replaces partition unit within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!IoReplacePartitionUnit`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!PiControlMakeUserModeCallersCopy`; checks `SeSinglePrivilegeCheck`, `SeShutdownPrivilege`. *(In user mode, `ntdll!ZwReplacePartitionUnit` and `ntdll!NtReplacePartitionUnit` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22088,7 +22088,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwReplyWaitReplyPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x186` | **Ordinal:** `571` | **RVA:** `0x1694D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtReplyWaitReplyPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x186` | **Ordinal:** `2223` | **RVA:** `0x1694D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtReplyWaitReplyPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtReplyWaitReplyPort` (SSN `0x186`): Replies to wait reply port within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpProbeForWriteMessageHeader`, `ntoskrnl!AlpcpProcessSynchronousRequest`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwReplyWaitReplyPort` and `ntdll!NtReplyWaitReplyPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22140,7 +22140,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRequestPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x187` | **Ordinal:** `572` | **RVA:** `0x1694F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRequestPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x187` | **Ordinal:** `2224` | **RVA:** `0x1694F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRequestPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRequestPort` (SSN `0x187`): Requests port within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!AlpcpSendMessage`, `ntoskrnl!KeLeaveCriticalRegionThread`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwRequestPort` and `ntdll!NtRequestPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22192,7 +22192,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwResetEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x188` | **Ordinal:** `574` | **RVA:** `0x169510` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtResetEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x188` | **Ordinal:** `2226` | **RVA:** `0x169510` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtResetEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtResetEvent` (SSN `0x188`): Resets event within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeResetEvent`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!ExpResetCrossVmEvent`; operates on `ObReferenceObjectByHandle`, `ExEventObjectType`. *(In user mode, `ntdll!ZwResetEvent` and `ntdll!NtResetEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22245,7 +22245,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwResetWriteWatch`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x189` | **Ordinal:** `575` | **RVA:** `0x169530` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtResetWriteWatch`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x189` | **Ordinal:** `2227` | **RVA:** `0x169530` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtResetWriteWatch`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtResetWriteWatch` (SSN `0x189`): Resets write watch within the NT executive; delegates to `ntoskrnl!MiObtainReferencedVadEx`, `ntoskrnl!MiGetVadMandatoryPageSize`, `ntoskrnl!MiMoveDirtyBitsToPfns`, `ntoskrnl!MiUnlockAndDereferenceVad`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwResetWriteWatch` and `ntdll!NtResetWriteWatch` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22300,7 +22300,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRestoreKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x18A` | **Ordinal:** `576` | **RVA:** `0x169550` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtRestoreKey`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x18A` | **Ordinal:** `2228` | **RVA:** `0x169550` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtRestoreKey`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRestoreKey` (SSN `0x18A`): Restores key within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireShutdownRundown`, `ntoskrnl!CmCheckNoTxContext`, `ntoskrnl!SeSinglePrivilegeCheck`; checks `SeSinglePrivilegeCheck`, `SeRestorePrivilege`. *(In user mode, `ntdll!ZwRestoreKey` and `ntdll!NtRestoreKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22353,7 +22353,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwResumeProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x18B` | **Ordinal:** `577` | **RVA:** `0x169570` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtResumeProcess`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x18B` | **Ordinal:** `2229` | **RVA:** `0x169570` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtResumeProcess`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtResumeProcess` (SSN `0x18B`): Resumes process within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsMultiResumeProcess`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwResumeProcess` and `ntdll!NtResumeProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22398,7 +22398,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRevertContainerImpersonation`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x18C` | **Ordinal:** `579` | **RVA:** `0x169590` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtRevertContainerImpersonation`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x18C` | **Ordinal:** `2231` | **RVA:** `0x169590` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtRevertContainerImpersonation`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRevertContainerImpersonation` (SSN `0x18C`): Reverts container impersonation within the NT executive; delegates to `ntoskrnl!PspRevertContainerImpersonation`. *(In user mode, `ntdll!ZwRevertContainerImpersonation` and `ntdll!NtRevertContainerImpersonation` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22442,7 +22442,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRollbackComplete`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x18D` | **Ordinal:** `580` | **RVA:** `0x1695B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRollbackComplete` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrollbackcomplete)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x18D` | **Ordinal:** `2232` | **RVA:** `0x1695B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRollbackComplete` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrollbackcomplete)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRollbackComplete` (SSN `0x18D`): The ZwRollbackComplete routine notifies KTM that the calling resource manager has finished rolling back a transaction's data. *(In user mode, `ntdll!ZwRollbackComplete` and `ntdll!NtRollbackComplete` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22490,7 +22490,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRollbackEnlistment`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x18E` | **Ordinal:** `581` | **RVA:** `0x1695D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRollbackEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrollbackenlistment)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x18E` | **Ordinal:** `2233` | **RVA:** `0x1695D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRollbackEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrollbackenlistment)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRollbackEnlistment` (SSN `0x18E`): The ZwRollbackEnlistment routine rolls back the transaction that is associated with a specified enlistment. *(In user mode, `ntdll!ZwRollbackEnlistment` and `ntdll!NtRollbackEnlistment` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22540,7 +22540,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRollbackRegistryTransaction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x18F` | **Ordinal:** `582` | **RVA:** `0x1695F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRollbackRegistryTransaction`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x18F` | **Ordinal:** `2234` | **RVA:** `0x1695F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRollbackRegistryTransaction`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRollbackRegistryTransaction` (SSN `0x18F`): Rolls back registry transaction within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireShutdownRundown`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!CmpAttachToRegistryProcess`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwRollbackRegistryTransaction` and `ntdll!NtRollbackRegistryTransaction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22590,7 +22590,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRollbackTransaction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x190` | **Ordinal:** `583` | **RVA:** `0x169610` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRollbackTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrollbacktransaction)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x190` | **Ordinal:** `2235` | **RVA:** `0x169610` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRollbackTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrollbacktransaction)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRollbackTransaction` (SSN `0x190`): The ZwRollbackTransaction routine initiates a rollback operation for a specified transaction. *(In user mode, `ntdll!ZwRollbackTransaction` and `ntdll!NtRollbackTransaction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22638,7 +22638,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwRollforwardTransactionManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x191` | **Ordinal:** `584` | **RVA:** `0x169630` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRollforwardTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrollforwardtransactionmanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x191` | **Ordinal:** `2236` | **RVA:** `0x169630` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtRollforwardTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntrollforwardtransactionmanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtRollforwardTransactionManager` (SSN `0x191`): The ZwRollforwardTransactionManager routine initiates recovery operations for all of the in-progress transactions that are assigned to a specified transaction manager. *(In user mode, `ntdll!ZwRollforwardTransactionManager` and `ntdll!NtRollforwardTransactionManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22688,7 +22688,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSaveKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x192` | **Ordinal:** `585` | **RVA:** `0x169650` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSaveKey`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x192` | **Ordinal:** `2237` | **RVA:** `0x169650` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSaveKey`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSaveKey` (SSN `0x192`): Saves key within the NT executive; delegates to `ntoskrnl!NtSaveKeyEx`. *(In user mode, `ntdll!ZwSaveKey` and `ntdll!NtSaveKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22742,7 +22742,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSaveKeyEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x193` | **Ordinal:** `586` | **RVA:** `0x169670` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSaveKeyEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x193` | **Ordinal:** `2238` | **RVA:** `0x169670` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSaveKeyEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSaveKeyEx` (SSN `0x193`): Saves key ex within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireShutdownRundown`, `ntoskrnl!CmCheckNoTxContext`, `ntoskrnl!SeSinglePrivilegeCheck`; checks `SeSinglePrivilegeCheck`, `SeBackupPrivilege`. *(In user mode, `ntdll!ZwSaveKeyEx` and `ntdll!NtSaveKeyEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22797,7 +22797,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSaveMergedKeys`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x194` | **Ordinal:** `587` | **RVA:** `0x169690` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSaveMergedKeys`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x194` | **Ordinal:** `2239` | **RVA:** `0x169690` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSaveMergedKeys`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSaveMergedKeys` (SSN `0x194`): Saves merged keys within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmpAcquireShutdownRundown`, `ntoskrnl!CmCheckNoTxContext`, `ntoskrnl!SeSinglePrivilegeCheck`; checks `SeSinglePrivilegeCheck`, `SeBackupPrivilege`. *(In user mode, `ntdll!ZwSaveMergedKeys` and `ntdll!NtSaveMergedKeys` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22856,7 +22856,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSecureConnectPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x195` | **Ordinal:** `588` | **RVA:** `0x1696B0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtSecureConnectPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x195` | **Ordinal:** `2240` | **RVA:** `0x1696B0` | **CC:** `stdcall` | **x86 stack:** `36B` | **Kernel Handler:** `ntoskrnl!NtSecureConnectPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSecureConnectPort` (SSN `0x195`): Executes NT executive `secure connect port` operation in `ntdll.dll`; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!RtlCopyVolatileMemory`, `ntoskrnl!ExRaiseDatatypeMisalignment`. *(In user mode, `ntdll!ZwSecureConnectPort` and `ntdll!NtSecureConnectPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22909,7 +22909,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSerializeBoot`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x196` | **Ordinal:** `589` | **RVA:** `0x1696D0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtSerializeBoot`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x196` | **Ordinal:** `2241` | **RVA:** `0x1696D0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtSerializeBoot`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSerializeBoot` (SSN `0x196`): Serializes boot within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!PnpSerializeBoot`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwSerializeBoot` and `ntdll!NtSerializeBoot` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -22956,7 +22956,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetBootEntryOrder`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x197` | **Ordinal:** `590` | **RVA:** `0x1696F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetBootEntryOrder`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x197` | **Ordinal:** `2242` | **RVA:** `0x1696F0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetBootEntryOrder`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetBootEntryOrder` (SSN `0x197`): Updates or configures boot entry order within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ExAcquireFastMutexUnsafe`, `ntoskrnl!IoSetEnvironmentVariableEx`, `ntoskrnl!ExReleaseFastMutexUnsafe`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwSetBootEntryOrder` and `ntdll!NtSetBootEntryOrder` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23008,7 +23008,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetBootOptions`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x198` | **Ordinal:** `591` | **RVA:** `0x169710` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetBootOptions`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x198` | **Ordinal:** `2243` | **RVA:** `0x169710` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetBootOptions`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetBootOptions` (SSN `0x198`): Updates or configures boot options within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExAcquireFastMutexUnsafe`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwSetBootOptions` and `ntdll!NtSetBootOptions` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23062,7 +23062,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetCachedSigningLevel`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x199` | **Ordinal:** `592` | **RVA:** `0x169730` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetCachedSigningLevel`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x199` | **Ordinal:** `2244` | **RVA:** `0x169730` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetCachedSigningLevel`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetCachedSigningLevel` (SSN `0x199`): Updates or configures cached signing level within the NT executive; delegates to `ntoskrnl!NtSetCachedSigningLevel2`. *(In user mode, `ntdll!ZwSetCachedSigningLevel` and `ntdll!NtSetCachedSigningLevel` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23119,7 +23119,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetCachedSigningLevel2`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x19A` | **Ordinal:** `593` | **RVA:** `0x169750` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSetCachedSigningLevel2`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x19A` | **Ordinal:** `2245` | **RVA:** `0x169750` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSetCachedSigningLevel2`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetCachedSigningLevel2` (SSN `0x19A`): Updates or configures cached signing level2 within the NT executive; delegates to `ntoskrnl!ExAllocatePool2`, `ntoskrnl!SepReleaseUnicodeStringArray`, `ntoskrnl!ExFreePoolWithTag`, `ntoskrnl!memmove`. *(In user mode, `ntdll!ZwSetCachedSigningLevel2` and `ntdll!NtSetCachedSigningLevel2` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23174,7 +23174,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetContextThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x19B` | **Ordinal:** `594` | **RVA:** `0x169770` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetContextThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x19B` | **Ordinal:** `2246` | **RVA:** `0x169770` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetContextThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetContextThread` (SSN `0x19B`): Updates or configures context thread within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!IoThreadToProcess`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!PspLogAuditSetContextThreadEvent`; operates on `ObReferenceObjectByHandle`, `PsThreadType`. *(In user mode, `ntdll!ZwSetContextThread` and `ntdll!NtSetContextThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23227,7 +23227,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetDebugFilterState`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x19C` | **Ordinal:** `595` | **RVA:** `0x169790` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetDebugFilterState`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x19C` | **Ordinal:** `2247` | **RVA:** `0x169790` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetDebugFilterState`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetDebugFilterState` (SSN `0x19C`): Updates or configures debug filter state within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck` (the SeSinglePrivilegeCheck routine checks for the passed privilege value in the context of the current thread); checks `SeSinglePrivilegeCheck`, `SeDebugPrivilege`. *(In user mode, `ntdll!ZwSetDebugFilterState` and `ntdll!NtSetDebugFilterState` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23280,7 +23280,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetDefaultHardErrorPort`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x19D` | **Ordinal:** `596` | **RVA:** `0x1697B0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetDefaultHardErrorPort`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x19D` | **Ordinal:** `2248` | **RVA:** `0x1697B0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetDefaultHardErrorPort`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetDefaultHardErrorPort` (SSN `0x19D`): Updates or configures default hard error port within the NT executive; delegates to `ntoskrnl!PsGetCurrentServerSiloGlobals`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!PsIsCurrentThreadInServerSilo`; operates on `ObReferenceObjectByHandle`, `LpcPortObjectType`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwSetDefaultHardErrorPort` and `ntdll!NtSetDefaultHardErrorPort` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23331,7 +23331,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetDefaultLocale`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x19E` | **Ordinal:** `597` | **RVA:** `0x1697D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetDefaultLocale`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x19E` | **Ordinal:** `2249` | **RVA:** `0x1697D0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetDefaultLocale`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetDefaultLocale` (SSN `0x19E`): Updates or configures default locale within the NT executive; delegates to `ntoskrnl!OpenGlobalizationUserSettingsKey`, `ntoskrnl!ExCheckFullProcessInformationAccess`, `ntoskrnl!RtlInitUnicodeString`, `ntoskrnl!ZwOpenKey`. *(In user mode, `ntdll!ZwSetDefaultLocale` and `ntdll!NtSetDefaultLocale` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23380,7 +23380,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetDefaultUILanguage`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x19F` | **Ordinal:** `598` | **RVA:** `0x1697F0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetDefaultUILanguage`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x19F` | **Ordinal:** `2250` | **RVA:** `0x1697F0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetDefaultUILanguage`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetDefaultUILanguage` (SSN `0x19F`): Updates or configures default ui language within the NT executive; delegates to `ntoskrnl!ExpSetPendingUILanguage`. *(In user mode, `ntdll!ZwSetDefaultUILanguage` and `ntdll!NtSetDefaultUILanguage` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23430,7 +23430,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetDriverEntryOrder`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A0` | **Ordinal:** `599` | **RVA:** `0x169810` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetDriverEntryOrder`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A0` | **Ordinal:** `2251` | **RVA:** `0x169810` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetDriverEntryOrder`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetDriverEntryOrder` (SSN `0x1A0`): Updates or configures driver entry order within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!ExRaiseDatatypeMisalignment`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwSetDriverEntryOrder` and `ntdll!NtSetDriverEntryOrder` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23485,7 +23485,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetEaFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A1` | **Ordinal:** `600` | **RVA:** `0x169830` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetEaFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwseteafile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A1` | **Ordinal:** `2252` | **RVA:** `0x169830` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetEaFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwseteafile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetEaFile` (SSN `0x1A1`): ZwSetEaFile replaces the extended attributes (EAs) associated with a file with the specified EAs. *(In user mode, `ntdll!ZwSetEaFile` and `ntdll!NtSetEaFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23542,7 +23542,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetEventEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A2` | **Ordinal:** `603` | **RVA:** `0x169850` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetEventEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A2` | **Ordinal:** `2255` | **RVA:** `0x169850` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetEventEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetEventEx` (SSN `0x1A2`): Updates or configures event ex within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbIsValidUserModeLockAddress`, `ntoskrnl!KeSetEvent`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `ExEventObjectType`. *(In user mode, `ntdll!ZwSetEventEx` and `ntdll!NtSetEventEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23593,7 +23593,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetHighEventPair`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A3` | **Ordinal:** `604` | **RVA:** `0x169870` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetHighEventPair`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A3` | **Ordinal:** `2256` | **RVA:** `0x169870` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetHighEventPair`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetHighEventPair` (SSN `0x1A3`): Build 26340 `NT executive` constant-return stub for `set high event pair` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwSetHighEventPair` and `ntdll!NtSetHighEventPair` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23639,7 +23639,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetHighWaitLowEventPair`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A4` | **Ordinal:** `605` | **RVA:** `0x169890` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetHighWaitLowEventPair`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A4` | **Ordinal:** `2257` | **RVA:** `0x169890` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetHighWaitLowEventPair`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetHighWaitLowEventPair` (SSN `0x1A4`): Build 26340 `NT executive` constant-return stub for `set high wait low event pair` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwSetHighWaitLowEventPair` and `ntdll!NtSetHighWaitLowEventPair` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23688,7 +23688,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetIRTimer`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A5` | **Ordinal:** `606` | **RVA:** `0x1698B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetIRTimer`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A5` | **Ordinal:** `2258` | **RVA:** `0x1698B0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetIRTimer`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetIRTimer` (SSN `0x1A5`): Updates or configures ir timer within the NT executive; delegates to `ntoskrnl!ExpSetTimer2`. *(In user mode, `ntdll!ZwSetIRTimer` and `ntdll!NtSetIRTimer` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23744,7 +23744,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationCpuPartition`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A6` | **Ordinal:** `607` | **RVA:** `0x1698D0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtSetInformationCpuPartition`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A6` | **Ordinal:** `2259` | **RVA:** `0x1698D0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtSetInformationCpuPartition`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationCpuPartition` (SSN `0x1A6`): Updates or configures information cpu partition within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!memmove`, `ntoskrnl!KeQueryActiveGroupCount`. *(In user mode, `ntdll!ZwSetInformationCpuPartition` and `ntdll!NtSetInformationCpuPartition` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23804,7 +23804,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationDebugObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A7` | **Ordinal:** `608` | **RVA:** `0x1698F0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetInformationDebugObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A7` | **Ordinal:** `2260` | **RVA:** `0x1698F0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetInformationDebugObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationDebugObject` (SSN `0x1A7`): Updates or configures information debug object within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExAcquireFastMutex`, `ntoskrnl!KeReleaseGuardedMutex`; operates on `ObReferenceObjectByHandle`, `DbgkDebugObjectType`; synchronizes via `ExAcquireFastMutex`. *(In user mode, `ntdll!ZwSetInformationDebugObject` and `ntdll!NtSetInformationDebugObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23860,7 +23860,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationEnlistment`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A8` | **Ordinal:** `609` | **RVA:** `0x169910` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntsetinformationenlistment)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A8` | **Ordinal:** `2261` | **RVA:** `0x169910` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationEnlistment` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntsetinformationenlistment)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationEnlistment` (SSN `0x1A8`): The ZwSetInformationEnlistment routine sets information for a specified enlistment object . *(In user mode, `ntdll!ZwSetInformationEnlistment` and `ntdll!NtSetInformationEnlistment` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23914,7 +23914,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationIoRing`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A9` | **Ordinal:** `611` | **RVA:** `0x169930` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationIoRing`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1A9` | **Ordinal:** `2263` | **RVA:** `0x169930` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationIoRing`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationIoRing` (SSN `0x1A9`): Updates or configures information io ring within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!IopIoRingUpdateCompletionUserEvent`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `IoRingObjectType`. *(In user mode, `ntdll!ZwSetInformationIoRing` and `ntdll!NtSetInformationIoRing` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -23972,7 +23972,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationJobObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AA` | **Ordinal:** `612` | **RVA:** `0x169950` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationJobObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AA` | **Ordinal:** `2264` | **RVA:** `0x169950` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationJobObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationJobObject` (SSN `0x1AA`): Updates or configures information job object within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!memmove`, `ntoskrnl!ExAcquireResourceExclusiveLite`; operates on `PsJobType`, `IoCompletionObjectType`; checks `SeDebugPrivilege`, `SePrivilegeCheck`. *(In user mode, `ntdll!ZwSetInformationJobObject` and `ntdll!NtSetInformationJobObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24031,7 +24031,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AB` | **Ordinal:** `613` | **RVA:** `0x169970` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntsetinformationkey)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AB` | **Ordinal:** `2265` | **RVA:** `0x169970` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntsetinformationkey)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationKey` (SSN `0x1AB`): [This function may be changed or removed from Windows without further notice.] Sets information for the specified registry key. *(In user mode, `ntdll!ZwSetInformationKey` and `ntdll!NtSetInformationKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24086,7 +24086,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationResourceManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AC` | **Ordinal:** `616` | **RVA:** `0x169990` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntsetinformationresourcemanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AC` | **Ordinal:** `2268` | **RVA:** `0x169990` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationResourceManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntsetinformationresourcemanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationResourceManager` (SSN `0x1AC`): The ZwSetInformationResourceManager routine is not used. *(In user mode, `ntdll!ZwSetInformationResourceManager` and `ntdll!NtSetInformationResourceManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24141,7 +24141,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationSymbolicLink`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AD` | **Ordinal:** `617` | **RVA:** `0x1699B0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationSymbolicLink`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AD` | **Ordinal:** `2269` | **RVA:** `0x1699B0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationSymbolicLink`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationSymbolicLink` (SSN `0x1AD`): Updates or configures information symbolic link within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ExRaiseDatatypeMisalignment`; operates on `ObReferenceObjectByHandle`, `ObpSymbolicLinkObjectType`; checks `SeSinglePrivilegeCheck`, `SeTcbPrivilege`. *(In user mode, `ntdll!ZwSetInformationSymbolicLink` and `ntdll!NtSetInformationSymbolicLink` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24200,7 +24200,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationToken`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AE` | **Ordinal:** `619` | **RVA:** `0x1699D0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationToken` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetinformationtoken)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AE` | **Ordinal:** `2271` | **RVA:** `0x1699D0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationToken` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetinformationtoken)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationToken` (SSN `0x1AE`): The NtSetInformationToken routine modifies information in a specified token. The calling process must have appropriate access rights to set the information. *(In user mode, `ntdll!ZwSetInformationToken` and `ntdll!NtSetInformationToken` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24256,7 +24256,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationTransaction`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AF` | **Ordinal:** `620` | **RVA:** `0x1699F0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntsetinformationtransaction)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1AF` | **Ordinal:** `2272` | **RVA:** `0x1699F0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationTransaction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntsetinformationtransaction)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationTransaction` (SSN `0x1AF`): The ZwSetInformationTransaction routine sets information for a specified transaction. *(In user mode, `ntdll!ZwSetInformationTransaction` and `ntdll!NtSetInformationTransaction` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24308,7 +24308,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationTransactionManager`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B0` | **Ordinal:** `621` | **RVA:** `0x169A10` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntsetinformationtransactionmanager)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B0` | **Ordinal:** `2273` | **RVA:** `0x169A10` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationTransactionManager` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntsetinformationtransactionmanager)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationTransactionManager` (SSN `0x1B0`): Do not call this routine from kernel-mode code. *(In user mode, `ntdll!ZwSetInformationTransactionManager` and `ntdll!NtSetInformationTransactionManager` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24365,7 +24365,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationVirtualMemory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B1` | **Ordinal:** `622` | **RVA:** `0x169A30` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSetInformationVirtualMemory` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwsetinformationvirtualmemory)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B1` | **Ordinal:** `2274` | **RVA:** `0x169A30` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSetInformationVirtualMemory` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwsetinformationvirtualmemory)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationVirtualMemory` (SSN `0x1B1`): The ZwSetInformationVirtualMemory routine performs an operation on a specified list of address ranges in the user address space of a process. *(In user mode, `ntdll!ZwSetInformationVirtualMemory` and `ntdll!NtSetInformationVirtualMemory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24425,7 +24425,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetInformationWorkerFactory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B2` | **Ordinal:** `623` | **RVA:** `0x169A50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationWorkerFactory`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B2` | **Ordinal:** `2275` | **RVA:** `0x169A50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetInformationWorkerFactory`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetInformationWorkerFactory` (SSN `0x1B2`): Updates or configures information worker factory within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!memmove`, `ntoskrnl!ObReferenceObjectByHandle`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwSetInformationWorkerFactory` and `ntdll!NtSetInformationWorkerFactory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24480,7 +24480,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetIntervalProfile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B3` | **Ordinal:** `624` | **RVA:** `0x169A70` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetIntervalProfile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B3` | **Ordinal:** `2276` | **RVA:** `0x169A70` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetIntervalProfile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetIntervalProfile` (SSN `0x1B3`): Updates or configures interval profile within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!KeSetIntervalProfile`; checks `SeSinglePrivilegeCheck`, `SeSystemProfilePrivilege`. *(In user mode, `ntdll!ZwSetIntervalProfile` and `ntdll!NtSetIntervalProfile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24535,7 +24535,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetIoCompletion`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B4` | **Ordinal:** `625` | **RVA:** `0x169A90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetIoCompletion`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B4` | **Ordinal:** `2277` | **RVA:** `0x169A90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetIoCompletion`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetIoCompletion` (SSN `0x1B4`): Updates or configures io completion within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!IoSetIoCompletionEx`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `IoCompletionObjectType`. *(In user mode, `ntdll!ZwSetIoCompletion` and `ntdll!NtSetIoCompletion` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24595,7 +24595,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetIoCompletionEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B5` | **Ordinal:** `626` | **RVA:** `0x169AB0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSetIoCompletionEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B5` | **Ordinal:** `2278` | **RVA:** `0x169AB0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSetIoCompletionEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetIoCompletionEx` (SSN `0x1B5`): Updates or configures io completion ex within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!IoSetIoCompletionEx`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `IoCompletionObjectType`. *(In user mode, `ntdll!ZwSetIoCompletionEx` and `ntdll!NtSetIoCompletionEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24654,7 +24654,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetLdtEntries`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B6` | **Ordinal:** `627` | **RVA:** `0x169AD0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSetLdtEntries`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B6` | **Ordinal:** `2279` | **RVA:** `0x169AD0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSetLdtEntries`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetLdtEntries` (SSN `0x1B6`): Build 26340 `NT executive` constant-return stub for `set ldt entries` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwSetLdtEntries` and `ntdll!NtSetLdtEntries` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24705,7 +24705,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetLowEventPair`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B7` | **Ordinal:** `628` | **RVA:** `0x169AF0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetLowEventPair`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B7` | **Ordinal:** `2280` | **RVA:** `0x169AF0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetLowEventPair`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetLowEventPair` (SSN `0x1B7`): Build 26340 `NT executive` constant-return stub for `set low event pair` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwSetLowEventPair` and `ntdll!NtSetLowEventPair` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24751,7 +24751,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetLowWaitHighEventPair`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B8` | **Ordinal:** `629` | **RVA:** `0x169B10` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetLowWaitHighEventPair`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B8` | **Ordinal:** `2281` | **RVA:** `0x169B10` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetLowWaitHighEventPair`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetLowWaitHighEventPair` (SSN `0x1B8`): Build 26340 `NT executive` constant-return stub for `set low wait high event pair` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwSetLowWaitHighEventPair` and `ntdll!NtSetLowWaitHighEventPair` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24802,7 +24802,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetQuotaInformationFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B9` | **Ordinal:** `630` | **RVA:** `0x169B30` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetQuotaInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetquotainformationfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1B9` | **Ordinal:** `2282` | **RVA:** `0x169B30` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetQuotaInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetquotainformationfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetQuotaInformationFile` (SSN `0x1B9`): The NtSetQuotaInformationFile routine changes quota entries for the volume associated with the FileHandle parameter. All of the quota entries in the specified buffer are applied to the volume. *(In user mode, `ntdll!ZwSetQuotaInformationFile` and `ntdll!NtSetQuotaInformationFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24857,7 +24857,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetSecurityObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BA` | **Ordinal:** `631` | **RVA:** `0x169B50` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetSecurityObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetsecurityobject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BA` | **Ordinal:** `2283` | **RVA:** `0x169B50` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetSecurityObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetsecurityobject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetSecurityObject` (SSN `0x1BA`): The NtSetSecurityObject routine sets an object's security state. *(In user mode, `ntdll!ZwSetSecurityObject` and `ntdll!NtSetSecurityObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24910,7 +24910,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetSystemEnvironmentValue`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BB` | **Ordinal:** `632` | **RVA:** `0x169B70` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetSystemEnvironmentValue`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BB` | **Ordinal:** `2284` | **RVA:** `0x169B70` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetSystemEnvironmentValue`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetSystemEnvironmentValue` (SSN `0x1BB`): Updates or configures system environment value within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!RtlUnicodeToMultiByteSize`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwSetSystemEnvironmentValue` and `ntdll!NtSetSystemEnvironmentValue` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -24965,7 +24965,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetSystemEnvironmentValueEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BC` | **Ordinal:** `633` | **RVA:** `0x169B90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetSystemEnvironmentValueEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BC` | **Ordinal:** `2285` | **RVA:** `0x169B90` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetSystemEnvironmentValueEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetSystemEnvironmentValueEx` (SSN `0x1BC`): Updates or configures system environment value ex within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ExSetFirmwareEnvironmentVariable`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!SeSinglePrivilegeCheck`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwSetSystemEnvironmentValueEx` and `ntdll!NtSetSystemEnvironmentValueEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25023,7 +25023,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetSystemInformation`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BD` | **Ordinal:** `634` | **RVA:** `0x169BB0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetSystemInformation`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BD` | **Ordinal:** `2286` | **RVA:** `0x169BB0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetSystemInformation`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetSystemInformation` (SSN `0x1BD`): Updates or configures system information within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!MmUnloadSystemImage`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!KeSynchronizeWithDynamicProcessors`; operates on `ObReferenceObjectByHandle`, `PsProcessType`; checks `SeSinglePrivilegeCheck`, `SeDebugPrivilege`. *(In user mode, `ntdll!ZwSetSystemInformation` and `ntdll!NtSetSystemInformation` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25080,7 +25080,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetSystemPowerState`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BE` | **Ordinal:** `635` | **RVA:** `0x169BD0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetSystemPowerState`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BE` | **Ordinal:** `2287` | **RVA:** `0x169BD0` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetSystemPowerState`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetSystemPowerState` (SSN `0x1BE`): Updates or configures system power state within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!PsGetCurrentServerSilo`, `ntoskrnl!PsIsHostSilo`, `ntoskrnl!PsTerminateServerSilo`; checks `SeSinglePrivilegeCheck`, `SeShutdownPrivilege`. *(In user mode, `ntdll!ZwSetSystemPowerState` and `ntdll!NtSetSystemPowerState` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25134,7 +25134,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetSystemTime`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BF` | **Ordinal:** `636` | **RVA:** `0x169BF0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetSystemTime`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1BF` | **Ordinal:** `2288` | **RVA:** `0x169BF0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetSystemTime`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetSystemTime` (SSN `0x1BF`): Updates or configures system time within the NT executive; delegates to `ntoskrnl!PsGetCurrentServerSiloGlobals`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!RtlIsMultiSessionSku`, `ntoskrnl!RtlCapabilityCheck`; checks `SeSinglePrivilegeCheck`, `SeSystemtimePrivilege`. *(In user mode, `ntdll!ZwSetSystemTime` and `ntdll!NtSetSystemTime` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25185,7 +25185,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetThreadExecutionState`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C0` | **Ordinal:** `637` | **RVA:** `0x169C10` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetThreadExecutionState`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C0` | **Ordinal:** `2289` | **RVA:** `0x169C10` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSetThreadExecutionState`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetThreadExecutionState` (SSN `0x1C0`): Updates or configures thread execution state within the NT executive; delegates to `ntoskrnl!PoCaptureReasonContext`, `ntoskrnl!PopPowerRequestCreateCommon`, `ntoskrnl!PoDestroyReasonContext`, `ntoskrnl!PopGetLegacyPowerRequestFlags`. *(In user mode, `ntdll!ZwSetThreadExecutionState` and `ntdll!NtSetThreadExecutionState` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25238,7 +25238,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetTimer2`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C1` | **Ordinal:** `639` | **RVA:** `0x169C30` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetTimer2`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C1` | **Ordinal:** `2291` | **RVA:** `0x169C30` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetTimer2`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetTimer2` (SSN `0x1C1`): Updates or configures timer2 within the NT executive; delegates to `ntoskrnl!ExpSetTimer2`. *(In user mode, `ntdll!ZwSetTimer2` and `ntdll!NtSetTimer2` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25294,7 +25294,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetTimerEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C2` | **Ordinal:** `640` | **RVA:** `0x169C50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetTimerEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C2` | **Ordinal:** `2292` | **RVA:** `0x169C50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSetTimerEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetTimerEx` (SSN `0x1C2`): Updates or configures timer ex within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExpSetTimerObject`, `ntoskrnl!ExpSetTimerObject2`; operates on `ObReferenceObjectByHandle`, `ExTimerObjectType`. *(In user mode, `ntdll!ZwSetTimerEx` and `ntdll!NtSetTimerEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25349,7 +25349,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetTimerResolution`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C3` | **Ordinal:** `641` | **RVA:** `0x169C70` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetTimerResolution`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C3` | **Ordinal:** `2293` | **RVA:** `0x169C70` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtSetTimerResolution`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetTimerResolution` (SSN `0x1C3`): Updates or configures timer resolution within the NT executive; delegates to `ntoskrnl!ExAcquireTimeRefreshLockExclusive`, `ntoskrnl!PoTraceSystemTimerResolution`, `ntoskrnl!ExpUpdateTimerResolution`, `ntoskrnl!KeAbPostRelease`. *(In user mode, `ntdll!ZwSetTimerResolution` and `ntdll!NtSetTimerResolution` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25402,7 +25402,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetUuidSeed`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C4` | **Ordinal:** `642` | **RVA:** `0x169C90` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetUuidSeed`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C4` | **Ordinal:** `2294` | **RVA:** `0x169C90` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetUuidSeed`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetUuidSeed` (SSN `0x1C4`): Updates or configures uuid seed within the NT executive; delegates to `ntoskrnl!SeCaptureSubjectContext`, `ntoskrnl!RtlLengthRequiredSid`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!RtlInitializeSid`; checks `SeAccessCheck`. *(In user mode, `ntdll!ZwSetUuidSeed` and `ntdll!NtSetUuidSeed` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25458,7 +25458,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetVolumeInformationFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C5` | **Ordinal:** `644` | **RVA:** `0x169CB0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetVolumeInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwsetvolumeinformationfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C5` | **Ordinal:** `2296` | **RVA:** `0x169CB0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtSetVolumeInformationFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwsetvolumeinformationfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetVolumeInformationFile` (SSN `0x1C5`): The ZwSetVolumeInformationFile routine modifies information about the volume associated with a given file, directory, storage device, or volume. *(In user mode, `ntdll!ZwSetVolumeInformationFile` and `ntdll!NtSetVolumeInformationFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25514,7 +25514,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSetWnfProcessNotificationEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C6` | **Ordinal:** `645` | **RVA:** `0x169CD0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetWnfProcessNotificationEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C6` | **Ordinal:** `2297` | **RVA:** `0x169CD0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSetWnfProcessNotificationEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSetWnfProcessNotificationEvent` (SSN `0x1C6`): Updates or configures wnf process notification event within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeLeaveCriticalRegion`, `ntoskrnl!ExpWnfCreateProcessContext`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `ExEventObjectType`. *(In user mode, `ntdll!ZwSetWnfProcessNotificationEvent` and `ntdll!NtSetWnfProcessNotificationEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25565,7 +25565,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwShutdownSystem`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C7` | **Ordinal:** `646` | **RVA:** `0x169CF0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtShutdownSystem`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C7` | **Ordinal:** `2298` | **RVA:** `0x169CF0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtShutdownSystem`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtShutdownSystem` (SSN `0x1C7`): Shuts down system within the NT executive; delegates to `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!ExRebootSystemForRecovery`, `ntoskrnl!NtSetSystemPowerState`; checks `SeSinglePrivilegeCheck`, `SeShutdownPrivilege`. *(In user mode, `ntdll!ZwShutdownSystem` and `ntdll!NtShutdownSystem` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25616,7 +25616,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwShutdownWorkerFactory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C8` | **Ordinal:** `647` | **RVA:** `0x169D10` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtShutdownWorkerFactory`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C8` | **Ordinal:** `2299` | **RVA:** `0x169D10` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtShutdownWorkerFactory`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtShutdownWorkerFactory` (SSN `0x1C8`): Shuts down worker factory within the NT executive; delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExpShutdownWorkerFactory`, `ntoskrnl!ExWaitForRundownProtectionRelease`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwShutdownWorkerFactory` and `ntdll!NtShutdownWorkerFactory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25671,7 +25671,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSignalAndWaitForSingleObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C9` | **Ordinal:** `648` | **RVA:** `0x169D30` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSignalAndWaitForSingleObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1C9` | **Ordinal:** `2300` | **RVA:** `0x169D30` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSignalAndWaitForSingleObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSignalAndWaitForSingleObject` (SSN `0x1C9`): Signals and wait for single object within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandleWithTag`, `ntoskrnl!KeSetEvent`, `ntoskrnl!KeWaitForSingleObject`, `ntoskrnl!ObpPushStackInfo`; operates on `ObReferenceObjectByHandleWithTag`, `ExEventObjectType`. *(In user mode, `ntdll!ZwSignalAndWaitForSingleObject` and `ntdll!NtSignalAndWaitForSingleObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25724,7 +25724,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSinglePhaseReject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CA` | **Ordinal:** `649` | **RVA:** `0x169D50` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSinglePhaseReject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntsinglephasereject)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CA` | **Ordinal:** `2301` | **RVA:** `0x169D50` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSinglePhaseReject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-ntsinglephasereject)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSinglePhaseReject` (SSN `0x1CA`): The ZwSinglePhaseReject routine informs KTM that the calling resource manager will not support single-phase commit operations for a specified enlistment. *(In user mode, `ntdll!ZwSinglePhaseReject` and `ntdll!NtSinglePhaseReject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25774,7 +25774,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwStartProfile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CB` | **Ordinal:** `650` | **RVA:** `0x169D70` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtStartProfile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CB` | **Ordinal:** `2302` | **RVA:** `0x169D70` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtStartProfile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtStartProfile` (SSN `0x1CB`): Starts profile within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeWaitForSingleObject`, `ntoskrnl!KeQueryActiveProcessorCountEx`, `ntoskrnl!MmSizeOfMdl`; operates on `ObReferenceObjectByHandle`, `ExProfileObjectType`. *(In user mode, `ntdll!ZwStartProfile` and `ntdll!NtStartProfile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25826,7 +25826,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwStopProfile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CC` | **Ordinal:** `651` | **RVA:** `0x169D90` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtStopProfile`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CC` | **Ordinal:** `2303` | **RVA:** `0x169D90` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtStopProfile`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtStopProfile` (SSN `0x1CC`): Stops profile within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeWaitForSingleObject`, `ntoskrnl!KeReleaseMutex`, `ntoskrnl!KeStopProfile`; operates on `ObReferenceObjectByHandle`, `ExProfileObjectType`. *(In user mode, `ntdll!ZwStopProfile` and `ntdll!NtStopProfile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25881,7 +25881,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSubmitIoRing`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CD` | **Ordinal:** `652` | **RVA:** `0x169DB0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSubmitIoRing`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CD` | **Ordinal:** `2304` | **RVA:** `0x169DB0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSubmitIoRing`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSubmitIoRing` (SSN `0x1CD`): Submits io ring within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!IopIoRingSetupCompletionWait`, `ntoskrnl!IopProcessIoRingEntry`, `ntoskrnl!IopIoRingWaitForCompletionEvent`; operates on `ObReferenceObjectByHandle`, `IoRingObjectType`. *(In user mode, `ntdll!ZwSubmitIoRing` and `ntdll!NtSubmitIoRing` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25937,7 +25937,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSubscribeWnfStateChange`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CE` | **Ordinal:** `653` | **RVA:** `0x169DD0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSubscribeWnfStateChange`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CE` | **Ordinal:** `2305` | **RVA:** `0x169DD0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtSubscribeWnfStateChange`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSubscribeWnfStateChange` (SSN `0x1CE`): Subscribes to wnf state change within the NT executive; delegates to `ntoskrnl!ExRaiseAccessViolation`, `ntoskrnl!ExpWnfSubscribeWnfStateChange`, `ntoskrnl!KeLeaveCriticalRegionThread`. *(In user mode, `ntdll!ZwSubscribeWnfStateChange` and `ntdll!NtSubscribeWnfStateChange` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -25989,7 +25989,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSuspendProcess`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CF` | **Ordinal:** `654` | **RVA:** `0x169DF0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSuspendProcess`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1CF` | **Ordinal:** `2306` | **RVA:** `0x169DF0` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtSuspendProcess`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSuspendProcess` (SSN `0x1CF`): Suspends process within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsSuspendProcess`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwSuspendProcess` and `ntdll!NtSuspendProcess` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26040,7 +26040,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSuspendThread`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D0` | **Ordinal:** `655` | **RVA:** `0x169E10` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSuspendThread`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D0` | **Ordinal:** `2307` | **RVA:** `0x169E10` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtSuspendThread`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSuspendThread` (SSN `0x1D0`): Suspends thread within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsSuspendThread`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `PsThreadType`. *(In user mode, `ntdll!ZwSuspendThread` and `ntdll!NtSuspendThread` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26096,7 +26096,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwSystemDebugControl`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D1` | **Ordinal:** `656` | **RVA:** `0x169E30` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSystemDebugControl`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D1` | **Ordinal:** `2308` | **RVA:** `0x169E30` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtSystemDebugControl`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtSystemDebugControl` (SSN `0x1D1`): Executes NT executive `system debug control` operation in `ntdll.dll`; delegates to `ntoskrnl!memset_0`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ExRaiseDatatypeMisalignment`; checks `SeSinglePrivilegeCheck`, `SeDebugPrivilege`. *(In user mode, `ntdll!ZwSystemDebugControl` and `ntdll!NtSystemDebugControl` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26151,7 +26151,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwTerminateEnclave`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D2` | **Ordinal:** `657` | **RVA:** `0x169E50` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtTerminateEnclave`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D2` | **Ordinal:** `2309` | **RVA:** `0x169E50` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtTerminateEnclave`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtTerminateEnclave` (SSN `0x1D2`): Terminates enclave within the NT executive; delegates to `ntoskrnl!MiObtainReferencedVadEx`, `ntoskrnl!MiTerminateEnclave`, `ntoskrnl!MiUnlockAndDereferenceVad`. *(In user mode, `ntdll!ZwTerminateEnclave` and `ntdll!NtTerminateEnclave` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26202,7 +26202,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwTerminateJobObject`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D3` | **Ordinal:** `658` | **RVA:** `0x169E70` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtTerminateJobObject`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D3` | **Ordinal:** `2310` | **RVA:** `0x169E70` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtTerminateJobObject`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtTerminateJobObject` (SSN `0x1D3`): Terminates job object within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!PspTerminateAllProcessesInJobHierarchy`, `ntoskrnl!ObfDereferenceObject`, `ntoskrnl!EtwTraceJob`; operates on `ObReferenceObjectByHandle`, `PsJobType`. *(In user mode, `ntdll!ZwTerminateJobObject` and `ntdll!NtTerminateJobObject` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26248,7 +26248,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwTestAlert`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D4` | **Ordinal:** `661` | **RVA:** `0x169E90` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtTestAlert`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D4` | **Ordinal:** `2313` | **RVA:** `0x169E90` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtTestAlert`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtTestAlert` (SSN `0x1D4`): Tests alert within the NT executive; delegates to `ntoskrnl!KeTestAlertThread`. *(In user mode, `ntdll!ZwTestAlert` and `ntdll!NtTestAlert` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26289,7 +26289,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwThawRegistry`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D5` | **Ordinal:** `662` | **RVA:** `0x169EB0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtThawRegistry`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D5` | **Ordinal:** `2314` | **RVA:** `0x169EB0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtThawRegistry`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtThawRegistry` (SSN `0x1D5`): Thaws registry within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!SeSinglePrivilegeCheck`, `ntoskrnl!CmpAttachToRegistryProcess`, `ntoskrnl!CmThawRegistry`; checks `SeSinglePrivilegeCheck`, `SeBackupPrivilege`. *(In user mode, `ntdll!ZwThawRegistry` and `ntdll!NtThawRegistry` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26329,7 +26329,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwThawTransactions`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D6` | **Ordinal:** `663` | **RVA:** `0x169ED0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtThawTransactions`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D6` | **Ordinal:** `2315` | **RVA:** `0x169ED0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtThawTransactions`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtThawTransactions` (SSN `0x1D6`): Thaws transactions within the NT executive; invoked by `wow64!whNtThawTransactions`. *(In user mode, `ntdll!ZwThawTransactions` and `ntdll!NtThawTransactions` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26377,7 +26377,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwTraceControl`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D7` | **Ordinal:** `664` | **RVA:** `0x169EF0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtTraceControl`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D7` | **Ordinal:** `2316` | **RVA:** `0x169EF0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `ntoskrnl!NtTraceControl`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtTraceControl` (SSN `0x1D7`): Records trace telemetry for control within the NT executive; delegates to `ntoskrnl!PsGetCurrentServerSiloGlobals`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!memmove`. *(In user mode, `ntdll!ZwTraceControl` and `ntdll!NtTraceControl` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26434,7 +26434,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwTranslateFilePath`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D8` | **Ordinal:** `666` | **RVA:** `0x169F10` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtTranslateFilePath`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D8` | **Ordinal:** `2318` | **RVA:** `0x169F10` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtTranslateFilePath`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtTranslateFilePath` (SSN `0x1D8`): Translates file path within the NT executive; delegates to `ntoskrnl!PsIsCurrentThreadInServerSilo`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!memmove`, `ntoskrnl!ProbeForWrite`; checks `PsIsCurrentThreadInServerSilo`, `SeSinglePrivilegeCheck`. *(In user mode, `ntdll!ZwTranslateFilePath` and `ntdll!NtTranslateFilePath` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26484,7 +26484,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUmsThreadYield`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D9` | **Ordinal:** `667` | **RVA:** `0x169F30` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtUmsThreadYield`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1D9` | **Ordinal:** `2319` | **RVA:** `0x169F30` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtUmsThreadYield`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUmsThreadYield` (SSN `0x1D9`): Build 26340 `NT executive` constant-return stub for `ums thread yield` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwUmsThreadYield` and `ntdll!NtUmsThreadYield` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26532,7 +26532,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUnloadDriver`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DA` | **Ordinal:** `668` | **RVA:** `0x169F50` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtUnloadDriver` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwunloaddriver)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DA` | **Ordinal:** `2320` | **RVA:** `0x169F50` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtUnloadDriver` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwunloaddriver)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUnloadDriver` (SSN `0x1DA`): The ZwUnloadDriver routine unloads a driver from the system. Use this routine with extreme caution (see the Remarks section below). *(In user mode, `ntdll!ZwUnloadDriver` and `ntdll!NtUnloadDriver` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26584,7 +26584,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUnloadKey`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DB` | **Ordinal:** `669` | **RVA:** `0x169F70` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtUnloadKey`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DB` | **Ordinal:** `2321` | **RVA:** `0x169F70` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtUnloadKey`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUnloadKey` (SSN `0x1DB`): Unloads key within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmUnloadKey`, `ntoskrnl!CmCleanupThreadInfo`. *(In user mode, `ntdll!ZwUnloadKey` and `ntdll!NtUnloadKey` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26637,7 +26637,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUnloadKey2`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DC` | **Ordinal:** `670` | **RVA:** `0x169F90` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtUnloadKey2`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DC` | **Ordinal:** `2322` | **RVA:** `0x169F90` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtUnloadKey2`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUnloadKey2` (SSN `0x1DC`): Unloads key2 within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmUnloadKey`, `ntoskrnl!CmCleanupThreadInfo`. *(In user mode, `ntdll!ZwUnloadKey2` and `ntdll!NtUnloadKey2` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26691,7 +26691,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUnloadKeyEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DD` | **Ordinal:** `671` | **RVA:** `0x169FB0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtUnloadKeyEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DD` | **Ordinal:** `2323` | **RVA:** `0x169FB0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtUnloadKeyEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUnloadKeyEx` (SSN `0x1DD`): Unloads key ex within the NT executive; delegates to `ntoskrnl!CmpInitializeThreadInfo`, `ntoskrnl!CmUnloadKey`, `ntoskrnl!CmCleanupThreadInfo`. *(In user mode, `ntdll!ZwUnloadKeyEx` and `ntdll!NtUnloadKeyEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26748,7 +26748,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUnlockFile`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DE` | **Ordinal:** `672` | **RVA:** `0x169FD0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtUnlockFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntunlockfile)
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DE` | **Ordinal:** `2324` | **RVA:** `0x169FD0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtUnlockFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntunlockfile)
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUnlockFile` (SSN `0x1DE`): The NtUnlockFile routine unlocks a byte-range lock in a file. *(In user mode, `ntdll!ZwUnlockFile` and `ntdll!NtUnlockFile` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26807,7 +26807,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUnlockVirtualMemory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DF` | **Ordinal:** `673` | **RVA:** `0x169FF0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtUnlockVirtualMemory`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1DF` | **Ordinal:** `2325` | **RVA:** `0x169FF0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtUnlockVirtualMemory`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUnlockVirtualMemory` (SSN `0x1DF`): Unlocks virtual memory within the NT executive; delegates to `ntoskrnl!MiLockUnlockCommon`, `ntoskrnl!MiVmAccessLoggingEnabled`, `ntoskrnl!KiStackAttachProcess`, `ntoskrnl!MiLockVadRange`. *(In user mode, `ntdll!ZwUnlockVirtualMemory` and `ntdll!NtUnlockVirtualMemory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26863,7 +26863,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUnmapViewOfSectionEx`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E0` | **Ordinal:** `675` | **RVA:** `0x16A010` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtUnmapViewOfSectionEx`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E0` | **Ordinal:** `2327` | **RVA:** `0x16A010` | **CC:** `stdcall` | **x86 stack:** `12B` | **Kernel Handler:** `ntoskrnl!NtUnmapViewOfSectionEx`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUnmapViewOfSectionEx` (SSN `0x1E0`): Unmaps view of section ex within the NT executive; delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!MiUnmapViewOfSection`, `ntoskrnl!ObfDereferenceObjectWithTag`; operates on `PsProcessType`. *(In user mode, `ntdll!ZwUnmapViewOfSectionEx` and `ntdll!NtUnmapViewOfSectionEx` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26914,7 +26914,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUnsubscribeWnfStateChange`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E1` | **Ordinal:** `676` | **RVA:** `0x16A030` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtUnsubscribeWnfStateChange`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E1` | **Ordinal:** `2328` | **RVA:** `0x16A030` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtUnsubscribeWnfStateChange`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUnsubscribeWnfStateChange` (SSN `0x1E1`): Unsubscribes from wnf state change within the NT executive; delegates to `ntoskrnl!ExpCaptureWnfStateName`, `ntoskrnl!ExpWnfAcquireSubscriptionByName`, `ntoskrnl!ExpWnfDeleteSubscription`, `ntoskrnl!KeLeaveCriticalRegion`. *(In user mode, `ntdll!ZwUnsubscribeWnfStateChange` and `ntdll!NtUnsubscribeWnfStateChange` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -26969,7 +26969,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwUpdateWnfStateData`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E2` | **Ordinal:** `677` | **RVA:** `0x16A050` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtUpdateWnfStateData`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E2` | **Ordinal:** `2329` | **RVA:** `0x16A050` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `ntoskrnl!NtUpdateWnfStateData`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtUpdateWnfStateData` (SSN `0x1E2`): Updates wnf state data within the NT executive; delegates to `ntoskrnl!ExpNtUpdateWnfStateData`. *(In user mode, `ntdll!ZwUpdateWnfStateData` and `ntdll!NtUpdateWnfStateData` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -27024,7 +27024,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwVdmControl`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E3` | **Ordinal:** `678` | **RVA:** `0x16A070` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtVdmControl`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E3` | **Ordinal:** `2330` | **RVA:** `0x16A070` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtVdmControl`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtVdmControl` (SSN `0x1E3`): Build 26340 `NT executive` constant-return stub for `vdm control` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwVdmControl` and `ntdll!NtVdmControl` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -27073,7 +27073,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWaitForAlertByThreadId`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E4` | **Ordinal:** `679` | **RVA:** `0x16A090` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtWaitForAlertByThreadId`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E4` | **Ordinal:** `2331` | **RVA:** `0x16A090` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `ntoskrnl!NtWaitForAlertByThreadId`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWaitForAlertByThreadId` (SSN `0x1E4`): Waits on for alert by thread id within the NT executive; delegates to `ntoskrnl!KeWaitForAlertByThreadId`. *(In user mode, `ntdll!ZwWaitForAlertByThreadId` and `ntdll!NtWaitForAlertByThreadId` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -27127,7 +27127,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWaitForDebugEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E5` | **Ordinal:** `680` | **RVA:** `0x16A0B0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtWaitForDebugEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E5` | **Ordinal:** `2332` | **RVA:** `0x16A0B0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtWaitForDebugEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWaitForDebugEvent` (SSN `0x1E5`): Waits on for debug event within the NT executive; delegates to `ntoskrnl!memset_0`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeWaitForSingleObject`, `ntoskrnl!ObfDereferenceObject`; operates on `ObReferenceObjectByHandle`, `DbgkDebugObjectType`; synchronizes via `ExAcquireFastMutex`. *(In user mode, `ntdll!ZwWaitForDebugEvent` and `ntdll!NtWaitForDebugEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -27185,7 +27185,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWaitForKeyedEvent`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E6` | **Ordinal:** `681` | **RVA:** `0x16A0D0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtWaitForKeyedEvent`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E6` | **Ordinal:** `2333` | **RVA:** `0x16A0D0` | **CC:** `stdcall` | **x86 stack:** `16B` | **Kernel Handler:** `ntoskrnl!NtWaitForKeyedEvent`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWaitForKeyedEvent` (SSN `0x1E6`): Waits on for keyed event within the NT executive; delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`, `ntoskrnl!ExfAcquirePushLockExclusiveEx`, `ntoskrnl!KeIsScalableAutoBoostEnabled`; operates on `ObReferenceObjectByHandle`. *(In user mode, `ntdll!ZwWaitForKeyedEvent` and `ntdll!NtWaitForKeyedEvent` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -27244,7 +27244,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWaitForWorkViaWorkerFactory`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E7` | **Ordinal:** `685` | **RVA:** `0x16A0F0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtWaitForWorkViaWorkerFactory`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E7` | **Ordinal:** `2337` | **RVA:** `0x16A0F0` | **CC:** `stdcall` | **x86 stack:** `20B` | **Kernel Handler:** `ntoskrnl!NtWaitForWorkViaWorkerFactory`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWaitForWorkViaWorkerFactory` (SSN `0x1E7`): Waits on for work via worker factory within the NT executive; delegates to `ntoskrnl!ProbeForWrite`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!KiRaiseIrqlProcessIrqlFlags`; operates on `ObReferenceObjectByHandle`, `AlpcPortObjectType`. *(In user mode, `ntdll!ZwWaitForWorkViaWorkerFactory` and `ntdll!NtWaitForWorkViaWorkerFactory` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -27297,7 +27297,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWaitHighEventPair`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E8` | **Ordinal:** `686` | **RVA:** `0x16A110` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtWaitHighEventPair`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E8` | **Ordinal:** `2338` | **RVA:** `0x16A110` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtWaitHighEventPair`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWaitHighEventPair` (SSN `0x1E8`): Build 26340 `NT executive` constant-return stub for `wait high event pair` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwWaitHighEventPair` and `ntdll!NtWaitHighEventPair` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 
@@ -27343,7 +27343,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 ### `ntdll!ZwWaitLowEventPair`
 
-**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E9` | **Ordinal:** `687` | **RVA:** `0x16A130` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtWaitLowEventPair`
+**Kind:** `ZwSyscallAlias` | **SSN:** `0x1E9` | **Ordinal:** `2339` | **RVA:** `0x16A130` | **CC:** `stdcall` | **x86 stack:** `4B` | **Kernel Handler:** `ntoskrnl!NtWaitLowEventPair`
 
 User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtWaitLowEventPair` (SSN `0x1E9`): Build 26340 `NT executive` constant-return stub for `wait low event pair` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines. *(In user mode, `ntdll!ZwWaitLowEventPair` and `ntdll!NtWaitLowEventPair` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
 

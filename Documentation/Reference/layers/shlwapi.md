@@ -48,7 +48,7 @@ Executes Win32/Shell path utility `file exists def ext w` operation in `shlwapi.
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_4(bufferBuf, 0U);
@@ -128,7 +128,7 @@ Maps handle within the Windows Shell (exported by ordinal `#11`; PDB symbol `SHM
 | 4 | `options` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling options behavior. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_11(nullptr, 0U, 0U, 0U, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -167,7 +167,7 @@ Writes data block list within the Windows Shell (exported by ordinal `#17`; PDB 
 | 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_17(nullptr, &outValueVal);
@@ -287,7 +287,7 @@ Searches for data block within the Windows Shell (exported by ordinal `#22`; PDB
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_22(&outValueVal, 0);
@@ -357,7 +357,7 @@ Determines whether a character is an alphabetical character. This determination 
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
 
 - **Returns:** Type: BOOL If the character is alphabetical, the return value is nonzero. If the character is not alphabetical, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_25(wchar_t{});
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -378,7 +378,7 @@ Determines whether a character is uppercase. This determination is based on the 
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
 
 - **Returns:** Type: BOOL If the character is uppercase, the return value is nonzero. If the character is not uppercase, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_26(wchar_t{});
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -399,7 +399,7 @@ Tests whether char lower w within the Win32 USER subsystem (UTF-16 wide-characte
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Value parameter (`wchar_t`) specifying ch. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_27(wchar_t{});
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -420,7 +420,7 @@ Determines whether a character is either an alphabetical or a numeric character.
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
 
 - **Returns:** Type: BOOL If the character is alphanumeric, the return value is nonzero. If the character is not alphanumeric, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_28(wchar_t{});
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -441,7 +441,7 @@ Tests whether char blank w within the Shell lightweight utilities (UTF-16 wide-c
 | 0 | `shortValue` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying short value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_30(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -462,7 +462,7 @@ Tests whether char punct w within the Shell lightweight utilities (UTF-16 wide-c
 | 0 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_31(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -483,7 +483,7 @@ Tests whether char cntrl w within the Shell lightweight utilities (UTF-16 wide-c
 | 0 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_32(0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -504,7 +504,7 @@ Tests whether char digit w within the Shell lightweight utilities (UTF-16 wide-c
 | 0 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_33(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -525,7 +525,7 @@ Tests whether char x digit w within the Shell lightweight utilities (UTF-16 wide
 | 0 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_34(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -547,7 +547,7 @@ Retrieves string type3 ex w within the Shell lightweight utilities (UTF-16 wide-
 | 2 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_35(nullptr, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -571,7 +571,7 @@ Appends a new item to the end of the specified menu bar, drop-down menu, submenu
 | 3 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_36(nullptr, 0U, 0ULL, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -811,7 +811,7 @@ Copies the specified accelerator table. This function is used to obtain the acce
 | 2 | `cAccelEntries` | `std::int32_t` | `in` | `4/4B` | Type: int The number of ACCEL structures to copy to the buffer pointed to by the lpAccelDst parameter. |
 
 - **Returns:** Type: int If lpAccelDst is NULL , the return value specifies the number of accelerator-table entries in the original table. Otherwise, it specifies the number of accelerator-table entries that were copied.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_46(nullptr, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -834,7 +834,7 @@ Creates an accelerator table. (Forwarded directly from `shlwapi!Ordinal_47` to `
 | 1 | `cAccel` | `std::int32_t` | `in` | `4/4B` | Type: int The number of ACCEL structures in the array. This must be within the range 1 to 32767 or the function will fail. |
 
 - **Returns:** Type: HACCEL If the function succeeds, the return value is the handle to the created accelerator table; otherwise, it is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_47(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -858,7 +858,7 @@ The CreateDC function creates a device context (DC) for a device using the speci
 | 3 | `pdm` | `const void*` | `in` | `8/4B` | A pointer to a DEVMODE structure containing device-specific initialization data for the device driver. |
 
 - **Returns:** If the function succeeds, the return value is the handle to a DC for the specified device. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_48(L"", L"", L"", nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -980,7 +980,7 @@ The CreateFontIndirect function creates a logical font that has the specified ch
 | 0 | `logFont` | `const void*` | `in` | `8/4B` | A pointer to a LOGFONT structure that defines the characteristics of the logical font. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a logical font. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_53(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1004,7 +1004,7 @@ The CreateIC function creates an information context for the specified device. T
 | 3 | `pdm` | `const void*` | `in` | `8/4B` | A pointer to a DEVMODE structure containing device-specific initialization data for the device driver. |
 
 - **Returns:** If the function succeeds, the return value is the handle to an information context. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_54(L"", L"", L"", nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1099,7 +1099,7 @@ Creates a modal dialog box from a dialog box template in memory. Before displayi
 | 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
 - **Returns:** Type: INT_PTR If the function succeeds, the return value is the nResult parameter specified in the call to the EndDialog function that was used to terminate the dialog box.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_58(nullptr, nullptr, nullptr, nullptr, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -1146,7 +1146,7 @@ Dispatches a message to a window procedure. It is typically used to dispatch a m
 | 0 | `msg` | `const void*` | `in` | `8/4B` | Type: const MSG * A pointer to a structure that contains the message. |
 
 - **Returns:** Type: LRESULT The return value specifies the value returned by the window procedure. Although its meaning depends on the message being dispatched, the return value generally is ignored.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_60(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1171,7 +1171,7 @@ The DrawText function draws formatted text in the specified rectangle. It format
 | 4 | `format` | `std::uint32_t` | `in` | `4/4B` | The method of formatting the text. This parameter can be one or more of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the height of the text in logical units. If DT_VCENTER or DT_BOTTOM is specified, the return value is the offset from lpRect-&gt;top to the bottom of the drawn text If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_61(nullptr, L"", 0, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1195,7 +1195,7 @@ The EnumFontFamilies function enumerates the fonts in a specified font family th
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | A pointer to application-supplied data. The data is passed to the callback function along with the font information. |
 
 - **Returns:** The return value is the last value returned by the callback function. Its meaning is implementation specific.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_62(nullptr, L"", nullptr, 0LL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1220,7 +1220,7 @@ The EnumFontFamiliesEx function enumerates all uniquely-named fonts in the syste
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter is not used and must be zero. |
 
 - **Returns:** The return value is the last value returned by the callback function. This value depends on which font families are available for the specified device.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_63(nullptr, nullptr, nullptr, 0LL, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1244,7 +1244,7 @@ Enumerates resource names w within the Win32 Kernel32 layer (UTF-16 wide-charact
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Value parameter (`std::intptr_t`) specifying param. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_64(nullptr, L"", nullptr, 0LL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1340,7 +1340,7 @@ Formats a message string. The function requires a message definition as input. T
 | 6 | `arguments` | `void*` | `in, opt` | `8/4B` | An array of values that are used as insert values in the formatted message. A %1 in the format string indicates the first value in the Arguments array; a %2 indicates the second argument; and so on. |
 
 - **Returns:** If the function succeeds, the return value is the number of TCHARs stored in the output buffer, excluding the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_68(0U, nullptr, 0U, 0U, bufferBuf, 0U, nullptr);
@@ -1412,7 +1412,7 @@ Retrieves the name of the class to which the specified window belongs. (Forwarde
 | 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The length of the *lpClassName* buffer, in characters. The buffer must be large enough to include the terminating null character; otherwise, the class name string is truncated to nMaxCount-1 characters. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t classNameBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_71(nullptr, classNameBuf, 0);
@@ -1437,7 +1437,7 @@ Retrieves from the clipboard the name of the specified registered format. The fu
 | 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied to the buffer. If the name exceeds this limit, it is truncated. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the string copied to the buffer. If the function fails, the return value is zero, indicating that the requested format does not exist or is predefined. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t formatNameBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_72(0U, formatNameBuf, 0);
@@ -1587,7 +1587,7 @@ Copies the text string of the specified menu item into the specified buffer. Not
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uIDItem parameter is interpreted. This parameter must be one of the following values. |
 
 - **Returns:** Type: int If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. If the specified item is not of type MIIM_STRING or MFT_STRING , then the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t stringBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_78(nullptr, 0U, stringBuf, 0, 0U);
@@ -1660,7 +1660,7 @@ Retrieves the path of the system directory. The system directory contains system
 | 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer, in TCHARs . |
 
 - **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_81(bufferBuf, 0U);
@@ -1734,7 +1734,7 @@ The GetObject function retrieves information for the specified graphics object. 
 | 2 | `pv` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the information about the specified graphics object. |
 
 - **Returns:** If the function succeeds, and lpvObject is a valid pointer, the return value is the number of bytes stored into the buffer.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_84(nullptr, 0, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1909,7 +1909,7 @@ The GetTextExtentPoint32 function computes the width and height of the specified
 | 3 | `psizl` | `void*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the dimensions of the string, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_91(nullptr, L"", 0, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1932,7 +1932,7 @@ The GetTextFace function retrieves the typeface name of the font that is selecte
 | 2 | `name` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer that receives the typeface name. If this parameter is NULL , the function returns the number of characters in the name, including the terminating null character. |
 
 - **Returns:** If the function succeeds, the return value is the number of characters copied to the buffer. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t nameBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_92(nullptr, 0, nameBuf);
@@ -1955,7 +1955,7 @@ The GetTextMetrics function fills the specified buffer with the metrics for the 
 | 1 | `textMetric` | `void*` | `out` | `8/4B` | A pointer to the TEXTMETRIC structure that receives the text metrics. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_93(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2024,7 +2024,7 @@ Retrieves the length, in characters, of the specified window's title bar text (i
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the text.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_96(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2046,7 +2046,7 @@ Retrieves the path of the Windows directory. This function is provided primarily
 | 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer specified by the lpBuffer parameter, in TCHARs . This value should be set to MAX_PATH . |
 
 - **Returns:** If the function succeeds, the return value is the length of the string copied to the buffer, in TCHARs , not including the terminating null character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_97(bufferBuf, 0U);
@@ -2072,7 +2072,7 @@ Inserts a new menu item into a menu, moving other items down the menu. Note The 
 | 4 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag, as follows. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_98(nullptr, 0U, 0U, 0ULL, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2140,7 +2140,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `bitmapName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the name of the bitmap resource to be loaded. |
 
 - **Returns:** If the function succeeds, the return value is the handle to the specified bitmap. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_101(nullptr, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -2162,7 +2162,7 @@ Loads the specified cursor resource from the executable (.exe) file associated w
 | 1 | `cursorName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR If hInstance is non- NULL , lpCursorName specifies the cursor resource either by name or ordinal. |
 
 - **Returns:** Type: HCURSOR If the function succeeds, the return value is the handle to the newly loaded cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_102(nullptr, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -2184,7 +2184,7 @@ Loads the specified icon resource from the executable (.exe) file associated wit
 | 1 | `iconName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR If hInstance is non- NULL , lpIconName specifies the icon resource either by name or ordinal. |
 
 - **Returns:** Type: HICON If the function succeeds, the return value is a handle to the newly loaded icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_103(nullptr, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2210,7 +2210,7 @@ Loads an icon, cursor, animated cursor, or bitmap. (Forwarded directly from `shl
 | 5 | `fuLoad` | `std::uint32_t` | `in` | `4/4B` | Type: UINT This parameter can be one or more of the following values. |
 
 - **Returns:** Type: HANDLE If the function succeeds, the return value is the handle of the newly loaded image. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_104(nullptr, L"", 0U, 0, 0, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2304,7 +2304,7 @@ Creates, displays, and operates a message box. The message box contains applicat
 | 0 | `mbp` | `const void*` | `in` | `8/4B` | Type: const LPMSGBOXPARAMS A pointer to a MSGBOXPARAMS structure that contains information used to display the message box. |
 
 - **Returns:** Type: int If the function succeeds, the return value is one of the following menu-item values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_108(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2329,7 +2329,7 @@ Changes an existing menu item. This function is used to specify the content, app
 | 4 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The contents of the changed menu item. The interpretation of this parameter depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_109(nullptr, 0U, 0U, 0ULL, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2353,7 +2353,7 @@ The GetCharWidth32 function retrieves the widths, in logical coordinates, of con
 | 3 | `buffer` | `std::int32_t*` | `out` | `8/4B` | A pointer to a buffer that receives the character widths, in logical coordinates. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t bufferVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_110(nullptr, 0U, 0U, &bufferVal);
@@ -2380,7 +2380,7 @@ The GetCharacterPlacement function retrieves information about a character strin
 | 5 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Specifies how to process the string into the required arrays. This parameter can be one or more of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the width and height of the string in logical units. The width is the low-order word and the height is the high-order word. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_111(nullptr, L"", 0, 0, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2883,7 +2883,7 @@ Registers a window class for subsequent use in calls to the CreateWindow or Crea
 | 0 | `wndClass` | `const void*` | `in` | `8/4B` | Type: const WNDCLASS* A pointer to a WNDCLASS structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
 
 - **Returns:** Type: ATOM If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_131(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2950,7 +2950,7 @@ Removes an entry from the property list of the specified window. The specified c
 | 1 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated character string or an atom that identifies a string. |
 
 - **Returns:** Type: HANDLE The return value identifies the specified data. If the data cannot be found in the specified property list, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_134(nullptr, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3071,7 +3071,7 @@ Changes information about a menu item. (Forwarded directly from `shlwapi!Ordinal
 | 3 | `mii` | `const void*` | `in` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the menu item and specifies which menu item attributes to change. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_139(nullptr, 0U, 0, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3166,7 +3166,7 @@ Changes the text of the specified window's title bar (if it has one). If the spe
 | 1 | `string` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR The new title or control text. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_143(nullptr, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3188,7 +3188,7 @@ The StartDoc function starts a print job. (Forwarded directly from `shlwapi!Ordi
 | 1 | `di` | `const void*` | `in` | `8/4B` | A pointer to a DOCINFO structure containing the name of the document file and the name of the output file. |
 
 - **Returns:** If the function succeeds, the return value is greater than zero. This value is the print job identifier for the document. If the function fails, the return value is less than or equal to zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_144(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3213,7 +3213,7 @@ Retrieves or sets the value of one of the system-wide parameters. This function 
 | 3 | `fWinIni` | `std::uint32_t` | `in` | `4/4B` | Type: UINT If a system parameter is being set, specifies whether the user profile is to be updated, and if so, whether the WM_SETTINGCHANGE message is to be broadcast to all top-level windows to notify them of the change. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_145(0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3237,7 +3237,7 @@ Processes accelerator keys for menu commands. The function translates a WM_KEYDO
 | 2 | `msg` | `void*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue using the GetMessage or PeekMessage function. |
 
 - **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_146(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3282,7 +3282,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be translated into a virtual-key code. |
 
 - **Returns:** Type: SHORT If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_148(wchar_t{});
 if (res.has_value()) { /* consume *res */ }
@@ -3471,7 +3471,7 @@ Executes shcore.dll `#102` operation in `shcore.dll`; delegates to `shcore!#102`
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_166(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3515,7 +3515,7 @@ Executes Win32/Shell path utility `skip leading slashes a` operation in `shlwapi
 | 0 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_170(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3575,7 +3575,7 @@ Executes shcore.dll `#142` operation in `shcore.dll`; delegates to `shcore!#142`
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_175(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3648,7 +3648,7 @@ Executes Windows Shell `menu index from id` operation in `shlwapi.dll` (exported
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_179(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -3670,7 +3670,7 @@ Removes all sub menus within the Windows Shell (exported by ordinal `#180`; PDB 
 | 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle (`HMENU`) identifying the target menu. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_180(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3694,7 +3694,7 @@ Enables menu item within the Windows Shell (exported by ordinal `#181`; PDB symb
 | 2 | `uEnable` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying enable. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_181(nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3718,7 +3718,7 @@ Checks menu item within the Windows Shell (exported by ordinal `#182`; PDB symbo
 | 2 | `uCheck` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying check. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_182(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -3766,7 +3766,7 @@ Executes Windows Shell `simulate drop` operation in `shlwapi.dll` (exported by o
 | 4 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int64_t outInt64Val{};
 std::int32_t outStatusVal{};
@@ -3790,7 +3790,7 @@ Loads from property bag within the Windows Shell (exported by ordinal `#187`; PD
 | 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_187(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3848,7 +3848,7 @@ Executes Shell lightweight utilities `i unknown handle i restrict` operation in 
 | 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_190(nullptr, 0ULL, 0U, 0ULL, &outValueVal);
@@ -3872,7 +3872,7 @@ Retrieves menu from id within the Windows Shell (exported by ordinal `#192`; PDB
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HMENU`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_192(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3891,7 +3891,7 @@ Retrieves cur color res within the Windows Shell (exported by ordinal `#193`; PD
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_193()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_193();
 if (res.has_value()) { /* consume *res */ }
@@ -3913,7 +3913,7 @@ Executes shcore.dll `#160` operation in `shcore.dll`; delegates to `shcore!#160`
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_194(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -3935,7 +3935,7 @@ Tests whether expandable folder within the Windows Shell (exported by ordinal `#
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int64_t paramVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_195(&paramVal, 0ULL);
@@ -3976,7 +3976,7 @@ Fills rect clr within the Windows Shell (exported by ordinal `#197`; PDB symbol 
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_197(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -4000,7 +4000,7 @@ Searches for map int within the Windows Shell (exported by ordinal `#198`; PDB s
 | 3 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -4110,7 +4110,7 @@ Executes shcore.dll `#124` operation in `shcore.dll`; delegates to `shcore!#124`
 | 5 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -4138,7 +4138,7 @@ Executes shcore.dll `#125` operation in `shcore.dll`; delegates to `shcore!#125`
 | 5 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -4182,7 +4182,7 @@ Executes Shell lightweight utilities `fdsa initialize` operation in `shlwapi.dll
 | 4 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_208(0, 0, 0ULL, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4229,7 +4229,7 @@ Executes Shell lightweight utilities `fdsa insert item` operation in `shlwapi.dl
 | 2 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_210(0ULL, 0, bufferBuf);
@@ -4253,7 +4253,7 @@ Executes Shell lightweight utilities `fdsa delete item` operation in `shlwapi.dl
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outStatusVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_211(&outStatusVal, 0);
@@ -4278,7 +4278,7 @@ Executes shcore.dll `#150` operation in `shcore.dll`; delegates to `shcore!#150`
 | 3 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_216(0U, "", bufferBuf, 0ULL);
@@ -4430,7 +4430,7 @@ Executes Shell lightweight utilities `zone check url a` operation in `shlwapi.dl
 | 3 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_228("", 0U, 0, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4455,7 +4455,7 @@ Executes Shell lightweight utilities `zone check url w` operation in `shlwapi.dl
 | 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_229(0ULL, 0U, 0, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4483,7 +4483,7 @@ Executes Shell lightweight utilities `zone check url ex a` operation in `shlwapi
 | 7 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outStatusVal{};
 std::int32_t outStatus2Val{};
@@ -4514,7 +4514,7 @@ Executes Shell lightweight utilities `zone check url ex w` operation in `shlwapi
 | 7 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outStatusVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_231(0ULL, &outStatusVal, 0, nullptr, 0, 0U, 0, 0ULL);
@@ -4544,7 +4544,7 @@ Executes Shell lightweight utilities `zone check url ex cache a` operation in `s
 | 8 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outStatusVal{};
 std::int32_t outStatus2Val{};
@@ -4604,7 +4604,7 @@ Executes Shell lightweight utilities `zone check host` operation in `shlwapi.dll
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int64_t paramVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_234(&paramVal, 0U, 0);
@@ -4656,7 +4656,7 @@ Registers class w within the Windows Shell (UTF-16 wide-character variant) (expo
 | 0 | `wndClass` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying wnd class input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_237(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4997,7 +4997,7 @@ Creates worker window a within the Windows Shell (ANSI narrow-character variant)
 | 5 | `signedParam` | `std::intptr_t` | `in` | `8/4B` | Value parameter (`std::intptr_t`) specifying signed param. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_257(0LL, nullptr, 0, 0U, nullptr, 0LL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5056,7 +5056,7 @@ Executes shcore.dll `#162` operation in `shcore.dll`; delegates to `shcore!#162`
 | 6 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_260(bufferBuf, nullptr, 0ULL, 0ULL, 0, "", char{});
@@ -5234,7 +5234,7 @@ Executes Windows Shell `weak release interface` operation in `shlwapi.dll` (expo
 | 1 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int64_t outInt64Val{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_268(0ULL, &outInt64Val);
@@ -5258,7 +5258,7 @@ Executes Shell lightweight utilities `guid from string a` operation in `shlwapi.
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_269("", nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5387,7 +5387,7 @@ Invokes default command within the Windows Shell (exported by ordinal `#279`; PD
 | 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int64_t paramVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_279(nullptr, &paramVal, 0ULL);
@@ -5440,7 +5440,7 @@ Executes Shell lightweight utilities `i connection point invoke with cancel` ope
 | 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_283(0ULL, 0, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -5464,7 +5464,7 @@ Executes Shell lightweight utilities `i connection point simple invoke` operatio
 | 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_284(0ULL, 0, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5486,7 +5486,7 @@ Executes Shell lightweight utilities `i connection point on changed` operation i
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_285(nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5512,7 +5512,7 @@ Executes Shell lightweight utilities `i unknown cp container invoke param` opera
 | 4 | `argCount` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of arg count. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolveOrdinal_286(); fn.has_value())
 {
@@ -5584,7 +5584,7 @@ Plays sound w within the winmm.dll (UTF-16 wide-character variant); delegates to
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_289(L"", nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5699,7 +5699,7 @@ Retrieves ini string w within the Windows Shell (UTF-16 wide-character variant) 
 | 4 | `text2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 wchar_t buffer2Buf[64]{};
@@ -5726,7 +5726,7 @@ Updates or configures ini string w within the Windows Shell (UTF-16 wide-charact
 | 3 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_295(bufferBuf, nullptr, L"", nullptr);
@@ -5812,7 +5812,7 @@ The ExtTextOut function draws text using the currently selected font, background
 | 7 | `dx` | `const std::int32_t*` | `in, opt` | `8/4B` | A pointer to an optional array of values that indicate the distance between origins of adjacent character cells. For example, lpDx[ i ] logical units separate the origins of character cell i and character cell i + 1. |
 
 - **Returns:** If the string is drawn, the return value is nonzero. However, if the ANSI version of ExtTextOut is called with ETO_GLYPH_INDEX, the function returns TRUE even though the function does nothing. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_299(nullptr, 0, 0, 0U, nullptr, L"", 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5846,7 +5846,7 @@ The CreateFont function creates a logical font with the specified characteristic
 | 13 | `pszFaceName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the typeface name of the font. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a logical font. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_300(0, 0, 0, 0, 0, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -5872,7 +5872,7 @@ The DrawTextEx function draws formatted text in the specified rectangle. (Forwar
 | 5 | `dtp` | `void*` | `in` | `8/4B` | A pointer to a DRAWTEXTPARAMS structure that specifies additional formatting options. This parameter can be NULL . |
 
 - **Returns:** If the function succeeds, the return value is the text height in logical units. If DT_VCENTER or DT_BOTTOM is specified, the return value is the offset from lprc-&gt;top to the bottom of the drawn text. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t textBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_301(nullptr, textBuf, 0, nullptr, 0U, nullptr);
@@ -5897,7 +5897,7 @@ Retrieves information about a menu item. (Forwarded directly from `shlwapi!Ordin
 | 3 | `mii` | `void*` | `inout` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that specifies the information to retrieve and receives information about the menu item. Note that you must set the cbSize member to sizeof(MENUITEMINFO) before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_302(nullptr, 0U, 0, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5921,7 +5921,7 @@ Inserts a new menu item at the specified position in a menu. (Forwarded directly
 | 3 | `mi` | `const void*` | `in` | `8/4B` | Type: LPCMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the new menu item. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_303(nullptr, 0U, 0, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -5942,7 +5942,7 @@ The CreateMetaFile function creates a device context for a Windows-format metafi
 | 0 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | A pointer to the file name for the Windows-format metafile to be created. If this parameter is NULL , the Windows-format metafile is memory based and its contents are lost when it is deleted by using the DeleteMetaFile function. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the device context for the Windows-format metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_304(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6038,7 +6038,7 @@ Verifies that the calling process has read access to the specified range of memo
 | 1 | `ucchMax` | `std::uintptr_t` | `in` | `8/4B` | The maximum size of the string, in TCHARs . The function checks for read access in all characters up to the string's terminating null character or up to the number of characters specified by this parameter, whichever is smaller. |
 
 - **Returns:** If the calling process has read access to all characters up to the string's terminating null character or up to the number of characters specified by ucchMax , the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_308(L"", 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6169,7 +6169,7 @@ Retrieves information about an object in the file system, such as a file, folder
 | 4 | `uFlags` | `std::uint32_t` | `inout` | `4/4B` | Type: UINT The flags that specify the file information to retrieve. This parameter can be a combination of the following values. |
 
 - **Returns:** Type: DWORD_PTR Returns a value whose meaning depends on the uFlags parameter. If uFlags does not contain SHGFI_EXETYPE or SHGFI_SYSICONINDEX , the return value is nonzero if successful, or zero otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_313(L"", 0U, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6268,7 +6268,7 @@ Executes Shell lightweight utilities `i shell folder parse display name` operati
 | 6 | `attributes` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling attributes behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t displayNameBuf[64]{};
 std::uint32_t eatenCharsVal{};
@@ -6296,7 +6296,7 @@ Retrieves the names of dropped files that result from a successful drag-and-drop
 | 3 | `cch` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in characters, of the lpszFile buffer. |
 
 - **Returns:** Type: UINT A nonzero value indicates a successful call. When the function copies a file name to the buffer, the return value is a count of the characters copied, not including the terminating null character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t fileBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_318(nullptr, 0U, fileBuf, 0U);
@@ -6522,7 +6522,7 @@ Executes Shell lightweight utilities `mime get extension w` operation in `shlwap
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_331(L"", bufferBuf, 0U);
@@ -6546,7 +6546,7 @@ Passes the specified message and hook code to the hook procedures associated wit
 | 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | Type: int An application-defined code used by the hook procedure to determine how to process the message. The code must not have the same value as system-defined hook codes (MSGF_ and HC_) associated with the WH_SYSMSGFILTER and WH_MSGFILTER hooks. |
 
 - **Returns:** Type: BOOL If the application should process the message further, the return value is zero. If the application should not process the message further, the return value is nonzero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_332(nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6589,7 +6589,7 @@ Converts an item identifier list to a file system path. (Forwarded directly from
 | 1 | `pszPath` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The address of a buffer to receive the file system path. This buffer must be at least MAX_PATH characters in size. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_334(nullptr, pszPathBuf);
@@ -6632,7 +6632,7 @@ Copies, moves, renames, or deletes a file system object. This function has been 
 | 0 | `fileOp` | `void*` | `inout` | `8/4B` | Type: LPSHFILEOPSTRUCT A pointer to an SHFILEOPSTRUCT structure that contains information this function needs to carry out the specified operation. |
 
 - **Returns:** Type: int Returns zero if successful; otherwise nonzero. Applications normally should simply check for zero or nonzero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_336(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6778,7 +6778,7 @@ Executes Windows Shell `interlocked compare exchange` operation in `shlwapi.dll`
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::int64_t paramVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_342(&paramVal, 0ULL, 0ULL);
@@ -6822,7 +6822,7 @@ Executes Windows Shell `reg get clsid key` operation in `shlwapi.dll` (exported 
 | 5 | `outKey` | `HKEY*` | `out, opt` | `8/4B` | Pointer (`HKEY*`) to caller-supplied storage receiving out key on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_344(nullptr, L"", 0, 0, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -6978,7 +6978,7 @@ Retrieves specified version information from the specified version-information r
 | 3 | `puLen` | `std::uint32_t*` | `out` | `8/4B` | Type: PUINT When this method returns, contains a pointer to the size of the requested data pointed to by lplpBuffer : for version information values, the length in characters of the string stored at lplpBuffer ; for translation array values, the size in bytes... |
 
 - **Returns:** Type: BOOL If the specified version-information structure exists, and version information is available, the return value is nonzero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t puLenVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_352(nullptr, L"", nullptr, &puLenVal);
@@ -7042,7 +7042,7 @@ Creates a name for a new shortcut based on the shortcut's proposed target. This 
 | 4 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The options for the function. This can be zero or a combination of the following values. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszNameBuf[64]{};
 std::int32_t pfMustCopyVal{};
@@ -7181,7 +7181,7 @@ Invokes command within the Windows Shell (exported by ordinal `#363`; PDB symbol
 | 3 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int64_t paramVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_363(nullptr, &paramVal, 0ULL, "");
@@ -7205,7 +7205,7 @@ Executes Shell lightweight utilities `does string round trip a` operation in `sh
 | 2 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_364("", ansiBufferBuf, 0ULL);
@@ -7230,7 +7230,7 @@ Executes Shell lightweight utilities `does string round trip w` operation in `sh
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_365(L"", ansiBufferBuf, 0);
@@ -7372,7 +7372,7 @@ Gets a handle to an icon from the specified executable file, DLL, or icon file. 
 | 2 | `nIconIndex` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies the zero-based index of the icon to retrieve. For example, if this value is 0, the function returns a handle to the first icon in the specified file. |
 
 - **Returns:** Type: HICON The return value is a handle to an icon. If the file specified was not an executable file, DLL, or icon file, the return is 1. If no icons were found in the file, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_370(nullptr, L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7420,7 +7420,7 @@ Creates a handle that identifies the specified string. A Dynamic Data Exchange (
 | 2 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page to be used to render the string. This value should be either CP_WINANSI (the default code page) or CP_WINUNICODE, depending on whether the ANSI or Unicode version of DdeInitialize was called by the client application. |
 
 - **Returns:** Type: HSZ If the function succeeds, the return value is a string handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_372(0U, L"", 0);
 if (res.has_value()) { /* consume *res */ }
@@ -7445,7 +7445,7 @@ Copies text associated with a string handle into a buffer. (Forwarded directly f
 | 4 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page used to render the string. This value should be either CP_WINANSI or CP_WINUNICODE . |
 
 - **Returns:** Type: DWORD If the psz parameter specified a valid pointer, the return value is the length, in characters, of the returned text (not including the terminating null character).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_373(0U, HSZ{}, pszBuf, 0U, 0);
@@ -7519,7 +7519,7 @@ if (res.has_value()) { /* consume *res */ }
 | 2 | `uIconFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Not used. - pwszIconPath [in] Type: PCWSTR A pointer to a buffer that contains the path to the image file. |
 
 - **Returns:** Type: int Returns the index of the image, or –1 on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_379(L"", 0, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7542,7 +7542,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `uIconFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Not used. - pwszIconPath [in] Type: PCWSTR A pointer to a buffer that contains the path to the image file. |
 
 - **Returns:** Type: int Returns the index of the image, or –1 on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_380("", 0, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7565,7 +7565,7 @@ Copies verbs within the Shell file-association (exported by ordinal `#381`; PDB 
 | 1 | `key2` | `HKEY` | `in, opt` | `8/4B` | Handle (`HKEY`) identifying the target key2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_381(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7635,7 +7635,7 @@ Executes Windows Shell `restricted message box` operation in `shlwapi.dll` (expo
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_384(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7704,7 +7704,7 @@ Retrieves save file name w within the comdlg32.dll (UTF-16 wide-character varian
 | 0 | `openFileName` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing open file name storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_389(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7745,7 +7745,7 @@ Executes mpr.dll `w net get last error w` operation in `mpr.dll` (UTF-16 wide-ch
 | 4 | `nNameBufSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of name buf size. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t errorVal{};
 wchar_t errorBufBuf[64]{};
@@ -7796,7 +7796,7 @@ Creates a modeless dialog box from a dialog box template in memory. Before displ
 | 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
 - **Returns:** Type: HWND If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_393(nullptr, nullptr, nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7820,7 +7820,7 @@ Notifies the system of an event that an application has performed. An applicatio
 | 3 | `dwItem2` | `const void*` | `in, opt` | `8/4B` | Type: LPCVOID Optional. Second event-dependent value. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_394(0, 0U, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7924,7 +7924,7 @@ Executes Shell lightweight string utility `cpy nxa` operation in `shlwapi.dll` (
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_399(nullptr, 0ULL, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7947,7 +7947,7 @@ Executes Shell lightweight string utility `cpy nxw` operation in `shlwapi.dll` (
 | 2 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Count or size value (`std::int32_t`) specifying the extent of max. |
 
 - **Returns:** `std::uint16_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszDstBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_400(pszDstBuf, L"", 0);
@@ -7969,7 +7969,7 @@ Executes comdlg32.dll `page setup dlg w` operation in `comdlg32.dll` (UTF-16 wid
 | 0 | `pageSetupDlg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing page setup dlg storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_401(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7990,7 +7990,7 @@ Formats or outputs dlg w within the comdlg32.dll (UTF-16 wide-character variant)
 | 0 | `printDlg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing print dlg storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_402(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8011,7 +8011,7 @@ Retrieves open file name w within the comdlg32.dll (UTF-16 wide-character varian
 | 0 | `openFileName` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing open file name storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_403(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8161,7 +8161,7 @@ Constructs application by key a within the Shell file-association (ANSI narrow-c
 | 2 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_410(char{}, nullptr, "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8215,7 +8215,7 @@ Retrieves machine info within the Windows Shell (exported by ordinal `#413`; PDB
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_413(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8312,7 +8312,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 - **Signature:** `void CBNT_WINAPI Ordinal_419()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_419(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8415,7 +8415,7 @@ Deletes an item from the specified menu. If the menu item opens a menu or submen
 | 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uPosition parameter is interpreted. This parameter must be one of the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_425(nullptr, 0U, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8437,7 +8437,7 @@ Destroys the specified menu and frees any memory that the menu occupies. (Forwar
 | 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be destroyed. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_426(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8465,7 +8465,7 @@ Displays a shortcut menu at the specified location and tracks the selection of i
 | 6 | `prcRect` | `const void*` | `in, opt` | `8/4B` | Type: const RECT* Ignored. |
 
 - **Returns:** Type: BOOL If you specify TPM_RETURNCMD in the uFlags parameter, the return value is the menu-item identifier of the item that the user selected.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_427(nullptr, 0U, 0, 0, 0, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8492,7 +8492,7 @@ Displays a shortcut menu at the specified location and tracks the selection of i
 | 5 | `trackPopupParams` | `void*` | `in, opt` | `8/4B` | Type: LPTPMPARAMS A pointer to a TPMPARAMS structure that specifies an area of the screen the menu should not overlap. This parameter can be NULL . |
 
 - **Returns:** Type: BOOL If you specify TPM_RETURNCMD in the fuFlags parameter, the return value is the menu-item identifier of the item that the user selected.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_428(nullptr, 0U, 0, 0, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8637,7 +8637,7 @@ Loads reg ui string a within the Windows Shell (ANSI narrow-character variant) (
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_438(0ULL, "", ansiBufferBuf, 0);
@@ -8662,7 +8662,7 @@ Executes shcore.dll `#126` operation in `shcore.dll`; delegates to `shcore!#126`
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_439(nullptr, L"", bufferBuf, 0U);
@@ -8765,7 +8765,7 @@ Retrieves the path of the shared Windows directory on a multi-user system. This 
 | 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer specified by the lpBuffer parameter, in TCHARs . |
 
 - **Returns:** If the function succeeds, the return value is the length of the string copied to the buffer, in TCHARs , not including the terminating null character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_444(bufferBuf, 0U);
@@ -8836,7 +8836,7 @@ Executes Shell lightweight utilities `fix slashes and colon w` operation in `shl
 | 0 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_448(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8887,7 +8887,7 @@ Executes Shell lightweight utilities `next path w` operation in `shlwapi.dll` (U
 | 2 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** `std::size_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::size_t paramVal{};
 wchar_t bufferBuf[64]{};
@@ -8910,7 +8910,7 @@ Executes Shell lightweight utilities `char upper no dbcsa` operation in `shlwapi
 | 0 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_451(ansiBufferBuf);
@@ -8932,7 +8932,7 @@ Executes Shell lightweight utilities `char upper no dbcsw` operation in `shlwapi
 | 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_452(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -8954,7 +8954,7 @@ Executes Shell lightweight utilities `char lower no dbcsa` operation in `shlwapi
 | 0 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_453(ansiBufferBuf);
@@ -8977,7 +8977,7 @@ Executes Shell lightweight utilities `char lower no dbcsw` operation in `shlwapi
 | 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_454(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -8998,7 +8998,7 @@ Tests whether valid char a within the Win32/Shell path utility (ANSI narrow-char
 | 1 | `shortValue` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying short value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_455(0U, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9019,7 +9019,7 @@ Tests whether valid char w within the Win32/Shell path utility (UTF-16 wide-char
 | 1 | `param` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying param. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_456(0U, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9214,7 +9214,7 @@ Executes Win32/Shell path utility `un expand env strings for user a` operation i
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_465(nullptr, "", ansiBufferBuf, 0U);
@@ -9267,7 +9267,7 @@ Runs indirect reg command within the Shell lightweight utilities (exported by or
 | 3 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_468(nullptr, nullptr, 0ULL, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9434,7 +9434,7 @@ Executes shcore.dll `#193` operation in `shcore.dll`; delegates to `shcore!#193`
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_476(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9457,7 +9457,7 @@ Creates property bag on memory within the Windows Shell (exported by ordinal `#4
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_477(0ULL, nullptr, &outPointerOut);
@@ -9600,7 +9600,7 @@ Executes Shell lightweight utilities `i unknown query service exec` operation in
 | 6 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_484(nullptr, nullptr, 0ULL, 0U, 0U, 0ULL, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9621,7 +9621,7 @@ Executes shcore.dll `#103` operation in `shcore.dll`; delegates to `shcore!#103`
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_485(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9646,7 +9646,7 @@ Executes shcore.dll `#104` operation in `shcore.dll`; delegates to `shcore!#104`
 | 4 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -9686,7 +9686,7 @@ Adds a character string to the global atom table and returns a unique value (an 
 | 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The null-terminated string to be added. The string can have a maximum size of 255 bytes. |
 
 - **Returns:** Type: ATOM If the function succeeds, the return value is the newly created atom. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_489(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -9707,7 +9707,7 @@ Searches the global atom table for the specified character string and retrieves 
 | 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The null-terminated character string for which to search. Alternatively, you can use an integer atom that has been converted using the MAKEINTATOM macro. See the Remarks for more information. |
 
 - **Returns:** Type: ATOM If the function succeeds, the return value is the global atom associated with the given string. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_490(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -9730,7 +9730,7 @@ Retrieves shell key within the Windows Shell (exported by ordinal `#491`; PDB sy
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `HKEY`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_491(0, L"", 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -9770,7 +9770,7 @@ Executes Windows Shell `property bag read type` operation in `shlwapi.dll` (expo
 | 3 | `wordValue` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying word value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_493(nullptr, L"", nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9794,7 +9794,7 @@ Executes Windows Shell `property bag read str` operation in `shlwapi.dll` (expor
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_494(nullptr, L"", bufferBuf, 0);
@@ -9818,7 +9818,7 @@ Executes Windows Shell `property bag write str` operation in `shlwapi.dll` (expo
 | 2 | `text2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_495(nullptr, L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9841,7 +9841,7 @@ Executes Windows Shell `property bag read int` operation in `shlwapi.dll` (expor
 | 2 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outStatusVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_496(nullptr, L"", &outStatusVal);
@@ -9865,7 +9865,7 @@ Executes Windows Shell `property bag write int` operation in `shlwapi.dll` (expo
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_497(nullptr, L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9904,7 +9904,7 @@ Executes Windows Shell `property bag write bool` operation in `shlwapi.dll` (exp
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_499(nullptr, L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9927,7 +9927,7 @@ Executes shcore.dll `#210` operation in `shcore.dll`; delegates to `shcore!#210`
 | 2 | `maxChars` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying max chars. |
 
 - **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t destBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_500(destBuf, L"", 0);
@@ -9950,7 +9950,7 @@ Executes shcore.dll `#211` operation in `shcore.dll`; delegates to `shcore!#211`
 | 1 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_501(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9972,7 +9972,7 @@ Executes shcore.dll `#212` operation in `shcore.dll`; delegates to `shcore!#212`
 | 1 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_502(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -9993,7 +9993,7 @@ Executes shcore.dll `#213` operation in `shcore.dll`; delegates to `shcore!#213`
 | 0 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 
 - **Returns:** Returns `std::size_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_503(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -10014,7 +10014,7 @@ Executes Shell lightweight utilities `ualstrcpy w` operation in `shlwapi.dll` (U
 | 1 | `src` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying src. |
 
 - **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 wchar_t destBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_504(destBuf, L"");
@@ -10038,7 +10038,7 @@ Executes Windows Shell `property bag read guid` operation in `shlwapi.dll` (expo
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_505(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10061,7 +10061,7 @@ Executes Windows Shell `property bag write guid` operation in `shlwapi.dll` (exp
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_506(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10084,7 +10084,7 @@ Executes Windows Shell `property bag read dword` operation in `shlwapi.dll` (exp
 | 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_507(nullptr, L"", &outValueVal);
@@ -10108,7 +10108,7 @@ Executes Windows Shell `property bag write dword` operation in `shlwapi.dll` (ex
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_508(nullptr, L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10154,7 +10154,7 @@ Locks shared ex within the Windows Shell (exported by ordinal `#510`; PDB symbol
 | 2 | `writable` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying writable. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_510(nullptr, 0U, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10205,7 +10205,7 @@ Executes shcore.dll `#140` operation in `shcore.dll`; delegates to `shcore!#140`
 | 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_514(nullptr, 0ULL, 0ULL, &outValueVal);
@@ -10341,7 +10341,7 @@ Executes Windows Shell `property bag read bstr` operation in `shlwapi.dll` (expo
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_520(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10364,7 +10364,7 @@ Executes Windows Shell `property bag read pointl` operation in `shlwapi.dll` (ex
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_521(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10387,7 +10387,7 @@ Executes Windows Shell `property bag write pointl` operation in `shlwapi.dll` (e
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_522(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10410,7 +10410,7 @@ Executes Windows Shell `property bag read rectl` operation in `shlwapi.dll` (exp
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_523(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10433,7 +10433,7 @@ Executes Windows Shell `property bag write rectl` operation in `shlwapi.dll` (ex
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_524(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10456,7 +10456,7 @@ Executes Windows Shell `property bag read points` operation in `shlwapi.dll` (ex
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_525(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10479,7 +10479,7 @@ Executes Windows Shell `property bag write points` operation in `shlwapi.dll` (e
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_526(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10502,7 +10502,7 @@ Executes Windows Shell `property bag read short` operation in `shlwapi.dll` (exp
 | 2 | `param` | `std::int16_t*` | `in` | `8/4B` | Pointer (`std::int16_t*`) referencing param storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_527(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10525,7 +10525,7 @@ Executes Windows Shell `property bag write short` operation in `shlwapi.dll` (ex
 | 2 | `param` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying param. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_528(nullptr, L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10548,7 +10548,7 @@ Executes Windows Shell `property bag read long` operation in `shlwapi.dll` (expo
 | 2 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outStatusVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_529(nullptr, L"", &outStatusVal);
@@ -10572,7 +10572,7 @@ Executes Windows Shell `property bag write long` operation in `shlwapi.dll` (exp
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_530(nullptr, L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10595,7 +10595,7 @@ Executes Windows Shell `property bag read stream` operation in `shlwapi.dll` (ex
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_531(nullptr, L"", &outPointerOut);
@@ -10619,7 +10619,7 @@ Executes Windows Shell `property bag write stream` operation in `shlwapi.dll` (e
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_532(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10644,7 +10644,7 @@ Retrieves per screen res name within the Windows Shell (exported by ordinal `#53
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_533(L"", 0U, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -10667,7 +10667,7 @@ Executes Windows Shell `property bag read bool` operation in `shlwapi.dll` (expo
 | 2 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outStatusVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_534(nullptr, L"", &outStatusVal);
@@ -10690,7 +10690,7 @@ Executes Windows Shell `property bag delete` operation in `shlwapi.dll` (exporte
 | 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_535(nullptr, L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10715,7 +10715,7 @@ Executes Shell lightweight utilities `i unknown query service property bag` oper
 | 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_536(nullptr, 0U, 0ULL, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10738,7 +10738,7 @@ Executes Windows Shell `bool system parameters info` operation in `shlwapi.dll` 
 | 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_537(0U, &outValueVal);
@@ -10763,7 +10763,7 @@ Executes Shell lightweight utilities `i unknown query service for web browser ap
 | 2 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t paramVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_538(nullptr, nullptr, &paramVal);
@@ -10787,7 +10787,7 @@ Executes Shell lightweight utilities `i unknown show browser bar` operation in `
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_539(nullptr, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10813,7 +10813,7 @@ Invokes command on context menu within the Windows Shell (exported by ordinal `#
 | 4 | `ansiText` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying ansi text. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_540(nullptr, nullptr, nullptr, 0, "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10839,7 +10839,7 @@ Invokes commands on context menu within the Windows Shell (exported by ordinal `
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const char* paramOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_541(nullptr, nullptr, nullptr, 0, &paramOut, 0);
@@ -10856,7 +10856,7 @@ Retrieves ui version within the Shell lightweight utilities (exported by ordinal
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_542()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_542();
 if (res.has_value()) { /* consume *res */ }
@@ -10877,7 +10877,7 @@ The CreateColorSpace function creates a logical color space. (Forwarded directly
 | 0 | `lcs` | `void*` | `in` | `8/4B` | Pointer to the LOGCOLORSPACE data structure. |
 
 - **Returns:** If this function succeeds, the return value is a handle that identifies a color space. If this function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_543(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10903,7 +10903,7 @@ Queries source create from key within the Shell lightweight utilities (exported 
 | 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_544(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10955,7 +10955,7 @@ Executes Shell lightweight utilities `i unknown do context menu popup` operation
 | 3 | `point` | `POINT` | `in` | `8/8B` | By-value 2D integer screen/client coordinate (`POINT`, `point`, 8 bytes). |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_546(nullptr, nullptr, 0U, POINT{});
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10995,7 +10995,7 @@ Executes Windows Shell `are icons equal` operation in `shlwapi.dll` (exported by
 | 1 | `icon2` | `HICON` | `in` | `8/4B` | Handle (`HICON`) identifying the target icon2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_548(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11187,7 +11187,7 @@ Executes shcore.dll `#191` operation in `shcore.dll`; delegates to `shcore!#191`
 | 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -11433,7 +11433,7 @@ Executes shcore.dll `#127` operation in `shcore.dll`; delegates to `shcore!#127`
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_576(nullptr, L"", 0, 0, nullptr, &outPointerOut);
@@ -11457,7 +11457,7 @@ Executes Windows Shell `property bag read ulonglong` operation in `shlwapi.dll` 
 | 2 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t paramVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_577(nullptr, L"", &paramVal);
@@ -11481,7 +11481,7 @@ Executes Windows Shell `property bag write ulonglong` operation in `shlwapi.dll`
 | 2 | `value` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_578(nullptr, L"", 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11536,7 +11536,7 @@ Calculates aspect ratio within the Shell lightweight utilities (exported by ordi
 | 2 | `outStatus2` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status2 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outStatusVal{};
 std::int32_t outStatus2Val{};
@@ -11643,7 +11643,7 @@ Executes shcore.dll `#152` operation in `shcore.dll`; delegates to `shcore!#152`
 | 2 | `param` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned param. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char* paramOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_599(0U, L"", &paramOut);
@@ -11667,7 +11667,7 @@ Executes shcore.dll `#153` operation in `shcore.dll`; delegates to `shcore!#153`
 | 2 | `param` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned param. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t* paramOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_600(0U, "", &paramOut);
@@ -11785,7 +11785,7 @@ Executes shcore.dll `#141` operation in `shcore.dll`; delegates to `shcore!#141`
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_611(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11808,7 +11808,7 @@ Executes Windows Shell `property bag write property key` operation in `shlwapi.d
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_613(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11831,7 +11831,7 @@ Executes Windows Shell `property bag read property key` operation in `shlwapi.dl
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_614(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11903,7 +11903,7 @@ Executes shcore.dll `#190` operation in `shcore.dll`; delegates to `shcore!#190`
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_618(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11924,7 +11924,7 @@ Executes shcore.dll `#192` operation in `shcore.dll`; delegates to `shcore!#192`
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_619(0);
 if (res.has_value()) { /* consume *res */ }
@@ -12002,7 +12002,7 @@ Executes shcore.dll `#110` operation in `shcore.dll`; delegates to `shcore!#110`
 | 3 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int64_t paramVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_627(L"", L"", L"", &paramVal);
@@ -12027,7 +12027,7 @@ Executes shcore.dll `#109` operation in `shcore.dll`; delegates to `shcore!#109`
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_628(nullptr, L"", L"", &outPointerOut);
@@ -12056,7 +12056,7 @@ Executes Windows Shell `reg set value` operation in `shlwapi.dll` (exported by o
 | 6 | `flags3` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags3 behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_631(nullptr, L"", L"", 0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12077,7 +12077,7 @@ Executes shcore.dll `#130` operation in `shcore.dll`; delegates to `shcore!#130`
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_632(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12098,7 +12098,7 @@ Executes shcore.dll `#131` operation in `shcore.dll`; delegates to `shcore!#131`
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_633(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12119,7 +12119,7 @@ Executes shcore.dll `#132` operation in `shcore.dll`; delegates to `shcore!#132`
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_634(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12170,7 +12170,7 @@ Executes Windows Shell `property bag read unknown` operation in `shlwapi.dll` (e
 | 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_636(nullptr, L"", nullptr, &outPointerOut);
@@ -12194,7 +12194,7 @@ Executes Windows Shell `property bag write unknown` operation in `shlwapi.dll` (
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_637(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12244,7 +12244,7 @@ Invokes command on context menu ex within the Windows Shell (exported by ordinal
 | 6 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_639(nullptr, nullptr, nullptr, 0, 0U, "", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12272,7 +12272,7 @@ Invokes commands on context menu ex within the Windows Shell (exported by ordina
 | 7 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const char* paramOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_640(nullptr, nullptr, nullptr, 0, 0U, &paramOut, 0, nullptr);
@@ -12294,7 +12294,7 @@ Retrieves size shared within the Windows Shell (exported by ordinal `#641`; PDB 
 | 0 | `sharedData` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target shared data. |
 
 - **Returns:** Returns `std::size_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_641(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12333,7 +12333,7 @@ Executes Win32/Shell path utility `un expand system env strings w` operation in 
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_643(nullptr, ansiBufferBuf, 0U);
@@ -12356,7 +12356,7 @@ Executes shcore.dll `#107` operation in `shcore.dll`; delegates to `shcore!#107`
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_644(nullptr, &outPointerOut);
@@ -12379,7 +12379,7 @@ Executes shcore.dll `#108` operation in `shcore.dll`; delegates to `shcore!#108`
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_645(0ULL, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12406,7 +12406,7 @@ Executes shcore.dll `#101` operation in `shcore.dll`; delegates to `shcore!#101`
 | 6 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_646(bufferBuf, 0U, 0U, 0U, 0U, 0U, nullptr);
@@ -12434,7 +12434,7 @@ Executes shcore.dll `#100` operation in `shcore.dll`; delegates to `shcore!#100`
 | 6 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 void* outPointerOut = nullptr;
@@ -12459,7 +12459,7 @@ Executes shcore.dll `#161` operation in `shcore.dll`; delegates to `shcore!#161`
 | 2 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeOrdinal_648(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12506,12 +12506,12 @@ Retrieves a file's perceived type based on its extension. In `shlwapi.dll`, it a
 | 0 | `pszExt` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a buffer that contains the file's extension. This should include the leading period, for example ".txt". |
 | 1 | `ptype` | `void*` | `out` | `8/4B` | Type: PERCEIVED * A pointer to a PERCEIVED value that indicates the perceived type. |
 | 2 | `pflag` | `void*` | `out` | `8/4B` | Type: PERCEIVEDFLAG* A pointer to a value that indicates the source of the perceived type information. |
-| 3 | `ppszType` | `void*` | `out, opt` | `8/4B` | Type: PWSTR* If the function returns a success code, this contains the address of a pointer to a buffer that receives the perceived type string, for instance "text" or "video". This value can be NULL . |
+| 3 | `ppszType` | `wchar_t**` | `out, opt` | `8/4B` | Type: PWSTR* If the function returns a success code, this contains the address of a pointer to a buffer that receives the perceived type string, for instance "text" or "video". This value can be NULL . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeAssocGetPerceivedType(const wchar_t* pszExt, void* ptype, void* pflag, wchar_t** ppszType);
+const auto res = CbNt::Layers::ShlwApi::InvokeAssocGetPerceivedType(L"", nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12531,7 +12531,7 @@ Determines whether a file type is considered a potential security risk.
 | 0 | `pszAssoc` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a string that contains the type of file in question. This may be either an extension such as ".exe" or a progid such as "exefile". |
 
 - **Returns:** Type: BOOL Returns TRUE if the file type is considered dangerous; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeAssocIsDangerous(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12765,7 +12765,7 @@ Changes the luminance of a RGB value. Hue and saturation are not affected.
 | 2 | `fScale` | `std::int32_t` | `in` | `4/4B` | Type: BOOL If fScale is set to TRUE , n specifies how much to increment or decrement the current luminance. If fScale is set to FALSE , n specifies the absolute luminance. |
 
 - **Returns:** Type: COLORREF Returns the modified RGB value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeColorAdjustLuma(0U, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -12789,7 +12789,7 @@ Converts colors from hue-luminance-saturation (HLS) to RGB format. In `shlwapi.d
 | 2 | `wSaturation` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The original HLS saturation value. Can range from 0 to 240. |
 
 - **Returns:** Type: COLORREF Returns the RGB value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeColorHLSToRGB(0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12813,7 +12813,7 @@ Converts colors from RGB to hue-luminance-saturation (HLS) format. In `shlwapi.d
 | 3 | `pwSaturation` | `std::uint16_t*` | `out` | `8/4B` | Type: WORD* A pointer to a value that, when this method returns successfully, receives the HLS saturation value. Can range from 0 to 240. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::ShlwApi::InvokeColorRGBToHLS(0U, nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -12931,7 +12931,7 @@ Executes shcore.dll `#200` operation in `shcore.dll`; delegates to `shcore!#200`
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeGUIDFromStringW(bufferBuf, nullptr);
@@ -13006,7 +13006,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 1 | `id` | `std::uint32_t` | `in` | `4/4B` | Type: UINT An application-defined 16-bit value that identifies the menu item. |
 
 - **Returns:** Type: int The item's zero-based position in the menu.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeGetMenuPosFromID(nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13123,12 +13123,12 @@ Reads from a stream and writes into a string. In `shlwapi.dll`, it accepts 2 par
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pstm` | `void*` | `in` | `8/4B` | Type: IStream * A pointer to the stream from which to read. |
-| 1 | `ppsz` | `void*` | `out` | `8/4B` | Type: PWSTR* A pointer to the null-terminated, Unicode string into which the stream is written. |
+| 1 | `ppsz` | `wchar_t**` | `out` | `8/4B` | Type: PWSTR* A pointer to the null-terminated, Unicode string into which the stream is written. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeIStream_ReadStr(void* pstm, wchar_t** ppsz);
+const auto res = CbNt::Layers::ShlwApi::InvokeIStream_ReadStr(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13262,7 +13262,7 @@ Releases a Component Object Model (COM) pointer and sets it to NULL .
 | 0 | `ppunk` | `void**` | `inout, opt` | `8/4B` | Type: void The address of a pointer to a COM interface. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     void* ppunkOut = nullptr;
 if (auto res = CbNt::Layers::ShlwApi::InvokeIUnknown_AtomicRelease(&ppunkOut); !res.has_value()) { /* handle load error */ }
@@ -13409,7 +13409,7 @@ Changes the value of a Component Object Model (COM) interface pointer and releas
 | 1 | `punk` | `void*` | `in, opt` | `8/4B` | Type: IUnknown * The interface pointer to be copied to ppunk . If the value is non- NULL , the function increments the interface's reference count. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     void* ppunkOut = nullptr;
 if (auto res = CbNt::Layers::ShlwApi::InvokeIUnknown_Set(&ppunkOut, nullptr); !res.has_value()) { /* handle load error */ }
@@ -13527,7 +13527,7 @@ Determines whether a character represents a space. In `shlwapi.dll`, it accepts 
 | 0 | `wch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR A single character. |
 
 - **Returns:** Type: BOOL Returns TRUE if the character is a space; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIsCharSpaceW(wchar_t{});
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13567,7 +13567,7 @@ Checks for specified operating systems and operating system features.
 | 0 | `dwOS` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD A value that specifies which operating system or operating system feature to check for. One of the following values (you cannot combine values). |
 
 - **Returns:** Type: BOOL Returns a nonzero value if the specified operating system or operating system feature is detected, otherwise FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeIsOS(0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -13671,9 +13671,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `624` | **RVA:** `0x15C70` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathaddbackslasha)
 
-Adds a backslash to the end of a string to create the correct syntax for a path. If the source path already has a trailing backslash, no backslash will be added. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchAddBackslash or PathCchAddBackslashEx function in its place.
+Adds one trailing separator in place and returns the address of the terminating null. A path already ending with a backslash is unchanged.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Both calls returned a pointer at character offset 8. The second call left the existing separator alone.
 - **Direct Callees:** `kernelbase!PathAddBackslashA`
 - **Callers (3 across corpus):** `cabview!CCabExtractCB::BrowseNotify`, `cabview!CCabExtractCB::CabExtractNotify`, `msident!sub_180007474`
 - **Signature:** `char* CBNT_WINAPI PathAddBackslashA(char* pszPath)`
@@ -13683,7 +13683,7 @@ Adds a backslash to the end of a string to create the correct syntax for a path.
 | 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a buffer with a string that represents a path. The size of this buffer must be set to MAX_PATH to ensure that it is large enough to hold the returned string. |
 
 - **Returns:** Type: LPTSTR A pointer that, when this function returns successfully, points to the new string's terminating null character. If the backslash could not be appended due to inadequate buffer size, this value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** An existing separator is a successful no-op.
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathAddBackslashA(pszPathBuf);
@@ -13694,9 +13694,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `625` | **RVA:** `0xC0B0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathaddbackslashw)
 
-Adds a backslash to the end of a string to create the correct syntax for a path. If the source path already has a trailing backslash, no backslash will be added. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchAddBackslash or PathCchAddBackslashEx function in its place.
+Adds one trailing separator in place and returns the address of the terminating null. A path already ending with a backslash is unchanged.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Both calls returned a pointer at character offset 8. The second call left the existing separator alone.
 - **Direct Callees:** `kernelbase!PathAddBackslashW`
 - **Callers (18 across corpus):** `advpack!DelNodeW`, `azroles!sub_180040348`, `azroleui!sub_18002E7C8`, `azroleui!sub_18002EDF0`, `cscui!CContextMenuExt::_CanAllFilesBePinned`, `cscui!CMakeAvailableCmdStateHandler::_CanAllFilesBePinned`
 - **Signature:** `wchar_t* CBNT_WINAPI PathAddBackslashW(wchar_t* pszPath)`
@@ -13706,7 +13706,7 @@ Adds a backslash to the end of a string to create the correct syntax for a path.
 | 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a buffer with a string that represents a path. The size of this buffer must be set to MAX_PATH to ensure that it is large enough to hold the returned string. |
 
 - **Returns:** Type: LPTSTR A pointer that, when this function returns successfully, points to the new string's terminating null character. If the backslash could not be appended due to inadequate buffer size, this value is NULL .
-- **Possible Error / Status Codes:** `E_INVALIDARG`
+- **Status and boundary behavior** An existing separator is a successful no-op.
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathAddBackslashW(pszPathBuf);
@@ -13717,9 +13717,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `649` | **RVA:** `0x15C90` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathaddextensiona)
 
-Adds a file name extension to a path string. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchAddExtension function in its place.
+Appends an extension when the last component has none. If an extension is already present, returns false and preserves it.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The dot in dir.v1 was preserved. The first extension was added and the second was refused.
 - **Direct Callees:** `kernelbase!PathAddExtensionA`
 - **Signature:** `std::int32_t CBNT_WINAPI PathAddExtensionA(char* pszPath, const char* pszExt)`
 
@@ -13729,7 +13729,7 @@ Adds a file name extension to a path string. Note Misuse of this function can le
 | 1 | `pszExt` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the file name extension. This value can be NULL . |
 
 - **Returns:** Type: BOOL Returns TRUE if an extension was added, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for an existing file extension.
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathAddExtensionA(pszPathBuf, "");
@@ -13740,9 +13740,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `650` | **RVA:** `0x15CB0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathaddextensionw)
 
-Adds a file name extension to a path string. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchAddExtension function in its place.
+Appends an extension when the last component has none. If an extension is already present, returns false and preserves it.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The dot in dir.v1 was preserved. The first extension was added and the second was refused.
 - **Direct Callees:** `kernelbase!PathAddExtensionW`
 - **Signature:** `std::int32_t CBNT_WINAPI PathAddExtensionW(wchar_t* pszPath, const wchar_t* pszExt)`
 
@@ -13752,7 +13752,7 @@ Adds a file name extension to a path string. Note Misuse of this function can le
 | 1 | `pszExt` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that contains the file name extension. This value can be NULL . |
 
 - **Returns:** Type: BOOL Returns TRUE if an extension was added, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for an existing file extension.
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathAddExtensionW(pszPathBuf, L"");
@@ -13763,9 +13763,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `651` | **RVA:** `0x11FD0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathappenda)
 
-Appends one path to the end of another. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchAppend or PathCchAppendEx function in its place.
+Appends a component to the in-place directory path and supplies a separator at the join. A missing component fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Combining the work directory with a two-component relative path inserted one separator.
 - **Direct Callees:** `kernelbase!PathAppendA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `msident!sub_180007474`
@@ -13777,7 +13777,7 @@ Appends one path to the end of another. Note Misuse of this function can lead to
 | 1 | `pszMore` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be appended. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** FALSE for a null suffix.
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathAppendA(pszPathBuf, "");
@@ -13788,9 +13788,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `652` | **RVA:** `0xC270` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathappendw)
 
-Appends one path to the end of another. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchAppend or PathCchAppendEx function in its place.
+Appends a component to the in-place directory path and supplies a separator at the join. A missing component fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Combining the work directory with a two-component relative path inserted one separator.
 - **Direct Callees:** `kernelbase!PathAppendW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (48 across corpus):** `aclui!CSidCache::InternalLookupNames`, `apds!sub_180009D8C`, `appraiser!GetIconFromMsi`, `bootux!GetShellStyleHInstance`, `cabview!CCabFolder::GetDisplayNameOf`, `cabview!Uninstall`
@@ -13802,7 +13802,7 @@ Appends one path to the end of another. Note Misuse of this function can lead to
 | 1 | `pszMore` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be appended. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `S_FALSE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** FALSE for a null suffix.
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathAppendW(pszPathBuf, L"");
@@ -13825,7 +13825,7 @@ Creates a root path from a given drive number. In `shlwapi.dll`, it accepts 2 pa
 | 1 | `iDrive` | `std::int32_t` | `in` | `4/4B` | Type: int A variable of type int that indicates the desired drive number. It should be between 0 and 25. |
 
 - **Returns:** Type: LPTSTR Returns the address of the constructed root path. If the call fails for any reason (for example, an invalid drive number), szRoot is returned unchanged.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszRootBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathBuildRootA(pszRootBuf, 0);
@@ -13849,7 +13849,7 @@ Creates a root path from a given drive number. In `shlwapi.dll`, it accepts 2 pa
 | 1 | `iDrive` | `std::int32_t` | `in` | `4/4B` | Type: int A variable of type int that indicates the desired drive number. It should be between 0 and 25. |
 
 - **Returns:** Type: LPTSTR Returns the address of the constructed root path. If the call fails for any reason (for example, an invalid drive number), szRoot is returned unchanged.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszRootBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathBuildRootW(pszRootBuf, 0);
@@ -13860,9 +13860,10 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `655` | **RVA:** `0x15CD0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcanonicalizea)
 
-Simplifies a path by removing navigation elements such as "." and ".." to produce a direct, well-formed path. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchCanonicalize or PathCchCanonicalizeEx function in its place.
+Removes dot components and resolves parent components in a path. On a null input it clears the destination and reports ERROR_INVALID_PARAMETER.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** A null source cleared the first destination character. A path containing a dot and a parent component retained only the surviving directory and file name.
+- **Internal Behavior / Modes:** The tested path resolved to the surviving directory and file. A null source cleared the destination.
 - **Direct Callees:** `kernelbase!PathCanonicalizeA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI PathCanonicalizeA(char* pszBuf, const char* pszPath)`
@@ -13872,8 +13873,8 @@ Simplifies a path by removing navigation elements such as "." and ".." to produc
 | 0 | `pszBuf` | `char*` | `out` | `8/4B` | Type: LPTSTR A pointer to a string that receives the canonicalized path. You must set the size of this buffer to MAX_PATH to ensure that it is large enough to hold the returned string. |
 | 1 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be canonicalized. |
 
-- **Returns:** Type: BOOL Returns TRUE if a result has been computed and the content of the lpszDst output buffer is valid. Returns FALSE otherwise, and the contents of the buffer pointed to by lpszDst are invalid. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** TRUE means the destination holds the simplified path. The tested null input and null destination both returned FALSE with ERROR_INVALID_PARAMETER.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 char pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathCanonicalizeA(pszBufBuf, "");
@@ -13884,9 +13885,10 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `656` | **RVA:** `0xC210` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcanonicalizew)
 
-Simplifies a path by removing navigation elements such as "." and ".." to produce a direct, well-formed path. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchCanonicalize or PathCchCanonicalizeEx function in its place.
+Removes dot components and resolves parent components in a path. On a null input it clears the destination and reports ERROR_INVALID_PARAMETER.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** A null source cleared the first destination character. A path containing a dot and a parent component retained only the surviving directory and file name.
+- **Internal Behavior / Modes:** The tested path resolved to the surviving directory and file. A null source cleared the destination.
 - **Direct Callees:** `kernelbase!PathCanonicalizeW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (7 across corpus):** `appvintegration!__acrt_FindNextFileA`, `cabview!IsCabFileAllowed`, `connect!sub_18001364C`, `peerdistsh!sub_1800368AC`, `tsworkspace!sub_180048E00`, `zipfldr!IsValidZipItemPath`
@@ -13897,8 +13899,8 @@ Simplifies a path by removing navigation elements such as "." and ".." to produc
 | 0 | `pszBuf` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a string that receives the canonicalized path. You must set the size of this buffer to MAX_PATH to ensure that it is large enough to hold the returned string. |
 | 1 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be canonicalized. |
 
-- **Returns:** Type: BOOL Returns TRUE if a result has been computed and the content of the lpszDst output buffer is valid. Returns FALSE otherwise, and the contents of the buffer pointed to by lpszDst are invalid. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** TRUE means the destination holds the simplified path. The tested null input and null destination both returned FALSE with ERROR_INVALID_PARAMETER.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 wchar_t pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathCanonicalizeW(pszBufBuf, L"");
@@ -13909,9 +13911,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `657` | **RVA:** `0x15CF0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcombinea)
 
-Concatenates two strings that represent properly formed paths into one path; also concatenates any relative path elements. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchCombine or PathCchCombineEx function in its place.
+Joins a directory and file name into the destination and returns its address. A single supplied component can stand alone. Omitting both fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** With only one input the function copied it. With two inputs it joined the directory and file.
 - **Direct Callees:** `kernelbase!PathCombineA`
 - **Signature:** `char* CBNT_WINAPI PathCombineA(char* pszDest, const char* pszDir, const char* pszFile)`
 
@@ -13922,7 +13924,7 @@ Concatenates two strings that represent properly formed paths into one path; als
 | 2 | `pszFile` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the second path. This value can be NULL . |
 
 - **Returns:** Type: LPTSTR A pointer to a buffer that, when this function returns successfully, receives the concatenated path string. This is the same string pointed to by pszPathOut . If this function does not return successfully, this value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A null directory and null file returned nullptr.
 ```cpp
 char pszDestBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathCombineA(pszDestBuf, "", "");
@@ -13933,9 +13935,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `658` | **RVA:** `0xEC00` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcombinew)
 
-Concatenates two strings that represent properly formed paths into one path; also concatenates any relative path elements. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchCombine or PathCchCombineEx function in its place.
+Joins a directory and file name into the destination and returns its address. A single supplied component can stand alone. Omitting both fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** With only one input the function copied it. With two inputs it joined the directory and file.
 - **Direct Callees:** `kernelbase!PathCombineW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (28 across corpus):** `advpack!BuildPath`, `apds!sub_18000A370`, `cabview!CCabExtractCB::CabExtractNotify`, `els!sub_1800185C8`, `fontext!FID_QueryAndCreateTrueType`, `fontext!FID_QueryAndCreateType1`
@@ -13948,7 +13950,7 @@ Concatenates two strings that represent properly formed paths into one path; als
 | 2 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the second path. This value can be NULL . |
 
 - **Returns:** Type: LPTSTR A pointer to a buffer that, when this function returns successfully, receives the concatenated path string. This is the same string pointed to by pszPathOut . If this function does not return successfully, this value is NULL .
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `S_FALSE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** A null directory and null file returned nullptr.
 ```cpp
 wchar_t pszDestBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathCombineW(pszDestBuf, L"", L"");
@@ -13959,9 +13961,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `659` | **RVA:** `0x15D10` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcommonprefixa)
 
-Compares two paths to determine if they share a common prefix. A prefix is one of these types: "C:\\", ".", "..", "..\\".
+Returns the length of the common directory prefix. The caller can omit the destination when only the count is needed. Different drives yield zero.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** With and without output storage the shared directory measured seven characters.
 - **Direct Callees:** `kernelbase!PathCommonPrefixA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI PathCommonPrefixA(const char* pszFile1, const char* pszFile2, char* achPath)`
@@ -13973,7 +13975,7 @@ Compares two paths to determine if they share a common prefix. A prefix is one o
 | 2 | `achPath` | `char*` | `out, opt` | `8/4B` | Type: LPTSTR A pointer to a buffer that receives the common prefix. This buffer must be at least MAX_PATH characters in size. If there is no common prefix, it is set to NULL . |
 
 - **Returns:** Type: int Returns the count of common prefix characters in the path. If the output buffer pointer is not NULL , then these characters are copied to the output buffer.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** Different drives returned zero and an empty output.
 ```cpp
 char achPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathCommonPrefixA("", "", achPathBuf);
@@ -13984,9 +13986,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `660` | **RVA:** `0xDB40` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcommonprefixw)
 
-Compares two paths to determine if they share a common prefix. A prefix is one of these types: "C:\\", ".", "..", "..\\".
+Returns the length of the common directory prefix. The caller can omit the destination when only the count is needed. Different drives yield zero.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** With and without output storage the shared directory measured seven characters.
 - **Direct Callees:** `kernelbase!PathCommonPrefixW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (5 across corpus):** `aeinv!GetInvModuleInPath`, `appresolver!sub_18002AFCC`, `appresolver!sub_180053360`, `themeui!sub_180061B3C`, `usercpl!sub_180032DE4`
@@ -13999,7 +14001,7 @@ Compares two paths to determine if they share a common prefix. A prefix is one o
 | 2 | `achPath` | `wchar_t*` | `out, opt` | `8/4B` | Type: LPTSTR A pointer to a buffer that receives the common prefix. This buffer must be at least MAX_PATH characters in size. If there is no common prefix, it is set to NULL . |
 
 - **Returns:** Type: int Returns the count of common prefix characters in the path. If the output buffer pointer is not NULL , then these characters are copied to the output buffer.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** Different drives returned zero and an empty output.
 ```cpp
 wchar_t achPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathCommonPrefixW(L"", L"", achPathBuf);
@@ -14077,7 +14079,7 @@ Truncates a path to fit within a certain number of characters by replacing path 
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszOutBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathCompactPathExW(pszOutBuf, L"", 0U, 0U);
@@ -14103,7 +14105,7 @@ Truncates a file path to fit within a given pixel width by replacing path compon
 | 2 | `dx` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The width, in pixels, in which the string must fit. |
 
 - **Returns:** Type: BOOL Returns TRUE if the path was successfully compacted to the specified width. Returns FALSE on failure, or if the base portion of the path would not fit the specified width.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathCompactPathW(nullptr, pszPathBuf, 0U);
@@ -14114,9 +14116,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `665` | **RVA:** `0x15D30` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcreatefromurla)
 
-Converts a file URL to a Microsoft MS-DOS path. In `shlwapi.dll`, it accepts 4 parameter(s) (`pszUrl`, `pszPath`, `pcchPath`, `dwFlags`); delegates to `kernelbase!PathCreateFromUrlA`; returns `std::int32_t`.
+Converts a file URL into a drive-qualified path. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The file scheme was removed and forward slashes became directory separators after a capacity retry.
 - **Direct Callees:** `kernelbase!PathCreateFromUrlA`
 - **Callers (2 across corpus):** `explorerframe!PrepareURLForDisplayA`, `url!FileProtocolHandlerA`
 - **Signature:** `std::int32_t CBNT_WINAPI PathCreateFromUrlA(const char* pszUrl, char* pszPath, std::uint32_t* pcchPath, std::uint32_t dwFlags)`
@@ -14129,7 +14131,7 @@ Converts a file URL to a Microsoft MS-DOS path. In `shlwapi.dll`, it accepts 4 p
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. Set this parameter to NULL . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 char pszPathBuf[64]{};
 std::uint32_t pcchPathVal{};
@@ -14151,13 +14153,13 @@ Creates a path from a file URL. In `shlwapi.dll`, it accepts 3 parameter(s) (`ps
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszIn` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to the URL of a file, represented as a null-terminated, Unicode string. |
-| 1 | `ppszOut` | `void*` | `out` | `8/4B` | Type: PWSTR* The address of a pointer to a buffer of length MAX_PATH that, when this function returns successfully, receives the file path. |
+| 1 | `ppszOut` | `wchar_t**` | `out` | `8/4B` | Type: PWSTR* The address of a pointer to a buffer of length MAX_PATH that, when this function returns successfully, receives the file path. |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved, must be 0. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokePathCreateFromUrlAlloc(const wchar_t* pszIn, wchar_t** ppszOut, std::uint32_t dwFlags);
+const auto res = CbNt::Layers::ShlwApi::InvokePathCreateFromUrlAlloc(L"", nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -14165,9 +14167,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `667` | **RVA:** `0xDAE0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcreatefromurlw)
 
-Converts a file URL to a Microsoft MS-DOS path. In `shlwapi.dll`, it accepts 4 parameter(s) (`pszUrl`, `pszPath`, `pcchPath`, `dwFlags`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Converts a file URL into a drive-qualified path. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The file scheme was removed and forward slashes became directory separators after a capacity retry.
 - **Direct Callees:** `kernelbase!PathCreateFromUrlW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (24 across corpus):** `appventstreamingmanager!sub_1800632E4`, `appvpublishing!sub_180034D04`, `appvreporting!sub_18002ED74`, `azroles!sub_18003EB70`, `explorerframe!CreateSimpleIDListFromPath`, `explorerframe!CShellBrowser::_PidlFromUrl`
@@ -14181,7 +14183,7 @@ Converts a file URL to a Microsoft MS-DOS path. In `shlwapi.dll`, it accepts 4 p
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. Set this parameter to NULL . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_POINTER`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 wchar_t pszPathBuf[64]{};
 std::uint32_t pcchPathVal{};
@@ -14265,9 +14267,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `670` | **RVA:** `0x12190` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathfindextensiona)
 
-Searches a path for an extension. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `kernelbase!PathFindExtensionA`; returns `const`.
+Locates the last extension dot or, if absent, the terminating null. The returned pointer aliases the input.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The .txt dot began at offset 9. The extensionless word plain returned offset 5.
 - **Direct Callees:** `kernelbase!PathFindExtensionA`
 - **Callers (20 across corpus):** `inetcomm!CBodyStream::Stat`, `inetcomm!CMessageWebPage::_InlineImageBody`, `inetcomm!MimeOleGetFileExtension`, `mfc140!CFileDialog::GetFileExt`, `mfc140!CWinApp::LoadAppLangResourceDLL`, `mfc140!CDocTemplate::MatchDocType`
 - **Signature:** `const char* CBNT_WINAPI PathFindExtensionA(const char* pszPath)`
@@ -14277,7 +14279,7 @@ Searches a path for an extension. In `shlwapi.dll`, it accepts 1 parameter(s) (`
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: PTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search, including the extension being searched for. |
 
 - **Returns:** Type: PTSTR Returns the address of the "." that precedes the extension within pszPath if an extension is found, or the address of the terminating null character otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A missing extension points to the terminating null.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathFindExtensionA("");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14287,9 +14289,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `671` | **RVA:** `0xA1A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathfindextensionw)
 
-Searches a path for an extension. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `kernelbase!PathFindExtensionW`; returns `const`.
+Locates the last extension dot or, if absent, the terminating null. The returned pointer aliases the input.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The .txt dot began at offset 9. The extensionless word plain returned offset 5.
 - **Direct Callees:** `kernelbase!PathFindExtensionW`
 - **Callers (116 across corpus):** `acppage!CLayerUIPropPage::Initialize`, `acppage!ValidateExecutableFile`, `apds!sub_18000A750`, `apds!sub_18000F2B0`, `appraiser!Windows::Compat::Appraiser::DriverInventory::FindAnd`, `appraiser!GetApplicationIcon`
 - **Signature:** `const wchar_t* CBNT_WINAPI PathFindExtensionW(const wchar_t* pszPath)`
@@ -14299,7 +14301,7 @@ Searches a path for an extension. In `shlwapi.dll`, it accepts 1 parameter(s) (`
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: PTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search, including the extension being searched for. |
 
 - **Returns:** Type: PTSTR Returns the address of the "." that precedes the extension within pszPath if an extension is found, or the address of the terminating null character otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A missing extension points to the terminating null.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathFindExtensionW(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14309,9 +14311,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `672` | **RVA:** `0x9B80` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathfindfilenamea)
 
-Searches a path for a file name. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `const`.
+Locates the start of the last path component. The returned pointer aliases the input.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The qualified file name began at offset 8. The unqualified name began at offset zero.
 - **Direct Callees:** `kernelbase!PathFindFileNameA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (15 across corpus):** `cabview!CCabEnum::SimpleEnum`, `fontext!FindPfb`, `inetcomm!HrCheckLabelAccess`, `mfc140!AfxGetFileName`, `mfc140!CWinApp::EnableShellOpen`, `mfc140!CRecentFileList::GetDisplayName`
@@ -14322,7 +14324,7 @@ Searches a path for a file name. In `shlwapi.dll`, it accepts 1 parameter(s) (`p
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: PTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search. |
 
 - **Returns:** Type: PTSTR Returns a pointer to the address of the string if successful, or a pointer to the beginning of the path otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A name without a directory points to the start of the input.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathFindFileNameA("");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14332,9 +14334,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `673` | **RVA:** `0x9AE0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathfindfilenamew)
 
-Searches a path for a file name. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `kernelbase!PathFindFileNameW`; returns `const`.
+Locates the start of the last path component. The returned pointer aliases the input.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The qualified file name began at offset 8. The unqualified name began at offset zero.
 - **Direct Callees:** `kernelbase!PathFindFileNameW`
 - **Callers (251 across corpus):** `aclayers!NS_WRPMitigation::NotifyFn`, `acmigration!CopySdbFilesToTemporaryLocation`, `acmigration!CopySdbToNewLocation`, `acppage!CLayerUIPropPage::Initialize`, `aeinv!GetInvInboxRedirectImpl`, `appraiser!Windows::Compat::Appraiser::Utilities::DeleteFilesIn`
 - **Signature:** `const wchar_t* CBNT_WINAPI PathFindFileNameW(const wchar_t* pszPath)`
@@ -14344,7 +14346,7 @@ Searches a path for a file name. In `shlwapi.dll`, it accepts 1 parameter(s) (`p
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: PTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search. |
 
 - **Returns:** Type: PTSTR Returns a pointer to the address of the string if successful, or a pointer to the beginning of the path otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A name without a directory points to the start of the input.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathFindFileNameW(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14354,9 +14356,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `674` | **RVA:** `0x15D70` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathfindnextcomponenta)
 
-Parses a path and returns the portion of that path that follows the first backslash.
+Locates the next component after the first separator or the end of a single component. The returned pointer aliases the input.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The next component after ab and a separator began at offset 3.
 - **Direct Callees:** `kernelbase!PathFindNextComponentA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `const char* CBNT_WINAPI PathFindNextComponentA(const char* pszPath)`
@@ -14366,7 +14368,7 @@ Parses a path and returns the portion of that path that follows the first backsl
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: PTSTR A pointer to a null-terminated string that contains the path to parse. |
 
 - **Returns:** Type: PTSTR Returns a pointer to a null-terminated string that contains the truncated path.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** An isolated ab returned its terminator at offset 2.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathFindNextComponentA("");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14376,9 +14378,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `675` | **RVA:** `0x15D90` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathfindnextcomponentw)
 
-Parses a path and returns the portion of that path that follows the first backslash.
+Locates the next component after the first separator or the end of a single component. The returned pointer aliases the input.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The next component after ab and a separator began at offset 3.
 - **Direct Callees:** `kernelbase!PathFindNextComponentW`
 - **Callers (9 across corpus):** `explorerframe!PiiSafeShellitemParsingNameProperties::CalculatePath`, `ntshrui!PiiSafeShellitemParsingNameProperties::CalculatePath`, `searchfolder!PiiSafeShellitemParsingNameProperties::CalculatePath`, `sendmail!PiiSafeShellitemParsingNameProperties::FindLocalDisk`, `sendmail!PiiSafeShellitemParsingNameProperties::PopulateBasic`, `stobject!PiiSafeShellitemParsingNameProperties::CalculatePath`
 - **Signature:** `const wchar_t* CBNT_WINAPI PathFindNextComponentW(const wchar_t* pszPath)`
@@ -14388,7 +14390,7 @@ Parses a path and returns the portion of that path that follows the first backsl
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: PTSTR A pointer to a null-terminated string that contains the path to parse. |
 
 - **Returns:** Type: PTSTR Returns a pointer to a null-terminated string that contains the truncated path.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** An isolated ab returned its terminator at offset 2.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathFindNextComponentW(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14410,7 +14412,7 @@ Searches for a file. In `shlwapi.dll`, it accepts 2 parameter(s) (`pszPath`, `pp
 | 1 | `ppszOtherDirs` | `void*` | `in, opt` | `8/4B` | Type: LPCTSTR* An optional, null-terminated array of directories to be searched first. This value can be NULL . |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathFindOnPathA(pszPathBuf, nullptr);
@@ -14434,7 +14436,7 @@ Searches for a file. In `shlwapi.dll`, it accepts 2 parameter(s) (`pszPath`, `pp
 | 1 | `ppszOtherDirs` | `void*` | `in, opt` | `8/4B` | Type: LPCTSTR* An optional, null-terminated array of directories to be searched first. This value can be NULL . |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathFindOnPathW(pszPathBuf, nullptr);
@@ -14494,9 +14496,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `680` | **RVA:** `0x15DB0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathgetargsa)
 
-Finds the command line arguments within a given path. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `const`.
+Locates the first command-line argument or the terminating null after a command with no arguments. The returned pointer aliases the input.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The /q argument of a.exe began at offset 6.
 - **Direct Callees:** `kernelbase!PathGetArgsA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `const char* CBNT_WINAPI PathGetArgsA(const char* pszPath)`
@@ -14506,7 +14508,7 @@ Finds the command line arguments within a given path. In `shlwapi.dll`, it accep
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: PTSTR Pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be searched. |
 
 - **Returns:** Type: PTSTR Returns a pointer to a null-terminated string that contains the arguments portion of the path if successful. If there are no arguments in the path, the function returns a pointer to the end of the input string. If the function is given a NULL argument it returns NULL .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Without arguments the result pointed to the terminator at offset 5.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathGetArgsA("");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14516,9 +14518,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `681` | **RVA:** `0xF360` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathgetargsw)
 
-Finds the command line arguments within a given path. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `kernelbase!PathGetArgsW`; returns `const`.
+Locates the first command-line argument or the terminating null after a command with no arguments. The returned pointer aliases the input.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The /q argument of a.exe began at offset 6.
 - **Direct Callees:** `kernelbase!PathGetArgsW`
 - **Callers (8 across corpus):** `appresolver!sub_180009E40`, `appresolver!sub_180010FD0`, `appresolver!sub_180054FE0`, `connect!sub_18001364C`, `packager!PathSeparateArgs`, `searchfolder!CStartMenuProgramsResultSetManager::_GetProgramsRunR`
 - **Signature:** `const wchar_t* CBNT_WINAPI PathGetArgsW(const wchar_t* pszPath)`
@@ -14528,7 +14530,7 @@ Finds the command line arguments within a given path. In `shlwapi.dll`, it accep
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: PTSTR Pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be searched. |
 
 - **Returns:** Type: PTSTR Returns a pointer to a null-terminated string that contains the arguments portion of the path if successful. If there are no arguments in the path, the function returns a pointer to the end of the input string. If the function is given a NULL argument it returns NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Without arguments the result pointed to the terminator at offset 5.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathGetArgsW(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14538,9 +14540,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `682` | **RVA:** `0x15DD0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathgetchartypea)
 
-Determines the type of character in relation to a path. In `shlwapi.dll`, it accepts 1 parameter(s) (`ch`); delegates to `kernelbase!PathGetCharTypeA`; returns `std::uint32_t`.
+Classifies one path character. A wildcard produces the wildcard mask 4, a space produces 1, and a forbidden quote produces 0.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** An asterisk returned 4 and a space returned 1.
 - **Direct Callees:** `kernelbase!PathGetCharTypeA`
 - **Signature:** `std::uint32_t CBNT_WINAPI PathGetCharTypeA(std::uint8_t ch)`
 
@@ -14549,7 +14551,7 @@ Determines the type of character in relation to a path. In `shlwapi.dll`, it acc
 | 0 | `ch` | `std::uint8_t` | `in` | `1/1B` | Type: TUCHAR The character for which to determine the type. |
 
 - **Returns:** Type: UINT Returns one or more of the following values that define the type of character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A double quote returned zero.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathGetCharTypeA(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14559,9 +14561,9 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `683` | **RVA:** `0x15DF0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathgetchartypew)
 
-Determines the type of character in relation to a path. In `shlwapi.dll`, it accepts 1 parameter(s) (`ch`); delegates to `kernelbase!PathGetCharTypeW`; returns `std::uint32_t`.
+Classifies one path character. A wildcard produces the wildcard mask 4, a space produces 1, and a forbidden quote produces 0.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** An asterisk returned 4 and a space returned 1.
 - **Direct Callees:** `kernelbase!PathGetCharTypeW`
 - **Callers (11 across corpus):** `dxp!sub_180004DC0`, `dxp!sub_180005FF0`, `dxp!sub_180006A90`, `dxp!sub_18000CB6C`, `dxp!sub_18000E5A0`, `dxp!sub_18001A43C`
 - **Signature:** `std::uint32_t CBNT_WINAPI PathGetCharTypeW(wchar_t ch)`
@@ -14571,7 +14573,7 @@ Determines the type of character in relation to a path. In `shlwapi.dll`, it acc
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TUCHAR The character for which to determine the type. |
 
 - **Returns:** Type: UINT Returns one or more of the following values that define the type of character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A double quote returned zero.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathGetCharTypeW(wchar_t{});
 if (res.has_value()) { /* consume *res */ }
@@ -14581,9 +14583,9 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `684` | **RVA:** `0x15E10` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathgetdrivenumbera)
 
-Searches a path for a drive letter within the range of 'A' to 'Z' and returns the corresponding drive number.
+Maps a drive letter to its zero-based index. A: maps to 0, Z: to 25 and a relative name to -1.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Uppercase A returned zero and lowercase z returned 25.
 - **Direct Callees:** `kernelbase!PathGetDriveNumberA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `occache!sub_180010F24`
@@ -14594,7 +14596,7 @@ Searches a path for a drive letter within the range of 'A' to 'Z' and returns th
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be searched. |
 
 - **Returns:** Type: int Returns 0 through 25 (corresponding to 'A' through 'Z') if the path has a drive letter, or -1 otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A relative name returned -1.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathGetDriveNumberA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14604,9 +14606,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `685` | **RVA:** `0xD4F0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathgetdrivenumberw)
 
-Searches a path for a drive letter within the range of 'A' to 'Z' and returns the corresponding drive number.
+Maps a drive letter to its zero-based index. A: maps to 0, Z: to 25 and a relative name to -1.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Uppercase A returned zero and lowercase z returned 25.
 - **Direct Callees:** `kernelbase!PathGetDriveNumberW`
 - **Callers (28 across corpus):** `appresolver!sub_18003C440`, `bootux!Boot::_IsUsbDrive`, `cscui!IsFixedDrive`, `explorerframe!PiiSafeShellitemParsingNameHelpers::GetDriveOrUncRoo`, `explorerframe!IsPidlOnNonPersistentDrive`, `explorerframe!FileExplorerTelemetryCommon::MapDriveTypeToRootLoc`
 - **Signature:** `std::int32_t CBNT_WINAPI PathGetDriveNumberW(const wchar_t* pszPath)`
@@ -14616,7 +14618,7 @@ Searches a path for a drive letter within the range of 'A' to 'Z' and returns th
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be searched. |
 
 - **Returns:** Type: int Returns 0 through 25 (corresponding to 'A' through 'Z') if the path has a drive letter, or -1 otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A relative name returned -1.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathGetDriveNumberW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14763,9 +14765,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `692` | **RVA:** `0x15E30` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisfilespeca)
 
-Searches a path for any path-delimiting characters (for example, ':' or '\' ). If there are no path-delimiting characters present, the path is considered to be a File Spec path.
+Checks whether the string contains only a file specification without a drive or directory component. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A bare notes.txt matched. A drive-qualified path ending in notes.txt did not.
 - **Direct Callees:** `kernelbase!PathIsFileSpecA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `inseng!sub_1800051A0`
@@ -14776,7 +14778,7 @@ Searches a path for any path-delimiting characters (for example, ':' or '\' ). I
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be searched. |
 
 - **Returns:** Type: BOOL Returns TRUE if there are no path-delimiting characters within the path, or FALSE if there are path-delimiting characters.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** FALSE for the qualified path.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsFileSpecA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14786,9 +14788,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `693` | **RVA:** `0xD4B0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisfilespecw)
 
-Searches a path for any path-delimiting characters (for example, ':' or '\\' ). If there are no path-delimiting characters present, the path is considered to be a File Spec path.
+Checks whether the string contains only a file specification without a drive or directory component. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A bare notes.txt matched. A drive-qualified path ending in notes.txt did not.
 - **Direct Callees:** `kernelbase!PathIsFileSpecW`
 - **Callers (24 across corpus):** `appresolver!sub_18006001C`, `appresolver!sub_18007AABC`, `appresolver!sub_18007B020`, `iedkcs32!sub_180004AF4`, `iedkcs32!sub_180021480`, `mstscax!WindowsRemoteAppLib::CWinManager::GetAppIdForRailWin`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsFileSpecW(const wchar_t* pszPath)`
@@ -14798,7 +14800,7 @@ Searches a path for any path-delimiting characters (for example, ':' or '\\' ). 
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be searched. |
 
 - **Returns:** Type: BOOL Returns TRUE if there are no path-delimiting characters within the path, or FALSE if there are path-delimiting characters.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for the qualified path.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsFileSpecW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14808,9 +14810,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `694` | **RVA:** `0x15E50` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathislfnfilespeca)
 
-Determines whether a file name is in long format. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszName`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Identifies a long file name that does not fit a short 8.3 component. A simple seven-letter name fits the short form. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** LongFileName.txt matched. NOTE.TXT fits an 8.3 name.
 - **Direct Callees:** `kernelbase!PathIsLFNFileSpecA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsLFNFileSpecA(const char* pszName)`
@@ -14820,7 +14822,7 @@ Determines whether a file name is in long format. In `shlwapi.dll`, it accepts 1
 | 0 | `pszName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the file name to be tested. |
 
 - **Returns:** Type: BOOL Returns TRUE if pszName exceeds the number of characters allowed by the 8.3 format, or FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** FALSE for the short name.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsLFNFileSpecA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14830,9 +14832,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `695` | **RVA:** `0x15E70` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathislfnfilespecw)
 
-Determines whether a file name is in long format. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszName`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Identifies a long file name that does not fit a short 8.3 component. A simple seven-letter name fits the short form. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** LongFileName.txt matched. NOTE.TXT fits an 8.3 name.
 - **Direct Callees:** `kernelbase!PathIsLFNFileSpecW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsLFNFileSpecW(const wchar_t* pszName)`
@@ -14842,7 +14844,7 @@ Determines whether a file name is in long format. In `shlwapi.dll`, it accepts 1
 | 0 | `pszName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the file name to be tested. |
 
 - **Returns:** Type: BOOL Returns TRUE if pszName exceeds the number of characters allowed by the 8.3 format, or FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** FALSE for the short name.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsLFNFileSpecW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14864,7 +14866,7 @@ Determines whether a path string represents a network resource. In `shlwapi.dll`
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string represents a network resource, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsNetworkPathA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14886,7 +14888,7 @@ Determines whether a path string represents a network resource. In `shlwapi.dll`
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string represents a network resource, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsNetworkPathW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14896,9 +14898,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `698` | **RVA:** `0x15E90` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisprefixa)
 
-Examines a path to determine if it starts with pszPrefix . In `shlwapi.dll`, it accepts 2 parameter(s) (`pszPrefix`, `pszPath`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Compares whole path components to decide whether the first path is a prefix. A partial directory-name match returns false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A work directory matched its file. The worker directory did not match work.
 - **Direct Callees:** `kernelbase!PathIsPrefixA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3 across corpus):** `peopleband!sub_18001B210`, `taskbarcpl!sub_180003730`, `taskbarcpl!sub_180004388`
@@ -14910,7 +14912,7 @@ Examines a path to determine if it starts with pszPrefix . In `shlwapi.dll`, it 
 | 1 | `pszPath` | `const char*` | `in` | `8/4B` | Type: IN LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be examined. |
 
 - **Returns:** Type: BOOL Returns TRUE if pszPath starts with pszPrefix , or FALSE otherwise.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** FALSE at a partial component match.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsPrefixA("", "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14920,9 +14922,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `699` | **RVA:** `0xA6A0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisprefixw)
 
-Examines a path to determine if it starts with pszPrefix . In `shlwapi.dll`, it accepts 2 parameter(s) (`pszPrefix`, `pszPath`); transitions via `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; returns `std::int32_t`.
+Compares whole path components to decide whether the first path is a prefix. A partial directory-name match returns false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A work directory matched its file. The worker directory did not match work.
 - **Direct Callees:** `kernelbase!PathIsPrefixW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (16 across corpus):** `appresolver!sub_18002A870`, `appresolver!sub_18002F9C0`, `appresolver!sub_180052B78`, `explorerframe!Wsl::IsWSLPrefix`, `fontext!PathIsInFontsDirectory`, `iedkcs32!sub_180008514`
@@ -14934,7 +14936,7 @@ Examines a path to determine if it starts with pszPrefix . In `shlwapi.dll`, it 
 | 1 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: IN LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be examined. |
 
 - **Returns:** Type: BOOL Returns TRUE if pszPath starts with pszPrefix , or FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** FALSE at a partial component match.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsPrefixW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14944,9 +14946,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `700` | **RVA:** `0x15EB0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisrelativea)
 
-Searches a path and determines if it is relative. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Tests a path for a relative form without resolving it against the current directory. A drive-rooted path is absolute. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A directory and file without a root matched. Adding a drive root changed the result.
 - **Direct Callees:** `kernelbase!PathIsRelativeA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `itss!FindRootStorageFile`
@@ -14957,7 +14959,7 @@ Searches a path and determines if it is relative. In `shlwapi.dll`, it accepts 1
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search. |
 
 - **Returns:** Type: BOOL Returns TRUE if the path is relative, or FALSE if it is absolute.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** FALSE for an absolute path.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsRelativeA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14967,9 +14969,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `701` | **RVA:** `0xCDC0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisrelativew)
 
-Searches a path and determines if it is relative. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `kernelbase!PathIsRelativeW`; returns `std::int32_t`.
+Tests a path for a relative form without resolving it against the current directory. A drive-rooted path is absolute. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A directory and file without a root matched. Adding a drive root changed the result.
 - **Direct Callees:** `kernelbase!PathIsRelativeW`
 - **Callers (32 across corpus):** `aclayers!NS_RegisterAppRestart::AppRestartState::GetProcessCo`, `appresolver!sub_18002F9C0`, `cabview!IsCabFileAllowed`, `cabview!PathIsInvalidW`, `explorerframe!OrderItem_LoadFromStream`, `explorerframe!CAddressList::_GetFastPathIcons`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsRelativeW(const wchar_t* pszPath)`
@@ -14979,7 +14981,7 @@ Searches a path and determines if it is relative. In `shlwapi.dll`, it accepts 1
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search. |
 
 - **Returns:** Type: BOOL Returns TRUE if the path is relative, or FALSE if it is absolute.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for an absolute path.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsRelativeW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -14989,9 +14991,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `702` | **RVA:** `0x15ED0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisroota)
 
-Determines whether a path string refers to the root of a volume. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `kernelbase!PathIsRootA`; returns `std::int32_t`.
+Recognizes a root directory. A drive followed by a backslash is a root, while a subdirectory beneath it is not. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The drive root matched. A directory below it did not.
 - **Direct Callees:** `kernelbase!PathIsRootA`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsRootA(const char* pszPath)`
 
@@ -15000,7 +15002,7 @@ Determines whether a path string refers to the root of a volume. In `shlwapi.dll
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be validated. |
 
 - **Returns:** Type: BOOL Returns TRUE if the specified path is a root, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for the subdirectory.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsRootA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15010,9 +15012,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `703` | **RVA:** `0xC680` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisrootw)
 
-Determines whether a path string refers to the root of a volume. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `kernelbase!PathIsRootW`; returns `std::int32_t`.
+Recognizes a root directory. A drive followed by a backslash is a root, while a subdirectory beneath it is not. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The drive root matched. A directory below it did not.
 - **Direct Callees:** `kernelbase!PathIsRootW`
 - **Callers (28 across corpus):** `acppage!SHMapUrlToZoneEx`, `azroles!sub_18003E840`, `azroles!sub_180040348`, `dskquoui!DetailsView::CreateVolumeDisplayName`, `fhcfg!CDpConfigMgr::CanProtectPath`, `msieftp!BrowseCallback`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsRootW(const wchar_t* pszPath)`
@@ -15022,7 +15024,7 @@ Determines whether a path string refers to the root of a volume. In `shlwapi.dll
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be validated. |
 
 - **Returns:** Type: BOOL Returns TRUE if the specified path is a root, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for the subdirectory.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsRootW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15032,9 +15034,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `704` | **RVA:** `0x15EF0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathissameroota)
 
-Compares two paths to determine if they have a common root component.
+Compares two paths up to their root. Two paths on one drive match, while paths on different drive letters return false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Different folders on drive C matched. Folders on drives C and D did not.
 - **Direct Callees:** `kernelbase!PathIsSameRootA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsSameRootA(const char* pszPath1, const char* pszPath2)`
@@ -15045,7 +15047,7 @@ Compares two paths to determine if they have a common root component.
 | 1 | `pszPath2` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the second path to be compared. |
 
 - **Returns:** Type: BOOL Returns TRUE if both strings have the same root component, or FALSE otherwise. If pszPath1 contains only the server and share, this function also returns FALSE .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** FALSE for different drive roots.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsSameRootA("", "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15055,9 +15057,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `705` | **RVA:** `0x15F10` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathissamerootw)
 
-Compares two paths to determine if they have a common root component.
+Compares two paths up to their root. Two paths on one drive match, while paths on different drive letters return false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Different folders on drive C matched. Folders on drives C and D did not.
 - **Direct Callees:** `kernelbase!PathIsSameRootW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `zipfldr!replaceUTF8`
@@ -15069,7 +15071,7 @@ Compares two paths to determine if they have a common root component.
 | 1 | `pszPath2` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the second path to be compared. |
 
 - **Returns:** Type: BOOL Returns TRUE if both strings have the same root component, or FALSE otherwise. If pszPath1 contains only the server and share, this function also returns FALSE .
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** FALSE for different drive roots.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsSameRootW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15126,9 +15128,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `708` | **RVA:** `0x11FF0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisunca)
 
-Determines if a path string is a valid Universal Naming Convention (UNC) path, as opposed to a path based on a drive letter.
+Checks for a UNC prefix without connecting to a server. A drive path does not have that prefix. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The server and share form matched. A drive path did not.
 - **Direct Callees:** `kernelbase!PathIsUNCA`
 - **Callers (4 across corpus):** `itss!FileExists`, `mfc140!AfxFullPath`, `mfc140!CFile::Open`, `mfc140d!_AfxFullPath2`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsUNCA(const char* pszPath)`
@@ -15138,7 +15140,7 @@ Determines if a path string is a valid Universal Naming Convention (UNC) path, a
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to validate. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string is a valid UNC path; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for a local drive path.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsUNCA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15148,9 +15150,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `709` | **RVA:** `0x15F30` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisuncservera)
 
-Determines if a string is a valid Universal Naming Convention (UNC) for a server path only.
+Checks whether a UNC path stops after the server name. Adding a share makes this test false. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The server alone matched. Including the share changed the result.
 - **Direct Callees:** `kernelbase!PathIsUNCServerA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsUNCServerA(const char* pszPath)`
@@ -15160,7 +15162,7 @@ Determines if a string is a valid Universal Naming Convention (UNC) for a server
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to validate. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string is a valid UNC path for a server only (no share name), or FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** FALSE when a share follows the server.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsUNCServerA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15170,9 +15172,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `710` | **RVA:** `0x15F50` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisuncserversharea)
 
-Determines if a string is a valid Universal Naming Convention (UNC) share path, &#92;&#92; server &#92; share .
+Recognizes a path naming a server and share. A deeper directory does not name the share root. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The server and share matched. A folder beneath the share did not.
 - **Direct Callees:** `kernelbase!PathIsUNCServerShareA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsUNCServerShareA(const char* pszPath)`
@@ -15182,7 +15184,7 @@ Determines if a string is a valid Universal Naming Convention (UNC) share path, 
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be validated. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string is in the form &#92;&#92; server &#92; share , or FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** FALSE for a deeper path.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsUNCServerShareA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15192,9 +15194,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `711` | **RVA:** `0x11E00` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisuncserversharew)
 
-Determines if a string is a valid Universal Naming Convention (UNC) share path, &#92;&#92; server &#92; share .
+Recognizes a path naming a server and share. A deeper directory does not name the share root. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The server and share matched. A folder beneath the share did not.
 - **Direct Callees:** `kernelbase!PathIsUNCServerShareW`
 - **Callers (4 across corpus):** `cscui!CPath::StripToUNCServerShare`, `rshx32!GetFileInfo`, `rshx32!IsShareRoot`, `shdocvw!FormatUNCPath`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsUNCServerShareW(const wchar_t* pszPath)`
@@ -15204,7 +15206,7 @@ Determines if a string is a valid Universal Naming Convention (UNC) share path, 
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be validated. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string is in the form &#92;&#92; server &#92; share , or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for a deeper path.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsUNCServerShareW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15214,9 +15216,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `712` | **RVA:** `0xF7E0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisuncserverw)
 
-Determines if a string is a valid Universal Naming Convention (UNC) for a server path only.
+Checks whether a UNC path stops after the server name. Adding a share makes this test false. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The server alone matched. Including the share changed the result.
 - **Direct Callees:** `kernelbase!PathIsUNCServerW`
 - **Callers (6 across corpus):** `cscui!CCscItemFolder::CreateCanonicalID`, `cscui!CPath::StripToUNCServerShare`, `cscui!CCscItemFolder::_AddNameToPropertyStore`, `shwebsvc!CNetworkPlace::SetTarget`, `twext!sub_180017864`, `twext!sub_18001CA58`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsUNCServerW(const wchar_t* pszPath)`
@@ -15226,7 +15228,7 @@ Determines if a string is a valid Universal Naming Convention (UNC) for a server
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to validate. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string is a valid UNC path for a server only (no share name), or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE when a share follows the server.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsUNCServerW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15236,9 +15238,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `713` | **RVA:** `0xB490` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisuncw)
 
-Determines if a path string is a valid Universal Naming Convention (UNC) path, as opposed to a path based on a drive letter.
+Checks for a UNC prefix without connecting to a server. A drive path does not have that prefix. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The server and share form matched. A drive path did not.
 - **Direct Callees:** `kernelbase!PathIsUNCW`
 - **Callers (75 across corpus):** `appresolver!sub_18003C440`, `appvintegration!sub_18008C100`, `appvreporting!sub_1800141F8`, `azroles!sub_18003E840`, `cscui!CscUtil_GetRemotePath`, `cscui!CscUtil_GetServerNameFromPath`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsUNCW(const wchar_t* pszPath)`
@@ -15248,7 +15250,7 @@ Determines if a path string is a valid Universal Naming Convention (UNC) path, a
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to validate. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string is a valid UNC path; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for a local drive path.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsUNCW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15258,9 +15260,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `714` | **RVA:** `0x15F70` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisurla)
 
-Tests a given string to determine if it conforms to a valid URL format.
+Recognizes a URL scheme at the start of the string. A drive-qualified file path is not a URL. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The HTTPS address matched. A file on the C drive did not.
 - **Direct Callees:** `kernelbase!PathIsURLA`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsURLA(const char* pszPath)`
 
@@ -15269,7 +15271,7 @@ Tests a given string to determine if it conforms to a valid URL format.
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the URL path to validate. |
 
 - **Returns:** Type: BOOL Returns TRUE if pszPath has a valid URL format, or FALSE otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `OLE_E_ADVF`
+- **Status and boundary behavior** FALSE for the local path.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsURLA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15279,9 +15281,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `715` | **RVA:** `0xC620` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisurlw)
 
-Tests a given string to determine if it conforms to a valid URL format.
+Recognizes a URL scheme at the start of the string. A drive-qualified file path is not a URL. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The HTTPS address matched. A file on the C drive did not.
 - **Direct Callees:** `kernelbase!PathIsURLW`
 - **Callers (30 across corpus):** `acppage!SHMapUrlToZoneEx`, `appresolver!sub_180031B40`, `appresolver!sub_180054FE0`, `appresolver!sub_18006FF94`, `appvreporting!sub_1800141F8`, `appvreporting!sub_180018618`
 - **Signature:** `std::int32_t CBNT_WINAPI PathIsURLW(const wchar_t* pszPath)`
@@ -15291,7 +15293,7 @@ Tests a given string to determine if it conforms to a valid URL format.
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the URL path to validate. |
 
 - **Returns:** Type: BOOL Returns TRUE if pszPath has a valid URL format, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for the local path.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathIsURLW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15336,7 +15338,7 @@ Converts an all-uppercase path to all lowercase characters to give the path a co
 | 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be converted. |
 
 - **Returns:** Type: BOOL Returns TRUE if the path has been converted, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathMakePrettyW(pszPathBuf);
@@ -15392,9 +15394,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `720` | **RVA:** `0x15FA0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathmatchspeca)
 
-Searches a string using a Microsoft MS-DOS wildcard match type. In `shlwapi.dll`, it accepts 2 parameter(s) (`pszFile`, `pszSpec`); delegates to `kernelbase!PathMatchSpecA`; returns `std::int32_t`.
+Matches a file name against a wildcard specification. An extension mismatch returns false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** report.csv matched *.csv and failed to match *.xml.
 - **Direct Callees:** `kernelbase!PathMatchSpecA`
 - **Signature:** `std::int32_t CBNT_WINAPI PathMatchSpecA(const char* pszFile, const char* pszSpec)`
 
@@ -15404,7 +15406,7 @@ Searches a string using a Microsoft MS-DOS wildcard match type. In `shlwapi.dll`
 | 1 | `pszSpec` | `const char*` | `in` | `8/4B` | Type: LPCSTR A pointer to a null-terminated string that contains the file type for which to search. For example, to test whether pszFile is a .doc file, pszSpec should be set to "*.doc". |
 
 - **Returns:** Type: BOOL Returns TRUE if the string matches, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for an unmatched pattern.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathMatchSpecA("", "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15414,9 +15416,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `721` | **RVA:** `0x15FC0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathmatchspecexa)
 
-Matches a file name from a path against one or more file name patterns.
+Matches a file name against a single pattern or a semicolon-separated list. A match returns S_OK and a mismatch returns S_FALSE.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A matching single pattern and a semicolon list with flag 1 both returned S_OK. A nonmatch with flag 0x80000000 still returned S_FALSE.
 - **Direct Callees:** `kernelbase!PathMatchSpecExA`
 - **Callers (1 across corpus):** `zipfldr!procname`
 - **Signature:** `std::int32_t CBNT_WINAPI PathMatchSpecExA(const char* pszFile, const char* pszSpec, std::uint32_t dwFlags)`
@@ -15428,7 +15430,7 @@ Matches a file name from a path against one or more file name patterns.
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Modifies the search condition. The following are valid flags. PMSF_NORMAL (0x00000000) The pszSpec parameter points to a single file name pattern to be matched. |
 
 - **Returns:** Type: HRESULT Returns one of the following values.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`
+- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathMatchSpecExA("", "", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15438,9 +15440,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `722` | **RVA:** `0x15FE0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathmatchspecexw)
 
-Matches a file name from a path against one or more file name patterns.
+Matches a file name against a single pattern or a semicolon-separated list. A match returns S_OK and a mismatch returns S_FALSE.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A matching single pattern and a semicolon list with flag 1 both returned S_OK. A nonmatch with flag 0x80000000 still returned S_FALSE.
 - **Direct Callees:** `kernelbase!PathMatchSpecExW`
 - **Callers (4 across corpus):** `applicationframe!sub_18006AC00`, `searchfolder!_LikeOpCompareValuesWorker`, `settingshandlers_nt!_LikeOpCompareValuesWorker`, `workfolderssvc!CSyncExcludeList::CheckExcludeList`
 - **Signature:** `std::int32_t CBNT_WINAPI PathMatchSpecExW(const wchar_t* pszFile, const wchar_t* pszSpec, std::uint32_t dwFlags)`
@@ -15452,7 +15454,7 @@ Matches a file name from a path against one or more file name patterns.
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Modifies the search condition. The following are valid flags. PMSF_NORMAL (0x00000000) The pszSpec parameter points to a single file name pattern to be matched. |
 
 - **Returns:** Type: HRESULT Returns one of the following values.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`
+- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathMatchSpecExW(L"", L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15462,9 +15464,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `723` | **RVA:** `0xCDA0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathmatchspecw)
 
-Searches a string using a Microsoft MS-DOS wildcard match type. In `shlwapi.dll`, it accepts 2 parameter(s) (`pszFile`, `pszSpec`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Matches a file name against a wildcard specification. An extension mismatch returns false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** report.csv matched *.csv and failed to match *.xml.
 - **Direct Callees:** `kernelbase!PathMatchSpecW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (3 across corpus):** `appventsubsystemcontroller!AppV::Client::Virtualization::ShouldInjectRunningPro`, `searchfolder!COpenSearchRowset::_IsExtensionExcluded`, `shwebsvc!CPublishingWizard::FoundItem`
@@ -15476,7 +15478,7 @@ Searches a string using a Microsoft MS-DOS wildcard match type. In `shlwapi.dll`
 | 1 | `pszSpec` | `const wchar_t*` | `in` | `8/4B` | Type: LPCSTR A pointer to a null-terminated string that contains the file type for which to search. For example, to test whether pszFile is a .doc file, pszSpec should be set to "*.doc". |
 
 - **Returns:** Type: BOOL Returns TRUE if the string matches, or FALSE otherwise.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** FALSE for an unmatched pattern.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathMatchSpecW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -15486,9 +15488,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `724` | **RVA:** `0x16000` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathparseiconlocationa)
 
-Parses a file location string that contains a file location and icon index, and returns separate values.
+Separates a comma-delimited icon index from a file name in place. Returns the signed index, or zero when none is present.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The signed suffix ,-17 yielded -17 and was removed from the file name.
 - **Direct Callees:** `kernelbase!PathParseIconLocationA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI PathParseIconLocationA(char* pszIconFile)`
@@ -15498,7 +15500,7 @@ Parses a file location string that contains a file location and icon index, and 
 | 0 | `pszIconFile` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains a file location string. It should be in the form " path , iconindex ". When the function returns, pszIconFile will point to the file's path. |
 
 - **Returns:** Type: int Returns the valid icon index value.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Without a suffix the same file returned zero.
 ```cpp
 char pszIconFileBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathParseIconLocationA(pszIconFileBuf);
@@ -15509,9 +15511,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `725` | **RVA:** `0xFA40` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathparseiconlocationw)
 
-Parses a file location string that contains a file location and icon index, and returns separate values.
+Separates a comma-delimited icon index from a file name in place. Returns the signed index, or zero when none is present.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The signed suffix ,-17 yielded -17 and was removed from the file name.
 - **Direct Callees:** `kernelbase!PathParseIconLocationW`
 - **Callers (25 across corpus):** `actioncenter!CStringResolver::s_ExpandAndLoad`, `actioncentercpl!CWHCMacro::ResolveBindings`, `appresolver!sub_18005917C`, `cscui!CDefaultExtractIcon::_GetIconLocation_File`, `devicecenter!CDeviceCenterFolder::_GetDXPAppIDProperty`, `deviceelementsource!GetIconFromPath`
 - **Signature:** `std::int32_t CBNT_WINAPI PathParseIconLocationW(wchar_t* pszIconFile)`
@@ -15521,7 +15523,7 @@ Parses a file location string that contains a file location and icon index, and 
 | 0 | `pszIconFile` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains a file location string. It should be in the form " path , iconindex ". When the function returns, pszIconFile will point to the file's path. |
 
 - **Returns:** Type: int Returns the valid icon index value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Without a suffix the same file returned zero.
 ```cpp
 wchar_t pszIconFileBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathParseIconLocationW(pszIconFileBuf);
@@ -15532,9 +15534,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `726` | **RVA:** `0x16020` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathquotespacesa)
 
-Searches a path for spaces. If spaces are found, the entire path is enclosed in quotation marks.
+Surrounds a path containing spaces with double quotes. A simple unquoted file name remains unchanged. The supplied buffer holds the resulting text.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A path containing an embedded space gained a pair of outer quotes.
 - **Direct Callees:** `kernelbase!PathQuoteSpacesA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `wshext!sub_180006F20`
@@ -15545,7 +15547,7 @@ Searches a path for spaces. If spaces are found, the entire path is enclosed in 
 | 0 | `str` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string that contains the path to search. The size of this buffer must be set to MAX_PATH to ensure that it is large enough to hold the returned string. |
 
 - **Returns:** Type: BOOL TRUE if spaces were found; otherwise, FALSE .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Zero for the unchanged single word.
 ```cpp
 char strBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathQuoteSpacesA(strBuf);
@@ -15556,9 +15558,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `727` | **RVA:** `0x16040` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathquotespacesw)
 
-Searches a path for spaces. If spaces are found, the entire path is enclosed in quotation marks.
+Surrounds a path containing spaces with double quotes. A simple unquoted file name remains unchanged. The supplied buffer holds the resulting text.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A path containing an embedded space gained a pair of outer quotes.
 - **Direct Callees:** `kernelbase!PathQuoteSpacesW`
 - **Callers (7 across corpus):** `connect!sub_18001364C`, `inetcomm!HrDoAttachmentVerb`, `pcaui!PcaUtilityBuildExecutablePath`, `searchfolder!CStartMenuProgramsResultSetManager::_GetProgramsRunR`, `themeui!sub_18004123C`, `themeui!sub_1800412E8`
 - **Signature:** `std::int32_t CBNT_WINAPI PathQuoteSpacesW(wchar_t* str)`
@@ -15568,7 +15570,7 @@ Searches a path for spaces. If spaces are found, the entire path is enclosed in 
 | 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string that contains the path to search. The size of this buffer must be set to MAX_PATH to ensure that it is large enough to hold the returned string. |
 
 - **Returns:** Type: BOOL TRUE if spaces were found; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Zero for the unchanged single word.
 ```cpp
 wchar_t strBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathQuoteSpacesW(strBuf);
@@ -15579,9 +15581,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `728` | **RVA:** `0x16060` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathrelativepathtoa)
 
-Creates a relative path from one file or folder to another. In `shlwapi.dll`, it accepts 5 parameter(s) (`pszPath`, `pszFrom`, `dwAttrFrom`, `pszTo` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Builds a path relative to a directory or file using both sets of attributes. Paths with no common drive fail.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A file destination kept the file name. A directory destination kept the directory component.
 - **Direct Callees:** `kernelbase!PathRelativePathToA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI PathRelativePathToA(char* pszPath, const char* pszFrom, std::uint32_t dwAttrFrom, const char* pszTo, std::uint32_t dwAttrTo)`
@@ -15595,7 +15597,7 @@ Creates a relative path from one file or folder to another. In `shlwapi.dll`, it
 | 4 | `dwAttrTo` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The file attributes of pszTo . If this value contains FILE_ATTRIBUTE_DIRECTORY, pszTo is assumed to be directory; otherwise, pszTo is assumed to be a file. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** FALSE when the two paths used different drive letters.
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathRelativePathToA(pszPathBuf, "", 0U, "", 0U);
@@ -15606,9 +15608,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `729` | **RVA:** `0x16080` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathrelativepathtow)
 
-Creates a relative path from one file or folder to another. In `shlwapi.dll`, it accepts 5 parameter(s) (`pszPath`, `pszFrom`, `dwAttrFrom`, `pszTo` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; returns `std::int32_t`.
+Builds a path relative to a directory or file using both sets of attributes. Paths with no common drive fail.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A file destination kept the file name. A directory destination kept the directory component.
 - **Direct Callees:** `kernelbase!PathRelativePathToW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI PathRelativePathToW(wchar_t* pszPath, const wchar_t* pszFrom, std::uint32_t dwAttrFrom, const wchar_t* pszTo, std::uint32_t dwAttrTo)`
@@ -15622,7 +15624,7 @@ Creates a relative path from one file or folder to another. In `shlwapi.dll`, it
 | 4 | `dwAttrTo` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The file attributes of pszTo . If this value contains FILE_ATTRIBUTE_DIRECTORY, pszTo is assumed to be directory; otherwise, pszTo is assumed to be a file. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** FALSE when the two paths used different drive letters.
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathRelativePathToW(pszPathBuf, L"", 0U, L"", 0U);
@@ -15633,9 +15635,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `730` | **RVA:** `0x1B700` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremoveargsa)
 
-Removes any arguments from a given path. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `void`.
+Discards arguments after the command portion, preserving a command that has no arguments. The caller reads the result from the original buffer.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The /q argument and its separating space were removed from the command.
 - **Direct Callees:** `kernelbase!PathGetArgsA`, `kernelbase!PathRemoveBlanksA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `void CBNT_WINAPI PathRemoveArgsA(char* pszPath)`
@@ -15645,7 +15647,7 @@ Removes any arguments from a given path. In `shlwapi.dll`, it accepts 1 paramete
 | 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR Pointer to a null-terminated string of length MAX_PATH that contains the path from which to remove arguments. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** No status is returned. A command without arguments was unchanged.
 ```cpp
     char pszPathBuf[64]{};
 if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveArgsA(pszPathBuf); !res.has_value()) { /* handle load error */ }
@@ -15655,9 +15657,9 @@ if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveArgsA(pszPathBuf); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `731` | **RVA:** `0xEC70` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremoveargsw)
 
-Removes any arguments from a given path. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `kernelbase!PathGetArgsW`, `kernelbase!PathRemoveBlanksW`; returns `void`.
+Discards arguments after the command portion, preserving a command that has no arguments. The caller reads the result from the original buffer.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The /q argument and its separating space were removed from the command.
 - **Direct Callees:** `kernelbase!PathGetArgsW`, `kernelbase!PathRemoveBlanksW`
 - **Callers (22 across corpus):** `appresolver!sub_180054FE0`, `connect!sub_18001364C`, `desktopshellext!IsRegisteredShellFileName`, `mshtml!CHTMLApp::Init`, `pcaui!PcaUtilityBuildExecutablePath`, `pcaui!PcapUtilityIsMsiExec`
 - **Signature:** `void CBNT_WINAPI PathRemoveArgsW(wchar_t* pszPath)`
@@ -15667,7 +15669,7 @@ Removes any arguments from a given path. In `shlwapi.dll`, it accepts 1 paramete
 | 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR Pointer to a null-terminated string of length MAX_PATH that contains the path from which to remove arguments. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** No status is returned. A command without arguments was unchanged.
 ```cpp
     wchar_t pszPathBuf[64]{};
 if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveArgsW(pszPathBuf); !res.has_value()) { /* handle load error */ }
@@ -15677,9 +15679,9 @@ if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveArgsW(pszPathBuf); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `732` | **RVA:** `0x160A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremovebackslasha)
 
-Removes the trailing backslash from a given path. Note This function is deprecated. We recommend the use of the PathCchRemoveBackslash or PathCchRemoveBackslashEx function in its place.
+Removes a trailing separator from a directory and returns its position. The drive-root separator is retained.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The directory separator was removed at offset 7. The drive root kept its separator at offset 2.
 - **Direct Callees:** `kernelbase!PathRemoveBackslashA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `char* CBNT_WINAPI PathRemoveBackslashA(char* pszPath)`
@@ -15689,7 +15691,7 @@ Removes the trailing backslash from a given path. Note This function is deprecat
 | 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path from which to remove the backslash. |
 
 - **Returns:** Type: LPTSTR A pointer that, when this function returns successfully and if a backslash has been removed, points to the terminating null character that has replaced the backslash at the end of the string.
-- **Possible Error / Status Codes:** `S_FALSE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** The root case returned the separator address.
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathRemoveBackslashA(pszPathBuf);
@@ -15700,9 +15702,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `733` | **RVA:** `0xC390` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremovebackslashw)
 
-Removes the trailing backslash from a given path. Note This function is deprecated. We recommend the use of the PathCchRemoveBackslash or PathCchRemoveBackslashEx function in its place.
+Removes a trailing separator from a directory and returns its position. The drive-root separator is retained.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The directory separator was removed at offset 7. The drive root kept its separator at offset 2.
 - **Direct Callees:** `kernelbase!PathRemoveBackslashW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (30 across corpus):** `azroles!sub_180040348`, `bootsvc!BfspCreateEnvironment`, `bootsvc!BfspInitializeGlobalState`, `cscui!GetRemotePath`, `fdeploy!sub_180006058`, `libsmartscreenn!wp::filesystem::Absolute`
@@ -15713,7 +15715,7 @@ Removes the trailing backslash from a given path. Note This function is deprecat
 | 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path from which to remove the backslash. |
 
 - **Returns:** Type: LPTSTR A pointer that, when this function returns successfully and if a backslash has been removed, points to the terminating null character that has replaced the backslash at the end of the string.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** The root case returned the separator address.
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathRemoveBackslashW(pszPathBuf);
@@ -15724,9 +15726,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `734` | **RVA:** `0x160C0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremoveblanksa)
 
-Removes all leading and trailing spaces from a string. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `void`.
+Removes leading and trailing spaces in place, preserving embedded spaces. The caller reads the result from the original buffer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Surrounding spaces were removed while the space inside blue sky survived.
 - **Direct Callees:** `kernelbase!PathRemoveBlanksA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `msieftp!UrlPathToFilePathA`
@@ -15737,7 +15739,7 @@ Removes all leading and trailing spaces from a string. In `shlwapi.dll`, it acce
 | 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH from which to strip all leading and trailing spaces. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** No status is returned. Already trimmed text was unchanged.
 ```cpp
     char pszPathBuf[64]{};
 if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveBlanksA(pszPathBuf); !res.has_value()) { /* handle load error */ }
@@ -15747,9 +15749,9 @@ if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveBlanksA(pszPathBuf); !res.
 
 **Kind:** `Function` | **Ordinal:** `735` | **RVA:** `0xD450` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremoveblanksw)
 
-Removes all leading and trailing spaces from a string. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `kernelbase!PathRemoveBlanksW`; returns `void`.
+Removes leading and trailing spaces in place, preserving embedded spaces. The caller reads the result from the original buffer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Surrounding spaces were removed while the space inside blue sky survived.
 - **Direct Callees:** `kernelbase!PathRemoveBlanksW`
 - **Callers (24 across corpus):** `appraiser!GetApplicationIcon`, `appresolver!sub_180009E40`, `appresolver!sub_180010FD0`, `devicepairing!GetIconFromPath`, `els!sub_180020D60`, `iedkcs32!sub_180022E4C`
 - **Signature:** `void CBNT_WINAPI PathRemoveBlanksW(wchar_t* pszPath)`
@@ -15759,7 +15761,7 @@ Removes all leading and trailing spaces from a string. In `shlwapi.dll`, it acce
 | 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH from which to strip all leading and trailing spaces. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** No status is returned. Already trimmed text was unchanged.
 ```cpp
     wchar_t pszPathBuf[64]{};
 if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveBlanksW(pszPathBuf); !res.has_value()) { /* handle load error */ }
@@ -15769,9 +15771,9 @@ if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveBlanksW(pszPathBuf); !res.
 
 **Kind:** `Function` | **Ordinal:** `736` | **RVA:** `0x160E0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremoveextensiona)
 
-Removes the file name extension from a path, if one is present. Note This function is deprecated. We recommend the use of the PathCchRemoveExtension in its place.
+Truncates the last file extension, retaining dots in directory names. The caller reads the result from the original buffer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The .txt suffix was removed without changing the dot in dir.v1.
 - **Direct Callees:** `kernelbase!PathRemoveExtensionA`
 - **Callers (5 across corpus):** `fontext!FindPfb`, `mfc140!CWinApp::EnableShellOpen`, `mfc140!CFileDialog::GetFileTitle`, `mfc140d!CWinApp::EnableShellOpen`, `mfc140d!CFileDialog::GetFileTitle`
 - **Signature:** `void CBNT_WINAPI PathRemoveExtensionA(char* pszPath)`
@@ -15781,7 +15783,7 @@ Removes the file name extension from a path, if one is present. Note This functi
 | 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH from which to remove the extension. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** No status is returned. A name without a suffix was unchanged.
 ```cpp
     char pszPathBuf[64]{};
 if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveExtensionA(pszPathBuf); !res.has_value()) { /* handle load error */ }
@@ -15791,9 +15793,9 @@ if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveExtensionA(pszPathBuf); !r
 
 **Kind:** `Function` | **Ordinal:** `737` | **RVA:** `0xD4D0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremoveextensionw)
 
-Removes the file name extension from a path, if one is present. Note This function is deprecated. We recommend the use of the PathCchRemoveExtension in its place.
+Truncates the last file extension, retaining dots in directory names. The caller reads the result from the original buffer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The .txt suffix was removed without changing the dot in dir.v1.
 - **Direct Callees:** `kernelbase!PathRemoveExtensionW`
 - **Callers (25 across corpus):** `appresolver!sub_18000CA10`, `explorerframe!SQM::GetSQMIDForFolderTypeKind`, `fontext!PathExtractFileName`, `fontext!PathMakeFilenameUnique`, `iedkcs32!sub_18001E154`, `mfc140u!CWinApp::EnableShellOpen`
 - **Signature:** `void CBNT_WINAPI PathRemoveExtensionW(wchar_t* pszPath)`
@@ -15803,7 +15805,7 @@ Removes the file name extension from a path, if one is present. Note This functi
 | 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH from which to remove the extension. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** No status is returned. A name without a suffix was unchanged.
 ```cpp
     wchar_t pszPathBuf[64]{};
 if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveExtensionW(pszPathBuf); !res.has_value()) { /* handle load error */ }
@@ -15813,9 +15815,9 @@ if (auto res = CbNt::Layers::ShlwApi::InvokePathRemoveExtensionW(pszPathBuf); !r
 
 **Kind:** `Function` | **Ordinal:** `738` | **RVA:** `0x11D40` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremovefilespeca)
 
-Removes the trailing file name and backslash from a path, if they are present. Note This function is deprecated. We recommend the use of the PathCchRemoveFileSpec function in its place.
+Removes the final file component in place and returns true if the path changed. The root of a drive is preserved.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Removing file.txt left the parent directory. Repeating the operation on a drive root left the root intact.
 - **Direct Callees:** `kernelbase!PathRemoveFileSpecA`
 - **Callers (2 across corpus):** `fontext!FindPfb`, `themeui!sub_18006C548`
 - **Signature:** `std::int32_t CBNT_WINAPI PathRemoveFileSpecA(char* pszPath)`
@@ -15825,7 +15827,7 @@ Removes the trailing file name and backslash from a path, if they are present. N
 | 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path from which to remove the file name. |
 
 - **Returns:** Type: BOOL Returns nonzero if something was removed, or zero otherwise.
-- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`
+- **Status and boundary behavior** FALSE when no file component could be removed.
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathRemoveFileSpecA(pszPathBuf);
@@ -15836,9 +15838,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `739` | **RVA:** `0xBE40` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremovefilespecw)
 
-Removes the trailing file name and backslash from a path, if they are present. Note This function is deprecated. We recommend the use of the PathCchRemoveFileSpec function in its place.
+Removes the final file component in place and returns true if the path changed. The root of a drive is preserved.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Removing file.txt left the parent directory. Repeating the operation on a drive root left the root intact.
 - **Direct Callees:** `kernelbase!PathRemoveFileSpecW`
 - **Callers (120 across corpus):** `acmigration!CopyAndReregisterNonCustomApppatchSdbs`, `acmigration!CopySdbFilesToTemporaryLocation`, `acmigration!ReinstallCustomSdbs`, `advpack!EnumerateSubKey`, `advpack!GetFullInfNameAndSrcDir`, `advpack!LoadSetupLib`
 - **Signature:** `std::int32_t CBNT_WINAPI PathRemoveFileSpecW(wchar_t* pszPath)`
@@ -15848,7 +15850,7 @@ Removes the trailing file name and backslash from a path, if they are present. N
 | 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path from which to remove the file name. |
 
 - **Returns:** Type: BOOL Returns nonzero if something was removed, or zero otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
+- **Status and boundary behavior** FALSE when no file component could be removed.
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathRemoveFileSpecW(pszPathBuf);
@@ -15859,9 +15861,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `740` | **RVA:** `0x16100` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathrenameextensiona)
 
-Replaces the extension of a file name with a new extension. If the file name does not contain an extension, the extension will be attached to the end of the string. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchRenameExtension function in its place.
+Replaces the last extension in place or appends one when absent. Rejects a replacement that would exceed MAX_PATH.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The .txt suffix became .md. The second test supplied an extension of MAX_PATH characters.
 - **Direct Callees:** `kernelbase!PathRenameExtensionA`
 - **Signature:** `std::int32_t CBNT_WINAPI PathRenameExtensionA(char* pszPath, const char* pszExt)`
 
@@ -15871,7 +15873,7 @@ Replaces the extension of a file name with a new extension. If the file name doe
 | 1 | `pszExt` | `const char*` | `in` | `8/4B` | Type: LPCTSTR Pointer to a character buffer that contains a '.' character followed by the new extension. |
 
 - **Returns:** Type: BOOL Returns nonzero if successful, or zero if the new path and extension would exceed MAX_PATH characters.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE when the replacement was too long.
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathRenameExtensionA(pszPathBuf, "");
@@ -15882,9 +15884,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `741` | **RVA:** `0x16120` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathrenameextensionw)
 
-Replaces the extension of a file name with a new extension. If the file name does not contain an extension, the extension will be attached to the end of the string. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchRenameExtension function in its place.
+Replaces the last extension in place or appends one when absent. Rejects a replacement that would exceed MAX_PATH.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The .txt suffix became .md. The second test supplied an extension of MAX_PATH characters.
 - **Direct Callees:** `kernelbase!PathRenameExtensionW`
 - **Callers (5 across corpus):** `fontext!CFontPreview::_FindPfb`, `playlistfolder!SetMediaPathIntoPropertyStore`, `sendmail!CreateOutputStream`, `shimgvw!sub_1800056E0`, `shwebsvc!CPublishingWizard::_CreateFavorite`
 - **Signature:** `std::int32_t CBNT_WINAPI PathRenameExtensionW(wchar_t* pszPath, const wchar_t* pszExt)`
@@ -15895,7 +15897,7 @@ Replaces the extension of a file name with a new extension. If the file name doe
 | 1 | `pszExt` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR Pointer to a character buffer that contains a '.' character followed by the new extension. |
 
 - **Returns:** Type: BOOL Returns nonzero if successful, or zero if the new path and extension would exceed MAX_PATH characters.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE when the replacement was too long.
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathRenameExtensionW(pszPathBuf, L"");
@@ -16003,9 +16005,9 @@ if (auto res = CbNt::Layers::ShlwApi::InvokePathSetDlgItemPathW(nullptr, 0, L"")
 
 **Kind:** `Function` | **Ordinal:** `746` | **RVA:** `0x16160` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathskiproota)
 
-Retrieves a pointer to the first character in a path following the drive letter or Universal Naming Convention (UNC) server/share path elements.
+Locates the first character after a drive root. The returned pointer aliases the input. A missing match returns null.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A drive and root separator were skipped, returning offset 3.
 - **Direct Callees:** `kernelbase!PathSkipRootA`
 - **Signature:** `const char* CBNT_WINAPI PathSkipRootA(const char* pszPath)`
 
@@ -16014,7 +16016,7 @@ Retrieves a pointer to the first character in a path following the drive letter 
 | 0 | `pszPath` | `const char*` | `in` | `8/4B` | Type: PTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to parse. |
 
 - **Returns:** Type: PTSTR A pointer that, when this function returns successfully, points to the beginning of the subpath that follows the root (drive letter or UNC server/share). If the function encounters an error, this value will be NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A relative name returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathSkipRootA("");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -16024,9 +16026,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `747` | **RVA:** `0xC230` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathskiprootw)
 
-Retrieves a pointer to the first character in a path following the drive letter or Universal Naming Convention (UNC) server/share path elements.
+Locates the first character after a drive root. The returned pointer aliases the input. A missing match returns null.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A drive and root separator were skipped, returning offset 3.
 - **Direct Callees:** `kernelbase!PathSkipRootW`
 - **Callers (9 across corpus):** `dskquota!CPath::CPath`, `dskquoui!CPath::RemoveRoot`, `explorerframe!PiiSafeShellitemParsingNameProperties::CalculatePath`, `ntshrui!PiiSafeShellitemParsingNameProperties::CalculatePath`, `searchfolder!PiiSafeShellitemParsingNameProperties::CalculatePath`, `sendmail!PiiSafeShellitemParsingNameProperties::FindLocalDisk`
 - **Signature:** `const wchar_t* CBNT_WINAPI PathSkipRootW(const wchar_t* pszPath)`
@@ -16036,7 +16038,7 @@ Retrieves a pointer to the first character in a path following the drive letter 
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: PTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to parse. |
 
 - **Returns:** Type: PTSTR A pointer that, when this function returns successfully, points to the beginning of the subpath that follows the root (drive letter or UNC server/share). If the function encounters an error, this value will be NULL .
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Status and boundary behavior** A relative name returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokePathSkipRootW(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -16046,9 +16048,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `748` | **RVA:** `0x16180` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathstrippatha)
 
-Removes the path portion of a fully qualified path and file. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `void`.
+Moves the file name over the directory prefix. A name without a directory is unchanged. The caller reads the result from the original buffer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The drive and directories were removed in place from the qualified name.
 - **Direct Callees:** `kernelbase!PathStripPathA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `themeui!sub_18006C548`
@@ -16059,7 +16061,7 @@ Removes the path portion of a fully qualified path and file. In `shlwapi.dll`, i
 | 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path and file name. When this function returns successfully, the string contains only the file name, with the path removed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** No status is returned. A bare file name was unchanged.
 ```cpp
     char pszPathBuf[64]{};
 if (auto res = CbNt::Layers::ShlwApi::InvokePathStripPathA(pszPathBuf); !res.has_value()) { /* handle load error */ }
@@ -16069,9 +16071,9 @@ if (auto res = CbNt::Layers::ShlwApi::InvokePathStripPathA(pszPathBuf); !res.has
 
 **Kind:** `Function` | **Ordinal:** `749` | **RVA:** `0xAE70` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathstrippathw)
 
-Removes the path portion of a fully qualified path and file. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `kernelbase!PathStripPathW`; returns `void`.
+Moves the file name over the directory prefix. A name without a directory is unchanged. The caller reads the result from the original buffer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The drive and directories were removed in place from the qualified name.
 - **Direct Callees:** `kernelbase!PathStripPathW`
 - **Callers (15 across corpus):** `appraiser!Windows::Compat::Appraiser::Utilities::GetAppraiserP`, `azroleui!sub_1800237F0`, `azroleui!sub_18002F748`, `fhcfg!LogFHInterfaceUsage`, `fhsvcctl!FileHistoryApiTelemetry::LogFHApiUsage`, `fontext!CFontFolderBase::GetDetailsEx`
 - **Signature:** `void CBNT_WINAPI PathStripPathW(wchar_t* pszPath)`
@@ -16081,7 +16083,7 @@ Removes the path portion of a fully qualified path and file. In `shlwapi.dll`, i
 | 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path and file name. When this function returns successfully, the string contains only the file name, with the path removed. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** No status is returned. A bare file name was unchanged.
 ```cpp
     wchar_t pszPathBuf[64]{};
 if (auto res = CbNt::Layers::ShlwApi::InvokePathStripPathW(pszPathBuf); !res.has_value()) { /* handle load error */ }
@@ -16091,9 +16093,9 @@ if (auto res = CbNt::Layers::ShlwApi::InvokePathStripPathW(pszPathBuf); !res.has
 
 **Kind:** `Function` | **Ordinal:** `750` | **RVA:** `0x161A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathstriptoroota)
 
-Removes all file and directory elements in a path except for the root information. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchStripToRoot function in its place.
+Truncates an absolute path to its drive root. A relative file name has no root and fails the operation.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A drive-qualified path reduced to its drive and root separator.
 - **Direct Callees:** `kernelbase!PathStripToRootA`
 - **Callers (2 across corpus):** `mfc140!AfxGetRoot`, `mfc140d!AfxGetRoot`
 - **Signature:** `std::int32_t CBNT_WINAPI PathStripToRootA(char* pszPath)`
@@ -16103,7 +16105,7 @@ Removes all file and directory elements in a path except for the root informatio
 | 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be converted. When this function returns successfully, this string contains only the root information taken from that path. |
 
 - **Returns:** Type: BOOL Returns TRUE if a valid drive letter was found in the path, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for a relative name.
 ```cpp
 char pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathStripToRootA(pszPathBuf);
@@ -16114,9 +16116,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `751` | **RVA:** `0x9B00` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathstriptorootw)
 
-Removes all file and directory elements in a path except for the root information. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchStripToRoot function in its place.
+Truncates an absolute path to its drive root. A relative file name has no root and fails the operation.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A drive-qualified path reduced to its drive and root separator.
 - **Direct Callees:** `kernelbase!PathStripToRootW`
 - **Callers (22 across corpus):** `acppage!SHMapUrlToZoneEx`, `dskquoui!CFileOwnerDialog::OnCommand`, `explorerframe!PiiSafeShellitemParsingNameHelpers::GetDriveTypeFrom`, `explorerframe!ResolveInitialBrowserLocation`, `fontext!GetRemotePath`, `mfc140u!AfxGetRoot`
 - **Signature:** `std::int32_t CBNT_WINAPI PathStripToRootW(wchar_t* pszPath)`
@@ -16126,7 +16128,7 @@ Removes all file and directory elements in a path except for the root informatio
 | 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be converted. When this function returns successfully, this string contains only the root information taken from that path. |
 
 - **Returns:** Type: BOOL Returns TRUE if a valid drive letter was found in the path, or FALSE otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
+- **Status and boundary behavior** FALSE for a relative name.
 ```cpp
 wchar_t pszPathBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathStripToRootW(pszPathBuf);
@@ -16150,7 +16152,7 @@ Replaces certain folder names in a fully qualified path with their associated en
 | 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in characters, in the pszBuf buffer. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathUnExpandEnvStringsA("", pszBufBuf, 0U);
@@ -16175,7 +16177,7 @@ Replaces certain folder names in a fully qualified path with their associated en
 | 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in characters, in the pszBuf buffer. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathUnExpandEnvStringsW(L"", pszBufBuf, 0U);
@@ -16197,7 +16199,7 @@ Removes the decoration from a path string. In `shlwapi.dll`, it accepts 1 parame
 | 0 | `pszPath` | `char*` | `inout` | `8/4B` | Type: LPTSTR A null-terminated string of length MAX_PATH that contains the path. When the function returns, pszPath points to the undecorated string. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     char pszPathBuf[64]{};
 if (auto res = CbNt::Layers::ShlwApi::InvokePathUndecorateA(pszPathBuf); !res.has_value()) { /* handle load error */ }
@@ -16219,7 +16221,7 @@ Removes the decoration from a path string. In `shlwapi.dll`, it accepts 1 parame
 | 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A null-terminated string of length MAX_PATH that contains the path. When the function returns, pszPath points to the undecorated string. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     wchar_t pszPathBuf[64]{};
 if (auto res = CbNt::Layers::ShlwApi::InvokePathUndecorateW(pszPathBuf); !res.has_value()) { /* handle load error */ }
@@ -16273,9 +16275,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `758` | **RVA:** `0x161E0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathunquotespacesa)
 
-Removes quotes from the beginning and end of a path. In `shlwapi.dll`, it accepts 1 parameter(s) (`str`); delegates to `kernelbase!PathUnquoteSpacesA`; returns `std::int32_t`.
+Removes a matching pair of surrounding quotes. A simple unquoted file name remains unchanged. The supplied buffer holds the resulting text.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The outer quotes were removed without removing the embedded space.
 - **Direct Callees:** `kernelbase!PathUnquoteSpacesA`
 - **Signature:** `std::int32_t CBNT_WINAPI PathUnquoteSpacesA(char* str)`
 
@@ -16284,7 +16286,7 @@ Removes quotes from the beginning and end of a path. In `shlwapi.dll`, it accept
 | 0 | `str` | `char*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path. When the function returns successfully, points to the string with beginning and ending quotation marks removed. |
 
 - **Returns:** TRUE if the string gets unquoted; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Zero for the unchanged unquoted word.
 ```cpp
 char strBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathUnquoteSpacesA(strBuf);
@@ -16295,9 +16297,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `759` | **RVA:** `0x11DE0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathunquotespacesw)
 
-Removes quotes from the beginning and end of a path. In `shlwapi.dll`, it accepts 1 parameter(s) (`str`); delegates to `kernelbase!PathUnquoteSpacesW`; returns `std::int32_t`.
+Removes a matching pair of surrounding quotes. A simple unquoted file name remains unchanged. The supplied buffer holds the resulting text.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The outer quotes were removed without removing the embedded space.
 - **Direct Callees:** `kernelbase!PathUnquoteSpacesW`
 - **Callers (14 across corpus):** `appraiser!GetApplicationIcon`, `appresolver!sub_1800321FC`, `appresolver!sub_180054FE0`, `connect!sub_18001364C`, `devicepairing!GetIconFromPath`, `explorerframe!CAddressEditBox::_StartParse`
 - **Signature:** `std::int32_t CBNT_WINAPI PathUnquoteSpacesW(wchar_t* str)`
@@ -16307,7 +16309,7 @@ Removes quotes from the beginning and end of a path. In `shlwapi.dll`, it accept
 | 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path. When the function returns successfully, points to the string with beginning and ending quotation marks removed. |
 
 - **Returns:** TRUE if the string gets unquoted; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Zero for the unchanged unquoted word.
 ```cpp
 wchar_t strBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokePathUnquoteSpacesW(strBuf);
@@ -16358,7 +16360,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The process ID of the process that will share memory block specified by pvData . |
 
 - **Returns:** Type: HANDLE Returns a handle to the shared memory for the process specified by dwDestinationProcessId . Returns NULL if unsuccessful.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHAllocShared(nullptr, 0U, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -16381,7 +16383,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 | 2 | `cchBuf` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters that can be contained by the buffer pointed to by pszDst . This parameter must be greater than zero. |
 
 - **Returns:** Type: int Returns the number of characters written to pszDst , including the terminating null character. Returns 0 if unsuccessful.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszDstBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeSHAnsiToAnsi("", pszDstBuf, 0);
@@ -16406,7 +16408,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `cwchBuf` | `std::int32_t` | `in` | `4/4B` | Type: int The number of Unicode characters that can be contained by the buffer pointed to by pwszDst . This parameter must be greater than zero. |
 
 - **Returns:** Type: int Returns the number of Unicode characters written to pwszDst , including the terminating null character. Returns 0 if unsuccessful.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pwszDstBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeSHAnsiToUnicode("", pwszDstBuf, 0);
@@ -16525,7 +16527,7 @@ Creates a halftone palette for the specified device context. In `shlwapi.dll`, i
 | 0 | `hdc` | `HDC` | `in, opt` | `8/4B` | Type: HDC The device context. |
 
 - **Returns:** Type: HPALETTE Returns the palette if successful; otherwise 0.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHCreateShellPalette(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16643,7 +16645,7 @@ Creates a thread. In `shlwapi.dll`, it accepts 4 parameter(s) (`pfnThreadProc`, 
 | 3 | `pfnCallback` | `void*` | `in, opt` | `8/4B` | Type: LPTHREAD_START_ROUTINE A pointer to an optional application-defined function of the LPTHREAD_START_ROUTINE type. |
 
 - **Returns:** Type: BOOL Returns TRUE if the thread is successfully created, or FALSE otherwise. On failure, use GetLastError to retrieve the specific error value as shown here.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHCreateThread(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -16722,7 +16724,7 @@ Creates worker window w within the Windows Shell (UTF-16 wide-character variant)
 | 5 | `userData` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying user data. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHCreateWorkerWindowW(nullptr, nullptr, 0U, 0U, nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17031,7 +17033,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of TCHARs that can be contained by the buffer pointed to by pszBuf . |
 
 - **Returns:** Type: int Returns the number of TCHARs written to the buffer, including the terminating null character. On failure, this value is 0.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwFlagsVal{};
 char pszBufBuf[64]{};
@@ -17058,7 +17060,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 3 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of TCHARs that can be contained by the buffer pointed to by pszBuf . |
 
 - **Returns:** Type: int Returns the number of TCHARs written to the buffer, including the terminating null character. On failure, this value is 0.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwFlagsVal{};
 wchar_t pszBufBuf[64]{};
@@ -17083,7 +17085,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 1 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The process ID of the process from which the memory was allocated. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful; otherwise, FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHFreeShared(nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17259,7 +17261,7 @@ Not supported. In `shlwapi.dll`, it accepts 1 parameter(s) (`dwType`); returns `
 | 0 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of machine being examined. The following is the only recognized value. ILMM_IE4 An older (circa 1997), low-end machine. Since system resources in general were lower on these older machines, the low-memory threshold is accordingly lower. |
 
 - **Returns:** Type: BOOL TRUE if the machine is considered low on resources, FALSE otherwise. Note Always returns FALSE under Windows XP.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHIsLowMemoryMachine(0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17310,7 +17312,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 1 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The process ID of the process from which you want to map the block of memory. |
 
 - **Returns:** Returns a void pointer to the shared memory. Returns NULL if unsuccessful.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHLockShared(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17389,7 +17391,7 @@ Opens a registry value and supplies a stream that can be used to read from or wr
 | 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. STGM_WRITE Open the stream for writing. STGM_READWRITE Open the stream for reading and writing. |
 
 - **Returns:** Type: IStream * Returns an IStream interface pointer if successful; otherwise, NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHOpenRegStream2A(nullptr, "", "", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17414,7 +17416,7 @@ Opens a registry value and supplies a stream that can be used to read from or wr
 | 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. |
 
 - **Returns:** Type: IStream * Returns an IStream interface pointer if successful; otherwise, NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHOpenRegStream2W(nullptr, L"", L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17438,7 +17440,7 @@ Deprecated. Opens a registry value and supplies a stream that can be used to rea
 | 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. STGM_WRITE Open the stream for writing. STGM_READWRITE Open the stream for both reading and writing. |
 
 - **Returns:** Type: IStream * Returns an IStream interface pointer if successful; otherwise, NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHOpenRegStreamA(nullptr, "", "", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17462,7 +17464,7 @@ Deprecated. Opens a registry value and supplies a stream that can be used to rea
 | 3 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The type of access for the stream. This can be one of the following values: STGM_READ Open the stream for reading. |
 
 - **Returns:** Type: IStream * Returns an IStream interface pointer if successful; otherwise, NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHOpenRegStreamW(nullptr, L"", L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17533,7 +17535,7 @@ Executes Windows Shell `property bag read str alloc` operation in `shlwapi.dll`;
 | 2 | `value` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing value storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHPropertyBag_ReadStrAlloc(nullptr, L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -17556,7 +17558,7 @@ Executes Windows Shell `property bag write bstr` operation in `shlwapi.dll`; del
 | 2 | `value` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t valueBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeSHPropertyBag_WriteBSTR(nullptr, L"", valueBuf);
@@ -17866,7 +17868,7 @@ Duplicates a registry key's HKEY handle. In `shlwapi.dll`, it accepts 1 paramete
 | 0 | `hkey` | `HKEY` | `in` | `8/4B` | Type: HKEY The HKEY handle to be duplicated. |
 
 - **Returns:** Type: HKEY Returns a duplicate of the handle specified in hkey .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegDuplicateHKey(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -18065,7 +18067,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `fDefault` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The expected state of the evaluation, as defined by the calling function. |
 
 - **Returns:** Type: BOOL TRUE if the evaluation matches the fDefault value; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegGetBoolValueFromHKCUHKLM(L"", L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18088,7 +18090,7 @@ Reads a numeric string value from the registry and converts it to an integer.
 | 2 | `iDefault` | `std::int32_t` | `in` | `4/4B` | Type: int An int that specifies the value returned if the registry value cannot be retrieved successfully. |
 
 - **Returns:** Type: int Returns the converted string as an int , or the default value specified by nDefault .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHRegGetIntW(nullptr, L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18718,7 +18720,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: LRESULT The return value is not meaningful.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHSendMessageBroadcastA(0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -18743,7 +18745,7 @@ if (res.has_value()) { /* consume *res */ }
 | 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: LRESULT The return value is not meaningful.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHSendMessageBroadcastW(0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -18842,7 +18844,7 @@ Checks a bind context to see if it is safe to bind to a particular component obj
 | 1 | `pclsid` | `const GUID*` | `in` | `8/4B` | Type: const CLSID* A pointer to a variable that specifies the CLSID of the object being tested to see if it must be skipped. Typically, this is the CLSID of the object that IShellFolder::BindToObject is about to create. |
 
 - **Returns:** Type: BOOL Returns TRUE if the object specified by pclsid must be skipped, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHSkipJunction(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -18862,12 +18864,12 @@ Makes a copy of a string in newly allocated memory. In `shlwapi.dll`, it accepts
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psz` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to the null-terminated string to be copied. |
-| 1 | `ppwsz` | `void*` | `out` | `8/4B` | Type: LPTSTR* A pointer to an allocated Unicode string that contains the result. SHStrDup allocates memory for this string with CoTaskMemAlloc . |
+| 1 | `ppwsz` | `wchar_t**` | `out` | `8/4B` | Type: LPTSTR* A pointer to an allocated Unicode string that contains the result. SHStrDup allocates memory for this string with CoTaskMemAlloc . |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful, or a COM error value otherwise.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeSHStrDupA(const char* psz, wchar_t** ppwsz);
+const auto res = CbNt::Layers::ShlwApi::InvokeSHStrDupA("", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -18885,12 +18887,12 @@ Makes a copy of a string in newly allocated memory. In `shlwapi.dll`, it accepts
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psz` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to the null-terminated string to be copied. |
-| 1 | `ppwsz` | `void*` | `out` | `8/4B` | Type: LPTSTR* A pointer to an allocated Unicode string that contains the result. SHStrDup allocates memory for this string with CoTaskMemAlloc . |
+| 1 | `ppwsz` | `wchar_t**` | `out` | `8/4B` | Type: LPTSTR* A pointer to an allocated Unicode string that contains the result. SHStrDup allocates memory for this string with CoTaskMemAlloc . |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful, or a COM error value otherwise.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeSHStrDupW(const wchar_t* psz, wchar_t** ppwsz);
+const auto res = CbNt::Layers::ShlwApi::InvokeSHStrDupW(L"", nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -18933,7 +18935,7 @@ if (res.has_value()) { /* consume *res */ }
 | 0 | `pszMenu` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR* A pointer to the null-terminated string that contains the mnemonic marker. |
 
 - **Returns:** Type: TCHAR Returns the mnemonic character, if one was found. Otherwise, returns 0.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszMenuBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeSHStripMneumonicW(pszMenuBuf);
@@ -18958,7 +18960,7 @@ if (res.has_value()) { /* consume *res */ }
 | 2 | `cchBuf` | `std::int32_t` | `in` | `4/4B` | Type: int The number of CHAR values that can be contained by the buffer pointed to by pszDst . The value assigned to parameter must be greater than zero. |
 
 - **Returns:** Type: int Returns the number of CHAR values written to the output buffer, including the terminating null character. Returns 0 if unsuccessful.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszDstBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeSHUnicodeToAnsi(L"", pszDstBuf, 0);
@@ -18983,7 +18985,7 @@ Executes shcore.dll `#151` operation in `shcore.dll`; delegates to `shcore!#151`
 | 3 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char ansiBufferBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeSHUnicodeToAnsiCP(0U, L"", ansiBufferBuf, 0ULL);
@@ -19008,7 +19010,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 2 | `cwchBuf` | `std::int32_t` | `in` | `4/4B` | Type: int The number of WCHAR characters that can be contained by the buffer pointed to by pwzDst parameter. This parameter must be greater than zero. |
 
 - **Returns:** Type: int Returns the number of WCHAR characters written to the output buffer, including the terminating null character. Returns 0 if unsuccessful.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pwzDstBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeSHUnicodeToUnicode(L"", pwzDstBuf, 0);
@@ -19031,7 +19033,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 0 | `pvData` | `void*` | `in` | `8/4B` | Type: void* A pointer to the shared memory block returned by SHLockShared . |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is TRUE and all modified pages within the specified range are written to the disk with low priority. If the function fails, the return value is FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeSHUnlockShared(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19057,7 +19059,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 4 | `style` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying style. |
 
 - **Returns:** Type: int An integer value indicating a button that was pressed in the message box. For specific values, see MessageBox . If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolveShellMessageBoxA(); fn.has_value())
 {
@@ -19086,7 +19088,7 @@ Executes Shell lightweight utilities `shell message box internal` operation in `
 | 5 | `style` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying style. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolveShellMessageBoxInternal(); fn.has_value())
 {
@@ -19114,7 +19116,7 @@ if (auto fn = CbNt::Layers::ShlwApi::ResolveShellMessageBoxInternal(); fn.has_va
 | 4 | `style` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying style. |
 
 - **Returns:** Type: int An integer value indicating a button that was pressed in the message box. For specific values, see MessageBox . If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolveShellMessageBoxW(); fn.has_value())
 {
@@ -19126,9 +19128,9 @@ if (auto fn = CbNt::Layers::ShlwApi::ResolveShellMessageBoxW(); fn.has_value())
 
 **Kind:** `Function` | **Ordinal:** `836` | **RVA:** `0x164C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcspna)
 
-Searches a string for the first occurrence of any of a group of characters. The search method is case-sensitive, and the terminating NULL character is included within the search pattern match.
+Counts initial characters outside the rejection set with case significant. A rejected first character gives zero. If none match, the result is the source length.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Uppercase C ended the span at offset 2 and a disjoint set left all five characters.
 - **Direct Callees:** `kernelbase!StrCSpnA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `webcheck!sub_1800223B8`
@@ -19140,7 +19142,7 @@ Searches a string for the first occurrence of any of a group of characters. The 
 | 1 | `pszSet` | `const char*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated string that contains the characters to search for. |
 
 - **Returns:** Type: int Returns the index of the first occurrence in pszStr of any character from pszSet , or the length of pszStr if no match is found.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Matching the first character returned zero.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCSpnA("", "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19150,9 +19152,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `837` | **RVA:** `0x164E0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcspnia)
 
-Searches a string for the first occurrence of any of a group of characters. The search method is not case-sensitive, and the terminating NULL character is included within the search pattern match.
+Counts initial characters outside the rejection set ignoring case. A rejected first character gives zero. If none match, the result is the source length.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Lowercase c matched uppercase C at offset 2 and a disjoint set left all five characters.
 - **Direct Callees:** `kernelbase!StrCSpnIA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCSpnIA(const char* pszStr, const char* pszSet)`
@@ -19163,7 +19165,7 @@ Searches a string for the first occurrence of any of a group of characters. The 
 | 1 | `pszSet` | `const char*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated string containing the characters to search for. |
 
 - **Returns:** Type: int Returns the index of the first occurrence in pszStr of any character from pszSet , or the length of pszStr if no match is found.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Matching the first character returned zero.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCSpnIA("", "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19173,9 +19175,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `838` | **RVA:** `0x16500` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcspniw)
 
-Searches a string for the first occurrence of any of a group of characters. The search method is not case-sensitive, and the terminating NULL character is included within the search pattern match.
+Counts initial characters outside the rejection set ignoring case. A rejected first character gives zero. If none match, the result is the source length.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Lowercase c matched uppercase C at offset 2 and a disjoint set left all five characters.
 - **Direct Callees:** `kernelbase!StrCSpnIW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCSpnIW(const wchar_t* pszStr, const wchar_t* pszSet)`
@@ -19186,7 +19188,7 @@ Searches a string for the first occurrence of any of a group of characters. The 
 | 1 | `pszSet` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated string containing the characters to search for. |
 
 - **Returns:** Type: int Returns the index of the first occurrence in pszStr of any character from pszSet , or the length of pszStr if no match is found.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** Matching the first character returned zero.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCSpnIW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19196,9 +19198,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `839` | **RVA:** `0x16520` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcspnw)
 
-Searches a string for the first occurrence of any of a group of characters. The search method is case-sensitive, and the terminating NULL character is included within the search pattern match.
+Counts initial characters outside the rejection set with case significant. A rejected first character gives zero. If none match, the result is the source length.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Uppercase C ended the span at offset 2 and a disjoint set left all five characters.
 - **Direct Callees:** `kernelbase!StrCSpnW`
 - **Callers (2 across corpus):** `ntshrui!CShareName::_RemoveIllegalChars`, `wpdshext!CContentDropTarget::_DoInsert`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCSpnW(const wchar_t* pszStr, const wchar_t* pszSet)`
@@ -19209,7 +19211,7 @@ Searches a string for the first occurrence of any of a group of characters. The 
 | 1 | `pszSet` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated string that contains the characters to search for. |
 
 - **Returns:** Type: int Returns the index of the first occurrence in pszStr of any character from pszSet , or the length of pszStr if no match is found.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Matching the first character returned zero.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCSpnW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19219,9 +19221,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `840` | **RVA:** `0x12170` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcatbuffa)
 
-Copies and appends characters from one string to the end of another. Note Do not use. See Remarks for alternative functions.
+Appends text within a total character capacity and returns the destination. The capacity covers the original prefix and terminating null.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Capacity seven accommodated abc followed by def and the terminator.
 - **Direct Callees:** `kernelbase!StrCatBuffA`
 - **Signature:** `char* CBNT_WINAPI StrCatBuffA(char* pszDest, const char* pszSrc, std::int32_t cchDestBuffSize)`
 
@@ -19232,7 +19234,7 @@ Copies and appends characters from one string to the end of another. Note Do not
 | 2 | `cchDestBuffSize` | `std::int32_t` | `in` | `4/4B` | Type: int The size of the buffer, in characters, pointed to by pszDest . This value must be at least the length of the combined string plus the terminating null character. If the buffer is too small to fit the entire string, the string will be truncated. |
 
 - **Returns:** Type: PTSTR Returns a pointer to the destination string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** The smaller destination received only the part that fit.
 ```cpp
 char pszDestBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCatBuffA(pszDestBuf, "", 0);
@@ -19243,9 +19245,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `841` | **RVA:** `0x16540` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcatbuffw)
 
-Copies and appends characters from one string to the end of another. Note Do not use. See Remarks for alternative functions.
+Appends text within a total character capacity and returns the destination. The capacity covers the original prefix and terminating null.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Capacity seven accommodated abc followed by def and the terminator.
 - **Direct Callees:** `kernelbase!StrCatBuffW`
 - **Signature:** `wchar_t* CBNT_WINAPI StrCatBuffW(wchar_t* pszDest, const wchar_t* pszSrc, std::int32_t cchDestBuffSize)`
 
@@ -19256,7 +19258,7 @@ Copies and appends characters from one string to the end of another. Note Do not
 | 2 | `cchDestBuffSize` | `std::int32_t` | `in` | `4/4B` | Type: int The size of the buffer, in characters, pointed to by pszDest . This value must be at least the length of the combined string plus the terminating null character. If the buffer is too small to fit the entire string, the string will be truncated. |
 
 - **Returns:** Type: PTSTR Returns a pointer to the destination string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** The smaller destination received only the part that fit.
 ```cpp
 wchar_t pszDestBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCatBuffW(pszDestBuf, L"", 0);
@@ -19267,9 +19269,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `842` | **RVA:** `0x16560` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcatchainw)
 
-Concatenates two Unicode strings. Used when repeated concatenations to the same buffer are required.
+Appends at an explicit character position, or searches for the terminator when given the unsigned sentinel. Returns the resulting end index.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** An explicit start of 3 placed the end at 5. A subsequent start of 0xFFFFFFFF located the end automatically.
 - **Direct Callees:** `kernelbase!StrCatChainW`
 - **Signature:** `std::uint32_t CBNT_WINAPI StrCatChainW(wchar_t* pszDst, std::uint32_t cchDst, std::uint32_t ichAt, const wchar_t* pszSrc)`
 
@@ -19281,7 +19283,7 @@ Concatenates two Unicode strings. Used when repeated concatenations to the same 
 | 3 | `pszSrc` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to the null-terminated Unicode source string. |
 
 - **Returns:** Type: DWORD Returns the offset of the null character after the last character added to pszDst .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A final length of seven fit the eight-character buffer.
 ```cpp
 wchar_t pszDstBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCatChainW(pszDstBuf, 0U, 0U, L"");
@@ -19303,7 +19305,7 @@ Appends one string to another. Note Do not use. See Remarks for alternative func
 | 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated string to be appended to psz1 . |
 
 - **Returns:** Type: PTSTR Returns a pointer to psz1 , which holds the combined strings.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 wchar_t psz1Buf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCatW(psz1Buf, L"");
@@ -19314,9 +19316,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `844` | **RVA:** `0xB990` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strchra)
 
-Searches a string for the first occurrence of a character that matches the specified character. The comparison is case-sensitive.
+Searches the source for the first character with matching case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching character B began at offset 5.
 - **Direct Callees:** `kernelbase!StrChrA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (18 across corpus):** `hhsetup!StrRChr`, `inetcomm!CSpell::HrCheckRange`, `inetcomm!CSpell::HrReplaceSel`, `inetcomm!CImap4Agent::ParseFetchResponse`, `inetcomm!CImap4Agent::ParseListLsubResponse`, `inetcomm!CImap4Agent::ParseMsgFlagList`
@@ -19328,7 +19330,7 @@ Searches a string for the first occurrence of a character that matches the speci
 | 1 | `wMatch` | `std::uint16_t` | `in` | `2/2B` | Type: TCHAR The character to be used for comparison. |
 
 - **Returns:** Type: PTSTR Returns the address of the first occurrence of the character in the string if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrChrA("", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19338,9 +19340,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `845` | **RVA:** `0x16580` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strchria)
 
-Searches a string for the first occurrence of a character that matches the specified character. The comparison is not case-sensitive.
+Searches the source for the first character without regard to case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching character B began at offset 1.
 - **Direct Callees:** `kernelbase!StrChrIA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `const char* CBNT_WINAPI StrChrIA(const char* pszStart, std::uint16_t wMatch)`
@@ -19351,7 +19353,7 @@ Searches a string for the first occurrence of a character that matches the speci
 | 1 | `wMatch` | `std::uint16_t` | `in` | `2/2B` | Type: TCHAR The character to be used for comparison. |
 
 - **Returns:** Type: PTSTR Returns the address of the first occurrence of the character in the string if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_THREAD_WAS_SUSPENDED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrChrIA("", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19361,9 +19363,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `846` | **RVA:** `0x165A0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strchriw)
 
-Searches a string for the first occurrence of a character that matches the specified character. The comparison is not case-sensitive.
+Searches the source for the first character without regard to case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching character B began at offset 1.
 - **Direct Callees:** `kernelbase!StrChrIW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `iedkcs32!sub_180022E4C`, `settingshandlers_nt!CLockScreenTimeDateHelper::GetTimeString`
@@ -19375,7 +19377,7 @@ Searches a string for the first occurrence of a character that matches the speci
 | 1 | `wMatch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be used for comparison. |
 
 - **Returns:** Type: PTSTR Returns the address of the first occurrence of the character in the string if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrChrIW(L"", wchar_t{});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19385,9 +19387,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `847` | **RVA:** `0x165C0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strchrniw)
 
-Searches a string for the first occurrence of a specified character. The comparison is not case-sensitive.
+Searches a bounded prefix of the source for the first character without regard to case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching character B began at offset 1. Limiting the scan to the prefix before the match excluded it.
 - **Direct Callees:** `kernelbase!StrChrNIW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `const wchar_t* CBNT_WINAPI StrChrNIW(const wchar_t* pszStart, wchar_t wMatch, std::uint32_t cchMax)`
@@ -19399,7 +19401,7 @@ Searches a string for the first occurrence of a specified character. The compari
 | 2 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The maximum number of characters to search. |
 
 - **Returns:** Type: PWSTR Returns the address of the first occurrence of the character in the string if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrChrNIW(L"", wchar_t{}, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19409,9 +19411,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `848` | **RVA:** `0x165E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strchrnw)
 
-Searches a string for the first occurrence of a specified character. The comparison is case-sensitive.
+Searches a bounded prefix of the source for the first character with matching case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching character B began at offset 5. Limiting the scan to the prefix before the match excluded it.
 - **Direct Callees:** `kernelbase!StrChrNW`
 - **Signature:** `const wchar_t* CBNT_WINAPI StrChrNW(const wchar_t* pszStart, wchar_t wMatch, std::uint32_t cchMax)`
 
@@ -19422,7 +19424,7 @@ Searches a string for the first occurrence of a specified character. The compari
 | 2 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The maximum number of characters to search. |
 
 - **Returns:** Type: PWSTR Returns the address of the first occurrence of the character in the string if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrChrNW(L"", wchar_t{}, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19432,9 +19434,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `849` | **RVA:** `0x9510` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strchrw)
 
-Searches a string for the first occurrence of a character that matches the specified character. The comparison is case-sensitive.
+Searches the source for the first character with matching case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching character B began at offset 5.
 - **Direct Callees:** `kernelbase!StrChrW`
 - **Callers (160 across corpus):** `aclui!CSidCache::GetDomainName`, `aclui!GetNT4AccountName`, `aclui!CSidCache::GetNT4DisplayName`, `actioncenter!CStringResolver::Expand_LoadAndSubstitute`, `actioncenter!PrepareNotificationCanonicalNameForSQM`, `advpack!AddDelMapping`
 - **Signature:** `const wchar_t* CBNT_WINAPI StrChrW(const wchar_t* pszStart, wchar_t wMatch)`
@@ -19445,7 +19447,7 @@ Searches a string for the first occurrence of a character that matches the speci
 | 1 | `wMatch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be used for comparison. |
 
 - **Returns:** Type: PTSTR Returns the address of the first occurrence of the character in the string if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrChrW(L"", wchar_t{});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19455,9 +19457,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `155` | **RVA:** `0x16600` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpca)
 
-Compares strings using C run-time (ASCII) collation rules. The comparison is case-sensitive.
+Compares two null-terminated strings with case significant. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical strings compared equal. The order of abc and abd determined the sign.
 - **Direct Callees:** `kernelbase!StrCmpCA`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCmpCA(const char* pszStr1, const char* pszStr2)`
 
@@ -19467,7 +19469,7 @@ Compares strings using C run-time (ASCII) collation rules. The comparison is cas
 | 1 | `pszStr2` | `const char*` | `out` | `8/4B` | Type: LPCSTR A pointer to the second null-terminated string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns a positive value if the string pointed to by lpStr1 is alphabetically greater than that pointed to by lpStr2 . Returns a negative value if the string pointed to by lpStr1 is alphabetically less than that pointed to by lpStr2 .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpCA("", "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19477,9 +19479,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `156` | **RVA:** `0x8730` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpcw)
 
-Compares strings using C run-time (ASCII) collation rules. The comparison is case-sensitive.
+Compares two null-terminated strings with case significant. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical strings compared equal. The order of abc and abd determined the sign.
 - **Direct Callees:** `kernelbase!StrCmpCW`
 - **Callers (39 across corpus):** `accessibilitycpl!CControlPanelPage::Notify`, `actioncentercpl!CControlPanelPage::Notify`, `appresolver!sub_180053730`, `autoplay!sub_18000C6B0`, `dxp!sub_180033160`, `dxptasksync!sub_18002F050`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCmpCW(const wchar_t* pszStr1, const wchar_t* pszStr2)`
@@ -19490,7 +19492,7 @@ Compares strings using C run-time (ASCII) collation rules. The comparison is cas
 | 1 | `pszStr2` | `const wchar_t*` | `out` | `8/4B` | Type: LPCTSTR A pointer to the second null-terminated string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns a positive value if the string pointed to by lpStr1 is alphabetically greater than that pointed to by lpStr2 . Returns a negative value if the string pointed to by lpStr1 is alphabetically less than that pointed to by lpStr2 .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpCW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19500,9 +19502,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `157` | **RVA:** `0xE020` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpica)
 
-Compares two strings using C run-time (ASCII) collation rules. The comparison is not case-sensitive.
+Compares two null-terminated strings ignoring case. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** text and tExt compared equal. The order of abc and abd determined the sign.
 - **Direct Callees:** `kernelbase!StrCmpICA`
 - **Callers (43 across corpus):** `appresolver!sub_18005D60C`, `cscui!_CmdIDToMap`, `explorerframe!_CmdIDToMap`, `ieframe!HasRelativePathsForRunDllValue`, `ieframe!CTPListUpdateManager::ParseFile`, `ieframe!SetStringValue`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCmpICA(const char* pszStr1, const char* pszStr2)`
@@ -19513,7 +19515,7 @@ Compares two strings using C run-time (ASCII) collation rules. The comparison is
 | 1 | `pszStr2` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to the second null-terminated string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns a positive value if the string pointed to by lpStr1 is alphabetically greater than that pointed to by lpStr2 . Returns a negative value if the string pointed to by lpStr1 is alphabetically less than that pointed to by lpStr2
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpICA("", "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19523,9 +19525,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `158` | **RVA:** `0x9B20` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpicw)
 
-Compares two strings using C run-time (ASCII) collation rules. The comparison is not case-sensitive.
+Compares two null-terminated strings ignoring case. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** text and tExt compared equal. The order of abc and abd determined the sign.
 - **Direct Callees:** `kernelbase!StrCmpICW`
 - **Callers (426 across corpus):** `accessibilitycpl!AccessibilityCplPage::Notify`, `accessibilitycpl!CNavigateButton::_Navigate`, `actioncenter!OpenControlPanel`, `actioncentercpl!CChecksData::GetProperty`, `actioncentercpl!CNotificationsData::GetProperty`, `actioncentercpl!CHealthCenterCPLPage::Notify`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCmpICW(const wchar_t* pszStr1, const wchar_t* pszStr2)`
@@ -19536,7 +19538,7 @@ Compares two strings using C run-time (ASCII) collation rules. The comparison is
 | 1 | `pszStr2` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to the second null-terminated string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns a positive value if the string pointed to by lpStr1 is alphabetically greater than that pointed to by lpStr2 . Returns a negative value if the string pointed to by lpStr1 is alphabetically less than that pointed to by lpStr2
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpICW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19546,9 +19548,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `850` | **RVA:** `0xF800` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpiw)
 
-Compares two strings to determine if they are the same. The comparison is not case-sensitive.
+Compares two null-terminated strings ignoring case. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** text and tExt compared equal. The order of abc and abd determined the sign.
 - **Direct Callees:** `kernelbase!StrCmpIW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (179 across corpus):** `acppage!CCompatContextMenu::InvokeCommand`, `actioncenter!HealthCenterNotificationActivator::Activate`, `autoplay!sub_180006960`, `bootux!BUXPage::GetString`, `bootux!BUXFrame::NavigateTo`, `bootux!BUXFrame::OnInput`
@@ -19560,7 +19562,7 @@ Compares two strings to determine if they are the same. The comparison is not ca
 | 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to the second null-terminated string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns a positive value if the string pointed to by psz1 is greater than that pointed to by psz2 . Returns a negative value if the string pointed to by psz1 is less than that pointed to by psz2 .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpIW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19570,9 +19572,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `851` | **RVA:** `0x12010` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmplogicalw)
 
-Compares two Unicode strings. Digits in the strings are considered as numerical content rather than text. This test is not case-sensitive.
+Compares text while treating embedded digit runs as numbers. Equal strings compare as zero, and item2 precedes item10.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** item2 compared equal to itself and less than item10 in numeric order.
 - **Direct Callees:** `kernelbase!StrCmpLogicalW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (7 across corpus):** `fhshl!CFhFolder::CompareIDs`, `jscript9diag!JsDiag::ComparePropertyInfo`, `wpdshext!CContentFolder::CompareIDs`, `wpdshext!CDeviceFolder::CompareIDs`, `wpdshext!CStorageFolder::CompareIDs`, `wpdshext!PropVariantCompare`
@@ -19584,7 +19586,7 @@ Compares two Unicode strings. Digits in the strings are considered as numerical 
 | 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to the second null-terminated string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns 1 if the string pointed to by psz1 has a greater value than that pointed to by psz2 . Returns -1 if the string pointed to by psz1 has a lesser value than that pointed to by psz2 .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** Reversing the names gave a positive ordering result.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpLogicalW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19594,9 +19596,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `852` | **RVA:** `0xFA60` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpna)
 
-Compares a specified number of characters from the beginning of two strings to determine if they are the same. The comparison is case-sensitive. The StrNCmp macro differs from this function in name only.
+Compares up to the requested count of characters with case significant. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical strings compared equal. The order of abc and abd determined the sign. A short prefix compared equal despite later differences.
 - **Direct Callees:** `kernelbase!StrCmpNA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (11 across corpus):** `iedkcs32!sub_18003C194`, `ieframe!CSignatureUtility::_ValidateCertificateKeyUsage`, `inetcomm!CImap4Agent::ConvertString`, `inetcomm!CMessageTree::_FIsUuencodeBegin`, `inetcomm!_FIsUuencodeEnd`, `inetcomm!CMessageTree::_GetMimeBoundaryType`
@@ -19609,7 +19611,7 @@ Compares a specified number of characters from the beginning of two strings to d
 | 2 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters from the beginning of each string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns a positive value if the first nChar characters of the string pointed to by psz1 are greater than those from the string pointed to by psz2 .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpNA("", "", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19619,9 +19621,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `151` | **RVA:** `0x16620` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpnca)
 
-Compares a specified number of characters from the beginning of two strings using C run-time (ASCII) collation rules. The comparison is case-sensitive.
+Compares up to the requested count of characters with case significant. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical strings compared equal. The order of abc and abd determined the sign. A short prefix compared equal despite later differences.
 - **Direct Callees:** `kernelbase!StrCmpNCA`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCmpNCA(const char* pszStr1, const char* pszStr2, std::int32_t nChar)`
 
@@ -19632,7 +19634,7 @@ Compares a specified number of characters from the beginning of two strings usin
 | 2 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters from the beginning of each string to be compared. |
 
 - **Returns:** Type: int Returns zero if the substrings are identical. Returns a positive value if the string taken from that pointed to by pszStr1 is alphabetically greater than the string taken from that pointed to by pszStr2 .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpNCA("", "", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19642,9 +19644,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `152` | **RVA:** `0x16640` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpncw)
 
-Compares a specified number of characters from the beginning of two strings using C run-time (ASCII) collation rules. The comparison is case-sensitive.
+Compares up to the requested count of characters with case significant. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical strings compared equal. The order of abc and abd determined the sign. A short prefix compared equal despite later differences.
 - **Direct Callees:** `kernelbase!StrCmpNCW`
 - **Callers (1 across corpus):** `searchfolder!FillUrlTemplate`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCmpNCW(const wchar_t* pszStr1, const wchar_t* pszStr2, std::int32_t nChar)`
@@ -19656,7 +19658,7 @@ Compares a specified number of characters from the beginning of two strings usin
 | 2 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters from the beginning of each string to be compared. |
 
 - **Returns:** Type: int Returns zero if the substrings are identical. Returns a positive value if the string taken from that pointed to by pszStr1 is alphabetically greater than the string taken from that pointed to by pszStr2 .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpNCW(L"", L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19666,9 +19668,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `853` | **RVA:** `0xB9D0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpnia)
 
-Compares a specified number of characters from the beginning of two strings to determine if they are the same. The comparison is not case-sensitive. The StrNCmpI macro differs from this function in name only.
+Compares up to the requested count of characters ignoring case. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** text and tExt compared equal. The order of abc and abd determined the sign. A short prefix compared equal despite later differences.
 - **Direct Callees:** `kernelbase!StrCmpNIA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (26 across corpus):** `iedkcs32!sub_18003F570`, `inetcomm!CInternetConverter::HrBinhexThrowAway`, `inetcomm!IsMHTMLUrlA`, `inetcomm!IsRfc1154Token`, `inetcomm!CSMTPTransport::OnEHLOResponse`, `inetcomm!CImap4Agent::ParseFetchResponse`
@@ -19681,7 +19683,7 @@ Compares a specified number of characters from the beginning of two strings to d
 | 2 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters from the beginning of each string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns a positive value if the first nChar characters of the string pointed to by psz1 are greater than those from the string pointed to by psz2 .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpNIA("", "", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19691,9 +19693,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `153` | **RVA:** `0x16660` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpnica)
 
-Compares a specified number of characters from the beginning of two strings using C run-time (ASCII) collation rules. The comparison is not case-sensitive.
+Compares up to the requested count of characters ignoring case. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** text and tExt compared equal. The order of abc and abd determined the sign. A short prefix compared equal despite later differences.
 - **Direct Callees:** `kernelbase!StrCmpNICA`
 - **Callers (3 across corpus):** `inetcomm!CSMTPTransport::DoLoginAuth`, `inetcomm!CInternetStream::HrReadHeaderLine`, `msoert2!IsHttpUrlA`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCmpNICA(const char* pszStr1, const char* pszStr2, std::int32_t nChar)`
@@ -19705,7 +19707,7 @@ Compares a specified number of characters from the beginning of two strings usin
 | 2 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters from the beginning of each string to be compared. |
 
 - **Returns:** Type: int Returns zero if the substrings are identical. Returns a positive value if the string taken from that pointed to by pszStr1 is alphabetically greater the string taken from that pointed to by pszStr2 .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpNICA("", "", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19715,9 +19717,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `154` | **RVA:** `0xC250` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpnicw)
 
-Compares a specified number of characters from the beginning of two strings using C run-time (ASCII) collation rules. The comparison is not case-sensitive.
+Compares up to the requested count of characters ignoring case. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** text and tExt compared equal. The order of abc and abd determined the sign. A short prefix compared equal despite later differences.
 - **Direct Callees:** `kernelbase!StrCmpNICW`
 - **Callers (45 across corpus):** `applicationframe!sub_180067238`, `appresolver!sub_180007F90`, `cryptui!RemoveHyperlinkTags`, `dxtrans!sub_180021FB0`, `explorerframe!GetValueFromMap`, `explorerframe!WrappingLayoutBase::Initialize`
 - **Signature:** `std::int32_t CBNT_WINAPI StrCmpNICW(const wchar_t* pszStr1, const wchar_t* pszStr2, std::int32_t nChar)`
@@ -19729,7 +19731,7 @@ Compares a specified number of characters from the beginning of two strings usin
 | 2 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters from the beginning of each string to be compared. |
 
 - **Returns:** Type: int Returns zero if the substrings are identical. Returns a positive value if the string taken from that pointed to by pszStr1 is alphabetically greater the string taken from that pointed to by pszStr2 .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpNICW(L"", L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19739,9 +19741,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `854` | **RVA:** `0x9990` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpniw)
 
-Compares a specified number of characters from the beginning of two strings to determine if they are the same. The comparison is not case-sensitive. The StrNCmpI macro differs from this function in name only.
+Compares up to the requested count of characters ignoring case. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** text and tExt compared equal. The order of abc and abd determined the sign. A short prefix compared equal despite later differences.
 - **Direct Callees:** `kernelbase!StrCmpNIW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (51 across corpus):** `dataclen!CContentIndexCleaner::Initialize`, `dxtrans!sub_180020390`, `dxtrans!sub_180021FB0`, `fdprint!sub_1800110F4`, `fhcpl!CPageBase::s_IsUrlNetworkShare`, `iedkcs32!StrCmpNIW`
@@ -19754,7 +19756,7 @@ Compares a specified number of characters from the beginning of two strings to d
 | 2 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters from the beginning of each string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns a positive value if the first nChar characters of the string pointed to by psz1 are greater than those from the string pointed to by psz2 .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpNIW(L"", L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19764,9 +19766,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `855` | **RVA:** `0xBBF0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpnw)
 
-Compares a specified number of characters from the beginning of two strings to determine if they are the same. The comparison is case-sensitive. The StrNCmp macro differs from this function in name only.
+Compares up to the requested count of characters with case significant. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical strings compared equal. The order of abc and abd determined the sign. A short prefix compared equal despite later differences.
 - **Direct Callees:** `kernelbase!StrCmpNW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (31 across corpus):** `dskquoui!AddUserDialog::ApplySettings`, `dsquery!sub_18000C710`, `dxp!sub_180011EF8`, `explorerframe!CMRUList::_FindInMRU`, `explorerframe!CNscTree::_InvokeContextMenuCommand`, `fddevquery!_RemoveDDOPrefix`
@@ -19779,7 +19781,7 @@ Compares a specified number of characters from the beginning of two strings to d
 | 2 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters from the beginning of each string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns a positive value if the first nChar characters of the string pointed to by psz1 are greater than those from the string pointed to by psz2 .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpNW(L"", L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19789,9 +19791,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `856` | **RVA:** `0x9B40` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcmpw)
 
-Compares two strings to determine if they are the same. The comparison is case-sensitive.
+Compares two null-terminated strings with case significant. Equal text returns zero. The sign of the result reports the ordering of unequal inputs.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical strings compared equal. The order of abc and abd determined the sign.
 - **Direct Callees:** `kernelbase!StrCmpW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (102 across corpus):** `actioncenter!HealthCenterNotificationActivator::InvokeNotificatio`, `actioncenter!CHCNotificationManager::_GetNotificationForToast`, `actioncentercpl!CWHCMacro::ResolveBindings`, `actioncentercpl!CWHCRepeater::_AddMacro`, `appresolver!sub_180079E14`, `bootux!Boot::OSButtonCollection::_CreateButton`
@@ -19803,7 +19805,7 @@ Compares two strings to determine if they are the same. The comparison is case-s
 | 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to the second null-terminated string to be compared. |
 
 - **Returns:** Type: int Returns zero if the strings are identical. Returns a positive value if the string pointed to by psz1 is greater than that pointed to by psz2 . Returns a negative value if the string pointed to by psz1 is less than that pointed to by psz2 .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** A negative result places the first text before the second.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCmpW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -19813,9 +19815,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `857` | **RVA:** `0x16680` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strcpynw)
 
-Copies a specified number of characters from the beginning of one string to another. Note Do not use this function or the StrNCpy macro. See Remarks for alternative functions.
+Copies text into the destination and returns its address. The character capacity includes the terminating null, so a small positive capacity truncates the text.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Capacity seven accommodated six letters and the terminator.
 - **Direct Callees:** `kernelbase!StrCpyNW`
 - **Callers (3 across corpus):** `mshtmled!ATL::CRegParser::AddValue`, `mshtmled!ATL::CRegParser::PreProcessBuffer`, `mshtmled!ATL::CRegParser::RegisterSubkeys`
 - **Signature:** `wchar_t* CBNT_WINAPI StrCpyNW(wchar_t* pszDst, const wchar_t* pszSrc, std::int32_t cchMax)`
@@ -19827,7 +19829,7 @@ Copies a specified number of characters from the beginning of one string to anot
 | 2 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters to be copied, including the terminating null character. |
 
 - **Returns:** Type: PTSTR Returns a pointer to pszDst .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Capacity four truncated the copy to three letters and a terminator.
 ```cpp
 wchar_t pszDstBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCpyNW(pszDstBuf, L"", 0);
@@ -19849,7 +19851,7 @@ Copies one string to another. Note Do not use. See Remarks for alternative funct
 | 1 | `psz2` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to the null-terminated source string. |
 
 - **Returns:** Type: PTSTR Returns a pointer to psz1 .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 wchar_t psz1Buf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrCpyW(psz1Buf, L"");
@@ -19860,9 +19862,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `859` | **RVA:** `0x166E0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strdupa)
 
-Duplicates a string. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszSrch`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `char*`.
+Allocates a separate copy of a string, including its terminating null. The caller owns the copy and releases it with LocalFree.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The copies of a word and an empty string each owned separate storage released with LocalFree.
 - **Direct Callees:** `kernelbase!StrDupA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Signature:** `char* CBNT_WINAPI StrDupA(const char* pszSrch)`
@@ -19872,7 +19874,7 @@ Duplicates a string. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszSrch`); tr
 | 0 | `pszSrch` | `const char*` | `in` | `8/4B` | Type: PCTSTR A pointer to a constant null -terminated character string. |
 
 - **Returns:** Type: PTSTR Returns the address of the string that was copied, or NULL if the string cannot be copied.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** The empty input returned an allocated empty string.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrDupA("");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19882,9 +19884,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `860` | **RVA:** `0xC640` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strdupw)
 
-Duplicates a string. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszSrch`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `wchar_t*`.
+Allocates a separate copy of a string, including its terminating null. The caller owns the copy and releases it with LocalFree.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The copies of a word and an empty string each owned separate storage released with LocalFree.
 - **Direct Callees:** `kernelbase!StrDupW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (57 across corpus):** `appresolver!sub_180023A90`, `appresolver!sub_1800250F8`, `appresolver!sub_180028650`, `cscui!LocalAllocString`, `cscui!CSCUIRemoveFolderFromCache`, `efsadu!USERLIST::GetProtectorDisplayString`
@@ -19895,7 +19897,7 @@ Duplicates a string. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszSrch`); tr
 | 0 | `pszSrch` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to a constant null -terminated character string. |
 
 - **Returns:** Type: PTSTR Returns the address of the string that was copied, or NULL if the string cannot be copied.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Status and boundary behavior** The empty input returned an allocated empty string.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrDupW(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19919,7 +19921,7 @@ Converts a numeric value into a string that represents the number expressed as a
 | 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of the buffer pointed to by pszBuf , in characters. |
 
 - **Returns:** Type: PSTR Returns a pointer to the converted string, or NULL if the conversion fails.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrFormatByteSize64A(0LL, pszBufBuf, 0U);
@@ -19943,7 +19945,7 @@ Converts a numeric value into a string that represents the number expressed as a
 | 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of the buffer pointed to by pszBuf , in characters. |
 
 - **Returns:** Type: PSTR Returns a pointer to the converted string, or NULL if the conversion fails.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrFormatByteSizeA(0U, pszBufBuf, 0U);
@@ -19994,7 +19996,7 @@ Converts a numeric value into a string that represents the number expressed as a
 | 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of the buffer pointed to by pszBuf , in characters. |
 
 - **Returns:** Type: PWSTR Returns a pointer to the converted string, or NULL if the conversion fails.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrFormatByteSizeW(0LL, pszBufBuf, 0U);
@@ -20019,7 +20021,7 @@ Converts a numeric value into a string that represents the number expressed as a
 | 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of pszBuf , in characters. |
 
 - **Returns:** Type: PTSTR Returns a pointer to the converted string, or NULL if the conversion fails.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrFormatKBSizeA(0LL, pszBufBuf, 0U);
@@ -20044,7 +20046,7 @@ Converts a numeric value into a string that represents the number expressed as a
 | 2 | `cchBuf` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of pszBuf , in characters. |
 
 - **Returns:** Type: PTSTR Returns a pointer to the converted string, or NULL if the conversion fails.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBufBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrFormatKBSizeW(0LL, pszBufBuf, 0U);
@@ -20069,7 +20071,7 @@ Converts a time interval, specified in milliseconds, to a string. In `shlwapi.dl
 | 3 | `digits` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of significant digits to be represented in pszOut . Some examples are: |
 
 - **Returns:** Type: int Returns the number of characters in pszOut , excluding the terminating NULL character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszOutBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrFromTimeIntervalA(pszOutBuf, 0U, 0U, 0);
@@ -20095,7 +20097,7 @@ Converts a time interval, specified in milliseconds, to a string. In `shlwapi.dl
 | 3 | `digits` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of significant digits to be represented in pszOut . Some examples are: |
 
 - **Returns:** Type: int Returns the number of characters in pszOut , excluding the terminating NULL character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszOutBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrFromTimeIntervalW(pszOutBuf, 0U, 0U, 0);
@@ -20106,9 +20108,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `869` | **RVA:** `0x16700` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strisintlequala)
 
-Compares a specified number of characters from the beginning of two strings to determine if they are equal.
+Compares the requested prefix under the selected case-sensitivity policy. Mismatched case fails only when the caller asks for a case-sensitive comparison.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Four characters of Name and name compared equal only when ignoring case. The first four characters of name and names matched exactly.
 - **Direct Callees:** `kernelbase!StrIsIntlEqualA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI StrIsIntlEqualA(std::int32_t fCaseSens, const char* pszString1, const char* pszString2, std::int32_t nChar)`
@@ -20121,7 +20123,7 @@ Compares a specified number of characters from the beginning of two strings to d
 | 3 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters from the beginning of each string to be compared. |
 
 - **Returns:** Type: BOOL TRUE if the first nChar characters from the two strings are equal; otherwise, FALSE .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** FALSE for different letter case in a case-sensitive comparison.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrIsIntlEqualA(0, "", "", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -20131,9 +20133,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `870` | **RVA:** `0x12150` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strisintlequalw)
 
-Compares a specified number of characters from the beginning of two strings to determine if they are equal.
+Compares the requested prefix under the selected case-sensitivity policy. Mismatched case fails only when the caller asks for a case-sensitive comparison.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Four characters of Name and name compared equal only when ignoring case. The first four characters of name and names matched exactly.
 - **Direct Callees:** `kernelbase!StrIsIntlEqualW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (7 across corpus):** `explorerframe!CTypeAhead::_MatchStringWithItem`, `prnfldr!sub_180003C30`, `prnfldr!sub_1800075C4`, `shell32!CControlPanelTypeAhead::_FindAndSelectItem`, `shell32!CListViewHost::_OnLVNotify`, `twext!sub_18001B560`
@@ -20147,7 +20149,7 @@ Compares a specified number of characters from the beginning of two strings to d
 | 3 | `nChar` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters from the beginning of each string to be compared. |
 
 - **Returns:** Type: BOOL TRUE if the first nChar characters from the two strings are equal; otherwise, FALSE .
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** FALSE for different letter case in a case-sensitive comparison.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrIsIntlEqualW(0, L"", L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -20170,7 +20172,7 @@ Appends a specified number of characters from the beginning of one string to the
 | 2 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters to be appended to psz1 from the beginning of psz2 . |
 
 - **Returns:** Type: PTSTR Returns a pointer to psz1 , which holds the combined string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char psz1Buf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrNCatA(psz1Buf, "", 0);
@@ -20194,7 +20196,7 @@ Appends a specified number of characters from the beginning of one string to the
 | 2 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The number of characters to be appended to psz1 from the beginning of psz2 . |
 
 - **Returns:** Type: PTSTR Returns a pointer to psz1 , which holds the combined string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t psz1Buf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrNCatW(psz1Buf, L"", 0);
@@ -20205,9 +20207,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `873` | **RVA:** `0x16720` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strpbrka)
 
-Searches a string for the first occurrence of a character contained in a specified buffer. This search does not include the terminating null character.
+Finds the first character in the source that belongs to a supplied set. The result points into the source or is null when the sets do not intersect.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The letters ol matched the first l in hello at offset 2.
 - **Direct Callees:** `kernelbase!StrPBrkA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `const char* CBNT_WINAPI StrPBrkA(const char* psz, const char* pszSet)`
@@ -20218,7 +20220,7 @@ Searches a string for the first occurrence of a character contained in a specifi
 | 1 | `pszSet` | `const char*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated character buffer that contains the characters for which to search. |
 
 - **Returns:** Type: PTSTR Returns the address in psz of the first occurrence of a character contained in the buffer at pszSet , or NULL if no match is found.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** No character from xyz matched, so the result was nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrPBrkA("", "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20228,9 +20230,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `874` | **RVA:** `0xF820` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strpbrkw)
 
-Searches a string for the first occurrence of a character contained in a specified buffer. This search does not include the terminating null character.
+Finds the first character in the source that belongs to a supplied set. The result points into the source or is null when the sets do not intersect.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The letters ol matched the first l in hello at offset 2.
 - **Direct Callees:** `kernelbase!StrPBrkW`
 - **Callers (18 across corpus):** `devicecenter!_EscapeField`, `devicepairingfolder!_EscapeField`, `explorerframe!LineScroller::OnPropertyChanged`, `explorerframe!UIBase::OnPropertyChanged`, `explorerframe!UICollection::OnPropertyChanged`, `explorerframe!UIGroupHeader::OnPropertyChanged`
 - **Signature:** `const wchar_t* CBNT_WINAPI StrPBrkW(const wchar_t* psz, const wchar_t* pszSet)`
@@ -20241,7 +20243,7 @@ Searches a string for the first occurrence of a character contained in a specifi
 | 1 | `pszSet` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated character buffer that contains the characters for which to search. |
 
 - **Returns:** Type: PTSTR Returns the address in psz of the first occurrence of a character contained in the buffer at pszSet , or NULL if no match is found.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** No character from xyz matched, so the result was nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrPBrkW(L"", L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20251,9 +20253,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `875` | **RVA:** `0x16740` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strrchra)
 
-Searches a string for the last occurrence of a specified character. The comparison is case-sensitive.
+Searches backward for the last character with matching case. An end pointer can restrict the range. No match yields a null pointer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A null end found the last character at offset 4. An end at offset 3 limited the search to the first occurrence.
 - **Direct Callees:** `kernelbase!StrRChrA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `themeui!pfnfcignc`
@@ -20266,7 +20268,7 @@ Searches a string for the last occurrence of a specified character. The comparis
 | 2 | `wMatch` | `std::uint16_t` | `in` | `2/2B` | Type: TCHAR The character to search for. |
 
 - **Returns:** Type: PTSTR Returns a pointer to the last occurrence of the character in the string, if successful, or NULL if not.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A reverse search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRChrA("", "", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20276,9 +20278,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `876` | **RVA:** `0x16760` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strrchria)
 
-Searches a string for the last occurrence of a specified character. The comparison is not case-sensitive.
+Searches backward for the last character ignoring case. An end pointer can restrict the range. No match yields a null pointer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A null end found the last character at offset 4. An end at offset 3 limited the search to the first occurrence.
 - **Direct Callees:** `kernelbase!StrRChrIA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `const char* CBNT_WINAPI StrRChrIA(const char* pszStart, const char* pszEnd, std::uint16_t wMatch)`
@@ -20290,7 +20292,7 @@ Searches a string for the last occurrence of a specified character. The comparis
 | 2 | `wMatch` | `std::uint16_t` | `in` | `2/2B` | Type: TCHAR The character to search for. |
 
 - **Returns:** Type: PTSTR Returns a pointer to the last occurrence of the character in the string, if successful, or NULL if not.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A reverse search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRChrIA("", "", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20300,9 +20302,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `877` | **RVA:** `0xF780` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strrchriw)
 
-Searches a string for the last occurrence of a specified character. The comparison is not case-sensitive.
+Searches backward for the last character ignoring case. An end pointer can restrict the range. No match yields a null pointer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A null end found the last character at offset 4. An end at offset 3 limited the search to the first occurrence.
 - **Direct Callees:** `kernelbase!StrRChrIW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `const wchar_t* CBNT_WINAPI StrRChrIW(const wchar_t* pszStart, const wchar_t* pszEnd, wchar_t wMatch)`
@@ -20314,7 +20316,7 @@ Searches a string for the last occurrence of a specified character. The comparis
 | 2 | `wMatch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to search for. |
 
 - **Returns:** Type: PTSTR Returns a pointer to the last occurrence of the character in the string, if successful, or NULL if not.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A reverse search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRChrIW(L"", L"", wchar_t{});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20324,9 +20326,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `878` | **RVA:** `0xBC10` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strrchrw)
 
-Searches a string for the last occurrence of a specified character. The comparison is case-sensitive.
+Searches backward for the last character with matching case. An end pointer can restrict the range. No match yields a null pointer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A null end found the last character at offset 4. An end at offset 3 limited the search to the first occurrence.
 - **Direct Callees:** `kernelbase!StrRChrW`
 - **Callers (33 across corpus):** `aclui!GetNT4AccountName`, `advpack!DeleteOldBackupData`, `advpack!GetUniBackupName`, `advpack!GetUniHiveKeyName`, `advpack!NeedBackupData`, `advpack!ExecuteCabW`
 - **Signature:** `const wchar_t* CBNT_WINAPI StrRChrW(const wchar_t* pszStart, const wchar_t* pszEnd, wchar_t wMatch)`
@@ -20338,7 +20340,7 @@ Searches a string for the last occurrence of a specified character. The comparis
 | 2 | `wMatch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to search for. |
 
 - **Returns:** Type: PTSTR Returns a pointer to the last occurrence of the character in the string, if successful, or NULL if not.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A reverse search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRChrW(L"", L"", wchar_t{});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20348,9 +20350,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `879` | **RVA:** `0x16780` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strrstria)
 
-Searches for the last occurrence of a specified substring within a string. The comparison is not case-sensitive.
+Searches backward for the last substring ignoring case. An end pointer can restrict the range. No match yields a null pointer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A null end found the last substring at offset 4. An end at offset 3 limited the search to the first occurrence.
 - **Direct Callees:** `kernelbase!StrRStrIA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `const char* CBNT_WINAPI StrRStrIA(const char* pszSource, const char* pszLast, const char* pszSrch)`
@@ -20362,7 +20364,7 @@ Searches for the last occurrence of a specified substring within a string. The c
 | 2 | `pszSrch` | `const char*` | `in` | `8/4B` | Type: PCTSTR A pointer to the substring to search for. |
 
 - **Returns:** Type: PTSTR Returns the address of the last occurrence of the substring if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A reverse search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRStrIA("", "", "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20372,9 +20374,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `880` | **RVA:** `0x167A0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strrstriw)
 
-Searches for the last occurrence of a specified substring within a string. The comparison is not case-sensitive.
+Searches backward for the last substring ignoring case. An end pointer can restrict the range. No match yields a null pointer.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A null end found the last substring at offset 4. An end at offset 3 limited the search to the first occurrence.
 - **Direct Callees:** `kernelbase!StrRStrIW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3 across corpus):** `bootux!Boot::OSButtonCollection::_CreateButton`, `themecpl!CColorCplPage::_PopulateCombobox`, `themeui!sub_180049750`
@@ -20387,7 +20389,7 @@ Searches for the last occurrence of a specified substring within a string. The c
 | 2 | `pszSrch` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to the substring to search for. |
 
 - **Returns:** Type: PTSTR Returns the address of the last occurrence of the substring if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** A reverse search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrRStrIW(L"", L"", L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20509,12 +20511,12 @@ Takes an STRRET structure returned by IShellFolder::GetDisplayNameOf and returns
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pstr` | `void*` | `inout` | `8/4B` | Type: STRRET * A pointer to the STRRET structure. When the function returns, this pointer will no longer be valid. |
 | 1 | `pidl` | `const void*` | `in, opt` | `8/4B` | Type: PCUITEMID_CHILD A pointer to the item's ITEMIDLIST structure. This value can be NULL . |
-| 2 | `ppsz` | `void*` | `out` | `8/4B` | Type: LPTSTR* A pointer to an allocated string containing the result. StrRetToStr allocates memory for this string with CoTaskMemAlloc . You should free the string with CoTaskMemFree when it is no longer needed. |
+| 2 | `ppsz` | `wchar_t**` | `out` | `8/4B` | Type: LPTSTR* A pointer to an allocated string containing the result. StrRetToStr allocates memory for this string with CoTaskMemAlloc . You should free the string with CoTaskMemFree when it is no longer needed. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeStrRetToStrW(void* pstr, const void* pidl, wchar_t** ppsz);
+const auto res = CbNt::Layers::ShlwApi::InvokeStrRetToStrW(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -20522,9 +20524,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `886` | **RVA:** `0x167C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strspna)
 
-Obtains the length of a substring within a string that consists entirely of characters contained in a specified buffer.
+Counts the initial characters belonging to the accepted set. If the first character is outside the set the result is zero.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The leading run of characters from ab measured four in abba5.
 - **Direct Callees:** `kernelbase!StrSpnA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `webcheck!sub_1800223B8`
@@ -20536,7 +20538,7 @@ Obtains the length of a substring within a string that consists entirely of char
 | 1 | `pszSet` | `const char*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated character buffer that contains the set of characters for which to search. |
 
 - **Returns:** Type: int Returns the length, in characters, of the matching string or zero if no match is found.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** The empty string and a leading digit both returned zero.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrSpnA("", "");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -20546,9 +20548,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `887` | **RVA:** `0x167E0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strspnw)
 
-Obtains the length of a substring within a string that consists entirely of characters contained in a specified buffer.
+Counts the initial characters belonging to the accepted set. If the first character is outside the set the result is zero.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The leading run of characters from ab measured four in abba5.
 - **Direct Callees:** `kernelbase!StrSpnW`
 - **Callers (2 across corpus):** `iedkcs32!sub_18001CB9C`, `iedkcs32!sub_180028400`
 - **Signature:** `std::int32_t CBNT_WINAPI StrSpnW(const wchar_t* psz, const wchar_t* pszSet)`
@@ -20559,7 +20561,7 @@ Obtains the length of a substring within a string that consists entirely of char
 | 1 | `pszSet` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated character buffer that contains the set of characters for which to search. |
 
 - **Returns:** Type: int Returns the length, in characters, of the matching string or zero if no match is found.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** The empty string and a leading digit both returned zero.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrSpnW(L"", L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -20569,9 +20571,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `888` | **RVA:** `0x16800` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strstra)
 
-Finds the first occurrence of a substring within a string. The comparison is case-sensitive.
+Searches the source for the first substring with matching case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching substring Be began at offset 5.
 - **Direct Callees:** `kernelbase!StrStrA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (4 across corpus):** `inetcomm!CPOP3Transport::ResponseGenericRetrieve`, `inetcomm!CHTTPMailTransport::_HrParseAndCopy`, `searchfolder!COpenSearchPropertyMap::InitializeFromPropVariant`, `syncinfrastructure!sub_180031568`
@@ -20583,7 +20585,7 @@ Finds the first occurrence of a substring within a string. The comparison is cas
 | 1 | `pszSrch` | `const char*` | `in` | `8/4B` | Type: PCTSTR A pointer to the substring to search for. |
 
 - **Returns:** Type: PTSTR Returns the address of the first occurrence of the matching substring if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrStrA("", "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20593,9 +20595,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `889` | **RVA:** `0xDB20` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strstria)
 
-Finds the first occurrence of a substring within a string. The comparison is not case-sensitive.
+Searches the source for the first substring without regard to case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching substring Be began at offset 1.
 - **Direct Callees:** `kernelbase!StrStrIA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (13 across corpus):** `inetcomm!CBodyStream::HrInitialize`, `inetcomm!CBody::InsertFile`, `inetcomm!CPOP3Transport::OnSocketReceive`, `inetcomm!CHTTPMailTransport::_HrThunkConnectionError`, `mshtmled!DllMain`, `msieftp!CFtpSite::_QueryServerFeatures`
@@ -20607,7 +20609,7 @@ Finds the first occurrence of a substring within a string. The comparison is not
 | 1 | `pszSrch` | `const char*` | `in` | `8/4B` | Type: PCTSTR A pointer to the substring to search for. |
 
 - **Returns:** Type: PTSTR Returns the address of the first occurrence of the matching substring if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrStrIA("", "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20617,9 +20619,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `890` | **RVA:** `0x9B60` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strstriw)
 
-Finds the first occurrence of a substring within a string. The comparison is not case-sensitive.
+Searches the source for the first substring without regard to case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching substring Be began at offset 1.
 - **Direct Callees:** `kernelbase!StrStrIW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (76 across corpus):** `acppage!SHMapUrlToZoneEx`, `advpack!ReplaceSubString`, `aidd!SanitizeUserPath`, `applicationframe!sub_180066420`, `appresolver!sub_180065B18`, `dafescl!PrintCore::IsWinUsbPrinterPath`
@@ -20631,7 +20633,7 @@ Finds the first occurrence of a substring within a string. The comparison is not
 | 1 | `pszSrch` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to the substring to search for. |
 
 - **Returns:** Type: PTSTR Returns the address of the first occurrence of the matching substring if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrStrIW(L"", L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20641,9 +20643,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `891` | **RVA:** `0x16820` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strstrniw)
 
-Finds the first occurrence of a substring within a string. The comparison is case-insensitive.
+Searches a bounded prefix of the source for the first substring without regard to case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching substring Be began at offset 1. Limiting the scan to the prefix before the match excluded it.
 - **Direct Callees:** `kernelbase!StrStrNIW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `msfeeds!sub_180022BD0`, `searchfolder!OshCallbackTagEdit`
@@ -20656,7 +20658,7 @@ Finds the first occurrence of a substring within a string. The comparison is cas
 | 2 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The maximum number of characters from the beginning of the searched string in which to search for the substring. |
 
 - **Returns:** Type: PWSTR Returns the address of the first occurrence of the matching substring if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrStrNIW(L"", L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20666,9 +20668,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `892` | **RVA:** `0x16840` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strstrnw)
 
-Finds the first occurrence of a substring within a string. The comparison is case-sensitive.
+Searches a bounded prefix of the source for the first substring with matching case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching substring Be began at offset 5. Limiting the scan to the prefix before the match excluded it.
 - **Direct Callees:** `kernelbase!StrStrNW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Signature:** `const wchar_t* CBNT_WINAPI StrStrNW(const wchar_t* pszFirst, const wchar_t* pszSrch, std::uint32_t cchMax)`
@@ -20680,7 +20682,7 @@ Finds the first occurrence of a substring within a string. The comparison is cas
 | 2 | `cchMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The maximum number of characters from the beginning of the searched string in which to search for the substring. |
 
 - **Returns:** Type: PWSTR Returns the address of the first occurrence of the matching substring if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrStrNW(L"", L"", 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20690,9 +20692,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `893` | **RVA:** `0x120B0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strstrw)
 
-Finds the first occurrence of a substring within a string. The comparison is case-sensitive.
+Searches the source for the first substring with matching case. The result aliases the matching position or is null if the search fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first matching substring Be began at offset 5.
 - **Direct Callees:** `kernelbase!StrStrW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (38 across corpus):** `actioncenter!PrepareNotificationCanonicalNameForSQM`, `apmonui!ConfigPortDlg::ConstructNewURLByReplacement`, `apmonui!ConfigPortDlg::GetCurrentIPAddress`, `appraiser!Windows::Compat::Appraiser::GeneralTelInventory::Ini`, `appraiser!Windows::Compat::Appraiser::RegistryIndicatorConstra`, `appraiser!Windows::Compat::Appraiser::RegistryMarkerOutputter:`
@@ -20704,7 +20706,7 @@ Finds the first occurrence of a substring within a string. The comparison is cas
 | 1 | `pszSrch` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to the substring to search for. |
 
 - **Returns:** Type: PTSTR Returns the address of the first occurrence of the matching substring if successful, or NULL otherwise.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** A search without a match returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrStrW(L"", L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -20714,9 +20716,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `894` | **RVA:** `0x16860` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strtoint64exa)
 
-Converts a string representing a decimal or hexadecimal value to a 64-bit integer.
+Converts decimal text into a signed 64-bit output. The hexadecimal option permits a 0x prefix. A nonnumeric string returns false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Decimal 4294967313 was preserved beyond the 32-bit range. Hexadecimal 0x2a gave 42.
 - **Direct Callees:** `kernelbase!StrToInt64ExA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `inetcomm!StringA_To_Variant`
@@ -20729,7 +20731,7 @@ Converts a string representing a decimal or hexadecimal value to a 64-bit intege
 | 2 | `pllRet` | `std::int64_t*` | `out` | `8/4B` | Type: LONGLONG* A pointer to a variable of type LONGLONG that receives the 64-bit integer value of the converted string. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string is converted; otherwise FALSE .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Status and boundary behavior** FALSE for abc in decimal mode or 0x without digits.
 ```cpp
 std::int64_t pllRetVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrToInt64ExA("", 0U, &pllRetVal);
@@ -20740,9 +20742,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `895` | **RVA:** `0x16880` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strtoint64exw)
 
-Converts a string representing a decimal or hexadecimal value to a 64-bit integer.
+Converts decimal text into a signed 64-bit output. The hexadecimal option permits a 0x prefix. A nonnumeric string returns false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Decimal 4294967313 was preserved beyond the 32-bit range. Hexadecimal 0x2a gave 42.
 - **Direct Callees:** `kernelbase!StrToInt64ExW`
 - **Callers (15 across corpus):** `acmigration!<lambda_43e160a371d523193c0f9f0bdc889da7>::operator(`, `acmigration!CheckInt`, `acmigration!CompareResult`, `acmigration!AppCompatUtility::CompareStrEx`, `acmigration!DeviceCensusMatchingPlugin`, `acmigration!ParseCommandLine`
 - **Signature:** `std::int32_t CBNT_WINAPI StrToInt64ExW(const wchar_t* pszString, std::uint32_t dwFlags, std::int64_t* pllRet)`
@@ -20754,7 +20756,7 @@ Converts a string representing a decimal or hexadecimal value to a 64-bit intege
 | 2 | `pllRet` | `std::int64_t*` | `out` | `8/4B` | Type: LONGLONG* A pointer to a variable of type LONGLONG that receives the 64-bit integer value of the converted string. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string is converted; otherwise FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for abc in decimal mode or 0x without digits.
 ```cpp
 std::int64_t pllRetVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrToInt64ExW(L"", 0U, &pllRetVal);
@@ -20765,9 +20767,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `896` | **RVA:** `0x168A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strtointa)
 
-Converts a string that represents a decimal value to an integer. The StrToLong macro is identical to this function.
+Parses a signed decimal prefix into a 32-bit integer. A string without an initial number produces zero, which also represents a valid parsed zero.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Signed and unsigned decimal text produced -42 and 123 respectively.
 - **Direct Callees:** `kernelbase!StrToIntA`
 - **Callers (19 across corpus):** `cscui!CPlApplet`, `inetcomm!CNNTPTransport::HrGetResponse`, `inetcomm!HrParseHTTPStatus`, `inetcomm!InitGlobalVars`, `inetcomm!PriorityFromStringA`, `inetcomm!CNNTPTransport::ProcessListGroupData`
 - **Signature:** `std::int32_t CBNT_WINAPI StrToIntA(const char* pszSrc)`
@@ -20777,7 +20779,7 @@ Converts a string that represents a decimal value to an integer. The StrToLong m
 | 0 | `pszSrc` | `const char*` | `in, opt` | `8/4B` | Type: PCTSTR A pointer to the null-terminated string to be converted. A valid string representing a decimal value contains only the characters 0-9 and must have the following form to be parsed successfully. |
 
 - **Returns:** Type: int Returns the int value represented by pszSrc . For instance, the string "123" returns the integer value 123.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Text without digits returned zero.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrToIntA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -20787,9 +20789,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `897` | **RVA:** `0x168C0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strtointexa)
 
-Converts a string representing a decimal or hexadecimal number to an integer.
+Converts decimal text into a signed 32-bit output. The hexadecimal option permits a 0x prefix. A nonnumeric string returns false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Decimal 4321 and hexadecimal 0x2a produced 4321 and 42. The high flag bit alone left 17 decimal.
 - **Direct Callees:** `kernelbase!StrToIntExA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI StrToIntExA(const char* pszString, std::uint32_t dwFlags, std::int32_t* piRet)`
@@ -20801,7 +20803,7 @@ Converts a string representing a decimal or hexadecimal number to an integer.
 | 2 | `piRet` | `std::int32_t*` | `out` | `8/4B` | Type: int* A pointer to an int that receives the converted string. For instance, in the case of the string "123", the integer pointed to by this value receives the integer value 123. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string is converted; otherwise FALSE .
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Status and boundary behavior** FALSE for abc in decimal mode or 0x without digits.
 ```cpp
 std::int32_t piRetVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrToIntExA("", 0U, &piRetVal);
@@ -20812,9 +20814,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `898` | **RVA:** `0xECE0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strtointexw)
 
-Converts a string representing a decimal or hexadecimal number to an integer.
+Converts decimal text into a signed 32-bit output. The hexadecimal option permits a 0x prefix. A nonnumeric string returns false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Decimal 4321 and hexadecimal 0x2a produced 4321 and 42. The high flag bit alone left 17 decimal.
 - **Direct Callees:** `kernelbase!StrToIntExW`
 - **Callers (33 across corpus):** `acmigration!<lambda_f8c8c34b84b8557185e1f0d0c38e6c1b>::operator(`, `acmigration!CheckDriverStatus`, `acmigration!ConvertVersionToUint64`, `acmigration!InboxUtilityMatchingPlugin`, `acmigration!AppCompatUtility::ParseRegexConditions`, `acmigration!PowerShellMatchingPlugin`
 - **Signature:** `std::int32_t CBNT_WINAPI StrToIntExW(const wchar_t* pszString, std::uint32_t dwFlags, std::int32_t* piRet)`
@@ -20826,7 +20828,7 @@ Converts a string representing a decimal or hexadecimal number to an integer.
 | 2 | `piRet` | `std::int32_t*` | `out` | `8/4B` | Type: int* A pointer to an int that receives the converted string. For instance, in the case of the string "123", the integer pointed to by this value receives the integer value 123. |
 
 - **Returns:** Type: BOOL Returns TRUE if the string is converted; otherwise FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** FALSE for abc in decimal mode or 0x without digits.
 ```cpp
 std::int32_t piRetVal{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrToIntExW(L"", 0U, &piRetVal);
@@ -20837,9 +20839,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `899` | **RVA:** `0xA180` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strtointw)
 
-Converts a string that represents a decimal value to an integer. The StrToLong macro is identical to this function.
+Parses a signed decimal prefix into a 32-bit integer. A string without an initial number produces zero, which also represents a valid parsed zero.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Signed and unsigned decimal text produced -42 and 123 respectively.
 - **Direct Callees:** `kernelbase!StrToIntW`
 - **Callers (40 across corpus):** `cscsvc!CStdConflictResolver::_ComputeNewPathForKeepingBothR`, `cscui!CPlApplet`, `cscui!Conflict_ComputeNewPathForKeepBothResolution`, `cscui!CscCpl_GetNumberFormatBlock`, `cscui!CCplAppletPage_Net::_GetWaitValueFromEditControl`, `cscui!CPinProgressDialog::_IntegerToCommaSepString`
 - **Signature:** `std::int32_t CBNT_WINAPI StrToIntW(const wchar_t* pszSrc)`
@@ -20849,7 +20851,7 @@ Converts a string that represents a decimal value to an integer. The StrToLong m
 | 0 | `pszSrc` | `const wchar_t*` | `in, opt` | `8/4B` | Type: PCTSTR A pointer to the null-terminated string to be converted. A valid string representing a decimal value contains only the characters 0-9 and must have the following form to be parsed successfully. |
 
 - **Returns:** Type: int Returns the int value represented by pszSrc . For instance, the string "123" returns the integer value 123.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Text without digits returned zero.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeStrToIntW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -20859,9 +20861,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `900` | **RVA:** `0x120D0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strtrima)
 
-Removes specified leading and trailing characters from a string. In `shlwapi.dll`, it accepts 2 parameter(s) (`psz`, `pszTrimChars`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Trims members of the supplied character set from both ends of a writable string. Returns true when it removed characters and false on a second, unchanged pass.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first call removed dots and a hyphen at the ends. The middle hyphen remained.
 - **Direct Callees:** `kernelbase!StrTrimA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `inetcomm!CCommunityTransport::GetAddMessageDataGram`, `inetcomm!CCommunityTransport::MarkAnswer`
@@ -20873,7 +20875,7 @@ Removes specified leading and trailing characters from a string. In `shlwapi.dll
 | 1 | `pszTrimChars` | `const char*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated string that contains the characters to trim from psz . |
 
 - **Returns:** Type: BOOL TRUE if any characters were removed; otherwise, FALSE .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** A second pass on the trimmed text returned FALSE.
 ```cpp
 char pszBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrTrimA(pszBuf, "");
@@ -20884,9 +20886,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `901` | **RVA:** `0xD430` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-strtrimw)
 
-Removes specified leading and trailing characters from a string. In `shlwapi.dll`, it accepts 2 parameter(s) (`psz`, `pszTrimChars`); delegates to `kernelbase!StrTrimW`; returns `std::int32_t`.
+Trims members of the supplied character set from both ends of a writable string. Returns true when it removed characters and false on a second, unchanged pass.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The first call removed dots and a hyphen at the ends. The middle hyphen remained.
 - **Direct Callees:** `kernelbase!StrTrimW`
 - **Callers (46 across corpus):** `certmgr!sub_180009AAC`, `dxptasksync!sub_18001243C`, `explorerframe!CSearchEditBox::GetStrippedSearchText`, `explorerframe!CShellBrowser::GetTitle`, `explorerframe!CSearchControl::SetText`, `explorerframe!CSuggestPopup::UpdateMRU`
 - **Signature:** `std::int32_t CBNT_WINAPI StrTrimW(wchar_t* psz, const wchar_t* pszTrimChars)`
@@ -20897,7 +20899,7 @@ Removes specified leading and trailing characters from a string. In `shlwapi.dll
 | 1 | `pszTrimChars` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A pointer to a null-terminated string that contains the characters to trim from psz . |
 
 - **Returns:** Type: BOOL TRUE if any characters were removed; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** A second pass on the trimmed text returned FALSE.
 ```cpp
 wchar_t pszBuf[64]{};
 const auto res = CbNt::Layers::ShlwApi::InvokeStrTrimW(pszBuf, L"");
@@ -20908,9 +20910,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `902` | **RVA:** `0x168E0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlapplyschemea)
 
-Determines a scheme for a specified URL string, and returns a string with an appropriate prefix.
+Adds a default scheme when text lacks one. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Flag 2 supplied the http scheme for www.example.invalid after a capacity retry.
 - **Direct Callees:** `kernelbase!UrlApplySchemeA`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlApplySchemeA(const char* pszIn, char* pszOut, std::uint32_t* pcchOut, std::uint32_t dwFlags)`
 
@@ -20922,7 +20924,7 @@ Determines a scheme for a specified URL string, and returns a string with an app
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that specify how to determine the scheme. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT Returns a standard COM return value, including the following.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_POINTER`, `E_OUTOFMEMORY`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 char pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -20934,9 +20936,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `903` | **RVA:** `0x16900` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlapplyschemew)
 
-Determines a scheme for a specified URL string, and returns a string with an appropriate prefix.
+Adds a default scheme when text lacks one. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Flag 2 supplied the http scheme for www.example.invalid after a capacity retry.
 - **Direct Callees:** `kernelbase!UrlApplySchemeW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `explorerframe!IURLQualifyWithContext`, `iedkcs32!sub_180041354`, `msfeeds!sub_18000EC84`
@@ -20950,7 +20952,7 @@ Determines a scheme for a specified URL string, and returns a string with an app
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that specify how to determine the scheme. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT Returns a standard COM return value, including the following.
-- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_POINTER`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 wchar_t pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -20962,9 +20964,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `904` | **RVA:** `0x16920` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlcanonicalizea)
 
-Converts a URL string into canonical form. In `shlwapi.dll`, it accepts 4 parameter(s) (`pszUrl`, `pszCanonicalized`, `pcchCanonicalized`, `dwFlags`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Removes a parent component from a URL. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The path /a/../b became /b with flags zero and 0x04000000.
 - **Direct Callees:** `kernelbase!UrlCanonicalizeA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `ieframe!CDownloadUtilities::GetExtensionFromURL`
@@ -20978,7 +20980,7 @@ Converts a URL string into canonical form. In `shlwapi.dll`, it accepts 4 parame
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that specify how the URL is converted to canonical form. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `E_POINTER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 char pszCanonicalizedBuf[64]{};
 std::uint32_t pcchCanonicalizedVal{};
@@ -20990,9 +20992,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `905` | **RVA:** `0xD6C0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlcanonicalizew)
 
-Converts a URL string into canonical form. In `shlwapi.dll`, it accepts 4 parameter(s) (`pszUrl`, `pszCanonicalized`, `pcchCanonicalized`, `dwFlags`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Removes a parent component from a URL. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The path /a/../b became /b with flags zero and 0x04000000.
 - **Direct Callees:** `kernelbase!UrlCanonicalizeW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (10 across corpus):** `explorerframe!CIEFrameAuto::_get_Location`, `explorerframe!ParseURLFromOutsideSourceWithContextW`, `iedkcs32!sub_180041854`, `inetcomm!SafeExecute`, `inetcomm!MimeOleParseMhtmlUrlW`, `keymgr!sub_1800043C8`
@@ -21006,7 +21008,7 @@ Converts a URL string into canonical form. In `shlwapi.dll`, it accepts 4 parame
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that specify how the URL is converted to canonical form. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_FAIL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 wchar_t pszCanonicalizedBuf[64]{};
 std::uint32_t pcchCanonicalizedVal{};
@@ -21018,9 +21020,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `906` | **RVA:** `0x16940` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlcombinea)
 
-When provided with a relative URL and its base, returns a URL in canonical form.
+Resolves a relative URL against the base address. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Combining /a/b with c produced /a/c with flags zero and 0x04000000.
 - **Direct Callees:** `kernelbase!UrlCombineA`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlCombineA(const char* pszBase, const char* pszRelative, char* pszCombined, std::uint32_t* pcchCombined, std::uint32_t dwFlags)`
 
@@ -21033,7 +21035,7 @@ When provided with a relative URL and its base, returns a URL in canonical form.
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that specify how the URL is converted to canonical form. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT Returns standard COM error codes, including the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 char pszCombinedBuf[64]{};
 std::uint32_t pcchCombinedVal{};
@@ -21045,9 +21047,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `907` | **RVA:** `0xF900` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlcombinew)
 
-When provided with a relative URL and its base, returns a URL in canonical form.
+Resolves a relative URL against the base address. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Combining /a/b with c produced /a/c with flags zero and 0x04000000.
 - **Direct Callees:** `kernelbase!UrlCombineW`
 - **Callers (10 across corpus):** `cdosys!sub_1800438F8`, `dxtmsft!sub_180038790`, `inetcomm!CBGImage::Init_CBGImage`, `msieftp!CFtpFolder::_GetLegacyURL`, `mstscax!RadcCombineUrl`, `shwebsvc!GetSiteURL`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlCombineW(const wchar_t* pszBase, const wchar_t* pszRelative, wchar_t* pszCombined, std::uint32_t* pcchCombined, std::uint32_t dwFlags)`
@@ -21061,7 +21063,7 @@ When provided with a relative URL and its base, returns a URL in canonical form.
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that specify how the URL is converted to canonical form. The following flags can be combined. |
 
 - **Returns:** Type: HRESULT Returns standard COM error codes, including the following.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 wchar_t pszCombinedBuf[64]{};
 std::uint32_t pcchCombinedVal{};
@@ -21073,9 +21075,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `908` | **RVA:** `0x16960` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlcomparea)
 
-Makes a case-sensitive comparison of two URL strings. In `shlwapi.dll`, it accepts 3 parameter(s) (`psz1`, `psz2`, `fIgnoreSlash`); transitions via `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; returns `std::int32_t`.
+Compares two URLs, optionally ignoring a final slash. Returns zero when the two spellings compare equal under the selected policy.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical URLs compared equal. Setting the ignore-slash argument made a trailing slash insignificant.
 - **Direct Callees:** `kernelbase!UrlCompareA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlCompareA(const char* psz1, const char* psz2, std::int32_t fIgnoreSlash)`
@@ -21087,7 +21089,7 @@ Makes a case-sensitive comparison of two URL strings. In `shlwapi.dll`, it accep
 | 2 | `fIgnoreSlash` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A value that is set to TRUE to have UrlCompare ignore a trailing '/' character on either or both URLs. |
 
 - **Returns:** Type: int Returns zero if the two strings are equal. The function will also return zero if fIgnoreSlash is set to TRUE and one of the strings has a trailing '\' character.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** With slash comparison enabled the differing URLs compared unequal.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlCompareA("", "", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21097,9 +21099,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `909` | **RVA:** `0x16980` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlcomparew)
 
-Makes a case-sensitive comparison of two URL strings. In `shlwapi.dll`, it accepts 3 parameter(s) (`psz1`, `psz2`, `fIgnoreSlash`); transitions via `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; returns `std::int32_t`.
+Compares two URLs, optionally ignoring a final slash. Returns zero when the two spellings compare equal under the selected policy.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical URLs compared equal. Setting the ignore-slash argument made a trailing slash insignificant.
 - **Direct Callees:** `kernelbase!UrlCompareW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (8 across corpus):** `searchfolder!CTSimpleFixedArray<ATL::CComPtr<...>,CSimpleArraySta`, `searchfolder!COpenSearchRowset::_FillProps`, `searchfolder!COpenSearchRowset::_ParseChannelElement`, `searchfolder!COpenSearchRowset::_ParseMappedProperty`, `themeui!sub_180019620`
@@ -21112,7 +21114,7 @@ Makes a case-sensitive comparison of two URL strings. In `shlwapi.dll`, it accep
 | 2 | `fIgnoreSlash` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A value that is set to TRUE to have UrlCompare ignore a trailing '/' character on either or both URLs. |
 
 - **Returns:** Type: int Returns zero if the two strings are equal. The function will also return zero if fIgnoreSlash is set to TRUE and one of the strings has a trailing '\' character.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+- **Status and boundary behavior** With slash comparison enabled the differing URLs compared unequal.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlCompareW(L"", L"", 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21122,9 +21124,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `910` | **RVA:** `0x169A0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlcreatefrompatha)
 
-Converts a Microsoft MS-DOS path to a canonicalized URL. In `shlwapi.dll`, it accepts 4 parameter(s) (`pszPath`, `pszUrl`, `pcchUrl`, `dwFlags`); delegates to `kernelbase!UrlCreateFromPathA`; returns `std::int32_t`.
+Encodes a drive path as a file URL. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A drive path became file:///C:/work/sample.txt after a capacity retry.
 - **Direct Callees:** `kernelbase!UrlCreateFromPathA`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlCreateFromPathA(const char* pszPath, char* pszUrl, std::uint32_t* pcchUrl, std::uint32_t dwFlags)`
 
@@ -21136,7 +21138,7 @@ Converts a Microsoft MS-DOS path to a canonicalized URL. In `shlwapi.dll`, it ac
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. Set this parameter to NULL . |
 
 - **Returns:** Type: HRESULT Returns S_FALSE if pszPath is already in URL format. In this case, pszPath will simply be copied to pszUrl . Otherwise, it returns S_OK if successful or a standard COM error value if not.
-- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 char pszUrlBuf[64]{};
 std::uint32_t pcchUrlVal{};
@@ -21148,9 +21150,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `911` | **RVA:** `0x169C0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlcreatefrompathw)
 
-Converts a Microsoft MS-DOS path to a canonicalized URL. In `shlwapi.dll`, it accepts 4 parameter(s) (`pszPath`, `pszUrl`, `pcchUrl`, `dwFlags`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Encodes a drive path as a file URL. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A drive path became file:///C:/work/sample.txt after a capacity retry.
 - **Direct Callees:** `kernelbase!UrlCreateFromPathW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `explorerframe!IURLQualifyWithContext`, `iedkcs32!sub_180041354`, `msfeeds!sub_18000EC84`
@@ -21164,7 +21166,7 @@ Converts a Microsoft MS-DOS path to a canonicalized URL. In `shlwapi.dll`, it ac
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Reserved. Set this parameter to NULL . |
 
 - **Returns:** Type: HRESULT Returns S_FALSE if pszPath is already in URL format. In this case, pszPath will simply be copied to pszUrl . Otherwise, it returns S_OK if successful or a standard COM error value if not.
-- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 wchar_t pszUrlBuf[64]{};
 std::uint32_t pcchUrlVal{};
@@ -21176,9 +21178,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `912` | **RVA:** `0x169E0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlescapea)
 
-Converts characters or surrogate pairs in a URL that might be altered during transport across the Internet ("unsafe" characters) into their corresponding escape sequences. Surrogate pairs are characters between U+10000 to U+10FFFF (in UTF-32) or between DC00 to DFFF (in UTF-16).
+Encodes a space in the URL as %20. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The embedded space became %20 with flags zero and 0x04000000.
 - **Direct Callees:** `kernelbase!UrlEscapeA`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlEscapeA(const char* pszUrl, char* pszEscaped, std::uint32_t* pcchEscaped, std::uint32_t dwFlags)`
 
@@ -21190,7 +21192,7 @@ Converts characters or surrogate pairs in a URL that might be altered during tra
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that indicate which portion of the URL is being provided in pszURL and which characters in that string should be converted to their escape sequences. |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful. If the pcchEscaped buffer was too small to contain the result, E_POINTER is returned, and the value pointed to by pcchEscaped is set to the required buffer size. Otherwise, a standard error value is returned.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_NOTIMPL`, `E_OUTOFMEMORY`, `E_INVALIDARG`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 char pszEscapedBuf[64]{};
 std::uint32_t pcchEscapedVal{};
@@ -21202,9 +21204,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `913` | **RVA:** `0xD470` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlescapew)
 
-Converts characters or surrogate pairs in a URL that might be altered during transport across the Internet ("unsafe" characters) into their corresponding escape sequences. Surrogate pairs are characters between U+10000 to U+10FFFF (in UTF-32) or between DC00 to DFFF (in UTF-16).
+Encodes a space in the URL as %20. An undersized destination reports the capacity including the terminator. A successful fill reports the written character count without the terminator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The embedded space became %20 with flags zero and 0x04000000.
 - **Direct Callees:** `kernelbase!UrlEscapeW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (22 across corpus):** `acppage!InvokeProgramCompatibilityWizard`, `devicecenter!EscapeDDOIString`, `devicecenter!CPIDLDataStore::NotifyItemUpdatedHelper`, `devicecenter!CDeviceCenterItem::_GetItemPropertyStore`, `devicecenter!CPIDLDataStore::_RemoveCacheItem`, `idctrls!CGetURLWorkItem::_AppendColorPostData`
@@ -21218,7 +21220,7 @@ Converts characters or surrogate pairs in a URL that might be altered during tra
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that indicate which portion of the URL is being provided in pszURL and which characters in that string should be converted to their escape sequences. |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful. If the pcchEscaped buffer was too small to contain the result, E_POINTER is returned, and the value pointed to by pcchEscaped is set to the required buffer size. Otherwise, a standard error value is returned.
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 wchar_t pszEscapedBuf[64]{};
 std::uint32_t pcchEscapedVal{};
@@ -21255,9 +21257,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `914` | **RVA:** `0x16A20` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlgetlocationa)
 
-Retrieves the location from a URL. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszURL`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `const`.
+Locates the fragment marker within a URL. The returned pointer aliases the input. A missing match returns null.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A URL ending in #part returned the address of the hash sign at offset 14.
 - **Direct Callees:** `kernelbase!UrlGetLocationA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `const char* CBNT_WINAPI UrlGetLocationA(const char* pszURL)`
@@ -21267,7 +21269,7 @@ Retrieves the location from a URL. In `shlwapi.dll`, it accepts 1 parameter(s) (
 | 0 | `pszURL` | `const char*` | `in` | `8/4B` | Type: PCTSTR A null-terminated string of maximum length INTERNET_MAX_URL_LENGTH that contains the location. |
 
 - **Returns:** Type: LPCTSTR Returns a pointer to a null-terminated string with the location, or NULL otherwise.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Status and boundary behavior** The URL without a fragment returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlGetLocationA("");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -21277,9 +21279,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `915` | **RVA:** `0x16A40` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlgetlocationw)
 
-Retrieves the location from a URL. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszURL`); delegates to `kernelbase!UrlGetLocationW`; returns `const`.
+Locates the fragment marker within a URL. The returned pointer aliases the input. A missing match returns null.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A URL ending in #part returned the address of the hash sign at offset 14.
 - **Direct Callees:** `kernelbase!UrlGetLocationW`
 - **Signature:** `const wchar_t* CBNT_WINAPI UrlGetLocationW(const wchar_t* pszURL)`
 
@@ -21288,7 +21290,7 @@ Retrieves the location from a URL. In `shlwapi.dll`, it accepts 1 parameter(s) (
 | 0 | `pszURL` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A null-terminated string of maximum length INTERNET_MAX_URL_LENGTH that contains the location. |
 
 - **Returns:** Type: LPCTSTR Returns a pointer to a null-terminated string with the location, or NULL otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** The URL without a fragment returned nullptr.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlGetLocationW(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -21298,23 +21300,24 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `916` | **RVA:** `0x16A60` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlgetparta)
 
-Accepts a URL string and returns a specified part of that URL. In `shlwapi.dll`, it accepts 5 parameter(s) (`pszIn`, `pszOut`, `pcchOut`, `dwPart` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Extracts the requested URL component. The host may retain the scheme prefix. A short buffer reports E_POINTER with space for the terminator. A successful call reports only the characters copied.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** A capacity of one for the host example.invalid required 16 characters. With that capacity, the call wrote the 15-character host and a terminator. The keep-scheme option produced https:example.invalid. An unsupported high flag bit left the unprefixed host unchanged.
+- **Internal Behavior / Modes:** Selectors for the host and scheme returned different substrings. Keeping the scheme also changed the host result.
 - **Direct Callees:** `kernelbase!UrlGetPartA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlGetPartA(const char* pszIn, char* pszOut, std::uint32_t* pcchOut, std::uint32_t dwPart, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszIn` | `const char*` | `in` | `8/4B` | Type: PCTSTR A null-terminated string of maximum length INTERNET_MAX_URL_LENGTH that contains the URL. |
-| 1 | `pszOut` | `char*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives a null-terminated string with the specified part of the URL. |
-| 2 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | Type: DWORD* A pointer to a value that, on entry, is set to the number of characters in the pszOut buffer. |
-| 3 | `dwPart` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that specify which part of the URL to retrieve. It can have one of the following values. |
-| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD A flag that can be set to keep the URL scheme, in addition to the part that is specified by dwPart . URL_PARTFLAG_KEEPSCHEME Keep the URL scheme. |
+| 0 | `pszIn` | `const char*` | `in` | `8/4B` | Null-terminated URL containing the component to extract. |
+| 1 | `pszOut` | `char*` | `out` | `8/4B` | Destination for the component and terminating null. |
+| 2 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | On entry, the destination capacity in characters. On success, the number of characters copied. On E_POINTER, the required capacity. |
+| 3 | `dwPart` | `std::uint32_t` | `in` | `4/4B` | Component selector. URL_PART_HOSTNAME selects the host. URL_PART_SCHEME selects the scheme. |
+| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Zero for the component alone or URL_PARTFLAG_KEEPSCHEME to retain the scheme prefix. |
 
-- **Returns:** Type: HRESULT Returns S_OK if successful. The value pointed to by pcchOut will be set to the number of characters written to the output buffer, excluding the terminating NULL .
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** S_OK reports the character count without the null terminator. E_POINTER reports the required capacity including the terminator. This build returned E_INVALIDARG for selector zero and E_UNEXPECTED for selector 0x7FFFFFFF.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_POINTER`, `E_UNEXPECTED`, `S_OK`
 ```cpp
 char pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -21326,9 +21329,10 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `917` | **RVA:** `0xB710` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlgetpartw)
 
-Accepts a URL string and returns a specified part of that URL. In `shlwapi.dll`, it accepts 5 parameter(s) (`pszIn`, `pszOut`, `pcchOut`, `dwPart` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Extracts the requested URL component. The host may retain the scheme prefix. A short buffer reports E_POINTER with space for the terminator. A successful call reports only the characters copied.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** A capacity of one for the host example.invalid required 16 characters. With that capacity, the call wrote the 15-character host and a terminator. The keep-scheme option produced https:example.invalid. An unsupported high flag bit left the unprefixed host unchanged.
+- **Internal Behavior / Modes:** Selectors for the host and scheme returned different substrings. Keeping the scheme also changed the host result.
 - **Direct Callees:** `kernelbase!UrlGetPartW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (13 across corpus):** `appraiser!Windows::Compat::Appraiser::Utilities::SendRequest`, `inetcomm!CInternetConverter::_FixLineBreakingProblems`, `keymgr!sub_1800043C8`, `mstscax!GetDomainName`, `regctrl!sub_18000633C`, `searchfolder!s_GetFSAScope`
@@ -21336,14 +21340,14 @@ Accepts a URL string and returns a specified part of that URL. In `shlwapi.dll`,
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszIn` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A null-terminated string of maximum length INTERNET_MAX_URL_LENGTH that contains the URL. |
-| 1 | `pszOut` | `wchar_t*` | `out` | `8/4B` | Type: PTSTR A pointer to a buffer that, when this function returns successfully, receives a null-terminated string with the specified part of the URL. |
-| 2 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | Type: DWORD* A pointer to a value that, on entry, is set to the number of characters in the pszOut buffer. |
-| 3 | `dwPart` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags that specify which part of the URL to retrieve. It can have one of the following values. |
-| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD A flag that can be set to keep the URL scheme, in addition to the part that is specified by dwPart . |
+| 0 | `pszIn` | `const wchar_t*` | `in` | `8/4B` | Null-terminated URL containing the component to extract. |
+| 1 | `pszOut` | `wchar_t*` | `out` | `8/4B` | Destination for the component and terminating null. |
+| 2 | `pcchOut` | `std::uint32_t*` | `inout` | `8/4B` | On entry, the destination capacity in characters. On success, the number of characters copied. On E_POINTER, the required capacity. |
+| 3 | `dwPart` | `std::uint32_t` | `in` | `4/4B` | Component selector. URL_PART_HOSTNAME selects the host. URL_PART_SCHEME selects the scheme. |
+| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Zero for the component alone or URL_PARTFLAG_KEEPSCHEME to retain the scheme prefix. |
 
-- **Returns:** Type: HRESULT Returns S_OK if successful. The value pointed to by pcchOut will be set to the number of characters written to the output buffer, excluding the terminating NULL .
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_INVALIDARG`, `E_UNEXPECTED`, `E_FAIL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** S_OK reports the character count without the null terminator. E_POINTER reports the required capacity including the terminator. This build returned E_INVALIDARG for selector zero and E_UNEXPECTED for selector 0x7FFFFFFF.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_POINTER`, `E_UNEXPECTED`, `S_OK`
 ```cpp
 wchar_t pszOutBuf[64]{};
 std::uint32_t pcchOutVal{};
@@ -21355,9 +21359,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `918` | **RVA:** `0x16A80` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlhasha)
 
-Hashes a URL string. In `shlwapi.dll`, it accepts 3 parameter(s) (`pszUrl`, `pbHash`, `cbHash`); delegates to `kernelbase!UrlHashA`; returns `std::int32_t`.
+Hashes a URL into the caller's byte array. Repeating the same input yields identical bytes and a changed final path component changes the result.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical URLs produced the same 16 bytes despite different starting bytes in the two outputs.
 - **Direct Callees:** `kernelbase!UrlHashA`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlHashA(const char* pszUrl, std::uint8_t* pbHash, std::uint32_t cbHash)`
 
@@ -21368,7 +21372,7 @@ Hashes a URL string. In `shlwapi.dll`, it accepts 3 parameter(s) (`pszUrl`, `pbH
 | 2 | `cbHash` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of elements in the array at pbHash . It should be no larger than 256. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Status and boundary behavior** S_OK. Changing the last path character changed the result with S_OK.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlHashA("", nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21378,9 +21382,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `919` | **RVA:** `0x16AA0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlhashw)
 
-Hashes a URL string. In `shlwapi.dll`, it accepts 3 parameter(s) (`pszUrl`, `pbHash`, `cbHash`); delegates to `kernelbase!UrlHashW`; returns `std::int32_t`.
+Hashes a URL into the caller's byte array. Repeating the same input yields identical bytes and a changed final path component changes the result.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Identical URLs produced the same 16 bytes despite different starting bytes in the two outputs.
 - **Direct Callees:** `kernelbase!UrlHashW`
 - **Callers (1 across corpus):** `searchfolder!COpenSearchRowset::_ParseItem`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlHashW(const wchar_t* pszUrl, std::uint8_t* pbHash, std::uint32_t cbHash)`
@@ -21392,7 +21396,7 @@ Hashes a URL string. In `shlwapi.dll`, it accepts 3 parameter(s) (`pszUrl`, `pbH
 | 2 | `cbHash` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of elements in the array at pbHash . It should be no larger than 256. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
-- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+- **Status and boundary behavior** S_OK. Changing the last path character changed the result with S_OK.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlHashW(L"", nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21402,9 +21406,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `920` | **RVA:** `0x16AC0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlisa)
 
-Tests whether a URL is a specified type. In `shlwapi.dll`, it accepts 2 parameter(s) (`pszUrl`, `urlIs`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Tests a URL characteristic selected by the second argument. URLIS_FILEURL distinguishes file URLs from HTTPS addresses, and an unsupported characteristic returns false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Selector 0 accepted the HTTPS URL. Selector 3 accepted the file URL and rejected the HTTPS URL.
 - **Direct Callees:** `kernelbase!UrlIsA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlIsA(const char* pszUrl, std::uint32_t urlIs)`
@@ -21415,7 +21419,7 @@ Tests whether a URL is a specified type. In `shlwapi.dll`, it accepts 2 paramete
 | 1 | `urlIs` | `std::uint32_t` | `in` | `4/4B` | Type: URLIS The type of URL to be tested for. This parameter can take one of the following values. |
 
 - **Returns:** Type: BOOL For all but one of the URL types, UrlIs returns TRUE if the URL is the specified type, or FALSE if not. If UrlIs is set to URLIS_APPLIABLE , UrlIs will attempt to determine the URL scheme. If the function is able to determine a scheme, it returns TRUE , or FALSE otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Selector 0x7FFFFFFF returned FALSE.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlIsA("", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21425,9 +21429,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `921` | **RVA:** `0x16AE0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlisnohistorya)
 
-Returns whether a URL is a URL that browsers typically do not include in navigation history.
+Queries the shell classification that excludes a scheme from navigation history. It does not read the user's history. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The javascript scheme matched. A normal HTTPS link did not.
 - **Direct Callees:** `kernelbase!UrlIsNoHistoryA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlIsNoHistoryA(const char* pszURL)`
@@ -21437,7 +21441,7 @@ Returns whether a URL is a URL that browsers typically do not include in navigat
 | 0 | `pszURL` | `const char*` | `in` | `8/4B` | Type: PCTSTR A null-terminated string of maximum length INTERNET_MAX_URL_LENGTH that contains the URL. |
 
 - **Returns:** Type: BOOL Returns a nonzero value if the URL is a URL that is not included in navigation history, or zero otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** FALSE for the HTTPS address.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlIsNoHistoryA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21447,9 +21451,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `922` | **RVA:** `0xF670` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlisnohistoryw)
 
-Returns whether a URL is a URL that browsers typically do not include in navigation history.
+Queries the shell classification that excludes a scheme from navigation history. It does not read the user's history. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The javascript scheme matched. A normal HTTPS link did not.
 - **Direct Callees:** `kernelbase!UrlIsNoHistoryW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `ieframe!CUrlHistoryBase::AddUrlAndNotifyCPWithBrowserHandle`, `mshtml!CUrlHistoryBase::AddUrlAndNotifyCPWithBrowserHandle`
@@ -21460,7 +21464,7 @@ Returns whether a URL is a URL that browsers typically do not include in navigat
 | 0 | `pszURL` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A null-terminated string of maximum length INTERNET_MAX_URL_LENGTH that contains the URL. |
 
 - **Returns:** Type: BOOL Returns a nonzero value if the URL is a URL that is not included in navigation history, or zero otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** FALSE for the HTTPS address.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlIsNoHistoryW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21470,9 +21474,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `923` | **RVA:** `0x16B00` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlisopaquea)
 
-Returns whether a URL is opaque. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszURL`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Tests whether the URL has an opaque scheme-specific part. A hierarchical HTTPS address returns false. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The mailto address matched. The hierarchical HTTPS address did not.
 - **Direct Callees:** `kernelbase!UrlIsOpaqueA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlIsOpaqueA(const char* pszURL)`
@@ -21482,7 +21486,7 @@ Returns whether a URL is opaque. In `shlwapi.dll`, it accepts 1 parameter(s) (`p
 | 0 | `pszURL` | `const char*` | `in` | `8/4B` | Type: PCTSTR A null-terminated string of maximum length INTERNET_MAX_URL_LENGTH that contains the URL. |
 
 - **Returns:** Type: BOOL Returns a nonzero value if the URL is opaque, or zero otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** FALSE for the HTTPS address.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlIsOpaqueA("");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21492,9 +21496,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `924` | **RVA:** `0x16B20` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlisopaquew)
 
-Returns whether a URL is opaque. In `shlwapi.dll`, it accepts 1 parameter(s) (`pszURL`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Tests whether the URL has an opaque scheme-specific part. A hierarchical HTTPS address returns false. Returns a Boolean.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The mailto address matched. The hierarchical HTTPS address did not.
 - **Direct Callees:** `kernelbase!UrlIsOpaqueW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Signature:** `std::int32_t CBNT_WINAPI UrlIsOpaqueW(const wchar_t* pszURL)`
@@ -21504,7 +21508,7 @@ Returns whether a URL is opaque. In `shlwapi.dll`, it accepts 1 parameter(s) (`p
 | 0 | `pszURL` | `const wchar_t*` | `in` | `8/4B` | Type: PCTSTR A null-terminated string of maximum length INTERNET_MAX_URL_LENGTH that contains the URL. |
 
 - **Returns:** Type: BOOL Returns a nonzero value if the URL is opaque, or zero otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** FALSE for the HTTPS address.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlIsOpaqueW(L"");
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21514,9 +21518,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `925` | **RVA:** `0xA530` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlisw)
 
-Tests whether a URL is a specified type. In `shlwapi.dll`, it accepts 2 parameter(s) (`pszUrl`, `urlIs`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Tests a URL characteristic selected by the second argument. URLIS_FILEURL distinguishes file URLs from HTTPS addresses, and an unsupported characteristic returns false.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Selector 0 accepted the HTTPS URL. Selector 3 accepted the file URL and rejected the HTTPS URL.
 - **Direct Callees:** `kernelbase!UrlIsW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (23 across corpus):** `hlink!PrepareURLForExternalAppW`, `inetcomm!SafeExecute`, `inetcomm!_GetContentLocationFromMIME`, `keymgr!sub_1800043C8`, `mscoree!CreateConfigStream`, `msvidctl!CMSVidFilePlayback::View`
@@ -21528,7 +21532,7 @@ Tests whether a URL is a specified type. In `shlwapi.dll`, it accepts 2 paramete
 | 1 | `urlIs` | `std::uint32_t` | `in` | `4/4B` | Type: URLIS The type of URL to be tested for. This parameter can take one of the following values. |
 
 - **Returns:** Type: BOOL For all but one of the URL types, UrlIs returns TRUE if the URL is the specified type, or FALSE if not. If UrlIs is set to URLIS_APPLIABLE , UrlIs will attempt to determine the URL scheme. If the function is able to determine a scheme, it returns TRUE , or FALSE otherwise.
-- **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Status and boundary behavior** Selector 0x7FFFFFFF returned FALSE.
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeUrlIsW(L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -21538,9 +21542,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `926` | **RVA:** `0x16B40` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlunescapea)
 
-Converts escape sequences back into ordinary characters. In `shlwapi.dll`, it accepts 4 parameter(s) (`pszUrl`, `pszUnescaped`, `pcchUnescaped`, `dwFlags`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Decodes percent escapes. With a separate destination the capacity includes the final null on an E_POINTER result. In-place decoding writes back into the source.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The encoded space in one%20two was decoded both in place and in a separate buffer.
 - **Direct Callees:** `kernelbase!UrlUnescapeA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (5 across corpus):** `explorerframe!PrepareURLForDisplayA`, `mfc140!AfxParseURLEx`, `mfc140!CInternetSession::OpenURL`, `mfc140d!CInternetSession::OpenURL`, `mfc140d!_AfxParseURLWorker`
@@ -21554,7 +21558,7 @@ Converts escape sequences back into ordinary characters. In `shlwapi.dll`, it ac
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that control which characters are unescaped. It can be a combination of the following flags. |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful. If the URL_UNESCAPE_INPLACE flag is not set, the value pointed to by pcchUnescaped will be set to the number of characters in the output buffer pointed to by pszUnescaped .
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_INVALIDARG`, `S_FALSE`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 char pszUrlBuf[64]{};
 char pszUnescapedBuf[64]{};
@@ -21567,9 +21571,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `927` | **RVA:** `0xF6B0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-urlunescapew)
 
-Converts escape sequences back into ordinary characters. In `shlwapi.dll`, it accepts 4 parameter(s) (`pszUrl`, `pszUnescaped`, `pcchUnescaped`, `dwFlags`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Decodes percent escapes. With a separate destination the capacity includes the final null on an E_POINTER result. In-place decoding writes back into the source.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** The encoded space in one%20two was decoded both in place and in a separate buffer.
 - **Direct Callees:** `kernelbase!UrlUnescapeW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (14 across corpus):** `apds!sub_180014024`, `azroles!sub_18005208C`, `devicecenter!EscapeDDOIString`, `dmwmicsp!sub_180015664`, `dsuiext!sub_180007B00`, `iedkcs32!sub_180039828`
@@ -21583,7 +21587,7 @@ Converts escape sequences back into ordinary characters. In `shlwapi.dll`, it ac
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that control which characters are unescaped. It can be a combination of the following flags. |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful. If the URL_UNESCAPE_INPLACE flag is not set, the value pointed to by pcchUnescaped will be set to the number of characters in the output buffer pointed to by pszUnescaped .
-- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `E_INVALIDARG`, `S_FALSE`, `E_OUTOFMEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Possible Error / Status Codes:** `E_POINTER`, `S_OK`
 ```cpp
 wchar_t pszUrlBuf[64]{};
 wchar_t pszUnescapedBuf[64]{};
@@ -21602,7 +21606,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 - **Signature:** `std::uint32_t CBNT_WINAPI WhichPlatform()`
 
 - **Returns:** Type: UINT
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::ShlwApi::InvokeWhichPlatform();
 if (res.has_value()) { /* consume *res */ }
@@ -21625,7 +21629,7 @@ Takes a variable-length argument list and returns the values of the arguments as
 | 2 | `format` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying format. |
 
 - **Returns:** Type: int Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolvewnsprintfA(); fn.has_value())
 {
@@ -21652,7 +21656,7 @@ Takes a variable-length argument list and returns the values of the arguments as
 | 2 | `format` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying format. |
 
 - **Returns:** Type: int Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 if (auto fn = CbNt::Layers::ShlwApi::ResolvewnsprintfW(); fn.has_value())
 {
@@ -21679,7 +21683,7 @@ Takes a list of arguments and returns the values of the arguments as a printf -s
 | 3 | `arglist` | `char*` | `in` | `8/4B` | Type: va_list A pointer to a list of command-line parameters used to customize the output. |
 
 - **Returns:** Type: int Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszDestBuf[64]{};
 char arglistBuf[64]{};
@@ -21705,7 +21709,7 @@ Takes a list of arguments and returns the values of the arguments as a printf -s
 | 3 | `arglist` | `char*` | `in` | `8/4B` | Type: va_list A pointer to a list of command-line parameters used to customize the output. |
 
 - **Returns:** Type: int Returns the number of characters written to the buffer, excluding any terminating NULL characters. A negative value is returned if an error occurs.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszDestBuf[64]{};
 char arglistBuf[64]{};

@@ -692,15 +692,15 @@ TEST(Func_PositiveExpansion_CoreOsSec, AdvApi32SecHostSddlAuditCryptoScmAndReg)
     sigW[0] ^= 0xFFU;
     ExpectBoolFalse(ADV::InvokeCryptVerifySignatureW(hHash, sigW.data(), sigLenW, hUserKey, nullptr, 0U), "ADV::CryptVerifySignatureW[tampered]");
 
-    static_cast<void>(ADV::InvokeCryptDestroyHash(hInjected));
-    static_cast<void>(ADV::InvokeCryptDestroyHash(hKeyHash));
-    static_cast<void>(ADV::InvokeCryptDestroyHash(hDupHash));
-    static_cast<void>(ADV::InvokeCryptDestroyHash(hHash));
-    static_cast<void>(ADV::InvokeCryptDestroyKey(hDupKey));
-    static_cast<void>(ADV::InvokeCryptDestroyKey(hAesKey));
-    static_cast<void>(ADV::InvokeCryptDestroyKey(hUserKey));
-    static_cast<void>(ADV::InvokeCryptDestroyKey(hRsaKey));
-    static_cast<void>(ADV::InvokeCryptReleaseContext(hProv, 0U));
+    ::CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptDestroyHash(hInjected), "CryptDestroyHash");
+    ::CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptDestroyHash(hKeyHash), "CryptDestroyHash");
+    ::CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptDestroyHash(hDupHash), "CryptDestroyHash");
+    ::CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptDestroyHash(hHash), "CryptDestroyHash");
+    ::CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptDestroyKey(hDupKey), "CryptDestroyKey");
+    ::CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptDestroyKey(hAesKey), "CryptDestroyKey");
+    ::CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptDestroyKey(hUserKey), "CryptDestroyKey");
+    ::CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptDestroyKey(hRsaKey), "CryptDestroyKey");
+    ::CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptReleaseContext(hProv, 0U), "CryptReleaseContext");
 
     // 5. Read-Only SCM queries on RpcSs (AdvApi32)
     ScopedScmHandle scm(::OpenSCManagerA(nullptr, nullptr, SC_MANAGER_CONNECT));

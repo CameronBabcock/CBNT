@@ -73,7 +73,7 @@ int ChildUcrtConioAndRuntime()
 {
     CbNt::Testing::ChildOutcomeTracker childVerify;
     // Suppress invalid-parameter fastfail so negative conio/cgets checks return EINVAL cleanly
-    childVerify.VerifyNull(UCRT::Invoke_set_invalid_parameter_handler(std::bit_cast<void*>(&DummyInvalidParam)), "Invoke_set_invalid_parameter_handler");
+    childVerify.VerifyNull(UCRT::Invoke_set_invalid_parameter_handler(&DummyInvalidParam), "Invoke_set_invalid_parameter_handler");
     childVerify.VerifyEq(UCRT::Invoke_set_abort_behavior(0U, 0x00000003U), 0ULL, "Invoke_set_abort_behavior");
 
     // 1. Pushback-backed _getche* / _getwche* + _o_* (8 exports: reads pushed char without blocking CONIN$!)
@@ -157,42 +157,64 @@ int ChildUcrtConioAndRuntime()
 
 int ChildUcrtSetjmpLongjmp()
 {
-    // Verify setjmp / __intrinsic_setjmp / __intrinsic_setjmpex + longjmp live!
-    alignas(16) std::array<std::uint8_t, 512> jb{};
-    const auto rSet = UCRT::Invokesetjmp(jb.data());
-    if (rSet.has_value() && *rSet == 0)
+    // A jump buffer must point to the active caller, never a returned Invoke frame.
+    // Keep the target call here even in builds where wrappers are not inlined.
+#if defined(_WIN64)
+    alignas(16) std::array<std::uint8_t, 512> jb1{};
+    const auto save1 = UCRT::Resolvesetjmp();
+    if (!save1)
     {
-        static_cast<void>(UCRT::Invokelongjmp(jb.data(), 42));
-        return 91; // unreachable if longjmp succeeded
+        return 71;
     }
-    if (rSet.has_value() && *rSet != 42)
+    const int resumed1 = (*save1)(jb1.data());
+    if (resumed1 == 0)
+    {
+        const auto returned = UCRT::Invokelongjmp(jb1.data(), 42);
+        return returned ? 82 : 86;
+    }
+    if (resumed1 != 42)
     {
         return 92;
     }
-
-    alignas(16) std::array<std::uint8_t, 512> jb2{};
-    const auto rIntr = UCRT::Invoke_intrinsic_setjmp(jb2.data(), nullptr);
-    if (rIntr.has_value() && *rIntr == 0)
+#else
+    const auto save1 = UCRT::Resolvesetjmp();
+    if (save1 || save1.error().code != CbNt::LoadErrorCode::ExportNotFound)
     {
-        static_cast<void>(UCRT::Invokelongjmp(jb2.data(), 77));
+        return 71;
+    }
+#endif
+    alignas(16) std::array<std::uint8_t, 512> jb2{};
+    const auto save2 = UCRT::Resolve_intrinsic_setjmp();
+    if (!save2)
+    {
+        return 72;
+    }
+    const int resumed2 = (*save2)(jb2.data(), nullptr);
+    if (resumed2 == 0)
+    {
+        const auto returned = UCRT::Invokelongjmp(jb2.data(), 77);
+        return returned ? 83 : 87;
+    }
+    if (resumed2 != 77)
+    {
         return 93;
     }
-    if (rIntr.has_value() && *rIntr != 77)
-    {
-        return 94;
-    }
-
 #if defined(_WIN64)
     alignas(16) std::array<std::uint8_t, 512> jb3{};
-    const auto rIntrEx = UCRT::Invoke_intrinsic_setjmpex(jb3.data(), nullptr);
-    if (rIntrEx.has_value() && *rIntrEx == 0)
+    const auto save3 = UCRT::Resolve_intrinsic_setjmpex();
+    if (!save3)
     {
-        static_cast<void>(UCRT::Invokelongjmp(jb3.data(), 88));
-        return 95;
+        return 73;
     }
-    if (rIntrEx.has_value() && *rIntrEx != 88)
+    const int resumed3 = (*save3)(jb3.data(), nullptr);
+    if (resumed3 == 0)
     {
-        return 96;
+        const auto returned = UCRT::Invokelongjmp(jb3.data(), 88);
+        return returned ? 84 : 88;
+    }
+    if (resumed3 != 88)
+    {
+        return 94;
     }
 #endif
     return 0;
@@ -289,7 +311,13 @@ int ChildUcrtCxxThrowInvokeWrapper()
 {
     // Also exercise Invoke_CxxThrowException wrapper directly in its own isolated child
     // (because Invoke_CxxThrowException is noexcept, throwing 0xE06D7363 triggers std::terminate -> exit 3).
-    static_cast<void>(UCRT::Invoke_set_abort_behavior(0U, 0x00000003U));
+    const auto before = UCRT::Invoke_set_abort_behavior(0U, 0U);
+    const auto previous = UCRT::Invoke_set_abort_behavior(0U, 3U);
+    const auto current = UCRT::Invoke_set_abort_behavior(0U, 0U);
+    if (!before || !previous || !current || *previous != *before || *current != (*before & ~3U))
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_CxxThrowException(nullptr, nullptr));
     return 0;
 }
@@ -481,6 +509,7 @@ TEST(Func_Cap2_Wave1, UcrtBaseChildIsolatedConioSetjmpThrowAndUnwind)
     const auto rThrowWrap = Fix::RunSelfChildProbe("wave1_ucrt_cxx_throw_wrap", 12000U);
     ASSERT_TRUE(rThrowWrap.launched);
     EXPECT_FALSE(rThrowWrap.timedOut);
+    EXPECT_NE(rThrowWrap.exitCode, 121U) << "CRT setup failed";
     EXPECT_NE(rThrowWrap.exitCode, 0U);
 
     const auto rUnw = Fix::RunSelfChildProbe("wave1_ucrt_local_unwind", 12000U);

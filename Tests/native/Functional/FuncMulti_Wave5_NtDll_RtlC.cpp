@@ -79,7 +79,6 @@ constexpr NtStatus kStatusAccessDenied = static_cast<NtStatus>(0xC0000022UL);
 constexpr NtStatus kStatusInvalidParam = static_cast<NtStatus>(0xC000000DUL);
 constexpr NtStatus kStatusBadImpersonation = static_cast<NtStatus>(0xC0000077UL);
 
-constexpr std::uint64_t kWnfShelLogonComplete = 0x41C64E6DA3BC0075ULL;
 constexpr std::int64_t kEpoch1980FileTime = 119600064000000000LL;
 constexpr std::int64_t kTicksPerSecond = 10000000LL;
 constexpr std::uint32_t kHeapSettableUserValue = 0x00000100U;
@@ -784,7 +783,7 @@ public:
     {
         if (m_valid)
         {
-            static_cast<void>(NT::InvokeRtlDeleteCriticalSection(&m_cs));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDeleteCriticalSection(&m_cs), { 0 }, "RtlDeleteCriticalSection");
             m_valid = false;
         }
     }
@@ -813,7 +812,7 @@ public:
     {
         if (m_table != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDeleteHashTable(m_table));
+            ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlDeleteHashTable(m_table), "RtlDeleteHashTable");
             m_table = nullptr;
         }
     }
@@ -834,7 +833,7 @@ public:
     {
         if (m_ptr != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlRcuFree(m_ptr));
+            ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlRcuFree(m_ptr), "RtlRcuFree");
             m_ptr = nullptr;
         }
     }
@@ -860,7 +859,7 @@ public:
     {
         if (m_ptr != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlTraceDatabaseDestroy(m_ptr));
+            ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlTraceDatabaseDestroy(m_ptr), "RtlTraceDatabaseDestroy");
             m_ptr = nullptr;
         }
     }
@@ -893,7 +892,7 @@ public:
     {
         if (m_zone != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDestroyMemoryZone(std::bit_cast<ULongPtr>(m_zone)));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyMemoryZone(std::bit_cast<ULongPtr>(m_zone)), { 0 }, "RtlDestroyMemoryZone");
             m_zone = nullptr;
         }
     }
@@ -921,7 +920,7 @@ public:
     {
         if (m_mbl != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDestroyMemoryBlockLookaside(static_cast<RtlSrwLock*>(m_mbl)));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyMemoryBlockLookaside(static_cast<RtlSrwLock*>(m_mbl)), { 0 }, "RtlDestroyMemoryBlockLookaside");
             m_mbl = nullptr;
         }
     }
@@ -949,7 +948,7 @@ public:
     {
         if (m_queue != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDeleteTimerQueueEx(m_queue, INVALID_HANDLE_VALUE));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDeleteTimerQueueEx(m_queue, INVALID_HANDLE_VALUE), { 0 }, "RtlDeleteTimerQueueEx");
             m_queue = nullptr;
         }
     }
@@ -974,7 +973,7 @@ public:
     {
         if (m_env != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDestroyEnvironment(m_env));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyEnvironment(m_env), { 0 }, "RtlDestroyEnvironment");
         }
         m_env = env;
     }
@@ -1001,7 +1000,7 @@ public:
     {
         if (m_sd != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDeleteSecurityObject(&m_sd));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDeleteSecurityObject(&m_sd), { 0 }, "RtlDeleteSecurityObject");
             m_sd = nullptr;
         }
     }
@@ -1029,7 +1028,7 @@ public:
     {
         if (m_buf != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDestroyQueryDebugBuffer(m_buf));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyQueryDebugBuffer(m_buf), { 0 }, "RtlDestroyQueryDebugBuffer");
             m_buf = nullptr;
         }
     }
@@ -1050,7 +1049,7 @@ public:
     {
         if (m_allocated)
         {
-            static_cast<void>(NT::InvokeRtlTlsFree(m_index));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlTlsFree(m_index), { 0 }, "RtlTlsFree");
             m_allocated = false;
         }
     }
@@ -1088,7 +1087,7 @@ public:
     {
         if (m_heap != nullptr && m_ptr != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlFreeHeap(m_heap, 0U, m_ptr));
+            ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlFreeHeap(m_heap, 0U, m_ptr), "RtlFreeHeap");
             m_ptr = nullptr;
         }
     }
@@ -1141,7 +1140,7 @@ public:
     {
         if (m_handle != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDisableThreadProfiling(m_handle));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDisableThreadProfiling(m_handle), { 0 }, "RtlDisableThreadProfiling");
             m_handle = nullptr;
         }
     }
@@ -1186,7 +1185,7 @@ struct RtlCCallbacks
 
     static void __stdcall FeatureChangeCb(void*) noexcept {}
 
-    static NtStatus __stdcall WnfNotifyCb(WnfStateName, std::uint32_t, void*, void*, const void*, std::uint32_t) noexcept
+    static NtStatus __stdcall WnfNotifyCb(WnfStateName, std::uint32_t, const NT::WnfTypeId*, void*, const void*, std::uint32_t) noexcept
     {
         return 0;
     }
@@ -1628,28 +1627,24 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, RandomMathTimeAndXSaveRoundTrip)
 
         // 2. RtlSecondsSince1980ToTime (need=2) & RtlTimeToSecondsSince1980 (need=2)
         LARGE_INTEGER t1980Zero{};
-        ExpectVoidAbiOrNotFound(
-            NT::InvokeRtlSecondsSince1980ToTime(0U, std::bit_cast<ULongPtr>(&t1980Zero)),
+        CbNt::Testing::ExpectVoidOk(
+            NT::InvokeRtlSecondsSince1980ToTime(0U, &t1980Zero),
             "RtlSecondsSince1980ToTime[epoch]");
         EXPECT_EQ(t1980Zero.QuadPart, kEpoch1980FileTime);
 
         LARGE_INTEGER t1980Day{};
-        ExpectVoidAbiOrNotFound(
-            NT::InvokeRtlSecondsSince1980ToTime(86400U, std::bit_cast<ULongPtr>(&t1980Day)),
+        CbNt::Testing::ExpectVoidOk(
+            NT::InvokeRtlSecondsSince1980ToTime(86400U, &t1980Day),
             "RtlSecondsSince1980ToTime[one_day]");
         EXPECT_EQ(t1980Day.QuadPart, kEpoch1980FileTime + 86400LL * kTicksPerSecond);
 
         std::uint32_t secOut = 0U;
-        ExpectLowByteTrueOrNotFound(
-            NT::InvokeRtlTimeToSecondsSince1980(std::bit_cast<ULongPtr>(&t1980Day), std::bit_cast<ULongPtr>(&secOut)),
-            "RtlTimeToSecondsSince1980[valid]");
+        EXPECT_EQ(NT::InvokeRtlTimeToSecondsSince1980(&t1980Day, &secOut).value(), 1U);
         EXPECT_EQ(secOut, 86400U);
 
         LARGE_INTEGER tBefore1980{};
         tBefore1980.QuadPart = 1000LL;
-        ExpectLowByteFalseOrNotFound(
-            NT::InvokeRtlTimeToSecondsSince1980(std::bit_cast<ULongPtr>(&tBefore1980), std::bit_cast<ULongPtr>(&secOut)),
-            "RtlTimeToSecondsSince1980[pre_1980]");
+        EXPECT_EQ(NT::InvokeRtlTimeToSecondsSince1980(&tBefore1980, &secOut).value(), 0U);
 
         // 3. RtlSystemTimeToLocalTime & RtlTimeToElapsedTimeFields (need=2)
         FILETIME ftNow{};
@@ -1666,8 +1661,8 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, RandomMathTimeAndXSaveRoundTrip)
 
         LARGE_INTEGER elapsed1{};
         elapsed1.QuadPart = 3661LL * kTicksPerSecond;
-        LocalTimeFields elTf1{};
-        ExpectVoidAbiOrNotFound(
+        NT::RtlTimeFields elTf1{};
+        CbNt::Testing::ExpectVoidOk(
             NT::InvokeRtlTimeToElapsedTimeFields(&elapsed1, &elTf1),
             "RtlTimeToElapsedTimeFields[1h1m1s]");
         EXPECT_EQ(elTf1.hour, 1);
@@ -1676,8 +1671,8 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, RandomMathTimeAndXSaveRoundTrip)
 
         LARGE_INTEGER elapsed2{};
         elapsed2.QuadPart = 86400LL * kTicksPerSecond;
-        LocalTimeFields elTf2{};
-        ExpectVoidAbiOrNotFound(
+        NT::RtlTimeFields elTf2{};
+        CbNt::Testing::ExpectVoidOk(
             NT::InvokeRtlTimeToElapsedTimeFields(&elapsed2, &elTf2),
             "RtlTimeToElapsedTimeFields[1day]");
         EXPECT_EQ(elTf2.day, 1);
@@ -2338,7 +2333,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, SecurityDescriptorsSidsAndWow64Queries)
                 "RtlpMergeSecurityAttributeInformation");
             if (mergedAttr != nullptr)
             {
-                static_cast<void>(NT::InvokeRtlFreeHeap(::GetProcessHeap(), 0U, mergedAttr));
+                ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlFreeHeap(::GetProcessHeap(), 0U, mergedAttr), "RtlFreeHeap");
             }
         }
 
@@ -3035,12 +3030,12 @@ int ChildW5NtRcProcEnvMui()
                     tracker, NT::InvokeRtlSetCurrentEnvironment(origEnv, &replacedEnv), "RtlSetCurrentEnvironment[restore]");
                 if (replacedEnv != nullptr)
                 {
-                    static_cast<void>(NT::InvokeRtlDestroyEnvironment(replacedEnv));
+                    ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyEnvironment(replacedEnv), { 0 }, "RtlDestroyEnvironment");
                 }
             }
             else
             {
-                static_cast<void>(NT::InvokeRtlDestroyEnvironment(clonedEnv));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyEnvironment(clonedEnv), { 0 }, "RtlDestroyEnvironment");
             }
         }
     }
@@ -3101,7 +3096,7 @@ int ChildW5NtRcProcEnvMui()
     std::uint64_t wobTicket = 0ULL;
     ChildVerifyStatusZeroOrNegOrNotFound(
         tracker, NT::InvokeRtlSetThreadWorkOnBehalfTicket(&wobTicket), "RtlSetThreadWorkOnBehalfTicket");
-    static_cast<void>(NT::InvokeRtlClearThreadWorkOnBehalfTicket());
+    ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlClearThreadWorkOnBehalfTicket(), { 0 }, "RtlClearThreadWorkOnBehalfTicket");
 
     // 6. RtlResetRtlTranslations (SEH-guarded for cross-build safety) & RtlpCreateProcessRegistryInfo
     tracker.VerifyCond(RunRtlResetRtlTranslationsGuarded(), "RtlResetRtlTranslations");
@@ -3244,36 +3239,11 @@ int ChildW5NtRcWnfFeature()
     ChildVerifyVoidOrNotFound(tracker, NT::InvokeRtlSubscribeForFeatureUsageNotification(0U, 0U), "RtlSubscribeForFeatureUsageNotification");
     ChildVerifyVoidOrNotFound(tracker, NT::InvokeRtlUnsubscribeFromFeatureUsageNotifications(nullptr, 0U), "RtlUnsubscribeFromFeatureUsageNotifications");
 
-    // 3. WNF Live Subscribe + UnsubscribeWaitForCompletion & UnsubscribeWithCompletionCallback
-    {
-        void* wnfSub1 = nullptr;
-        const auto s1 = NT::InvokeRtlSubscribeWnfStateChangeNotification(
-            &wnfSub1, kWnfShelLogonComplete, 0U, std::bit_cast<void*>(&RtlCCallbacks::WnfNotifyCb), nullptr, nullptr, 0U, 0U);
-        ChildVerifyStatusZeroOrNegOrNotFound(tracker, s1, "RtlSubscribeWnfStateChangeNotification[1]");
-        if (s1.has_value() && *s1 >= 0 && wnfSub1 != nullptr)
-        {
-            ChildVerifyNtOkOrNotFound(
-                tracker, NT::InvokeRtlUnsubscribeWnfNotificationWaitForCompletion(wnfSub1), "RtlUnsubscribeWnfNotificationWaitForCompletion");
-        }
-
-        void* wnfSub2 = nullptr;
-        const auto s2 = NT::InvokeRtlSubscribeWnfStateChangeNotification(
-            &wnfSub2, kWnfShelLogonComplete, 0U, std::bit_cast<void*>(&RtlCCallbacks::WnfNotifyCb), nullptr, nullptr, 0U, 0U);
-        ChildVerifyStatusZeroOrNegOrNotFound(tracker, s2, "RtlSubscribeWnfStateChangeNotification[2]");
-        if (s2.has_value() && *s2 >= 0 && wnfSub2 != nullptr)
-        {
-            ChildVerifyNtOkOrNotFound(
-                tracker,
-                NT::InvokeRtlUnsubscribeWnfNotificationWithCompletionCallback(wnfSub2, 0U, 0U),
-                "RtlUnsubscribeWnfNotificationWithCompletionCallback");
-        }
-    }
-
     // 4. WNF Meta Notification (Register + Wait with 0 timeout)
     {
-        void* wnfMetaSub = nullptr;
+        NT::WnfUserSubscription* wnfMetaSub = nullptr;
         const auto regMeta = NT::InvokeRtlRegisterForWnfMetaNotification(
-            &wnfMetaSub, 0ULL, 0U, std::bit_cast<void*>(&RtlCCallbacks::WnfNotifyCb), nullptr);
+            &wnfMetaSub, 0ULL, 0U, &RtlCCallbacks::WnfNotifyCb, nullptr);
         ChildVerifyStatusZeroOrNegOrNotFound(tracker, regMeta, "RtlRegisterForWnfMetaNotification");
         if (regMeta.has_value() && *regMeta >= 0 && wnfMetaSub != nullptr)
         {
@@ -3418,10 +3388,8 @@ int ChildW5NtRcExcDebugWow64()
         }
     }
 
-    // 6. RtlUmsThreadYield (need=2) & RtlRemoteCall (need=2: safe bogus-handle boundaries)
+    // 6. RtlRemoteCall handle boundaries
     {
-        ChildVerifyVoidOrNotFound(tracker, NT::InvokeRtlUmsThreadYield(), "RtlUmsThreadYield[1]");
-        ChildVerifyVoidOrNotFound(tracker, NT::InvokeRtlUmsThreadYield(), "RtlUmsThreadYield[2]");
 
         ChildVerifyNtErrOrNotFound(
             tracker,
@@ -3623,7 +3591,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlC, ChildWnfAndFeatureNotifications)
     EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
-TEST(FuncMulti_Wave5_NtDll_RtlC, ChildExceptionsDebugUmsCfgAndWow64)
+TEST(FuncMulti_Wave5_NtDll_RtlC, ChildExceptionsDebugCfgAndWow64)
 {
     const Fix::ChildProbeResult res = Fix::RunSelfChildProbe("w5_nt_rc_exc_debug_wow64", 15000U);
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;

@@ -119,6 +119,18 @@ int ExecuteChildSpec(const std::string_view spec)
 {
     SuppressCrashDialogsForChild();
 
+    if (spec == "fixture-transport")
+    {
+        constexpr char message[] = "cbnt-pipe-ok";
+        DWORD written{};
+        if (!::WriteFile(::GetStdHandle(STD_OUTPUT_HANDLE), message, sizeof(message) - 1U, &written, nullptr) ||
+            written != sizeof(message) - 1U)
+        {
+            return 48;
+        }
+        return 47;
+    }
+
     ChildSpecFn registeredFn = nullptr;
     {
         std::lock_guard<std::mutex> lock{ ChildRegistryMutex() };
@@ -163,18 +175,6 @@ int ExecuteChildSpec(const std::string_view spec)
             {
                 const HANDLE currentProc = std::bit_cast<HANDLE>(static_cast<std::intptr_t>(-1));
                 std::bit_cast<TFn>(p)(currentProc, 0x1234);
-            }
-        }
-        return 1;
-    }
-    if (spec == "ntdll!RtlExitUserThread:88")
-    {
-        if (const HMODULE nt = ::GetModuleHandleW(L"ntdll.dll"); nt != nullptr)
-        {
-            using TFn = void(WINAPI*)(std::uint32_t);
-            if (const FARPROC p = ::GetProcAddress(nt, "RtlExitUserThread"); p != nullptr)
-            {
-                std::bit_cast<TFn>(p)(88U);
             }
         }
         return 1;
@@ -434,8 +434,8 @@ int ExecuteChildSpec(const std::string_view spec)
             using TFn = std::uintptr_t(WINAPI*)();
             if (const FARPROC p = ::GetProcAddress(w32, sym.c_str()); p != nullptr)
             {
-                std::bit_cast<TFn>(p)();
-                return 0;
+                const auto returned = std::bit_cast<TFn>(p)();
+                return returned == 0U ? 1 : 2; // A retired entry must never return normally.
             }
             // Absent on older OS build
             return 0x00007F01;
@@ -1003,7 +1003,16 @@ ChildProbeResult RunSelfChildProbe(const std::string_view spec, const std::uint3
     ScopedWinHandle pipeWrite{ hasPipe ? pipeWriteRaw : nullptr };
     if (hasPipe)
     {
-        ::SetHandleInformation(pipeRead.Get(), HANDLE_FLAG_INHERIT, 0U);
+        if (!::SetHandleInformation(pipeRead.Get(), HANDLE_FLAG_INHERIT, 0U))
+        {
+            res.launchError = ::GetLastError();
+            return res;
+        }
+    }
+    else
+    {
+        res.launchError = ::GetLastError();
+        return res;
     }
 
     STARTUPINFOW si{};

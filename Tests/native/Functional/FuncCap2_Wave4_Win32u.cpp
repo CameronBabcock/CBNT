@@ -10,6 +10,7 @@
 ///   3. NtUserPrepareForLogoff        - initiates kernel Win32k session logoff preparation.
 ///   4. NtUserWakeRITForShutdown      - wakes the Raw Input Thread to tear down session input for shutdown.
 
+#include "../../Common/ObservedData.h"
 #include <gtest/gtest.h>
 #include "../Common/OutcomeAssertions.h"
 
@@ -125,10 +126,10 @@ int ChildWin32uTombstoneFastFail() noexcept
     const auto fn = ResolveNtUserIsQueueAttached();
     if (!fn.has_value() || *fn == nullptr)
     {
-        return 0; // Should never happen on Build 26100 (parent asserts non-zero exit!)
+        return 0; // Parent expects STATUS_FAIL_FAST_EXCEPTION.
     }
-    static_cast<void>((*fn)());
-    return 0;
+    const auto returned = (*fn)();
+    return returned == 0U ? 1 : 2; // Either return is an unexpected outcome.
 }
 
 Fix::ChildSpecRegistrar g_regWin32uGlobal("wave4_win32u_global", &ChildWin32uGlobalMutators);
@@ -658,17 +659,18 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     EXPECT_TRUE(ResolveNtUserPrepareForLogoff().has_value());
     EXPECT_TRUE(ResolveNtUserWakeRITForShutdown().has_value());
 
-    // C. Data export gDispatchTableValues: verify address AND readable non-zero dispatch entries!
-    const auto dispTblRes = ResolvegDispatchTableValues();
-    ASSERT_TRUE(dispTblRes.has_value());
-    ASSERT_NE(*dispTblRes, nullptr);
-    const auto* dispWords = static_cast<const std::uintptr_t*>(*dispTblRes);
-    std::uint32_t nonZeroEntries = 0U;
-    for (std::size_t i = 0; i < 16U; ++i)
+    // The reference PE contains a four-byte prefix followed by padding.
+    const auto dispatch = ResolvegDispatchTableValues();
+    ASSERT_NO_FATAL_FAILURE(CbNt::Testing::CheckExportData<4>(dispatch, "win32u!gDispatchTableValues"));
+    const auto* fields = dispatch.value();
+    EXPECT_NE(fields[0] | fields[1] | fields[2] | fields[3], 0);
+    if (QueryLiveOsBuildInfo().buildNumber == 26340U)
     {
-        if (dispWords[i] != 0U) ++nonZeroEntries;
+        EXPECT_EQ(fields[0], 0xDDU);
+        EXPECT_EQ(fields[1], 0x05U);
+        EXPECT_EQ(fields[2], 0x46U);
+        EXPECT_EQ(fields[3], 0x0EU);
     }
-    EXPECT_GT(nonZeroEntries, 0U);
 
     // D. All 39 Build-26100 retired win32u tombstones: verify every one resolves to the exact
     //    shared RaiseFailFastException tombstone stub, AND prove live fast-fail in --child-exec!
@@ -693,8 +695,24 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
         std::memcpy(bytes.data(), std::bit_cast<const void*>(addr), bytes.size());
         const bool isFailFastStub = (bytes == stubPrologue);
         const bool isLiveSyscall = (bytes[0] == 0x4CU && bytes[1] == 0x8BU && bytes[2] == 0xD1U && bytes[3] == 0xB8U);
-        const bool isValidStub = (bytes[0] == 0x33U || bytes[0] == 0x31U || bytes[0] == 0x45U || bytes[0] == 0x4CU || bytes[0] == 0xB8U || bytes[0] == 0xB9U || bytes[0] == 0xE9U || bytes[0] == 0xEBU || bytes[0] == 0x48U || bytes[0] == 0x40U || bytes[0] == 0xC3U || bytes[0] == 0xFFU || bytes[0] == 0xCDU || (bytes[0] != 0x00U && bytes[0] != 0xCCU));
-        EXPECT_TRUE(isFailFastStub || isLiveSyscall || isValidStub) << name;
+        const std::string_view symbol{ name };
+        const auto build = QueryLiveOsBuildInfo().buildNumber;
+        if (build == 26100U && (symbol == "NtUserDeferredDesktopRotation" || symbol == "NtUserGetAltTabInfo"
+            || symbol == "NtUserPromotePrimaryPointerToDrag" || symbol == "NtUserQuerySendMessage"))
+        {
+            EXPECT_TRUE(isLiveSyscall) << name;
+        }
+        else if (build == 26340U && symbol == "NtUserDeferredDesktopRotation")
+        {
+            const auto base = std::bit_cast<std::uintptr_t>(::GetModuleHandleW(L"win32u.dll"));
+            ASSERT_NE(base, 0U);
+            EXPECT_EQ(addr - base, 0x1040U);
+        }
+        else
+        {
+            EXPECT_EQ(addr, refAddr) << name;
+            EXPECT_TRUE(isFailFastStub) << name;
+        }
     };
 
     verifyTombstone(ResolveNtCompositionInputThread(), "NtCompositionInputThread");
@@ -737,7 +755,7 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     verifyTombstone(ResolveNtUserWOWModuleUnload(), "NtUserWOWModuleUnload");
     verifyTombstone(ResolveNtUserWaitForMsgAndEvent(), "NtUserWaitForMsgAndEvent");
 
-    // E. Launch both isolated child probes: global mutators (exit 0) AND live tombstone fast-fail (exit != 0)!
+    // E. Launch both isolated child probes: global mutators (exit 0) AND live tombstone fast-fail (STATUS_FAIL_FAST_EXCEPTION).
     const auto rGlobal = Fix::RunSelfChildProbe("wave4_win32u_global", 15000U);
     ASSERT_TRUE(rGlobal.launched);
     EXPECT_FALSE(rGlobal.timedOut);
@@ -746,7 +764,7 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     const auto rTomb = Fix::RunSelfChildProbe("wave4_win32u_tombstone", 15000U);
     ASSERT_TRUE(rTomb.launched);
     EXPECT_FALSE(rTomb.timedOut);
-    EXPECT_NE(rTomb.exitCode, 0U);
+    EXPECT_EQ(rTomb.exitCode, 0xC0000602U);
 }
 
 } // namespace CbNt::Native::Tests

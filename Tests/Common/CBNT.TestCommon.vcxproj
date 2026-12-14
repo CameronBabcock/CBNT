@@ -84,8 +84,11 @@
   <ItemGroup>
     <ClInclude Include="TestAutoUpdate.h" />
     <ClInclude Include="EnumDriftDetector.h" />
+    <ClInclude Include="ChildProbeCheck.h" />
+    <ClInclude Include="IntegerTextChecks.h" />
     <ClInclude Include="TestFixtures.h" />
     <ClInclude Include="SubsystemFixtures.h" />
+    <ClInclude Include="ObservedData.h" />
     <ClInclude Include="TestHelpers.h" />
   </ItemGroup>
   <ItemGroup>

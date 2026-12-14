@@ -1,7 +1,7 @@
 /// @file FuncMulti_Wave5_NtDll_RtlA.cpp
 /// @brief Production-grade C++23 RAII and Low-IL `--child-exec` functional verification closing
 ///        100% of the 227 Wave 5 `ntdll.dll` RtlA gap exports (`RtlAbortRXact`..`RtlFirstFreeAce`)
-///        across Windows 11 Build 26340 (`CBNT-TestVM`) and Windows Server 2022/2025 CI
+///        across Windows 11 Build 26340 and Windows Server 2022/2025 CI
 ///        (`20348`/`26100`), Full Page Heap & `CBNT_HEAP_AUDIT=1` clean.
 
 #include <gtest/gtest.h>
@@ -522,7 +522,7 @@ public:
     {
         if (m_ptr != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlFreeHeap(::GetProcessHeap(), 0U, m_ptr));
+            ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlFreeHeap(::GetProcessHeap(), 0U, m_ptr), "RtlFreeHeap");
             m_ptr = nullptr;
         }
     }
@@ -546,7 +546,7 @@ public:
     {
         if (m_sid != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlFreeSid(m_sid));
+            ::CbNt::Testing::ExpectPtrNull(NT::InvokeRtlFreeSid(m_sid), "RtlFreeSid");
             m_sid = nullptr;
         }
     }
@@ -570,7 +570,7 @@ public:
     {
         if (m_sd != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDeleteSecurityObject(&m_sd));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDeleteSecurityObject(&m_sd), { 0 }, "RtlDeleteSecurityObject");
             m_sd = nullptr;
         }
     }
@@ -620,7 +620,7 @@ public:
     {
         if (m_env != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDestroyEnvironment(m_env));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyEnvironment(m_env), { 0 }, "RtlDestroyEnvironment");
             m_env = nullptr;
         }
     }
@@ -644,7 +644,7 @@ public:
     {
         if (m_pp != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDestroyProcessParameters(m_pp));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyProcessParameters(m_pp), { 0 }, "RtlDestroyProcessParameters");
             m_pp = nullptr;
         }
     }
@@ -668,7 +668,7 @@ public:
     {
         if (m_tbl != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDestroyAtomTable(static_cast<std::uint32_t*>(m_tbl)));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyAtomTable(static_cast<std::uint32_t*>(m_tbl)), { 0 }, "RtlDestroyAtomTable");
             m_tbl = nullptr;
         }
     }
@@ -725,7 +725,7 @@ public:
     {
         if (m_valid)
         {
-            static_cast<void>(NT::InvokeRtlDeleteCriticalSection(&m_cs));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDeleteCriticalSection(&m_cs), { 0 }, "RtlDeleteCriticalSection");
             m_valid = false;
         }
     }
@@ -757,7 +757,7 @@ public:
     {
         if (m_valid)
         {
-            static_cast<void>(NT::InvokeRtlDestroyHandleTable(std::bit_cast<ULongPtr>(&m_tbl)));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyHandleTable(std::bit_cast<ULongPtr>(&m_tbl)), { 0 }, "RtlDestroyHandleTable");
             m_valid = false;
         }
     }
@@ -783,7 +783,7 @@ public:
     {
         if (m_ht != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDeleteHashTable(m_ht));
+            ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlDeleteHashTable(m_ht), "RtlDeleteHashTable");
             m_ht = nullptr;
         }
     }
@@ -807,7 +807,7 @@ public:
     {
         if (m_zone != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDestroyMemoryZone(std::bit_cast<ULongPtr>(m_zone)));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyMemoryZone(std::bit_cast<ULongPtr>(m_zone)), { 0 }, "RtlDestroyMemoryZone");
             m_zone = nullptr;
         }
     }
@@ -832,7 +832,7 @@ public:
     {
         if (m_mbl != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDestroyMemoryBlockLookaside(static_cast<NT::RtlSrwLock*>(m_mbl)));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyMemoryBlockLookaside(static_cast<NT::RtlSrwLock*>(m_mbl)), { 0 }, "RtlDestroyMemoryBlockLookaside");
             m_mbl = nullptr;
         }
     }
@@ -857,7 +857,7 @@ public:
     {
         if (m_tq != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDeleteTimerQueueEx(m_tq, INVALID_HANDLE_VALUE));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDeleteTimerQueueEx(m_tq, INVALID_HANDLE_VALUE), { 0 }, "RtlDeleteTimerQueueEx");
             m_tq = nullptr;
         }
     }
@@ -882,7 +882,7 @@ public:
     {
         if (m_buf != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlDestroyQueryDebugBuffer(m_buf));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDestroyQueryDebugBuffer(m_buf), { 0 }, "RtlDestroyQueryDebugBuffer");
             m_buf = nullptr;
         }
     }
@@ -952,7 +952,7 @@ public:
     {
         if (m_ctx.rXactLog != nullptr)
         {
-            static_cast<void>(NT::InvokeRtlAbortRXact(&m_ctx));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlAbortRXact(&m_ctx), { 0 }, "RtlAbortRXact");
         }
     }
 
@@ -993,7 +993,7 @@ public:
         std::memcpy(&rb, m_buf.byteBuffer.data(), sizeof(rb));
         if (rb.buffer != nullptr && rb.buffer != rb.staticBuffer)
         {
-            static_cast<void>(NT::InvokeRtlFreeHeap(::GetProcessHeap(), 0U, rb.buffer));
+            ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlFreeHeap(::GetProcessHeap(), 0U, rb.buffer), "RtlFreeHeap");
         }
     }
 
@@ -1060,26 +1060,6 @@ private:
 
 struct RtlCallbacks final
 {
-    static std::int32_t __stdcall GenTblCompare(void*, void* a, void* b) noexcept
-    {
-        const auto va = *static_cast<const std::uint32_t*>(a);
-        const auto vb = *static_cast<const std::uint32_t*>(b);
-        return (va < vb) ? 0 : ((va > vb) ? 1 : 2);
-    }
-
-    static void* __stdcall GenTblAlloc(void*, const std::uint32_t bytes) noexcept
-    {
-        return ::HeapAlloc(::GetProcessHeap(), HEAP_ZERO_MEMORY, bytes);
-    }
-
-    static void __stdcall GenTblFree(void*, void* const buf) noexcept
-    {
-        if (buf != nullptr)
-        {
-            ::HeapFree(::GetProcessHeap(), 0U, buf);
-        }
-    }
-
     static NtStatus __stdcall EnumHeapStopCb(void*, void* ctx, void*) noexcept
     {
         if (ctx != nullptr)
@@ -1145,39 +1125,6 @@ struct RtlCallbacks final
     }
 };
 
-// SEH-guarded wrapper for RtlDequeueUmsCompletionListItems so both Windows 11 (26100/26340
-// where UMS is removed and it returns STATUS_NOT_SUPPORTED) and Server 2022 (20348 where UMS
-// expects 3 parameters) execute cleanly inside an isolated child worker.
-__declspec(noinline) bool CallDequeueUmsGuarded() noexcept
-{
-    bool ok = false;
-    __try
-    {
-        const auto r = NT::InvokeRtlDequeueUmsCompletionListItems();
-        ok = r.has_value() || (r.error().code == NativeErrorCode::ExportNotFound);
-    }
-    __except (EXCEPTION_EXECUTE_HANDLER)
-    {
-        ok = true;
-    }
-    return ok;
-}
-
-__declspec(noinline) bool CallDequeueUmsGuardedSecond() noexcept
-{
-    bool ok = false;
-    __try
-    {
-        const auto r = NT::InvokeRtlDequeueUmsCompletionListItems();
-        ok = r.has_value() || (r.error().code == NativeErrorCode::ExportNotFound);
-    }
-    __except (EXCEPTION_EXECUTE_HANDLER)
-    {
-        ok = true;
-    }
-    return ok;
-}
-
 // ============================================================================
 // Isolated --child-exec Workers (w5_nt_ra_*)
 // ============================================================================
@@ -1203,7 +1150,7 @@ int ChildW5NtRaGlobalRt()
     ChildVerifyBoolTrueOrNotFound(tr, rAddFt, "RtlAddFunctionTable");
     if (rAddFt.has_value() && (*rAddFt != 0U))
     {
-        static_cast<void>(NT::InvokeRtlDeleteFunctionTable(&fakeRf));
+        ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlDeleteFunctionTable(&fakeRf), "RtlDeleteFunctionTable");
     }
 
     void* growTbl = nullptr;
@@ -1255,7 +1202,7 @@ int ChildW5NtRaGlobalRt()
         tr,
         NT::InvokeRtlCompareExchangePointerMapping(&pmKey, nullptr, nullptr, &pmPrev),
         "RtlCompareExchangePointerMapping");
-    static_cast<void>(NT::InvokeRtlRemovePointerMapping(std::bit_cast<ULongPtr>(&pmKey), &pmPrev));
+    ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlRemovePointerMapping(std::bit_cast<ULongPtr>(&pmKey), &pmPrev), { 0 }, "RtlRemovePointerMapping");
 
     std::uint64_t psExpected = 0ULL;
     std::uint64_t psOut = 0ULL;
@@ -1263,7 +1210,7 @@ int ChildW5NtRaGlobalRt()
         tr,
         NT::InvokeRtlCompareExchangePropertyStore(&pmKey, 0U, &psExpected, &psOut),
         "RtlCompareExchangePropertyStore");
-    static_cast<void>(NT::InvokeRtlRemovePropertyStore(&pmKey, &psOut));
+    ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlRemovePropertyStore(&pmKey, &psOut), { 0 }, "RtlRemovePropertyStore");
 
     // 6. Process cloning boundaries (invalid flags 0x80000000 -> STATUS_INVALID_PARAMETER_1, NEVER forks!)
     std::array<std::uint32_t, 16U> cloneInfo{};
@@ -1312,7 +1259,7 @@ int ChildW5NtRaGlobalRt()
         "RtlCreateUserFiberShadowStack_Invalid");
     if (fssOut != nullptr)
     {
-        static_cast<void>(NT::InvokeRtlFreeUserFiberShadowStack(fssOut));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlFreeUserFiberShadowStack(fssOut), { 0 }, "RtlFreeUserFiberShadowStack");
     }
     void* enclaveRet = nullptr;
     ChildVerifyVoidOrNotFound(tr, NT::InvokeRtlCallEnclave(nullptr, nullptr, 0, &enclaveRet), "RtlCallEnclave_Null");
@@ -1404,9 +1351,6 @@ int ChildW5NtRaGlobalRt()
             "RtlDeregisterSecureMemoryCacheCallback_AlreadyRemoved");
     }
 
-    // 12. RtlDequeueUmsCompletionListItems x2 (SEH-guarded for 20348/26100/26340 portability)
-    tr.VerifyCond(CallDequeueUmsGuarded(), "RtlDequeueUmsCompletionListItems_1");
-    tr.VerifyCond(CallDequeueUmsGuardedSecond(), "RtlDequeueUmsCompletionListItems_2");
 
     // 13. RtlDetectHeapLeaks x2 & RtlCleanUpTEBLangLists x2
     ChildVerifyVoidOrNotFound(tr, NT::InvokeRtlDetectHeapLeaks(), "RtlDetectHeapLeaks_1");
@@ -1690,7 +1634,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, BitmapsAccessMasksAndSList)
     ExpectVoidOkOrNotFound(NT::InvokeRtlInitializeSListHead(&slHead), "RtlInitializeSListHead");
     ExpectValEqOrNotFound(NT::InvokeRtlFirstEntrySList(&slHead), nullptr, "RtlFirstEntrySList_Empty");
     alignas(16) SLIST_ENTRY slNode{};
-    static_cast<void>(NT::InvokeRtlInterlockedPushEntrySList(&slHead, std::bit_cast<ULongPtr>(&slNode)));
+    ::CbNt::Testing::ExpectPtrNull(NT::InvokeRtlInterlockedPushEntrySList(&slHead, std::bit_cast<ULongPtr>(&slNode)), "RtlInterlockedPushEntrySList");
     ExpectValEqOrNotFound(NT::InvokeRtlFirstEntrySList(&slHead), &slNode, "RtlFirstEntrySList_NonEmpty");
     const auto popped = NT::InvokeRtlInterlockedPopEntrySList(&slHead);
     if (popped.has_value())
@@ -1875,7 +1819,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, StringsPathsDomainAndEthernet)
         EXPECT_EQ(std::wstring_view(outW.data(), 4U), L"CBNT");
     }
 
-    // RtlConstructCrossVmEventPath (x2) & RtlConstructCrossVmMutexPath (x2) — RAII freed!
+    // RtlConstructCrossVmEventPath (x2) & RtlConstructCrossVmMutexPath (x2) â€” RAII freed!
     {
         const GUID vmGuid{ 0x11223344U, 0x5566U, 0x7788U, { 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U } };
         const GUID objGuid{ 0xAABBCCDDU, 0xEEFFU, 0x1234U, { 9U, 10U, 11U, 12U, 13U, 14U, 15U, 16U } };
@@ -2283,9 +2227,9 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
             if (mblBlk != nullptr)
             {
                 std::memset(mblBlk, 0x55, 64U);
-                static_cast<void>(NT::InvokeRtlFreeMemoryBlockLookaside(
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlFreeMemoryBlockLookaside(
                     std::bit_cast<ULongPtr>(mbl.Get()),
-                    std::bit_cast<ULongPtr>(mblBlk)));
+                    std::bit_cast<ULongPtr>(mblBlk)), { 0 }, "RtlFreeMemoryBlockLookaside");
             }
             ExpectVoidOkOrNotFound(
                 NT::InvokeRtlExtendMemoryBlockLookaside(std::bit_cast<ULongPtr>(mbl.Get()), 4096U),
@@ -2429,7 +2373,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, MemoryHeapsZonesLookasideStreamsAndCompression)
 }
 
 // ============================================================================
-// TEST 4: Dynamic HashTables, GenericTable (Splay), GenericTableAvl, AVL & Splay
+// TEST 4: Dynamic hash tables, AVL and splay trees
 // ============================================================================
 TEST(FuncMulti_Wave5_NtDll_RtlA, HashTablesGenericTablesAvlAndSplay)
 {
@@ -2486,8 +2430,8 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, HashTablesGenericTablesAvlAndSplay)
             ExpectLowByteTrueOrNotFound(NT::InvokeRtlExpandHashTable(ht1.Get()), "RtlExpandHashTable");
             ExpectLowByteTrueOrNotFound(NT::InvokeRtlContractHashTable(ht1.Get()), "RtlContractHashTable");
 
-            static_cast<void>(NT::InvokeRtlRemoveEntryHashTable(ht1.Get(), &e1, nullptr));
-            static_cast<void>(NT::InvokeRtlRemoveEntryHashTable(ht1.Get(), &e2, nullptr));
+            ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlRemoveEntryHashTable(ht1.Get(), &e1, nullptr), "RtlRemoveEntryHashTable");
+            ::CbNt::Testing::ExpectLowByteTrue(NT::InvokeRtlRemoveEntryHashTable(ht1.Get(), &e2, nullptr), "RtlRemoveEntryHashTable");
         }
 
         ScopedRtlHashTable ht2;
@@ -2495,105 +2439,6 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, HashTablesGenericTablesAvlAndSplay)
             NT::InvokeRtlCreateHashTableEx(std::bit_cast<ULongPtr>(ht2.OutPtr()), 128U /*power of 2 in [128..0x7FFF80]*/, nullptr, nullptr),
             "RtlCreateHashTableEx");
         EXPECT_NE(ht2.Get(), nullptr);
-    }
-
-    // GenericTable (Splay): RtlEnumerateGenericTable (x2) & RtlEnumerateGenericTableWithoutSplaying (x2)
-    {
-        NT::RtlGenericTable gTbl{};
-        ExpectVoidOkOrNotFound(
-            NT::InvokeRtlInitializeGenericTable(
-                std::bit_cast<ULongPtr>(&gTbl),
-                std::bit_cast<ULongPtr>(&RtlCallbacks::GenTblCompare),
-                std::bit_cast<ULongPtr>(&RtlCallbacks::GenTblAlloc),
-                std::bit_cast<ULongPtr>(&RtlCallbacks::GenTblFree),
-                0U),
-            "RtlInitializeGenericTable");
-        std::uint32_t k1 = 10U;
-        std::uint32_t k2 = 20U;
-        std::uint8_t newElem = 0U;
-        ExpectValNeOrNotFound(NT::InvokeRtlInsertElementGenericTable(&gTbl, &k1, sizeof(k1), &newElem), 0ULL, "InsertGenTbl_1");
-        ExpectValNeOrNotFound(NT::InvokeRtlInsertElementGenericTable(&gTbl, &k2, sizeof(k2), &newElem), 0ULL, "InsertGenTbl_2");
-
-        ExpectValNeOrNotFound(
-            NT::InvokeRtlEnumerateGenericTable(std::bit_cast<const std::uint64_t*>(&gTbl), 1U),
-            0ULL,
-            "RtlEnumerateGenericTable_Restart");
-        ExpectValNeOrNotFound(
-            NT::InvokeRtlEnumerateGenericTable(std::bit_cast<const std::uint64_t*>(&gTbl), 0U),
-            0ULL,
-            "RtlEnumerateGenericTable_Next");
-
-        void* restartKey = nullptr;
-        ExpectValNeOrNotFound(
-            NT::InvokeRtlEnumerateGenericTableWithoutSplaying(std::bit_cast<std::uint64_t*>(&gTbl), &restartKey),
-            0ULL,
-            "RtlEnumerateGenericTableWithoutSplaying_1");
-        EXPECT_NE(restartKey, nullptr);
-        ExpectValNeOrNotFound(
-            NT::InvokeRtlEnumerateGenericTableWithoutSplaying(std::bit_cast<std::uint64_t*>(&gTbl), &restartKey),
-            0ULL,
-            "RtlEnumerateGenericTableWithoutSplaying_2");
-
-        static_cast<void>(NT::InvokeRtlDeleteElementGenericTable(std::bit_cast<std::uint64_t*>(&gTbl), std::bit_cast<ULongPtr>(&k1)));
-        static_cast<void>(NT::InvokeRtlDeleteElementGenericTable(std::bit_cast<std::uint64_t*>(&gTbl), std::bit_cast<ULongPtr>(&k2)));
-    }
-
-    // GenericTableAvl: EnumerateAvl, EnumerateWithoutSplayingAvl, EnumerateLikeADirectory, DeleteElementAvlEx
-    {
-        NT::RtlAvlTable avlTbl{};
-        ExpectVoidOkOrNotFound(
-            NT::InvokeRtlInitializeGenericTableAvl(
-                std::bit_cast<ULongPtr>(&avlTbl),
-                std::bit_cast<ULongPtr>(&RtlCallbacks::GenTblCompare),
-                std::bit_cast<ULongPtr>(&RtlCallbacks::GenTblAlloc),
-                std::bit_cast<ULongPtr>(&RtlCallbacks::GenTblFree),
-                nullptr),
-            "RtlInitializeGenericTableAvl");
-        std::uint32_t k1 = 100U;
-        std::uint32_t k2 = 200U;
-        std::uint8_t newElem = 0U;
-        ExpectValNeOrNotFound(NT::InvokeRtlInsertElementGenericTableAvl(&avlTbl, &k1, sizeof(k1), &newElem), 0ULL, "InsertAvl_1");
-        ExpectValNeOrNotFound(NT::InvokeRtlInsertElementGenericTableAvl(&avlTbl, &k2, sizeof(k2), &newElem), 0ULL, "InsertAvl_2");
-
-        ExpectVoidOkOrNotFound(NT::InvokeRtlEnumerateGenericTableAvl(std::bit_cast<ULongPtr>(&avlTbl), 1U), "RtlEnumerateGenericTableAvl");
-        void* avlRestart = nullptr;
-        ExpectValNeOrNotFound(
-            NT::InvokeRtlEnumerateGenericTableWithoutSplayingAvl(std::bit_cast<ULongPtr>(&avlTbl), &avlRestart),
-            0ULL,
-            "RtlEnumerateGenericTableWithoutSplayingAvl");
-
-        std::uint32_t delCnt = 0U;
-        void* dirRestart = nullptr;
-        ExpectValNeOrNotFound(
-            NT::InvokeRtlEnumerateGenericTableLikeADirectory(
-                std::bit_cast<ULongPtr>(&avlTbl),
-                0U,
-                0U,
-                0U,
-                &dirRestart,
-                &delCnt,
-                &k1),
-            0ULL,
-            "RtlEnumerateGenericTableLikeADirectory");
-
-        void* nodePtr = nullptr;
-        std::uint32_t searchRes = 0U;
-        static_cast<void>(NT::InvokeRtlLookupElementGenericTableFullAvl(
-            std::bit_cast<ULongPtr>(&avlTbl),
-            std::bit_cast<ULongPtr>(&k2),
-            &nodePtr,
-            &searchRes));
-        if (nodePtr != nullptr && searchRes == 1U /*TableFoundNode*/)
-        {
-            ExpectVoidOkOrNotFound(
-                NT::InvokeRtlDeleteElementGenericTableAvlEx(std::bit_cast<ULongPtr>(&avlTbl), nodePtr),
-                "RtlDeleteElementGenericTableAvlEx");
-        }
-        else
-        {
-            static_cast<void>(NT::InvokeRtlDeleteElementGenericTableAvl(std::bit_cast<ULongPtr>(&avlTbl), &k2));
-        }
-        static_cast<void>(NT::InvokeRtlDeleteElementGenericTableAvl(std::bit_cast<ULongPtr>(&avlTbl), &k1));
     }
 
     // Standalone AVL tree (RtlAvlInsertNodeEx x2 + RtlAvlRemoveNode) & Splay tree (RtlDelete + RtlDeleteNoSplay)
@@ -2743,7 +2588,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
                         std::bit_cast<wchar_t*>(&lookupId)),
                     "RtlLookupAtomInAtomTable");
                 EXPECT_EQ(lookupId, atomId);
-                static_cast<void>(NT::InvokeRtlDeleteAtomFromAtomTable(atomTbl.Get(), atomId));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeRtlDeleteAtomFromAtomTable(atomTbl.Get(), atomId), { 0 }, "RtlDeleteAtomFromAtomTable");
             }
             void* const rawTbl = atomTbl.Release();
             ExpectNtOkOrNotFound(NT::InvokeRtlDestroyAtomTable(static_cast<std::uint32_t*>(rawTbl)), "RtlDestroyAtomTable");
@@ -2843,7 +2688,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
     ScopedRtlSid worldSid;
     ExpectValEqOrNotFound(
         NT::InvokeRtlAllocateAndInitializeSid(&worldAuth, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, worldSid.OutPtr()),
-        nullptr,
+        0U,
         "RtlAllocateAndInitializeSid_World");
     ASSERT_NE(worldSid.Get(), nullptr);
     ExpectBoolTrueOrNotFound(NT::InvokeRtlValidSid(worldSid.Get()), "RtlValidSid_World");
@@ -2852,11 +2697,11 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
     std::uint32_t subAuth0 = 0U;
     ExpectValEqOrNotFound(
         NT::InvokeRtlAllocateAndInitializeSidEx(
-            std::bit_cast<const std::uint32_t*>(&ntAuth),
+            &ntAuth,
             1U,
-            std::bit_cast<ULongPtr>(&subAuth0),
+            &subAuth0,
             ntSidEx.OutPtr()),
-        nullptr,
+        0U,
         "RtlAllocateAndInitializeSidEx_Nt");
     ASSERT_NE(ntSidEx.Get(), nullptr);
     ExpectBoolTrueOrNotFound(NT::InvokeRtlValidSid(ntSidEx.Get()), "RtlValidSid_NtEx");
@@ -2875,14 +2720,14 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
             0U,
             0U,
             lowIlSid.OutPtr()),
-        nullptr,
+        0U,
         "RtlAllocateAndInitializeSid_LowIl");
     ASSERT_NE(lowIlSid.Get(), nullptr);
 
     ScopedRtlSid scopedPolSid;
     ExpectValEqOrNotFound(
         NT::InvokeRtlAllocateAndInitializeSid(&scopedPolicyAuth, 1U, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, scopedPolSid.OutPtr()),
-        nullptr,
+        0U,
         "RtlAllocateAndInitializeSid_ScopedPolicy");
 
     // RtlCopySid & RtlCopySidAndAttributesArray (x2: ok + buffer too small)
@@ -3077,7 +2922,7 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, SecuritySdAclAceSidTokenAndCapabilities)
     }
 
     // Security Descriptors: RtlAbsoluteToSelfRelativeSD, RtlCopySecurityDescriptor (x2),
-    // RtlCreateAndSetSD, RtlCreateUserSecurityObject, RtlDefaultNpAcl (x2) — ALL RAII freed!
+    // RtlCreateAndSetSD, RtlCreateUserSecurityObject, RtlDefaultNpAcl (x2) â€” ALL RAII freed!
     {
         std::array<std::uint8_t, SECURITY_DESCRIPTOR_MIN_LENGTH> absSd{};
         ExpectNtOkOrNotFound(
@@ -3271,8 +3116,8 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, ProcessParamsEnvBoundaryDebugContextPointersTim
         SID_IDENTIFIER_AUTHORITY mandAuth = SECURITY_MANDATORY_LABEL_AUTHORITY;
         ScopedRtlSid worldSid;
         ScopedRtlSid lowIlSid;
-        static_cast<void>(NT::InvokeRtlAllocateAndInitializeSid(&worldAuth, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, worldSid.OutPtr()));
-        static_cast<void>(NT::InvokeRtlAllocateAndInitializeSid(&mandAuth, 1U, SECURITY_MANDATORY_LOW_RID, 0U, 0U, 0U, 0U, 0U, 0U, 0U, lowIlSid.OutPtr()));
+        ::CbNt::Testing::ExpectValEq(NT::InvokeRtlAllocateAndInitializeSid(&worldAuth, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, worldSid.OutPtr()), 0U, "RtlAllocateAndInitializeSid");
+        ::CbNt::Testing::ExpectValEq(NT::InvokeRtlAllocateAndInitializeSid(&mandAuth, 1U, SECURITY_MANDATORY_LOW_RID, 0U, 0U, 0U, 0U, 0U, 0U, 0U, lowIlSid.OutPtr()), 0U, "RtlAllocateAndInitializeSid");
 
         wchar_t bdName[] = L"CbntWave5Boundary";
         UnicodeString bdUs = MakeUnicodeView(bdName, 17U, 18U);

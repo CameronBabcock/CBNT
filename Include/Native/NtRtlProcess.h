@@ -11,6 +11,8 @@
 
 namespace CbNt::Native
 {
+struct UmsThreadContext;
+
 /// @brief Exported ntdll routine `RtlActivateActivationContext` (clean-room binary inference, ordinal 719, RVA 0x8E670).
 /// @param flags [in] Source type `ULONG`.
 /// @param objectPointer [in] Source type `PVOID`.
@@ -602,9 +604,9 @@ using TFnRtlCreateProcessReflection = NtStatus(CBNT_NTAPI*)(
     return (*fn)(processHandle, flags, enabled, parameter, address, targetHandle);
 }
 
-/// @brief Exported ntdll routine `RtlCreateUmsThreadContext` (clean-room binary inference, ordinal 887, RVA 0x149B80).
+/// @brief Exported ntdll routine `RtlCreateUmsThreadContext` (manual-audited, ordinal 887, RVA 0x149B80).
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
+/// @note The former request to allocate a scheduler thread context resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 using TFnRtlCreateUmsThreadContext = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlCreateUmsThreadContext` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlCreateUmsThreadContext, NativeError> ResolveRtlCreateUmsThreadContext() noexcept
@@ -827,25 +829,24 @@ using TFnRtlDeactivateActivationContextUnsafeFast = void*(CBNT_FASTCALL*)(void* 
     return (*fn)(frame);
 }
 
-/// @brief Exported ntdll routine `RtlDeleteUmsThreadContext` (clean-room binary inference, ordinal 933, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlDeleteUmsThreadContext = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlDeleteUmsThreadContext` (manual-audited, ordinal 933, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to destroy a scheduler thread context resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlDeleteUmsThreadContext = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlDeleteUmsThreadContext` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlDeleteUmsThreadContext, NativeError> ResolveRtlDeleteUmsThreadContext() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlDeleteUmsThreadContext>(s_cache, ModuleNames::NtDll, "RtlDeleteUmsThreadContext");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlDeleteUmsThreadContext() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlDeleteUmsThreadContext() noexcept
 {
     const auto fn = ResolveRtlDeleteUmsThreadContext();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
 /// @brief Exported ntdll routine `RtlDestroyEnvironment` (clean-room binary inference, ordinal 940, RVA 0xB5F30).
@@ -971,25 +972,24 @@ using TFnRtlEnableThreadProfiling = NtStatus(CBNT_NTAPI*)(
     return (*fn)(threadHandle, flags, hardwareCounters, performanceDataHandle);
 }
 
-/// @brief Exported ntdll routine `RtlExecuteUmsThread` (clean-room binary inference, ordinal 1002, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlExecuteUmsThread = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlExecuteUmsThread` (manual-audited, ordinal 1002, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to resume execution of a scheduled thread resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlExecuteUmsThread = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlExecuteUmsThread` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlExecuteUmsThread, NativeError> ResolveRtlExecuteUmsThread() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlExecuteUmsThread>(s_cache, ModuleNames::NtDll, "RtlExecuteUmsThread");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlExecuteUmsThread() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlExecuteUmsThread() noexcept
 {
     const auto fn = ResolveRtlExecuteUmsThread();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
 /// @brief Exported ntdll routine `RtlExitUserProcess` (clean-room binary inference, ordinal 1003, RVA 0xC9860).
@@ -1353,18 +1353,18 @@ using TFnRtlGetCurrentProcessorNumberEx = void(CBNT_NTAPI*)(void* processorNumbe
     return {};
 }
 
-/// @brief Exported ntdll routine `RtlGetCurrentUmsThread` (clean-room binary inference, ordinal 1087, RVA 0x149B90).
-/// @param currentUmsThread [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `RtlGetCurrentUmsThread` (manual-audited, ordinal 1087, RVA 0x149B90).
+/// @param currentUmsThread [out] Source type `PUMS_CONTEXT*`.
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlGetCurrentUmsThread = NtStatus(CBNT_NTAPI*)(ULongPtr currentUmsThread);
+/// @note Clears the caller's thread-context pointer before reporting that user-mode scheduling is unavailable. The output address must remain writable even on this failure path.
+using TFnRtlGetCurrentUmsThread = NtStatus(CBNT_NTAPI*)(UmsThreadContext** currentUmsThread);
 /// @brief Dynamically resolves `RtlGetCurrentUmsThread` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlGetCurrentUmsThread, NativeError> ResolveRtlGetCurrentUmsThread() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlGetCurrentUmsThread>(s_cache, ModuleNames::NtDll, "RtlGetCurrentUmsThread");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlGetCurrentUmsThread(ULongPtr currentUmsThread) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlGetCurrentUmsThread(UmsThreadContext** currentUmsThread) noexcept
 {
     const auto fn = ResolveRtlGetCurrentUmsThread();
     if (!fn)
@@ -2837,25 +2837,24 @@ using TFnRtlQueryThreadProfiling = void(CBNT_NTAPI*)(NtHandle threadHandle, NtBo
     return {};
 }
 
-/// @brief Exported ntdll routine `RtlQueryUmsThreadInformation` (clean-room binary inference, ordinal 1413, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlQueryUmsThreadInformation = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlQueryUmsThreadInformation` (manual-audited, ordinal 1413, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to retrieve a scheduled thread's information resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlQueryUmsThreadInformation = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlQueryUmsThreadInformation` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlQueryUmsThreadInformation, NativeError> ResolveRtlQueryUmsThreadInformation() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlQueryUmsThreadInformation>(s_cache, ModuleNames::NtDll, "RtlQueryUmsThreadInformation");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlQueryUmsThreadInformation() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlQueryUmsThreadInformation() noexcept
 {
     const auto fn = ResolveRtlQueryUmsThreadInformation();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
 /// @brief Exported ntdll routine `RtlQueueApcWow64Thread` (clean-room binary inference, ordinal 1419, RVA 0x13A4F0).
@@ -3730,25 +3729,24 @@ using TFnRtlSetThreadWorkOnBehalfTicket = NtStatus(CBNT_NTAPI*)(void* threadInfo
     return (*fn)(threadInformation);
 }
 
-/// @brief Exported ntdll routine `RtlSetUmsThreadInformation` (clean-room binary inference, ordinal 1543, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlSetUmsThreadInformation = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlSetUmsThreadInformation` (manual-audited, ordinal 1543, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to change a scheduled thread's information resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlSetUmsThreadInformation = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlSetUmsThreadInformation` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlSetUmsThreadInformation, NativeError> ResolveRtlSetUmsThreadInformation() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlSetUmsThreadInformation>(s_cache, ModuleNames::NtDll, "RtlSetUmsThreadInformation");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlSetUmsThreadInformation() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlSetUmsThreadInformation() noexcept
 {
     const auto fn = ResolveRtlSetUmsThreadInformation();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
 /// @brief Exported ntdll routine `RtlSetUnhandledExceptionFilter` (clean-room binary inference, ordinal 1544, RVA 0xE77E0).
@@ -3865,25 +3863,24 @@ using TFnRtlTlsSetValue = NtStatus(CBNT_NTAPI*)(std::uint32_t tlsIndex, void* tl
     return (*fn)(tlsIndex, tlsValue);
 }
 
-/// @brief Exported ntdll routine `RtlUmsThreadYield` (clean-room binary inference, ordinal 1598, RVA 0x149B80).
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=NoneB, callconv=NTAPI).
-using TFnRtlUmsThreadYield = void(CBNT_NTAPI*)();
+/// @brief Exported ntdll routine `RtlUmsThreadYield` (manual-audited, ordinal 1598, RVA 0x149B80).
+/// @return `NtStatus`.
+/// @note The former request to yield execution to the scheduler resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
+using TFnRtlUmsThreadYield = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlUmsThreadYield` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlUmsThreadYield, NativeError> ResolveRtlUmsThreadYield() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlUmsThreadYield>(s_cache, ModuleNames::NtDll, "RtlUmsThreadYield");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlUmsThreadYield() noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlUmsThreadYield() noexcept
 {
     const auto fn = ResolveRtlUmsThreadYield();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)();
-    return {};
+    return (*fn)();
 }
 
 /// @brief Exported ntdll routine `RtlUnhandledExceptionFilter` (clean-room binary inference, ordinal 1599, RVA 0x14C6C0).
@@ -3930,9 +3927,9 @@ using TFnRtlUnhandledExceptionFilter2 = NtStatus(CBNT_NTAPI*)(const std::uint32_
     return (*fn)(inputBuffer, unusedArg2);
 }
 
-/// @brief Exported ntdll routine `RtlUnlockCurrentThread` (clean-room binary inference, ordinal 1615, RVA 0x105F00).
+/// @brief Exported ntdll routine `RtlUnlockCurrentThread` (manual-audited, ordinal 1615, RVA 0x105F00).
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=0B, callconv=NTAPI).
+/// @note Releases one level of the calling thread's memory lock. The final release unlocks the memory held on that thread's behalf.
 /// @note Kernel path: `NtUnlockVirtualMemory`
 using TFnRtlUnlockCurrentThread = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlUnlockCurrentThread` (build-adaptive, lock-free cached).

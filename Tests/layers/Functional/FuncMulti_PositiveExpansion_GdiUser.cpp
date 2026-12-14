@@ -627,14 +627,6 @@ TEST(Func_PositiveExpansion_GdiUser, User32PrivateWindowClassMenuKeyboardAndDpi)
     // Keyboard & OEM conversions
     ExpectValNe(U32::InvokeOemKeyScan('A'), static_cast<std::uint64_t>(0xFFFFFFFFU), "U32::OemKeyScan[A]");
     ExpectValNe(U32::InvokeOemKeyScan('0'), static_cast<std::uint64_t>(0xFFFFFFFFU), "U32::OemKeyScan[0]");
-    char oemDstA[16]{};
-    ExpectBoolTrue(U32::InvokeOemToCharBuffA("CBNT", oemDstA, 4U), "U32::OemToCharBuffA[valid]");
-    EXPECT_EQ(std::strncmp(oemDstA, "CBNT", 4U), 0);
-    ExpectBoolFalse(U32::InvokeOemToCharBuffA(nullptr, oemDstA, 4U), "U32::OemToCharBuffA[null]");
-    wchar_t oemDstW[16]{};
-    ExpectBoolTrue(U32::InvokeOemToCharBuffW("CBNT", oemDstW, 4U), "U32::OemToCharBuffW[valid]");
-    EXPECT_EQ(std::wcsncmp(oemDstW, L"CBNT", 4U), 0);
-    ExpectBoolFalse(U32::InvokeOemToCharBuffW(nullptr, oemDstW, 4U), "U32::OemToCharBuffW[null]");
 
     HKL hkl = ::GetKeyboardLayout(0U);
     ExpectValGt(U32::InvokeMapVirtualKeyExA('A', MAPVK_VK_TO_VSC, hkl), 0ULL, "U32::MapVirtualKeyExA[A]");
@@ -700,10 +692,167 @@ TEST(Func_PositiveExpansion_GdiUser, User32PrivateWindowClassMenuKeyboardAndDpi)
     HANDLE rawTok = nullptr;
     ASSERT_NE(::OpenProcessToken(::GetCurrentProcess(), TOKEN_QUERY, &rawTok), 0);
     Fix::ScopedWinHandle tokH(rawTok);
+    TOKEN_STATISTICS stats{};
+    DWORD written = 0U;
+    ASSERT_NE(::GetTokenInformation(tokH.Get(), TokenStatistics, &stats, sizeof(stats), &written), FALSE);
+    ASSERT_EQ(written, sizeof(stats));
     std::uint64_t interOut = 0ULL;
     const auto rInter = U32::Invoke_UserTestTokenForInteractive(tokH.Get(), &interOut);
     ASSERT_TRUE(rInter.has_value());
-    EXPECT_TRUE(*rInter == 0 || *rInter < 0 || *rInter > 0);
-    ExpectValNe(U32::Invoke_UserTestTokenForInteractive(nullptr, &interOut), 0ULL, "U32::_UserTestTokenForInteractive[null]");
+    EXPECT_EQ(interOut, std::bit_cast<std::uint64_t>(stats.AuthenticationId));
+    DWORD session = MAXDWORD;
+    ASSERT_NE(::ProcessIdToSessionId(::GetCurrentProcessId(), &session), FALSE);
+    const auto status = static_cast<std::uint32_t>(*rInter);
+    if (session == 0U)
+    {
+        EXPECT_EQ(status, 0xC0000022U); // STATUS_ACCESS_DENIED
+    }
+    else
+    {
+        // An interactive session can also run under a different logon.
+        EXPECT_TRUE(status == 0U || status == 0xC0000022U);
+    }
+    interOut = 42U;
+    const auto invalid = U32::Invoke_UserTestTokenForInteractive(nullptr, &interOut);
+    ASSERT_TRUE(invalid.has_value());
+    EXPECT_EQ(static_cast<std::uint32_t>(*invalid), 0xC0000008U); // STATUS_INVALID_HANDLE
+    EXPECT_EQ(interOut, 42U);
+}
+
+// Determine whether the session's ANSI conversion tables are populated using
+// the reverse API and a distinct input. A missing table translates every
+// printable byte to NUL, not just the first byte. Wide conversions use NLS.
+void CheckOemTables(bool& populated)
+{
+    DWORD session = MAXDWORD;
+    ASSERT_NE(::ProcessIdToSessionId(::GetCurrentProcessId(), &session), FALSE);
+    std::array<char, 96> printable{};
+    std::array<char, 96> toAnsi{};
+    std::array<char, 96> toOem{};
+    toAnsi.fill('!');
+    toOem.fill('!');
+    for (std::size_t i = 0; i < printable.size() - 1; ++i)
+    {
+        printable[i] = static_cast<char>(32U + i);
+    }
+    ASSERT_NE(::CharToOemA(printable.data(), toOem.data()), FALSE);
+    ASSERT_NE(::OemToCharA(printable.data(), toAnsi.data()), FALSE);
+    ASSERT_EQ(toOem, toAnsi);
+    populated = toOem == printable;
+    if (!populated)
+    {
+        ASSERT_EQ(session, 0U);
+        const std::array<char, 96> nul{};
+        ASSERT_EQ(toOem, nul);
+    }
+}
+
+TEST(Func_Arguments_Oem, StringAndCountedConversions)
+{
+    bool populated = false;
+    ASSERT_NO_FATAL_FAILURE(CheckOemTables(populated));
+    constexpr std::array<char, 6> ascii{ 'C', 'B', '\0', 'N', 'T', '\0' };
+    constexpr std::array<wchar_t, 6> wide{ L'C', L'B', L'\0', L'N', L'T', L'\0' };
+    for (const bool counted : { false, true })
+    {
+        SCOPED_TRACE(counted);
+        std::array<char, 16> toAnsi{};
+        std::array<char, 16> toOem{};
+        std::array<char, 16> fromWide{};
+        std::array<wchar_t, 16> toWide{};
+        toAnsi.fill('#');
+        toOem.fill('#');
+        fromWide.fill('#');
+        toWide.fill(L'#');
+        if (counted)
+        {
+            ExpectValEq(U32::InvokeOemToCharBuffA(ascii.data(), toAnsi.data(), 5U), 1U, "OemToCharBuffA");
+            ExpectValEq(U32::InvokeCharToOemBuffA(ascii.data(), toOem.data(), 5U), 1U, "CharToOemBuffA");
+            ExpectValEq(U32::InvokeOemToCharBuffW(ascii.data(), toWide.data(), 5U), 1U, "OemToCharBuffW");
+            ExpectValEq(U32::InvokeCharToOemBuffW(wide.data(), fromWide.data(), 5U), 1U, "CharToOemBuffW");
+        }
+        else
+        {
+            ExpectValEq(U32::InvokeOemToCharA(ascii.data(), toAnsi.data()), 1U, "OemToCharA");
+            ExpectValEq(U32::InvokeCharToOemA(ascii.data(), toOem.data()), 1U, "CharToOemA");
+            ExpectValEq(U32::InvokeOemToCharW(ascii.data(), toWide.data()), 1U, "OemToCharW");
+            ExpectValEq(U32::InvokeCharToOemW(wide.data(), fromWide.data()), 1U, "CharToOemW");
+        }
+        const std::size_t changed = counted ? 5U : 3U;
+        for (std::size_t i = 0; i < toAnsi.size(); ++i)
+        {
+            SCOPED_TRACE(i);
+            const char expected = i < changed ? (populated ? ascii[i] : '\0') : '#';
+            EXPECT_EQ(toAnsi[i], expected);
+            EXPECT_EQ(toOem[i], expected);
+            EXPECT_EQ(fromWide[i], i < changed ? ascii[i] : '#');
+            EXPECT_EQ(toWide[i], i < changed ? wide[i] : L'#');
+        }
+    }
+}
+
+TEST(Func_Arguments_Oem, InvalidPointersAndLength)
+{
+    std::array<char, 16> out{};
+    std::array<wchar_t, 16> wide{};
+    out.fill('#');
+    wide.fill(L'#');
+    const auto before = out;
+    const auto beforeWide = wide;
+    ExpectValEq(U32::InvokeOemToCharA(nullptr, out.data()), 0U, "missing OEM string");
+    ExpectValEq(U32::InvokeOemToCharA("CBNT", nullptr), 0U, "missing ANSI string");
+    ExpectValEq(U32::InvokeCharToOemA(nullptr, out.data()), 0U, "missing ANSI string");
+    ExpectValEq(U32::InvokeCharToOemA("CBNT", nullptr), 0U, "missing OEM string");
+    ExpectValEq(U32::InvokeOemToCharW(nullptr, wide.data()), 0U, "missing OEM string");
+    ExpectValEq(U32::InvokeOemToCharW("CBNT", nullptr), 0U, "missing wide string");
+    ExpectValEq(U32::InvokeCharToOemW(nullptr, out.data()), 0U, "missing wide string");
+    ExpectValEq(U32::InvokeCharToOemW(L"CBNT", nullptr), 0U, "missing OEM string");
+    ExpectValEq(U32::InvokeOemToCharBuffA(nullptr, out.data(), 4U), 0U, "missing OEM bytes");
+    ExpectValEq(U32::InvokeOemToCharBuffA("CBNT", nullptr, 4U), 0U, "missing ANSI bytes");
+    ExpectValEq(U32::InvokeCharToOemBuffA(nullptr, out.data(), 4U), 0U, "missing ANSI bytes");
+    ExpectValEq(U32::InvokeCharToOemBuffA("CBNT", nullptr, 4U), 0U, "missing OEM bytes");
+    ExpectValEq(U32::InvokeOemToCharBuffW(nullptr, wide.data(), 4U), 0U, "missing OEM bytes");
+    ExpectValEq(U32::InvokeOemToCharBuffW("CBNT", nullptr, 4U), 0U, "missing wide output");
+    ExpectValEq(U32::InvokeCharToOemBuffW(nullptr, out.data(), 4U), 0U, "missing wide input");
+    ExpectValEq(U32::InvokeCharToOemBuffW(L"CBNT", nullptr, 4U), 0U, "missing OEM bytes");
+    ExpectValEq(U32::InvokeOemToCharBuffA("CBNT", out.data(), 0U), 1U, "zero count");
+    ExpectValEq(U32::InvokeCharToOemBuffA("CBNT", out.data(), 0U), 1U, "zero count");
+    ::SetLastError(ERROR_SUCCESS);
+    const auto emptyIn = U32::InvokeOemToCharBuffW("CBNT", wide.data(), 0U);
+    const DWORD inputError = ::GetLastError();
+    ExpectValEq(emptyIn, 0U, "zero input count");
+    EXPECT_EQ(inputError, ERROR_INVALID_PARAMETER);
+    ::SetLastError(ERROR_SUCCESS);
+    const auto emptyOut = U32::InvokeCharToOemBuffW(L"CBNT", out.data(), 0U);
+    const DWORD outputError = ::GetLastError();
+    ExpectValEq(emptyOut, 1U, "zero output count");
+    EXPECT_EQ(outputError, ERROR_INVALID_PARAMETER);
+    EXPECT_EQ(out, before);
+    EXPECT_EQ(wide, beforeWide);
+}
+
+TEST(Func_Arguments_Oem, OverlappingWideBuffer)
+{
+    std::array<wchar_t, 8> region{ L'C', L'B', L'N', L'T' };
+    const auto before = region;
+    auto* bytes = std::bit_cast<char*>(region.data());
+    // Prime the lazy resolvers before setting the sentinel, including in a
+    // filtered run. Calling GetProcAddress may alter the thread's last error.
+    ASSERT_TRUE(U32::ResolveOemToCharW() && U32::ResolveCharToOemW());
+    ASSERT_TRUE(U32::ResolveOemToCharBuffW() && U32::ResolveCharToOemBuffW());
+    auto check = [&](auto convert)
+    {
+        constexpr DWORD sentinel = 0x1ABC;
+        ::SetLastError(sentinel);
+        const auto result = convert();
+        const DWORD error = ::GetLastError();
+        ExpectValEq(result, 0U, "overlapping wide buffer");
+        EXPECT_EQ(error, sentinel);
+        EXPECT_EQ(region, before);
+    };
+    check([&] { return U32::InvokeOemToCharW(bytes, region.data()); });
+    check([&] { return U32::InvokeCharToOemW(region.data(), bytes); });
+    check([&] { return U32::InvokeOemToCharBuffW(bytes, region.data(), 1U); });
+    check([&] { return U32::InvokeCharToOemBuffW(region.data(), bytes, 1U); });
 }
 } // namespace

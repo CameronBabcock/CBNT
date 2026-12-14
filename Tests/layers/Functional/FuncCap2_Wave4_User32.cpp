@@ -572,7 +572,17 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2524(std::bit_cast<void*>(&CbntEnumWndCb), 0U), 0ULL, "InvokeOrdinal_2524");
     CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2526(curTid, std::bit_cast<void*>(&CbntEnumWndCb), 0U), "InvokeOrdinal_2526");
     CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2533(), "InvokeOrdinal_2533");
-    CbNt::Testing::ExpectValNe(U32::InvokeOrdinal_2535(), 0ULL, "InvokeOrdinal_2535");
+    // CheckBannedOneCoreTransformApi is a no-op in the inspected build.
+    // A void return has no integer value. Verify that thread state is unchanged.
+    ASSERT_TRUE(U32::ResolveOrdinal_2535().has_value());
+    for (const DWORD marker : { DWORD{ ERROR_SUCCESS }, DWORD{ ERROR_FILE_NOT_FOUND } })
+    {
+        ::SetLastError(marker);
+        const auto call = U32::InvokeOrdinal_2535();
+        const DWORD observed = ::GetLastError();
+        CbNt::Testing::ExpectVoidOk(call, "CheckBannedOneCoreTransformApi");
+        EXPECT_EQ(observed, marker);
+    }
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2536(msgWin.Get(), nullptr), "InvokeOrdinal_2536");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2552(nullptr, nullptr), "InvokeOrdinal_2552");
     std::array<std::uint8_t, 256> kbdSt{};

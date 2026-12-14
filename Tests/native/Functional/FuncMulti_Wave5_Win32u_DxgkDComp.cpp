@@ -318,7 +318,7 @@ public:
         if (m_handle != 0U)
         {
             D3dkmtCloseAdapter closeArgs{ m_handle };
-            static_cast<void>(NT::InvokeNtGdiDdDDICloseAdapter(&closeArgs));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtGdiDdDDICloseAdapter(&closeArgs), { 0 }, "NtGdiDdDDICloseAdapter");
             m_handle = 0U;
         }
         m_handle = h;
@@ -365,7 +365,7 @@ public:
             if (info.hAdapter != 0U)
             {
                 D3dkmtCloseAdapter closeArgs{ info.hAdapter };
-                static_cast<void>(NT::InvokeNtGdiDdDDICloseAdapter(&closeArgs));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtGdiDdDDICloseAdapter(&closeArgs), { 0 }, "NtGdiDdDDICloseAdapter");
                 info.hAdapter = 0U;
             }
         }
@@ -396,7 +396,7 @@ public:
         if (m_handle != 0U)
         {
             D3dkmtDestroyDevice destroyArgs{ m_handle };
-            static_cast<void>(NT::InvokeNtGdiDdDDIDestroyDevice(&destroyArgs));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtGdiDdDDIDestroyDevice(&destroyArgs), { 0 }, "NtGdiDdDDIDestroyDevice");
             m_handle = 0U;
         }
         m_handle = h;
@@ -433,7 +433,7 @@ public:
         if (m_hdc != nullptr || m_hbmp != nullptr)
         {
             D3dkmtDestroyDcFromMemory destroyArgs{ m_hdc, m_hbmp };
-            static_cast<void>(NT::InvokeNtGdiDdDDIDestroyDCFromMemory(&destroyArgs));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtGdiDdDDIDestroyDCFromMemory(&destroyArgs), { 0 }, "NtGdiDdDDIDestroyDCFromMemory");
             m_hdc = nullptr;
             m_hbmp = nullptr;
         }
@@ -471,7 +471,7 @@ public:
         if (m_handle != 0U)
         {
             D3dkmtDestroyKeyedMutex destroyArgs{ m_handle };
-            static_cast<void>(NT::InvokeNtGdiDdDDIDestroyKeyedMutex(&destroyArgs));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtGdiDdDDIDestroyKeyedMutex(&destroyArgs), { 0 }, "NtGdiDdDDIDestroyKeyedMutex");
             m_handle = 0U;
         }
         m_handle = h;
@@ -1279,9 +1279,11 @@ int ChildDxgkExtFlipAndTokenManager() noexcept
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDxgkDestroyTrackedWorkload(0U), "NtDxgkDestroyTrackedWorkload:zero");
     ResetInvalidHandleBuf(badBuf, kBadKmtHandleA);
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDxgkDestroyTrackedWorkload(std::bit_cast<NT::ULongPtr>(badBuf.data())), "NtDxgkDestroyTrackedWorkload:bad");
-    ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDxgkDispMgrOperation(0U), "NtDxgkDispMgrOperation:zero");
-    ResetInvalidHandleBuf(badBuf, kBadKmtHandleA);
-    ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDxgkDispMgrOperation(std::bit_cast<NT::ULongPtr>(badBuf.data())), "NtDxgkDispMgrOperation:bad");
+    tr.VerifyNtIn(NT::InvokeNtDxgkDispMgrOperation(nullptr),
+        { static_cast<std::int32_t>(0xC000000DU) }, "NtDxgkDispMgrOperation:null input");
+    const NT::Win32u::DisplayManagerOperationInput request{ 1U, 0U, nullptr, nullptr, 0U, 0U };
+    tr.VerifyNtIn(NT::InvokeNtDxgkDispMgrOperation(&request),
+        { static_cast<std::int32_t>(0xC0000008U) }, "NtDxgkDispMgrOperation:null manager");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDxgkSubmitPresentBltToHwQueue(0U), "NtDxgkSubmitPresentBltToHwQueue:zero");
     ResetInvalidHandleBuf(badBuf, kBadKmtHandleA);
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtDxgkSubmitPresentBltToHwQueue(std::bit_cast<NT::ULongPtr>(badBuf.data())), "NtDxgkSubmitPresentBltToHwQueue:bad");

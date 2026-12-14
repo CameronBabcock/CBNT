@@ -57,7 +57,6 @@ constexpr std::uint32_t kBCryptBufferVersion = 0U;
 constexpr std::uint32_t kNCryptAllowExport = 0x00000001U;
 constexpr std::uint32_t kNCryptAllowPlaintextExport = 0x00000002U;
 constexpr std::uint32_t kNCryptOverwriteKeyFlag = 0x00000080U;
-constexpr std::uint32_t kNCryptProtectLocalSystem = 0U;
 constexpr std::uint32_t kX509AsnEncoding = 0x00000001U;
 constexpr std::uint32_t kPkcs7AsnEncoding = 0x00010000U;
 constexpr std::uint32_t kEncBoth = kX509AsnEncoding | kPkcs7AsnEncoding;
@@ -370,12 +369,6 @@ struct LocalAuthCipherModeInfo
     std::uint32_t dwFlags;
 };
 
-struct LocalProtectStreamInfo
-{
-    std::int32_t(WINAPI* pfnStreamOutput)(void* pvCallbackCtxt, const std::uint8_t* pbData, std::size_t cbData, std::int32_t fFinal);
-    void* pvCallbackCtxt;
-};
-
 struct LocalSipDispatch
 {
     std::uint32_t cbSize;
@@ -390,16 +383,6 @@ struct LocalSipDispatch
 void* UnconstPtr(const void* p) noexcept
 {
     return std::bit_cast<void*>(std::bit_cast<std::uintptr_t>(p));
-}
-
-std::int32_t WINAPI CollectStreamCallback(void* pvCtxt, const std::uint8_t* pbData, std::size_t cbData, std::int32_t /*fFinal*/)
-{
-    auto* out = static_cast<std::vector<std::uint8_t>*>(pvCtxt);
-    if (out != nullptr && pbData != nullptr && cbData > 0U)
-    {
-        out->insert(out->end(), pbData, pbData + cbData);
-    }
-    return 0;
 }
 
 std::int32_t WINAPI CountEnumCallback1(const void* /*pInfo*/, void* pvArg)
@@ -476,7 +459,7 @@ struct ScopedTestCert
         // Ephemeral CAPI RSA keypair kept alive for legacy CryptExportPublicKeyInfo / CryptImportPublicKeyInfo
         if (const auto acq = A32::InvokeCryptAcquireContextW(&hProv, nullptr, nullptr, 24U /*PROV_RSA_AES*/, 0xF0000000U /*CRYPT_VERIFYCONTEXT*/); acq && *acq != 0)
         {
-            static_cast<void>(A32::InvokeCryptGenKey(hProv, 1U /*AT_KEYEXCHANGE*/, (2048U << 16U) | 0x0001U /*CRYPT_EXPORTABLE*/, &hCapiKey));
+            ::CbNt::Testing::ExpectBoolTrue(A32::InvokeCryptGenKey(hProv, 1U /*AT_KEYEXCHANGE*/, (2048U << 16U) | 0x0001U /*CRYPT_EXPORTABLE*/, &hCapiKey), "CryptGenKey");
         }
 
         // Ephemeral CNG RSA-2048 key in MS Software KSP for CertCreateSelfSignCertificate + CMS + CRL signing
@@ -491,9 +474,9 @@ struct ScopedTestCert
             return;
         }
         std::uint32_t keyBits = 2048U;
-        static_cast<void>(NC::InvokeNCryptSetProperty(hCertKey, L"Length", std::bit_cast<std::uint8_t*>(&keyBits), sizeof(keyBits), 0U));
+        ::CbNt::Testing::ExpectValEq(NC::InvokeNCryptSetProperty(hCertKey, L"Length", std::bit_cast<std::uint8_t*>(&keyBits), sizeof(keyBits), 0U), 0U, "NCryptSetProperty");
         std::uint32_t expPolicy = 0x00000001U /*NCRYPT_ALLOW_EXPORT_FLAG*/ | 0x00000002U /*NCRYPT_ALLOW_PLAINTEXT_EXPORT_FLAG*/;
-        static_cast<void>(NC::InvokeNCryptSetProperty(hCertKey, L"Export Policy", std::bit_cast<std::uint8_t*>(&expPolicy), sizeof(expPolicy), 0U));
+        ::CbNt::Testing::ExpectValEq(NC::InvokeNCryptSetProperty(hCertKey, L"Export Policy", std::bit_cast<std::uint8_t*>(&expPolicy), sizeof(expPolicy), 0U), 0U, "NCryptSetProperty");
         const auto fk = NC::InvokeNCryptFinalizeKey(hCertKey, 0U);
         if (!fk || !NtOk(*fk))
         {
@@ -518,19 +501,19 @@ struct ScopedTestCert
         if (cert && *cert != nullptr)
         {
             pCert = *cert;
-            static_cast<void>(C32::InvokeCertSetCertificateContextProperty(
-                pCert, 78U /*CERT_NCRYPT_KEY_HANDLE_PROP_ID*/, 1U /*CERT_STORE_NO_CRYPT_RELEASE_FLAG*/, std::bit_cast<const void*>(hCertKey)));
+            ::CbNt::Testing::ExpectBoolTrue(C32::InvokeCertSetCertificateContextProperty(
+                pCert, 78U /*CERT_NCRYPT_KEY_HANDLE_PROP_ID*/, 1U /*CERT_STORE_NO_CRYPT_RELEASE_FLAG*/, std::bit_cast<const void*>(hCertKey)), "CertSetCertificateContextProperty");
             auto st = C32::InvokeCertOpenStore(std::bit_cast<const char*>(static_cast<std::uintptr_t>(kCertStoreProvMemory)), 0U, 0U, 0U, nullptr);
             if (st && *st != nullptr)
             {
                 hStore = *st;
                 const void* pStoreCert = nullptr;
-                static_cast<void>(C32::InvokeCertAddCertificateContextToStore(hStore, pCert, kCertStoreAddReplaceExisting, &pStoreCert));
+                ::CbNt::Testing::ExpectBoolTrue(C32::InvokeCertAddCertificateContextToStore(hStore, pCert, kCertStoreAddReplaceExisting, &pStoreCert), "CertAddCertificateContextToStore");
                 if (pStoreCert != nullptr)
                 {
-                    static_cast<void>(C32::InvokeCertSetCertificateContextProperty(
-                        pStoreCert, 78U /*CERT_NCRYPT_KEY_HANDLE_PROP_ID*/, 1U /*CERT_STORE_NO_CRYPT_RELEASE_FLAG*/, std::bit_cast<const void*>(hCertKey)));
-                    static_cast<void>(C32::InvokeCertFreeCertificateContext(pStoreCert));
+                    ::CbNt::Testing::ExpectBoolTrue(C32::InvokeCertSetCertificateContextProperty(
+                        pStoreCert, 78U /*CERT_NCRYPT_KEY_HANDLE_PROP_ID*/, 1U /*CERT_STORE_NO_CRYPT_RELEASE_FLAG*/, std::bit_cast<const void*>(hCertKey)), "CertSetCertificateContextProperty");
+                    ::CbNt::Testing::ExpectBoolTrue(C32::InvokeCertFreeCertificateContext(pStoreCert), "CertFreeCertificateContext");
                 }
             }
         }
@@ -540,27 +523,27 @@ struct ScopedTestCert
     {
         if (pCert != nullptr)
         {
-            static_cast<void>(C32::InvokeCertFreeCertificateContext(pCert));
+            ::CbNt::Testing::ExpectBoolTrue(C32::InvokeCertFreeCertificateContext(pCert), "CertFreeCertificateContext");
         }
         if (hStore != nullptr)
         {
-            static_cast<void>(C32::InvokeCertCloseStore(hStore, 0U));
+            ::CbNt::Testing::ExpectBoolTrue(C32::InvokeCertCloseStore(hStore, 0U), "CertCloseStore");
         }
         if (hCertKey != 0U)
         {
-            static_cast<void>(NC::InvokeNCryptFreeObject(hCertKey));
+            ::CbNt::Testing::ExpectValEq(NC::InvokeNCryptFreeObject(hCertKey), 0U, "NCryptFreeObject");
         }
         if (hKsp != 0U)
         {
-            static_cast<void>(NC::InvokeNCryptFreeObject(hKsp));
+            ::CbNt::Testing::ExpectValEq(NC::InvokeNCryptFreeObject(hKsp), 0U, "NCryptFreeObject");
         }
         if (hCapiKey != 0U)
         {
-            static_cast<void>(A32::InvokeCryptDestroyKey(hCapiKey));
+            ::CbNt::Testing::ExpectBoolTrue(A32::InvokeCryptDestroyKey(hCapiKey), "CryptDestroyKey");
         }
         if (hProv != 0U)
         {
-            static_cast<void>(A32::InvokeCryptReleaseContext(hProv, 0U));
+            ::CbNt::Testing::ExpectBoolTrue(A32::InvokeCryptReleaseContext(hProv, 0U), "CryptReleaseContext");
         }
     }
 };
@@ -1020,75 +1003,14 @@ TEST(Func_CapCrypto_NCrypt, KspPersistedEcdhDpapiNgAndSchannel)
     CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeNCryptFreeObject(hKb), "InvokeNCryptFreeObject");
     CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeNCryptFreeObject(hProv), "InvokeNCryptFreeObject");
 
-    // DPAPI-NG Protection Descriptor + Secret + Streaming Encrypt/Decrypt
-    void* hDesc = nullptr;
-    ASSERT_TRUE(NtOk(NC::InvokeNCryptCreateProtectionDescriptor(L"LOCAL=user", kNCryptProtectLocalSystem, &hDesc).value_or(-1)));
-    ASSERT_NE(hDesc, nullptr);
-    void* pDescInfo = nullptr;
-    ASSERT_TRUE(NtOk(NC::InvokeNCryptGetProtectionDescriptorInfo(hDesc, nullptr, 1U, &pDescInfo).value_or(-1)));
-    ASSERT_NE(pDescInfo, nullptr);
-    EXPECT_NE(std::wstring_view(static_cast<const wchar_t*>(pDescInfo)).find(L"LOCAL=user"), std::wstring_view::npos);
-    ::LocalFree(pDescInfo);
-
-    const std::string secretMsg = "CBNT-DPAPI-NG-Verified-Secret-2026!";
-    std::uint8_t* pProtBlob = nullptr;
-    std::uint32_t cbProt = 0U;
-    const auto ps = NC::InvokeNCryptProtectSecret(
-        hDesc, 0U, std::bit_cast<const std::uint8_t*>(secretMsg.data()),
-        static_cast<std::uint32_t>(secretMsg.size()), nullptr, nullptr, &pProtBlob, &cbProt);
-    ASSERT_TRUE(ps.has_value());
-    if (NtOk(*ps) && pProtBlob != nullptr && cbProt > 0U)
-    {
-        std::uint8_t* pUnprot = nullptr;
-        std::uint32_t cbUnprot = 0U;
-        void* hOutDesc = nullptr;
-        ASSERT_TRUE(NtOk(NC::InvokeNCryptUnprotectSecret(
-            &hOutDesc, 0U, static_cast<const std::uint8_t*>(pProtBlob), cbProt,
-            nullptr, nullptr, &pUnprot, &cbUnprot).value_or(-1)));
-        ASSERT_EQ(cbUnprot, secretMsg.size());
-        EXPECT_EQ(std::memcmp(pUnprot, secretMsg.data(), secretMsg.size()), 0);
-        ::LocalFree(pUnprot);
-        if (hOutDesc != nullptr)
-        {
-            CbNt::Testing::ExpectValEq(NC::InvokeNCryptCloseProtectionDescriptor(hOutDesc), 0ULL, "InvokeNCryptCloseProtectionDescriptor");
-        }
-        ::LocalFree(pProtBlob);
-    }
-
-    std::vector<std::uint8_t> streamCipher;
-    LocalProtectStreamInfo protInfo{ &CollectStreamCallback, &streamCipher };
-    void* hProtStream = nullptr;
-    const auto sp = NC::InvokeNCryptStreamOpenToProtect(hDesc, 0U, nullptr, &protInfo, &hProtStream);
-    ASSERT_TRUE(sp.has_value());
-    if (NtOk(*sp) && hProtStream != nullptr)
-    {
-        const std::string chunk1 = "CBNT-Stream-Chunk1-";
-        const std::string chunk2 = "Chunk2-Final!";
-        EXPECT_TRUE(NtOk(NC::InvokeNCryptStreamUpdate(hProtStream, std::bit_cast<const std::uint8_t*>(chunk1.data()), chunk1.size(), 0).value_or(-1)));
-        EXPECT_TRUE(NtOk(NC::InvokeNCryptStreamUpdate(hProtStream, std::bit_cast<const std::uint8_t*>(chunk2.data()), chunk2.size(), 1).value_or(-1)));
-        EXPECT_TRUE(NtOk(NC::InvokeNCryptStreamClose(hProtStream).value_or(-1)));
-        ASSERT_FALSE(streamCipher.empty());
-
-        std::vector<std::uint8_t> streamPlain;
-        LocalProtectStreamInfo unprotInfo{ &CollectStreamCallback, &streamPlain };
-        void* hUnprotStream = nullptr;
-        ASSERT_TRUE(NtOk(NC::InvokeNCryptStreamOpenToUnprotect(&unprotInfo, 0U, nullptr, &hUnprotStream).value_or(-1)));
-        ASSERT_TRUE(NtOk(NC::InvokeNCryptStreamUpdate(hUnprotStream, streamCipher.data(), streamCipher.size(), 1).value_or(-1)));
-        ASSERT_TRUE(NtOk(NC::InvokeNCryptStreamClose(hUnprotStream).value_or(-1)));
-        const std::string expected = chunk1 + chunk2;
-        ASSERT_EQ(streamPlain.size(), expected.size());
-        EXPECT_EQ(std::memcmp(streamPlain.data(), expected.data(), expected.size()), 0);
-    }
-    void* hBadStream = nullptr;
-    EXPECT_FALSE(NtOk(NC::InvokeNCryptStreamOpenToUnprotectEx(nullptr, 0U, nullptr, &hBadStream).value_or(0)));
+    // Protection descriptors, secret bytes and streams run in Func_Arguments_NCryptStreams.
     std::size_t cchDescName = 0U;
     EXPECT_FALSE(NtOk(NC::InvokeNCryptQueryProtectionDescriptorName(L"CBNT_NONEXISTENT_RULE", nullptr, &cchDescName, 0U).value_or(0)));
-    EXPECT_TRUE(NtOk(NC::InvokeNCryptCloseProtectionDescriptor(hDesc).value_or(-1)));
     EXPECT_FALSE(NtOk(NC::InvokeNCryptCloseKeyProtector(nullptr).value_or(0)));
 
     // Schannel SSL Protocol Provider (Ssl* APIs)
-    std::uint32_t sslProvCnt = 0U;
-    void* pSslProvs = nullptr;
+    DWORD sslProvCnt = 0U;
+    NCryptProviderName* pSslProvs = nullptr;
     ASSERT_TRUE(NtOk(NC::InvokeSslEnumProtocolProviders(&sslProvCnt, &pSslProvs, 0).value_or(-1)));
     EXPECT_GT(sslProvCnt, 0U);
     if (pSslProvs != nullptr)
@@ -1096,12 +1018,11 @@ TEST(Func_CapCrypto_NCrypt, KspPersistedEcdhDpapiNgAndSchannel)
         EXPECT_TRUE(NtOk(NC::InvokeSslFreeBuffer(pSslProvs).value_or(-1)));
     }
 
-    void* hSslProvPtr = nullptr;
-    ASSERT_TRUE(NtOk(NC::InvokeSslOpenProvider(&hSslProvPtr, L"Microsoft SSL Protocol Provider", 0U).value_or(-1)));
-    ASSERT_NE(hSslProvPtr, nullptr);
-    const std::uintptr_t hSslProv = std::bit_cast<std::uintptr_t>(hSslProvPtr);
+    NCRYPT_PROV_HANDLE hSslProv = 0;
+    ASSERT_TRUE(NtOk(NC::InvokeSslOpenProvider(&hSslProv, L"Microsoft SSL Protocol Provider", 0U).value_or(-1)));
+    ASSERT_NE(hSslProv, 0U);
 
-    EXPECT_TRUE(NtOk(NC::InvokeSslIncrementProviderReferenceCount(std::bit_cast<std::uint32_t*>(hSslProv)).value_or(-1)));
+    EXPECT_TRUE(NtOk(NC::InvokeSslIncrementProviderReferenceCount(hSslProv).value_or(-1)));
     EXPECT_TRUE(NtOk(NC::InvokeSslDecrementProviderReferenceCount(hSslProv).value_or(-1)));
 
     std::uint32_t curveCnt = 0U;
@@ -1119,17 +1040,17 @@ TEST(Func_CapCrypto_NCrypt, KspPersistedEcdhDpapiNgAndSchannel)
         CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeBuffer(pGrps), "InvokeSslFreeBuffer");
     }
 
-    std::uint64_t pCipherSuiteSlot = 0U;
-    std::uint64_t pEnumStateSlot = 0U;
-    const auto ecs = NC::InvokeSslEnumCipherSuites(std::bit_cast<std::uint32_t*>(hSslProv), 0U, &pCipherSuiteSlot, &pEnumStateSlot, 0);
+    NC::NCRYPT_SSL_CIPHER_SUITE* pCipherSuiteSlot = nullptr;
+    PVOID pEnumStateSlot = nullptr;
+    const auto ecs = NC::InvokeSslEnumCipherSuites(hSslProv, 0U, &pCipherSuiteSlot, &pEnumStateSlot, 0);
     ASSERT_TRUE(ecs.has_value());
-    if (NtOk(*ecs) && pCipherSuiteSlot != 0U)
+    if (NtOk(*ecs) && pCipherSuiteSlot != nullptr)
     {
-        CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeBuffer(std::bit_cast<void*>(static_cast<std::uintptr_t>(pCipherSuiteSlot))), "InvokeSslFreeBuffer");
+        CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeBuffer(pCipherSuiteSlot), "InvokeSslFreeBuffer");
     }
-    if (pEnumStateSlot != 0U)
+    if (pEnumStateSlot != nullptr)
     {
-        CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeBuffer(std::bit_cast<void*>(static_cast<std::uintptr_t>(pEnumStateSlot))), "InvokeSslFreeBuffer");
+        CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeBuffer(pEnumStateSlot), "InvokeSslFreeBuffer");
     }
 
     std::array<wchar_t, 64> prfName{};
@@ -1140,7 +1061,7 @@ TEST(Func_CapCrypto_NCrypt, KspPersistedEcdhDpapiNgAndSchannel)
         EXPECT_STREQ(prfName.data(), L"SHA256");
     }
 
-    std::uint64_t hHsHashSlot = 0U;
+    NCRYPT_HASH_HANDLE hHsHashSlot = 0U;
     const auto chh = NC::InvokeSslCreateHandshakeHash(hSslProv, &hHsHashSlot, 0x0303U, 0xC02FU, 0);
     ASSERT_TRUE(chh.has_value());
     if (NtOk(*chh) && hHsHashSlot != 0U)
@@ -1151,25 +1072,27 @@ TEST(Func_CapCrypto_NCrypt, KspPersistedEcdhDpapiNgAndSchannel)
         std::uintptr_t hDupHash = 0U;
         if (NtOk(NC::InvokeSslDuplicateTranscriptHash(hSslProv, hHsHash, &hDupHash, 0U).value_or(-1)) && hDupHash != 0U)
         {
-            CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeObject(std::bit_cast<std::int32_t*>(hDupHash), 0U), "InvokeSslFreeObject");
+            CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeObject(hDupHash, 0U), "InvokeSslFreeObject");
         }
-        CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeObject(std::bit_cast<std::int32_t*>(hHsHash), 0U), "InvokeSslFreeObject");
+        CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeObject(hHsHash, 0U), "InvokeSslFreeObject");
     }
 
     std::uint32_t hdrSize = 0U;
     CbNt::Testing::ExpectValEq(NC::InvokeSslGetSessionTicketProtectionHeaderSize(hSslProv, 0U, &hdrSize, 0U), 0ULL, "InvokeSslGetSessionTicketProtectionHeaderSize");
-    std::uint32_t cbSslOut = 0U;
+    DWORD cbSslOut = 0U;
+    std::uint32_t ticketBytes = 0U;
+    char exporterLabel[] = "EXPORTER";
     EXPECT_FALSE(NtOk(NC::InvokeSslEncryptPacket(hSslProv, 0U, nullptr, 0U, nullptr, 0U, &cbSslOut, 0ULL, 23U, 0U).value_or(0)));
     EXPECT_FALSE(NtOk(NC::InvokeSslDecryptPacket(hSslProv, 0U, nullptr, 0U, nullptr, 0U, &cbSslOut, 0ULL, 0U).value_or(0)));
     EXPECT_FALSE(NtOk(NC::InvokeSslExportKey(hSslProv, 0U, L"OPAQUEKEYBLOB", nullptr, 0U, &cbSslOut, 0U).value_or(0)));
     EXPECT_FALSE(NtOk(NC::InvokeSslSignHash(hSslProv, 0U, nullptr, 0U, nullptr, 0U, &cbSslOut, 0U).value_or(0)));
     EXPECT_FALSE(NtOk(NC::InvokeSslVerifySignature(hSslProv, 0U, nullptr, 0U, nullptr, 0U, 0U).value_or(0)));
-    EXPECT_FALSE(NtOk(NC::InvokeSslExportKeyingMaterial(hSslProv, 0U, "EXPORTER", nullptr, 0U, nullptr, 0U, nullptr, 0U, 0U).value_or(0)));
-    EXPECT_FALSE(NtOk(NC::InvokeSslProtectSessionTicket(hSslProv, 0U, nullptr, 0U, nullptr, 0U, &cbSslOut).value_or(0)));
-    EXPECT_FALSE(NtOk(NC::InvokeSslUnprotectSessionTicket(hSslProv, 0U, nullptr, 0U, nullptr, 0U, &cbSslOut).value_or(0)));
+    EXPECT_FALSE(NtOk(NC::InvokeSslExportKeyingMaterial(hSslProv, 0U, exporterLabel, nullptr, 0U, nullptr, 0U, nullptr, 0U, 0U).value_or(0)));
+    EXPECT_FALSE(NtOk(NC::InvokeSslProtectSessionTicket(hSslProv, 0U, nullptr, 0U, nullptr, 0U, &ticketBytes).value_or(0)));
+    EXPECT_FALSE(NtOk(NC::InvokeSslUnprotectSessionTicket(hSslProv, 0U, nullptr, 0U, nullptr, 0U, &ticketBytes).value_or(0)));
     EXPECT_FALSE(NtOk(NC::InvokeSslGetKeyProperty(0U, L"Algorithm Name", nullptr, &cbSslOut, 0U).value_or(0)));
 
-    EXPECT_TRUE(NtOk(NC::InvokeSslFreeObject(std::bit_cast<std::int32_t*>(hSslProv), 0U).value_or(-1)));
+    EXPECT_TRUE(NtOk(NC::InvokeSslFreeObject(hSslProv, 0U).value_or(-1)));
 }
 
 // ============================================================================

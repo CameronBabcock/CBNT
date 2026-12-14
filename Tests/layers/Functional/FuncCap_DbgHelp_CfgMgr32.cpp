@@ -352,7 +352,7 @@ struct ScopedSymSession
     {
         if (ok)
         {
-            static_cast<void>(DBG::InvokeSymCleanup(hProc));
+            ::CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymCleanup(hProc), "SymCleanup");
         }
     }
 };
@@ -1243,13 +1243,13 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
     CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Hardware_Profile_Info_ExA(0U, hwProfBuf.data(), 0U, nullptr), 0ULL, "InvokeCM_Get_Hardware_Profile_Info_ExA");
     CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Hardware_Profile_Info_ExW(0U, hwProfBuf.data(), 0U, nullptr), 0ULL, "InvokeCM_Get_Hardware_Profile_Info_ExW");
 
-    std::uintptr_t hLogConf = 0U;
+    LOG_CONF hLogConf = 0U;
     if (CM::InvokeCM_Get_First_Log_Conf(&hLogConf, childDev, 2U /*ALLOC_LOG_CONF*/).value_or(1U) == kCrSuccess && hLogConf != 0U)
     {
         std::uint32_t prio = 0U;
         CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Log_Conf_Priority(hLogConf, &prio, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Log_Conf_Priority");
         CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Log_Conf_Priority_Ex(hLogConf, &prio, 0U, nullptr), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Log_Conf_Priority_Ex");
-        std::uintptr_t hNextLc = 0U;
+        LOG_CONF hNextLc = 0U;
         if (CM::InvokeCM_Get_Next_Log_Conf(&hNextLc, hLogConf, 0U).value_or(1U) == kCrSuccess && hNextLc != 0U)
         {
             CbNt::Testing::ExpectStatusZeroOrNeg(CM::InvokeCM_Free_Log_Conf_Handle(hNextLc), "InvokeCM_Free_Log_Conf_Handle");
@@ -1274,7 +1274,7 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
     hLogConf = 0U;
     if (CM::InvokeCM_Get_First_Log_Conf_Ex(&hLogConf, childDev, 2U, nullptr).value_or(1U) == kCrSuccess && hLogConf != 0U)
     {
-        std::uintptr_t hNextLc = 0U;
+        LOG_CONF hNextLc = 0U;
         if (CM::InvokeCM_Get_Next_Log_Conf_Ex(&hNextLc, hLogConf, 0U, nullptr).value_or(1U) == kCrSuccess && hNextLc != 0U)
         {
             CbNt::Testing::ExpectStatusZeroOrNeg(CM::InvokeCM_Free_Log_Conf_Handle(hNextLc), "InvokeCM_Free_Log_Conf_Handle");

@@ -4,7 +4,7 @@
 /// @file UcrtBaseExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for ucrtbase.dll.
 /// @note Universal C Runtime (above kernelbase.dll + ntdll.dll).
-///       Total exports: 2484 | Typed wrappers: 2481/2481 (100.0%: 2481 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 258 | Data: 3 | Untyped: 0 | Forwarded: 0 | Undocumented: 2436 | Added in 26340: 0.
+///       Total exports: 2484 | Typed wrappers: 2481/2481 (100.0%: 2481 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 258 | Data: 3 | Untyped: 0 | Forwarded: 0 | Undocumented: 2277 | Added in 26340: 0.
 
 #include "LayerCommon.h"
 
@@ -27,7 +27,7 @@ inline constexpr std::size_t kDataExportCount = 3U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 0U;
-inline constexpr std::size_t kUndocumentedCount = 2436U;
+inline constexpr std::size_t kUndocumentedCount = 2277U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
@@ -212,8 +212,8 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_cgetws_s", 179U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_chdir", 180U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_chdrive", 181U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_chgsign", 182U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_chgsignf", 183U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_chgsign", 182U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_chgsignf", 183U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_chmod", 184U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_chsize", 185U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_chsize_s", 186U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -226,8 +226,8 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_control87", 193U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_controlfp", 194U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_controlfp_s", 195U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_copysign", 196U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_copysignf", 197U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_copysign", 196U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_copysignf", 197U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_cputs", 198U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_cputws", 199U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_creat", 200U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -308,11 +308,11 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_findnext32i64", 275U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_findnext64", 276U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_findnext64i32", 277U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_finite", 278U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_finitef", 279U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "_finite", 278U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_finitef", 279U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "_flushall", 280U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_fpclass", 281U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_fpclassf", 282U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "_fpclass", 281U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_fpclassf", 282U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "_fpieee_flt", 283U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_fpreset", 284U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_fputc_nolock", 285U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -354,7 +354,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_get_heap_handle", 321U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "HeapAndAlloc", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_initial_narrow_environment", 322U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_initial_wide_environment", 323U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_get_invalid_parameter_handler", 324U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_get_invalid_parameter_handler", 324U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_narrow_winmain_command_line", 325U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_osfhandle", 326U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_pgmptr", 327U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -362,7 +362,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_get_purecall_handler", 329U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_stream_buffer_pointers", 330U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_terminate", 331U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_get_thread_local_invalid_parameter_handler", 332U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_get_thread_local_invalid_parameter_handler", 332U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_timezone", 333U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_tzname", 334U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_get_unexpected", 335U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "Math", AbiSource::PdbIpiVerified, 0, false },
@@ -398,12 +398,12 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_heapchk", 365U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "HeapAndAlloc", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_heapmin", 366U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "HeapAndAlloc", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_heapwalk", 367U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "HeapAndAlloc", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_hypot", 368U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_hypotf", 369U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_i64toa", 370U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_i64toa_s", 371U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_i64tow", 372U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_i64tow_s", 373U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_hypot", 368U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_hypotf", 369U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_i64toa", 370U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_i64toa_s", 371U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_i64tow", 372U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_i64tow_s", 373U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_initialize_narrow_environment", 374U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_initialize_onexit_table", 375U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_initialize_wide_environment", 376U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -486,8 +486,8 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_ismbslead_l", 453U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_ismbstrail", 454U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_ismbstrail_l", 455U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isnan", 456U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_isnanf", 457U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "_isnan", 456U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_isnanf", 457U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "_isprint_l", 458U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_ispunct_l", 459U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_isspace_l", 460U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -508,10 +508,10 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_iswupper_l", 475U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_iswxdigit_l", 476U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_isxdigit_l", 477U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_itoa", 478U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_itoa_s", 479U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_itow", 480U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_itow_s", 481U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_itoa", 478U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "_itoa_s", 479U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_itow", 480U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "_itow_s", 481U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_j0", 482U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_j1", 483U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_jn", 484U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -538,18 +538,18 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_lock_file", 505U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_lock_locales", 506U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_locking", 507U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_logb", 508U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_logbf", 509U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "_logb", 508U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_logbf", 509U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "_lrotl", 510U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_lrotr", 511U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_lsearch", 512U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_lsearch_s", 513U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_lseek", 514U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_lseeki64", 515U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ltoa", 516U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_ltoa_s", 517U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ltow", 518U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_ltow_s", 519U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ltoa", 516U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "_ltoa_s", 517U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ltow", 518U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "_ltow_s", 519U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_makepath", 520U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_makepath_s", 521U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_malloc_base", 522U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "HeapAndAlloc", AbiSource::UcrtSdkHeader, 0, false },
@@ -700,8 +700,8 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_mktime32", 667U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_mktime64", 668U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_msize", 669U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_nextafter", 670U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_nextafterf", 671U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "_nextafter", 670U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_nextafterf", 671U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "_o__Getdays", 672U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtOAlias, 0, false },
     ExportDescriptor{ "_o__Getmonths", 673U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtOAlias, 0, false },
     ExportDescriptor{ "_o__Gettnames", 674U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtOAlias, 0, false },
@@ -1794,8 +1794,8 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_rotl64", 1761U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_rotr", 1762U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_rotr64", 1763U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_scalb", 1764U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_scalbf", 1765U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "_scalb", 1764U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_scalbf", 1765U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "_searchenv", 1766U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_searchenv_s", 1767U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_seh_filter_dll", 1768U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -1808,13 +1808,13 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_set_errno", 1775U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_set_error_mode", 1776U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_set_fmode", 1777U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_set_invalid_parameter_handler", 1778U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_set_invalid_parameter_handler", 1778U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_set_new_handler", 1779U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "_set_new_mode", 1780U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_set_printf_count_output", 1781U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_set_purecall_handler", 1782U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_set_se_translator", 1783U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_set_thread_local_invalid_parameter_handler", 1784U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_set_thread_local_invalid_parameter_handler", 1784U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_seterrormode", 1785U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_setmaxstdio", 1786U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_setmbcp", 1787U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -1900,14 +1900,14 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "_towlower_l", 1867U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_towupper_l", 1868U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_tzset", 1869U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ui64toa", 1870U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ui64toa_s", 1871U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ui64tow", 1872U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ui64tow_s", 1873U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ultoa", 1874U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_ultoa_s", 1875U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "_ultow", 1876U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "_ultow_s", 1877U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ui64toa", 1870U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ui64toa_s", 1871U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ui64tow", 1872U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ui64tow_s", 1873U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ultoa", 1874U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "_ultoa_s", 1875U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "_ultow", 1876U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
+    ExportDescriptor{ "_ultow_s", 1877U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_umask", 1878U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_umask_s", 1879U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "_ungetc_nolock", 1880U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2071,24 +2071,24 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "abort", 2038U, ExportKind::Function, DocStatus::Documented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "abs", 2039U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "acos", 2040U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "acosf", 2041U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
-    ExportDescriptor{ "acosh", 2042U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "acoshf", 2043U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "acoshl", 2044U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "acosf", 2041U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "acosh", 2042U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "acoshf", 2043U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "acoshl", 2044U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "asctime", 2045U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "asctime_s", 2046U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "asin", 2047U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "asinf", 2048U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
-    ExportDescriptor{ "asinh", 2049U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "asinhf", 2050U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "asinhl", 2051U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "asinf", 2048U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "asinh", 2049U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "asinhf", 2050U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "asinhl", 2051U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "atan", 2052U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "atan2", 2053U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "atan2f", 2054U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
-    ExportDescriptor{ "atanf", 2055U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
-    ExportDescriptor{ "atanh", 2056U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "atanhf", 2057U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "atanhl", 2058U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "atan2f", 2054U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "atanf", 2055U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "atanh", 2056U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "atanhf", 2057U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "atanhl", 2058U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "atof", 2059U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "atoi", 2060U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "atol", 2061U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2123,9 +2123,9 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "catanhf", 2090U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "catanhl", 2091U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "catanl", 2092U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "cbrt", 2093U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "cbrtf", 2094U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "cbrtl", 2095U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "cbrt", 2093U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "cbrtf", 2094U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "cbrtl", 2095U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ccos", 2096U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ccosf", 2097U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ccosh", 2098U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
@@ -2133,7 +2133,7 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "ccoshl", 2100U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ccosl", 2101U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ceil", 2102U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "ceilf", 2103U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "ceilf", 2103U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "cexp", 2104U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "cexpf", 2105U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "cexpl", 2106U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
@@ -2152,13 +2152,13 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "conj", 2119U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "conjf", 2120U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "conjl", 2121U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "copysign", 2122U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "copysignf", 2123U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "copysignl", 2124U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "copysign", 2122U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "copysignf", 2123U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "copysignl", 2124U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "cos", 2125U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "cosf", 2126U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "cosf", 2126U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "cosh", 2127U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "coshf", 2128U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "coshf", 2128U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "cpow", 2129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "cpowf", 2130U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "cpowl", 2131U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
@@ -2184,26 +2184,26 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "ctanhl", 2151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ctanl", 2152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "div", 2153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "erf", 2154U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "erfc", 2155U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "erfcf", 2156U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "erfcl", 2157U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "erff", 2158U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "erfl", 2159U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "erf", 2154U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "erfc", 2155U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "erfcf", 2156U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "erfcl", 2157U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "erff", 2158U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "erfl", 2159U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "exit", 2160U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "exp", 2161U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "exp2", 2162U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "exp2f", 2163U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "exp2l", 2164U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "expf", 2165U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
-    ExportDescriptor{ "expm1", 2166U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "expm1f", 2167U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "expm1l", 2168U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fabs", 2169U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "exp2f", 2163U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "exp2l", 2164U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "expf", 2165U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "expm1", 2166U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "expm1f", 2167U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "expm1l", 2168U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fabs", 2169U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "fclose", 2170U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fdim", 2171U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fdimf", 2172U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fdiml", 2173U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fdim", 2171U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fdimf", 2172U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fdiml", 2173U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "feclearexcept", 2174U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "fegetenv", 2175U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "fegetexceptflag", 2176U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2222,18 +2222,18 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "fgetwc", 2189U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "fgetws", 2190U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "floor", 2191U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "floorf", 2192U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "floorf", 2192U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "fma", 2193U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fmaf", 2194U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fmal", 2195U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fmax", 2196U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fmaxf", 2197U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fmaxl", 2198U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fmin", 2199U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fminf", 2200U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fminl", 2201U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fmaf", 2194U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fmal", 2195U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fmax", 2196U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fmaxf", 2197U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fmaxl", 2198U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fmin", 2199U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fminf", 2200U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "fminl", 2201U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "fmod", 2202U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "fmodf", 2203U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "fmodf", 2203U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "fopen", 2204U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "fopen_s", 2205U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "fputc", 2206U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2258,10 +2258,10 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "gets_s", 2225U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "getwc", 2226U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "getwchar", 2227U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "hypot", 2228U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "ilogb", 2229U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "ilogbf", 2230U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "ilogbl", 2231U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "hypot", 2228U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "ilogb", 2229U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "ilogbf", 2230U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "ilogbl", 2231U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "imaxabs", 2232U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "imaxdiv", 2233U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "is_wctype", 2234U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2295,38 +2295,38 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "labs", 2262U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ldexp", 2263U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ldiv", 2264U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "lgamma", 2265U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "lgammaf", 2266U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "lgammal", 2267U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "lgamma", 2265U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "lgammaf", 2266U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "lgammal", 2267U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "llabs", 2268U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "lldiv", 2269U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "llrint", 2270U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "llrintf", 2271U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "llrintl", 2272U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "llround", 2273U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "llroundf", 2274U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "llroundl", 2275U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "llrint", 2270U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "llrintf", 2271U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "llrintl", 2272U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "llround", 2273U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "llroundf", 2274U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "llroundl", 2275U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "localeconv", 2276U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "log", 2277U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "log10", 2278U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "log10f", 2279U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
-    ExportDescriptor{ "log1p", 2280U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "log1pf", 2281U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "log1pl", 2282U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "log10f", 2279U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "log1p", 2280U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "log1pf", 2281U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "log1pl", 2282U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "log2", 2283U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "log2f", 2284U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "log2l", 2285U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "logb", 2286U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "logbf", 2287U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "logbl", 2288U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "logf", 2289U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "log2f", 2284U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "log2l", 2285U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "logb", 2286U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "logbf", 2287U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "logbl", 2288U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "logf", 2289U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "longjmp", 2290U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "lrint", 2291U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "lrintf", 2292U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "lrintl", 2293U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "lround", 2294U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "lroundf", 2295U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "lroundl", 2296U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "lrint", 2291U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "lrintf", 2292U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "lrintl", 2293U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "lround", 2294U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "lroundf", 2295U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "lroundl", 2296U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "malloc", 2297U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "HeapAndAlgorithms", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "mblen", 2298U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "mbrlen", 2299U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2346,25 +2346,25 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "memmove_s", 2313U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "memset", 2314U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "modf", 2315U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "modff", 2316U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "modff", 2316U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "nan", 2317U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nanf", 2318U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nanl", 2319U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nearbyint", 2320U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nearbyintf", 2321U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nearbyintl", 2322U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nextafter", 2323U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nextafterf", 2324U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nextafterl", 2325U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nexttoward", 2326U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nexttowardf", 2327U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "nexttowardl", 2328U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nanf", 2318U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nanl", 2319U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nearbyint", 2320U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nearbyintf", 2321U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nearbyintl", 2322U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nextafter", 2323U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nextafterf", 2324U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nextafterl", 2325U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nexttoward", 2326U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nexttowardf", 2327U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "nexttowardl", 2328U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "norm", 2329U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "normf", 2330U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "norml", 2331U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "perror", 2332U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "pow", 2333U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "powf", 2334U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "powf", 2334U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "putc", 2335U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "putchar", 2336U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "puts", 2337U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2377,27 +2377,27 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "rand", 2344U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "rand_s", 2345U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "realloc", 2346U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "HeapAndAlloc", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "remainder", 2347U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "remainderf", 2348U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "remainderl", 2349U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "remainder", 2347U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "remainderf", 2348U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "remainderl", 2349U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "remove", 2350U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "remquo", 2351U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "remquof", 2352U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "remquol", 2353U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "remquo", 2351U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "remquof", 2352U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "remquol", 2353U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "rename", 2354U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "rewind", 2355U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "rint", 2356U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "rintf", 2357U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "rintl", 2358U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "rint", 2356U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "rintf", 2357U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "rintl", 2358U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "round", 2359U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "roundf", 2360U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "roundl", 2361U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "scalbln", 2362U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "scalblnf", 2363U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "scalblnl", 2364U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "scalbn", 2365U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "scalbnf", 2366U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "scalbnl", 2367U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "roundf", 2360U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "roundl", 2361U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "scalbln", 2362U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "scalblnf", 2363U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "scalblnl", 2364U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "scalbn", 2365U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "scalbnf", 2366U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "scalbnl", 2367U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "set_terminate", 2368U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "set_unexpected", 2369U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "setbuf", 2370U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -2406,11 +2406,11 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "setvbuf", 2373U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "signal", 2374U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "sin", 2375U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "sinf", 2376U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "sinf", 2376U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "sinh", 2377U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "sinhf", 2378U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "sinhf", 2378U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "sqrt", 2379U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "sqrtf", 2380U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "sqrtf", 2380U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "srand", 2381U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "strcat", 2382U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "StringAndMemory", AbiSource::ManualOracleVerified, 0, false },
     ExportDescriptor{ "strcat_s", 2383U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
@@ -2448,13 +2448,13 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "strxfrm", 2415U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "StringAndMemory", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "system", 2416U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "tan", 2417U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "tanf", 2418U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "tanf", 2418U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "tanh", 2419U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "tanhf", 2420U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
+    ExportDescriptor{ "tanhf", 2420U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "Math", AbiSource::UcrtSdkHeader, -1, false },
     ExportDescriptor{ "terminate", 2421U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
-    ExportDescriptor{ "tgamma", 2422U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "tgammaf", 2423U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "tgammal", 2424U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "tgamma", 2422U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "tgammaf", 2423U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "tgammal", 2424U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "tmpfile", 2425U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "tmpfile_s", 2426U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "StdioAndLocale", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "tmpnam", 2427U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::PdbIpiVerified, 0, false },
@@ -2465,8 +2465,8 @@ inline constexpr std::array<ExportDescriptor, 2484U> kExports{{
     ExportDescriptor{ "towlower", 2432U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "towupper", 2433U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "trunc", 2434U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "truncf", 2435U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
-    ExportDescriptor{ "truncl", 2436U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "truncf", 2435U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
+    ExportDescriptor{ "truncl", 2436U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "unexpected", 2437U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "Math", AbiSource::PdbIpiVerified, 0, false },
     ExportDescriptor{ "ungetc", 2438U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
     ExportDescriptor{ "ungetwc", 2439U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "GeneralExports", AbiSource::UcrtSdkHeader, 0, false },
@@ -5430,37 +5430,37 @@ using TFn_chdrive = std::int32_t(__cdecl*)(std::int32_t drive);
     }
     return (*fn)(drive);
 }
-/// @brief Dynamic wrapper for `_chgsign` (ord=182 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_chgsign = double(__cdecl*)(double xValue);
+/// @brief Reverses the sign bit of the supplied number. (ord=182 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_chgsign = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_chgsign, LoadError> Resolve_chgsign() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_chgsign>(s_cache, ModuleName, "_chgsign");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_chgsign(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_chgsign(double number) noexcept
 {
     const auto fn = Resolve_chgsign();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_chgsignf` (ord=183 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_chgsignf = float(__cdecl*)(float xValue);
+/// @brief Reverses the sign bit of the supplied number. (ord=183 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_chgsignf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_chgsignf, LoadError> Resolve_chgsignf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_chgsignf>(s_cache, ModuleName, "_chgsignf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_chgsignf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_chgsignf(float number) noexcept
 {
     const auto fn = Resolve_chgsignf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_chmod` (ord=184 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_chmod = std::int32_t(__cdecl*)(const char* fileName, std::int32_t mode);
@@ -5654,37 +5654,37 @@ using TFn_controlfp_s = std::int32_t(__cdecl*)(std::uint32_t* currentState, std:
     }
     return (*fn)(currentState, newValue, mask);
 }
-/// @brief Dynamic wrapper for `_copysign` (ord=196 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_copysign = double(__cdecl*)(double number, double sign);
+/// @brief Combines the magnitude of the first operand with the sign of the second. (ord=196 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_copysign = double(__cdecl*)(double magnitude, double signSource);
 [[nodiscard]] inline std::expected<TFn_copysign, LoadError> Resolve_copysign() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_copysign>(s_cache, ModuleName, "_copysign");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_copysign(double number, double sign) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_copysign(double magnitude, double signSource) noexcept
 {
     const auto fn = Resolve_copysign();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(number, sign);
+    return (*fn)(magnitude, signSource);
 }
-/// @brief Dynamic wrapper for `_copysignf` (ord=197 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_copysignf = float(__cdecl*)(float number, float sign);
+/// @brief Combines the magnitude of the first operand with the sign of the second. (ord=197 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_copysignf = float(__cdecl*)(float magnitude, float signSource);
 [[nodiscard]] inline std::expected<TFn_copysignf, LoadError> Resolve_copysignf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_copysignf>(s_cache, ModuleName, "_copysignf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_copysignf(float number, float sign) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_copysignf(float magnitude, float signSource) noexcept
 {
     const auto fn = Resolve_copysignf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(number, sign);
+    return (*fn)(magnitude, signSource);
 }
 /// @brief Dynamic wrapper for `_cputs` (ord=198 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_cputs = std::int32_t(__cdecl*)(const char* buffer);
@@ -5878,21 +5878,21 @@ using TFn_d_int = std::int16_t(__cdecl*)(double* px, std::int16_t xexp);
     }
     return (*fn)(px, xexp);
 }
-/// @brief Dynamic wrapper for `_dclass` (ord=210 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_dclass = std::int16_t(__cdecl*)(double xValue);
+/// @brief Classifies a floating-point input by its representation. (ord=210 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_dclass = std::int16_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_dclass, LoadError> Resolve_dclass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_dclass>(s_cache, ModuleName, "_dclass");
 }
-[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_dclass(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_dclass(double number) noexcept
 {
     const auto fn = Resolve_dclass();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_dexp` (ord=211 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_dexp = std::int16_t(__cdecl*)(double* px, double yValue, std::int32_t eoff);
@@ -5974,21 +5974,21 @@ using TFn_dnorm = std::int16_t(__cdecl*)(std::uint16_t* ps);
     }
     return (*fn)(ps);
 }
-/// @brief Dynamic wrapper for `_dpcomp` (ord=216 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_dpcomp = std::int32_t(__cdecl*)(double xValue, double yValue);
+/// @brief Compares two floating-point values and reports their ordering as a bit mask. (ord=216 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_dpcomp = std::int32_t(__cdecl*)(double first, double second);
 [[nodiscard]] inline std::expected<TFn_dpcomp, LoadError> Resolve_dpcomp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_dpcomp>(s_cache, ModuleName, "_dpcomp");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_dpcomp(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_dpcomp(double first, double second) noexcept
 {
     const auto fn = Resolve_dpcomp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
 /// @brief Dynamic wrapper for `_dpoly` (ord=217 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_dpoly = double(__cdecl*)(double xValue, const double* tab, std::int32_t count);
@@ -6022,21 +6022,21 @@ using TFn_dscale = std::int16_t(__cdecl*)(double* px, std::int32_t lexp);
     }
     return (*fn)(px, lexp);
 }
-/// @brief Dynamic wrapper for `_dsign` (ord=219 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_dsign = std::int32_t(__cdecl*)(double xValue);
+/// @brief Reads the sign bit independently of magnitude. (ord=219 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_dsign = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_dsign, LoadError> Resolve_dsign() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_dsign>(s_cache, ModuleName, "_dsign");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_dsign(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_dsign(double number) noexcept
 {
     const auto fn = Resolve_dsign();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_dsin` (ord=220 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_dsin = double(__cdecl*)(double xValue, std::uint32_t qoff);
@@ -6216,7 +6216,7 @@ using TFn_eof = std::int32_t(__cdecl*)(std::int32_t fileHandle);
     }
     return (*fn)(fileHandle);
 }
-/// @brief Dynamic wrapper for `_errno` (ord=231 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
+/// @brief Locates the current thread's C runtime error slot. Read it before another CRT operation can replace the error. (ord=231 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
 using TFn_errno = std::int32_t*(__cdecl*)();
 [[nodiscard]] inline std::expected<TFn_errno, LoadError> Resolve_errno() noexcept
 {
@@ -6509,21 +6509,21 @@ using TFn_fd_int = std::int16_t(__cdecl*)(float* px, std::int16_t xexp);
     }
     return (*fn)(px, xexp);
 }
-/// @brief Dynamic wrapper for `_fdclass` (ord=249 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_fdclass = std::int16_t(__cdecl*)(float xValue);
+/// @brief Classifies a floating-point input by its representation. (ord=249 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_fdclass = std::int16_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_fdclass, LoadError> Resolve_fdclass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_fdclass>(s_cache, ModuleName, "_fdclass");
 }
-[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_fdclass(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_fdclass(float number) noexcept
 {
     const auto fn = Resolve_fdclass();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_fdexp` (ord=250 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_fdexp = std::int16_t(__cdecl*)(float* px, float yValue, std::int32_t eoff);
@@ -6589,21 +6589,21 @@ using TFn_fdopen = FILE*(__cdecl*)(std::int32_t fileHandle, const char* mode);
     }
     return (*fn)(fileHandle, mode);
 }
-/// @brief Dynamic wrapper for `_fdpcomp` (ord=254 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_fdpcomp = std::int32_t(__cdecl*)(float xValue, float yValue);
+/// @brief Compares two floating-point values and reports their ordering as a bit mask. (ord=254 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_fdpcomp = std::int32_t(__cdecl*)(float first, float second);
 [[nodiscard]] inline std::expected<TFn_fdpcomp, LoadError> Resolve_fdpcomp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_fdpcomp>(s_cache, ModuleName, "_fdpcomp");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_fdpcomp(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_fdpcomp(float first, float second) noexcept
 {
     const auto fn = Resolve_fdpcomp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
 /// @brief Dynamic wrapper for `_fdpoly` (ord=255 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_fdpoly = float(__cdecl*)(float xValue, const float* tab, std::int32_t count);
@@ -6637,21 +6637,21 @@ using TFn_fdscale = std::int16_t(__cdecl*)(float* px, std::int32_t lexp);
     }
     return (*fn)(px, lexp);
 }
-/// @brief Dynamic wrapper for `_fdsign` (ord=257 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_fdsign = std::int32_t(__cdecl*)(float xValue);
+/// @brief Reads the sign bit independently of magnitude. (ord=257 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_fdsign = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_fdsign, LoadError> Resolve_fdsign() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_fdsign>(s_cache, ModuleName, "_fdsign");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_fdsign(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_fdsign(float number) noexcept
 {
     const auto fn = Resolve_fdsign();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_fdsin` (ord=258 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_fdsin = float(__cdecl*)(float xValue, std::uint32_t qoff);
@@ -6973,37 +6973,37 @@ using TFn_findnext64i32 = std::int32_t(__cdecl*)(std::intptr_t findHandle, void*
     }
     return (*fn)(findHandle, findData);
 }
-/// @brief Dynamic wrapper for `_finite` (ord=278 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_finite = std::int32_t(__cdecl*)(double xValue);
+/// @brief Checks whether a value is finite. (ord=278 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_finite = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_finite, LoadError> Resolve_finite() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_finite>(s_cache, ModuleName, "_finite");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_finite(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_finite(double number) noexcept
 {
     const auto fn = Resolve_finite();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_finitef` (ord=279 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFn_finitef = std::int32_t(__cdecl*)(float xValue);
+/// @brief Checks whether a value is finite. (ord=279 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFn_finitef = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_finitef, LoadError> Resolve_finitef() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_finitef>(s_cache, ModuleName, "_finitef");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_finitef(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_finitef(float number) noexcept
 {
     const auto fn = Resolve_finitef();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_flushall` (ord=280 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_flushall = std::int32_t(__cdecl*)();
@@ -7021,37 +7021,37 @@ using TFn_flushall = std::int32_t(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `_fpclass` (ord=281 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_fpclass = std::int32_t(__cdecl*)(double xValue);
+/// @brief Distinguishes signs and numerical classes, including signed zero and infinity. (ord=281 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_fpclass = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_fpclass, LoadError> Resolve_fpclass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_fpclass>(s_cache, ModuleName, "_fpclass");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_fpclass(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_fpclass(double number) noexcept
 {
     const auto fn = Resolve_fpclass();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_fpclassf` (ord=282 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFn_fpclassf = std::int32_t(__cdecl*)(float xValue);
+/// @brief Distinguishes signs and numerical classes, including signed zero and infinity. (ord=282 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFn_fpclassf = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_fpclassf, LoadError> Resolve_fpclassf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_fpclassf>(s_cache, ModuleName, "_fpclassf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_fpclassf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_fpclassf(float number) noexcept
 {
     const auto fn = Resolve_fpclassf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=283 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_fpieee_flt = std::int32_t(__cdecl*)(std::uint32_t exceptionCode, void* eXCEPTION_POINTERS, void* handler);
@@ -7715,13 +7715,13 @@ using TFn_get_initial_wide_environment = wchar_t**(__cdecl*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `_get_invalid_parameter_handler` (ord=324 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_get_invalid_parameter_handler = void*(__cdecl*)();
+using TFn_get_invalid_parameter_handler = _invalid_parameter_handler(__cdecl*)();
 [[nodiscard]] inline std::expected<TFn_get_invalid_parameter_handler, LoadError> Resolve_get_invalid_parameter_handler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_get_invalid_parameter_handler>(s_cache, ModuleName, "_get_invalid_parameter_handler");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_get_invalid_parameter_handler() noexcept
+[[nodiscard]] inline std::expected<_invalid_parameter_handler, LoadError> Invoke_get_invalid_parameter_handler() noexcept
 {
     const auto fn = Resolve_get_invalid_parameter_handler();
     if (!fn)
@@ -7843,13 +7843,13 @@ using TFn_get_terminate = void*(__cdecl*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `_get_thread_local_invalid_parameter_handler` (ord=332 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_get_thread_local_invalid_parameter_handler = void*(__cdecl*)();
+using TFn_get_thread_local_invalid_parameter_handler = _invalid_parameter_handler(__cdecl*)();
 [[nodiscard]] inline std::expected<TFn_get_thread_local_invalid_parameter_handler, LoadError> Resolve_get_thread_local_invalid_parameter_handler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_get_thread_local_invalid_parameter_handler>(s_cache, ModuleName, "_get_thread_local_invalid_parameter_handler");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_get_thread_local_invalid_parameter_handler() noexcept
+[[nodiscard]] inline std::expected<_invalid_parameter_handler, LoadError> Invoke_get_thread_local_invalid_parameter_handler() noexcept
 {
     const auto fn = Resolve_get_thread_local_invalid_parameter_handler();
     if (!fn)
@@ -8418,37 +8418,37 @@ using TFn_heapwalk = std::int32_t(__cdecl*)(void* entryInfo);
     }
     return (*fn)(entryInfo);
 }
-/// @brief Dynamic wrapper for `_hypot` (ord=368 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_hypot = double(__cdecl*)(double xValue, double yValue);
+/// @brief Computes the length of a right triangle's hypotenuse from its two signed legs. (ord=368 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_hypot = double(__cdecl*)(double firstLeg, double secondLeg);
 [[nodiscard]] inline std::expected<TFn_hypot, LoadError> Resolve_hypot() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_hypot>(s_cache, ModuleName, "_hypot");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_hypot(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_hypot(double firstLeg, double secondLeg) noexcept
 {
     const auto fn = Resolve_hypot();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(firstLeg, secondLeg);
 }
-/// @brief Dynamic wrapper for `_hypotf` (ord=369 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_hypotf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Computes the length of a right triangle's hypotenuse from its two signed legs. (ord=369 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_hypotf = float(__cdecl*)(float firstLeg, float secondLeg);
 [[nodiscard]] inline std::expected<TFn_hypotf, LoadError> Resolve_hypotf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_hypotf>(s_cache, ModuleName, "_hypotf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_hypotf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_hypotf(float firstLeg, float secondLeg) noexcept
 {
     const auto fn = Resolve_hypotf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(firstLeg, secondLeg);
 }
 /// @brief Dynamic wrapper for `_i64toa` (ord=370 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_i64toa = char*(__cdecl*)(std::int64_t value, char* buffer, std::int32_t radix);
@@ -9830,37 +9830,37 @@ using TFn_ismbstrail_l = std::int32_t(__cdecl*)(const std::uint8_t* string, cons
     }
     return (*fn)(string, pos, locale);
 }
-/// @brief Dynamic wrapper for `_isnan` (ord=456 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_isnan = std::int32_t(__cdecl*)(double xValue);
+/// @brief Checks whether a floating-point value represents NaN. (ord=456 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_isnan = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_isnan, LoadError> Resolve_isnan() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isnan>(s_cache, ModuleName, "_isnan");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isnan(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isnan(double number) noexcept
 {
     const auto fn = Resolve_isnan();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_isnanf` (ord=457 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFn_isnanf = std::int32_t(__cdecl*)(float xValue);
+/// @brief Checks whether a floating-point value represents NaN. (ord=457 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFn_isnanf = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_isnanf, LoadError> Resolve_isnanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_isnanf>(s_cache, ModuleName, "_isnanf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isnanf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_isnanf(float number) noexcept
 {
     const auto fn = Resolve_isnanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_isprint_l` (ord=458 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_isprint_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
@@ -10183,20 +10183,20 @@ using TFn_isxdigit_l = std::int32_t(__cdecl*)(std::int32_t ch, void* locale);
     return (*fn)(ch, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=478 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_itoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t value2);
+using TFn_itoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_itoa, LoadError> Resolve_itoa() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_itoa>(s_cache, ModuleName, "_itoa");
 }
-[[nodiscard]] inline std::expected<char*, LoadError> Invoke_itoa(std::int32_t value, char* buffer, std::int32_t value2) noexcept
+[[nodiscard]] inline std::expected<char*, LoadError> Invoke_itoa(std::int32_t value, char* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_itoa();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value, buffer, value2);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_itoa_s` (ord=479 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_itoa_s = std::int32_t(__cdecl*)(std::int32_t value, char* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -10215,20 +10215,20 @@ using TFn_itoa_s = std::int32_t(__cdecl*)(std::int32_t value, char* buffer, std:
     return (*fn)(value, buffer, bufferCount, radix);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=480 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_itow = wchar_t*(__cdecl*)(std::int32_t value, wchar_t* buffer, std::int32_t value2);
+using TFn_itow = wchar_t*(__cdecl*)(std::int32_t value, wchar_t* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_itow, LoadError> Resolve_itow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_itow>(s_cache, ModuleName, "_itow");
 }
-[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_itow(std::int32_t value, wchar_t* buffer, std::int32_t value2) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_itow(std::int32_t value, wchar_t* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_itow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value, buffer, value2);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_itow_s` (ord=481 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_itow_s = std::int32_t(__cdecl*)(std::int32_t value, wchar_t* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -10326,21 +10326,21 @@ using TFn_ld_int = std::int16_t(__cdecl*)(double* px, std::int16_t xexp);
     }
     return (*fn)(px, xexp);
 }
-/// @brief Dynamic wrapper for `_ldclass` (ord=487 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ldclass = std::int16_t(__cdecl*)(double xValue);
+/// @brief Classifies a floating-point input by its representation. (ord=487 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ldclass = std::int16_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_ldclass, LoadError> Resolve_ldclass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ldclass>(s_cache, ModuleName, "_ldclass");
 }
-[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_ldclass(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_ldclass(double number) noexcept
 {
     const auto fn = Resolve_ldclass();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_ldexp` (ord=488 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_ldexp = std::int16_t(__cdecl*)(double* px, double yValue, std::int32_t eoff);
@@ -10374,21 +10374,21 @@ using TFn_ldlog = double(__cdecl*)(double xValue, std::int32_t baseflag);
     }
     return (*fn)(xValue, baseflag);
 }
-/// @brief Dynamic wrapper for `_ldpcomp` (ord=490 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ldpcomp = std::int32_t(__cdecl*)(double xValue, double yValue);
+/// @brief Compares two floating-point values and reports their ordering as a bit mask. (ord=490 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ldpcomp = std::int32_t(__cdecl*)(double first, double second);
 [[nodiscard]] inline std::expected<TFn_ldpcomp, LoadError> Resolve_ldpcomp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ldpcomp>(s_cache, ModuleName, "_ldpcomp");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ldpcomp(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ldpcomp(double first, double second) noexcept
 {
     const auto fn = Resolve_ldpcomp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
 /// @brief Dynamic wrapper for `_ldpoly` (ord=491 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_ldpoly = double(__cdecl*)(double xValue, const double* tab, std::int32_t count);
@@ -10422,21 +10422,21 @@ using TFn_ldscale = std::int16_t(__cdecl*)(double* px, std::int32_t lexp);
     }
     return (*fn)(px, lexp);
 }
-/// @brief Dynamic wrapper for `_ldsign` (ord=493 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_ldsign = std::int32_t(__cdecl*)(double xValue);
+/// @brief Reads the sign bit independently of magnitude. (ord=493 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_ldsign = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_ldsign, LoadError> Resolve_ldsign() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ldsign>(s_cache, ModuleName, "_ldsign");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ldsign(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_ldsign(double number) noexcept
 {
     const auto fn = Resolve_ldsign();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_ldsin` (ord=494 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_ldsin = double(__cdecl*)(double xValue, std::uint32_t qoff);
@@ -10665,37 +10665,37 @@ using TFn_locking = std::int32_t(__cdecl*)(std::int32_t fileHandle, std::int32_t
     }
     return (*fn)(fileHandle, lockMode, numOfBytes);
 }
-/// @brief Dynamic wrapper for `_logb` (ord=508 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_logb = double(__cdecl*)(double xValue);
+/// @brief Extracts the unbiased binary exponent of the magnitude of a floating-point value. (ord=508 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_logb = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_logb, LoadError> Resolve_logb() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_logb>(s_cache, ModuleName, "_logb");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_logb(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_logb(double number) noexcept
 {
     const auto fn = Resolve_logb();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_logbf` (ord=509 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFn_logbf = float(__cdecl*)(float xValue);
+/// @brief Extracts the unbiased binary exponent of the magnitude of a floating-point value. (ord=509 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFn_logbf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_logbf, LoadError> Resolve_logbf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_logbf>(s_cache, ModuleName, "_logbf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_logbf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_logbf(float number) noexcept
 {
     const auto fn = Resolve_logbf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_lrotl` (ord=510 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_lrotl = std::uint32_t(__cdecl*)(std::uint32_t value, std::int32_t shift);
@@ -10794,20 +10794,20 @@ using TFn_lseeki64 = std::int64_t(__cdecl*)(std::int32_t fileHandle, std::int64_
     return (*fn)(fileHandle, offset, origin);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=516 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_ltoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t value2);
+using TFn_ltoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_ltoa, LoadError> Resolve_ltoa() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ltoa>(s_cache, ModuleName, "_ltoa");
 }
-[[nodiscard]] inline std::expected<char*, LoadError> Invoke_ltoa(std::int32_t value, char* buffer, std::int32_t value2) noexcept
+[[nodiscard]] inline std::expected<char*, LoadError> Invoke_ltoa(std::int32_t value, char* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_ltoa();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value, buffer, value2);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_ltoa_s` (ord=517 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_ltoa_s = std::int32_t(__cdecl*)(std::int32_t value, char* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -10826,20 +10826,20 @@ using TFn_ltoa_s = std::int32_t(__cdecl*)(std::int32_t value, char* buffer, std:
     return (*fn)(value, buffer, bufferCount, radix);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=518 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_ltow = wchar_t*(__cdecl*)(std::int32_t value, wchar_t* buffer, std::int32_t value2);
+using TFn_ltow = wchar_t*(__cdecl*)(std::int32_t value, wchar_t* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_ltow, LoadError> Resolve_ltow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ltow>(s_cache, ModuleName, "_ltow");
 }
-[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_ltow(std::int32_t value, wchar_t* buffer, std::int32_t value2) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_ltow(std::int32_t value, wchar_t* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_ltow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value, buffer, value2);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_ltow_s` (ord=519 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_ltow_s = std::int32_t(__cdecl*)(std::int32_t value, wchar_t* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -13255,37 +13255,37 @@ using TFn_msize = std::size_t(__cdecl*)(void* block);
     }
     return (*fn)(block);
 }
-/// @brief Dynamic wrapper for `_nextafter` (ord=670 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_nextafter = double(__cdecl*)(double xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. (ord=670 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_nextafter = double(__cdecl*)(double start, double target);
 [[nodiscard]] inline std::expected<TFn_nextafter, LoadError> Resolve_nextafter() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_nextafter>(s_cache, ModuleName, "_nextafter");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_nextafter(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_nextafter(double start, double target) noexcept
 {
     const auto fn = Resolve_nextafter();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `_nextafterf` (ord=671 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFn_nextafterf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Moves one representable step from the starting value toward the target. (ord=671 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFn_nextafterf = float(__cdecl*)(float start, float target);
 [[nodiscard]] inline std::expected<TFn_nextafterf, LoadError> Resolve_nextafterf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_nextafterf>(s_cache, ModuleName, "_nextafterf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_nextafterf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_nextafterf(float start, float target) noexcept
 {
     const auto fn = Resolve_nextafterf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
 /// @brief Dynamic wrapper for `_o__Getdays` (ord=672 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_Getdays = char*(__cdecl*)();
@@ -15165,21 +15165,21 @@ using TFn_o_d_int = std::int16_t(__cdecl*)(double* px, std::int16_t xexp);
     }
     return (*fn)(px, xexp);
 }
-/// @brief Dynamic wrapper for `_o__dclass` (ord=789 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_dclass = std::int16_t(__cdecl*)(double xValue);
+/// @brief Classifies a floating-point input by its representation. This OneCore entry dispatches to _dclass in the selected CRT state on build 26340. (ord=789 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_dclass = std::int16_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_dclass, LoadError> Resolve_o_dclass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_dclass>(s_cache, ModuleName, "_o__dclass");
 }
-[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_o_dclass(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_o_dclass(double number) noexcept
 {
     const auto fn = Resolve_o_dclass();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_o__difftime32` (ord=790 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_difftime32 = double(__cdecl*)(std::int32_t time1, std::int32_t time2);
@@ -15245,21 +15245,21 @@ using TFn_o_dnorm = std::int16_t(__cdecl*)(std::uint16_t* ps);
     }
     return (*fn)(ps);
 }
-/// @brief Dynamic wrapper for `_o__dpcomp` (ord=794 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_dpcomp = std::int32_t(__cdecl*)(double xValue, double yValue);
+/// @brief Compares two floating-point values and reports their ordering as a bit mask. This OneCore entry dispatches to _dpcomp in the selected CRT state on build 26340. (ord=794 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_dpcomp = std::int32_t(__cdecl*)(double first, double second);
 [[nodiscard]] inline std::expected<TFn_o_dpcomp, LoadError> Resolve_o_dpcomp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_dpcomp>(s_cache, ModuleName, "_o__dpcomp");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_dpcomp(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_dpcomp(double first, double second) noexcept
 {
     const auto fn = Resolve_o_dpcomp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
 /// @brief Dynamic wrapper for `_o__dpoly` (ord=795 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_dpoly = double(__cdecl*)(double xValue, const double* tab, std::int32_t count);
@@ -15293,21 +15293,21 @@ using TFn_o_dscale = std::int16_t(__cdecl*)(double* px, std::int32_t lexp);
     }
     return (*fn)(px, lexp);
 }
-/// @brief Dynamic wrapper for `_o__dsign` (ord=797 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_dsign = std::int32_t(__cdecl*)(double xValue);
+/// @brief Reads the sign bit independently of magnitude. This OneCore entry dispatches to _dsign in the selected CRT state on build 26340. (ord=797 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_dsign = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_dsign, LoadError> Resolve_o_dsign() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_dsign>(s_cache, ModuleName, "_o__dsign");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_dsign(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_dsign(double number) noexcept
 {
     const auto fn = Resolve_o_dsign();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_o__dsin` (ord=798 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_dsin = double(__cdecl*)(double xValue, std::uint32_t qoff);
@@ -15487,7 +15487,7 @@ using TFn_o_eof = std::int32_t(__cdecl*)(std::int32_t fileHandle);
     }
     return (*fn)(fileHandle);
 }
-/// @brief Dynamic wrapper for `_o__errno` (ord=809 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
+/// @brief Locates the current thread's C runtime error slot. Read it before another CRT operation can replace the error. This OneCore entry dispatches to _errno in the selected CRT state on build 26340. (ord=809 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
 using TFn_o_errno = std::int32_t*(__cdecl*)();
 [[nodiscard]] inline std::expected<TFn_o_errno, LoadError> Resolve_o_errno() noexcept
 {
@@ -15712,21 +15712,21 @@ using TFn_o_fd_int = std::int16_t(__cdecl*)(float* px, std::int16_t xexp);
     }
     return (*fn)(px, xexp);
 }
-/// @brief Dynamic wrapper for `_o__fdclass` (ord=823 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_fdclass = std::int16_t(__cdecl*)(float xValue);
+/// @brief Classifies a floating-point input by its representation. This OneCore entry dispatches to _fdclass in the selected CRT state on build 26340. (ord=823 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_fdclass = std::int16_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_fdclass, LoadError> Resolve_o_fdclass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fdclass>(s_cache, ModuleName, "_o__fdclass");
 }
-[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_o_fdclass(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_o_fdclass(float number) noexcept
 {
     const auto fn = Resolve_o_fdclass();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_o__fdexp` (ord=824 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_fdexp = std::int16_t(__cdecl*)(float* px, float yValue, std::int32_t eoff);
@@ -15776,21 +15776,21 @@ using TFn_o_fdopen = FILE*(__cdecl*)(std::int32_t fileHandle, const char* mode);
     }
     return (*fn)(fileHandle, mode);
 }
-/// @brief Dynamic wrapper for `_o__fdpcomp` (ord=827 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_fdpcomp = std::int32_t(__cdecl*)(float xValue, float yValue);
+/// @brief Compares two floating-point values and reports their ordering as a bit mask. This OneCore entry dispatches to _fdpcomp in the selected CRT state on build 26340. (ord=827 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_fdpcomp = std::int32_t(__cdecl*)(float first, float second);
 [[nodiscard]] inline std::expected<TFn_o_fdpcomp, LoadError> Resolve_o_fdpcomp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fdpcomp>(s_cache, ModuleName, "_o__fdpcomp");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_fdpcomp(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_fdpcomp(float first, float second) noexcept
 {
     const auto fn = Resolve_o_fdpcomp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
 /// @brief Dynamic wrapper for `_o__fdpoly` (ord=828 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_fdpoly = float(__cdecl*)(float xValue, const float* tab, std::int32_t count);
@@ -15824,21 +15824,21 @@ using TFn_o_fdscale = std::int16_t(__cdecl*)(float* px, std::int32_t lexp);
     }
     return (*fn)(px, lexp);
 }
-/// @brief Dynamic wrapper for `_o__fdsign` (ord=830 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_fdsign = std::int32_t(__cdecl*)(float xValue);
+/// @brief Reads the sign bit independently of magnitude. This OneCore entry dispatches to _fdsign in the selected CRT state on build 26340. (ord=830 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_fdsign = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_fdsign, LoadError> Resolve_o_fdsign() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fdsign>(s_cache, ModuleName, "_o__fdsign");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_fdsign(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_fdsign(float number) noexcept
 {
     const auto fn = Resolve_o_fdsign();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_o__fdsin` (ord=831 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_fdsin = float(__cdecl*)(float xValue, std::uint32_t qoff);
@@ -16144,37 +16144,37 @@ using TFn_o_flushall = std::int32_t(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `_o__fpclass` (ord=850 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_fpclass = std::int32_t(__cdecl*)(double xValue);
+/// @brief Distinguishes signs and numerical classes, including signed zero and infinity. This OneCore entry dispatches to _fpclass in the selected CRT state on build 26340. (ord=850 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_fpclass = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_fpclass, LoadError> Resolve_o_fpclass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fpclass>(s_cache, ModuleName, "_o__fpclass");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_fpclass(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_fpclass(double number) noexcept
 {
     const auto fn = Resolve_o_fpclass();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o__fpclassf` (ord=851 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_fpclassf = std::int32_t(__cdecl*)(float xValue);
+/// @brief Distinguishes signs and numerical classes, including signed zero and infinity. This OneCore entry dispatches to _fpclassf in the selected CRT state on build 26340. (ord=851 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_fpclassf = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_fpclassf, LoadError> Resolve_o_fpclassf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fpclassf>(s_cache, ModuleName, "_o__fpclassf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_fpclassf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_fpclassf(float number) noexcept
 {
     const auto fn = Resolve_o_fpclassf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_o__fputc_nolock` (ord=852 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_fputc_nolock = std::int32_t(__cdecl*)(std::int32_t character, FILE* stream);
@@ -16773,13 +16773,13 @@ using TFn_o_get_initial_wide_environment = wchar_t**(__cdecl*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `_o__get_invalid_parameter_handler` (ord=889 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_get_invalid_parameter_handler = void*(__cdecl*)();
+using TFn_o_get_invalid_parameter_handler = _invalid_parameter_handler(__cdecl*)();
 [[nodiscard]] inline std::expected<TFn_o_get_invalid_parameter_handler, LoadError> Resolve_o_get_invalid_parameter_handler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_get_invalid_parameter_handler>(s_cache, ModuleName, "_o__get_invalid_parameter_handler");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_get_invalid_parameter_handler() noexcept
+[[nodiscard]] inline std::expected<_invalid_parameter_handler, LoadError> Invoke_o_get_invalid_parameter_handler() noexcept
 {
     const auto fn = Resolve_o_get_invalid_parameter_handler();
     if (!fn)
@@ -16869,13 +16869,13 @@ using TFn_o_get_terminate = void*(__cdecl*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `_o__get_thread_local_invalid_parameter_handler` (ord=895 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_get_thread_local_invalid_parameter_handler = void*(__cdecl*)();
+using TFn_o_get_thread_local_invalid_parameter_handler = _invalid_parameter_handler(__cdecl*)();
 [[nodiscard]] inline std::expected<TFn_o_get_thread_local_invalid_parameter_handler, LoadError> Resolve_o_get_thread_local_invalid_parameter_handler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_get_thread_local_invalid_parameter_handler>(s_cache, ModuleName, "_o__get_thread_local_invalid_parameter_handler");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_get_thread_local_invalid_parameter_handler() noexcept
+[[nodiscard]] inline std::expected<_invalid_parameter_handler, LoadError> Invoke_o_get_thread_local_invalid_parameter_handler() noexcept
 {
     const auto fn = Resolve_o_get_thread_local_invalid_parameter_handler();
     if (!fn)
@@ -17380,37 +17380,37 @@ using TFn_o_heapmin = std::int32_t(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `_o__hypot` (ord=927 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_hypot = double(__cdecl*)(double xValue, double yValue);
+/// @brief Computes the length of a right triangle's hypotenuse from its two signed legs. This OneCore entry dispatches to _hypot in the selected CRT state on build 26340. (ord=927 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_hypot = double(__cdecl*)(double firstLeg, double secondLeg);
 [[nodiscard]] inline std::expected<TFn_o_hypot, LoadError> Resolve_o_hypot() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_hypot>(s_cache, ModuleName, "_o__hypot");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_hypot(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_hypot(double firstLeg, double secondLeg) noexcept
 {
     const auto fn = Resolve_o_hypot();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(firstLeg, secondLeg);
 }
-/// @brief Dynamic wrapper for `_o__hypotf` (ord=928 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_hypotf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Computes the length of a right triangle's hypotenuse from its two signed legs. This OneCore entry dispatches to _hypotf in the selected CRT state on build 26340. (ord=928 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_hypotf = float(__cdecl*)(float firstLeg, float secondLeg);
 [[nodiscard]] inline std::expected<TFn_o_hypotf, LoadError> Resolve_o_hypotf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_hypotf>(s_cache, ModuleName, "_o__hypotf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_hypotf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_hypotf(float firstLeg, float secondLeg) noexcept
 {
     const auto fn = Resolve_o_hypotf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(firstLeg, secondLeg);
 }
 /// @brief Dynamic wrapper for `_o__i64toa` (ord=929 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_i64toa = char*(__cdecl*)(std::int64_t value, char* buffer, std::int32_t radix);
@@ -18631,20 +18631,20 @@ using TFn_o_iswctype_l = std::int32_t(__cdecl*)(std::uint16_t ch, std::uint16_t 
     return (*fn)(ch, type, locale);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1005 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_itoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t value2);
+using TFn_o_itoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_o_itoa, LoadError> Resolve_o_itoa() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_itoa>(s_cache, ModuleName, "_o__itoa");
 }
-[[nodiscard]] inline std::expected<char*, LoadError> Invoke_o_itoa(std::int32_t value, char* buffer, std::int32_t value2) noexcept
+[[nodiscard]] inline std::expected<char*, LoadError> Invoke_o_itoa(std::int32_t value, char* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_o_itoa();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value, buffer, value2);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_o__itoa_s` (ord=1006 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_itoa_s = std::int32_t(__cdecl*)(std::int32_t value, char* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -18663,20 +18663,20 @@ using TFn_o_itoa_s = std::int32_t(__cdecl*)(std::int32_t value, char* buffer, st
     return (*fn)(value, buffer, bufferCount, radix);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1007 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_itow = wchar_t*(__cdecl*)(std::int32_t value, wchar_t* buffer, std::int32_t value2);
+using TFn_o_itow = wchar_t*(__cdecl*)(std::int32_t value, wchar_t* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_o_itow, LoadError> Resolve_o_itow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_itow>(s_cache, ModuleName, "_o__itow");
 }
-[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_o_itow(std::int32_t value, wchar_t* buffer, std::int32_t value2) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_o_itow(std::int32_t value, wchar_t* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_o_itow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value, buffer, value2);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_o__itow_s` (ord=1008 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_itow_s = std::int32_t(__cdecl*)(std::int32_t value, wchar_t* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -18774,21 +18774,21 @@ using TFn_o_ld_int = std::int16_t(__cdecl*)(double* px, std::int16_t xexp);
     }
     return (*fn)(px, xexp);
 }
-/// @brief Dynamic wrapper for `_o__ldclass` (ord=1014 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ldclass = std::int16_t(__cdecl*)(double xValue);
+/// @brief Classifies a floating-point input by its representation. This OneCore entry dispatches to _ldclass in the selected CRT state on build 26340. (ord=1014 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ldclass = std::int16_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_ldclass, LoadError> Resolve_o_ldclass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ldclass>(s_cache, ModuleName, "_o__ldclass");
 }
-[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_o_ldclass(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int16_t, LoadError> Invoke_o_ldclass(double number) noexcept
 {
     const auto fn = Resolve_o_ldclass();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_o__ldexp` (ord=1015 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_ldexp = std::int16_t(__cdecl*)(double* px, double yValue, std::int32_t eoff);
@@ -18822,21 +18822,21 @@ using TFn_o_ldlog = double(__cdecl*)(double xValue, std::int32_t baseflag);
     }
     return (*fn)(xValue, baseflag);
 }
-/// @brief Dynamic wrapper for `_o__ldpcomp` (ord=1017 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ldpcomp = std::int32_t(__cdecl*)(double xValue, double yValue);
+/// @brief Compares two floating-point values and reports their ordering as a bit mask. This OneCore entry dispatches to _ldpcomp in the selected CRT state on build 26340. (ord=1017 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ldpcomp = std::int32_t(__cdecl*)(double first, double second);
 [[nodiscard]] inline std::expected<TFn_o_ldpcomp, LoadError> Resolve_o_ldpcomp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ldpcomp>(s_cache, ModuleName, "_o__ldpcomp");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ldpcomp(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ldpcomp(double first, double second) noexcept
 {
     const auto fn = Resolve_o_ldpcomp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
 /// @brief Dynamic wrapper for `_o__ldpoly` (ord=1018 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_ldpoly = double(__cdecl*)(double xValue, const double* tab, std::int32_t count);
@@ -18870,21 +18870,21 @@ using TFn_o_ldscale = std::int16_t(__cdecl*)(double* px, std::int32_t lexp);
     }
     return (*fn)(px, lexp);
 }
-/// @brief Dynamic wrapper for `_o__ldsign` (ord=1020 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ldsign = std::int32_t(__cdecl*)(double xValue);
+/// @brief Reads the sign bit independently of magnitude. This OneCore entry dispatches to _ldsign in the selected CRT state on build 26340. (ord=1020 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ldsign = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_ldsign, LoadError> Resolve_o_ldsign() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ldsign>(s_cache, ModuleName, "_o__ldsign");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ldsign(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_ldsign(double number) noexcept
 {
     const auto fn = Resolve_o_ldsign();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_o__ldsin` (ord=1021 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_ldsin = double(__cdecl*)(double xValue, std::uint32_t qoff);
@@ -19079,37 +19079,37 @@ using TFn_o_locking = std::int32_t(__cdecl*)(std::int32_t fileHandle, std::int32
     }
     return (*fn)(fileHandle, lockMode, numOfBytes);
 }
-/// @brief Dynamic wrapper for `_o__logb` (ord=1033 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_logb = double(__cdecl*)(double xValue);
+/// @brief Extracts the unbiased binary exponent of the magnitude of a floating-point value. This OneCore entry dispatches to _logb in the selected CRT state on build 26340. (ord=1033 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_logb = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_logb, LoadError> Resolve_o_logb() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_logb>(s_cache, ModuleName, "_o__logb");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_logb(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_logb(double number) noexcept
 {
     const auto fn = Resolve_o_logb();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o__logbf` (ord=1034 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_logbf = float(__cdecl*)(float xValue);
+/// @brief Extracts the unbiased binary exponent of the magnitude of a floating-point value. This OneCore entry dispatches to _logbf in the selected CRT state on build 26340. (ord=1034 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_logbf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_logbf, LoadError> Resolve_o_logbf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_logbf>(s_cache, ModuleName, "_o__logbf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_logbf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_logbf(float number) noexcept
 {
     const auto fn = Resolve_o_logbf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1035 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_lsearch = void*(__cdecl*)(const void* key, void* base, std::uint32_t* numOfElements, std::uint32_t sizeOfElements, void* compareFunction);
@@ -19176,20 +19176,20 @@ using TFn_o_lseeki64 = std::int64_t(__cdecl*)(std::int32_t fileHandle, std::int6
     return (*fn)(fileHandle, offset, origin);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1039 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_ltoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t value2);
+using TFn_o_ltoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_o_ltoa, LoadError> Resolve_o_ltoa() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ltoa>(s_cache, ModuleName, "_o__ltoa");
 }
-[[nodiscard]] inline std::expected<char*, LoadError> Invoke_o_ltoa(std::int32_t value, char* buffer, std::int32_t value2) noexcept
+[[nodiscard]] inline std::expected<char*, LoadError> Invoke_o_ltoa(std::int32_t value, char* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_o_ltoa();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value, buffer, value2);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_o__ltoa_s` (ord=1040 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_ltoa_s = std::int32_t(__cdecl*)(std::int32_t value, char* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -19208,20 +19208,20 @@ using TFn_o_ltoa_s = std::int32_t(__cdecl*)(std::int32_t value, char* buffer, st
     return (*fn)(value, buffer, bufferCount, radix);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1041 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_ltow = wchar_t*(__cdecl*)(std::int32_t value, wchar_t* buffer, std::int32_t value2);
+using TFn_o_ltow = wchar_t*(__cdecl*)(std::int32_t value, wchar_t* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_o_ltow, LoadError> Resolve_o_ltow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ltow>(s_cache, ModuleName, "_o__ltow");
 }
-[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_o_ltow(std::int32_t value, wchar_t* buffer, std::int32_t value2) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_o_ltow(std::int32_t value, wchar_t* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_o_ltow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value, buffer, value2);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_o__ltow_s` (ord=1042 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_ltow_s = std::int32_t(__cdecl*)(std::int32_t value, wchar_t* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -21594,37 +21594,37 @@ using TFn_o_msize = std::size_t(__cdecl*)(void* block);
     }
     return (*fn)(block);
 }
-/// @brief Dynamic wrapper for `_o__nextafter` (ord=1190 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nextafter = double(__cdecl*)(double xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. This OneCore entry dispatches to _nextafter in the selected CRT state on build 26340. (ord=1190 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nextafter = double(__cdecl*)(double start, double target);
 [[nodiscard]] inline std::expected<TFn_o_nextafter, LoadError> Resolve_o_nextafter() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nextafter>(s_cache, ModuleName, "_o__nextafter");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nextafter(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nextafter(double start, double target) noexcept
 {
     const auto fn = Resolve_o_nextafter();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `_o__nextafterf` (ord=1191 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_nextafterf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Moves one representable step from the starting value toward the target. This OneCore entry dispatches to _nextafterf in the selected CRT state on build 26340. (ord=1191 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_nextafterf = float(__cdecl*)(float start, float target);
 [[nodiscard]] inline std::expected<TFn_o_nextafterf, LoadError> Resolve_o_nextafterf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nextafterf>(s_cache, ModuleName, "_o__nextafterf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_nextafterf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_nextafterf(float start, float target) noexcept
 {
     const auto fn = Resolve_o_nextafterf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
 /// @brief Dynamic wrapper for `_o__open_osfhandle` (ord=1192 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_open_osfhandle = std::int32_t(__cdecl*)(std::intptr_t OSFileHandle, std::int32_t flags);
@@ -21978,37 +21978,37 @@ using TFn_o_rmtmp = std::int32_t(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `_o__scalb` (ord=1214 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_scalb = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. This OneCore entry dispatches to _scalb in the selected CRT state on build 26340. (ord=1214 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_scalb = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_o_scalb, LoadError> Resolve_o_scalb() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_scalb>(s_cache, ModuleName, "_o__scalb");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_scalb(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_scalb(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_o_scalb();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `_o__scalbf` (ord=1215 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_scalbf = float(__cdecl*)(float xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. This OneCore entry dispatches to _scalbf in the selected CRT state on build 26340. (ord=1215 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_scalbf = float(__cdecl*)(float significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_o_scalbf, LoadError> Resolve_o_scalbf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_scalbf>(s_cache, ModuleName, "_o__scalbf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_scalbf(float xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_scalbf(float significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_o_scalbf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1216 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_searchenv = void(__cdecl*)(const char* str, const char* str2, char* buffer);
@@ -22157,13 +22157,13 @@ using TFn_o_set_fmode = std::int32_t(__cdecl*)(std::int32_t mode);
     return (*fn)(mode);
 }
 /// @brief Dynamic wrapper for `_o__set_invalid_parameter_handler` (ord=1225 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_set_invalid_parameter_handler = void*(__cdecl*)(void* handler);
+using TFn_o_set_invalid_parameter_handler = _invalid_parameter_handler(__cdecl*)(_invalid_parameter_handler handler);
 [[nodiscard]] inline std::expected<TFn_o_set_invalid_parameter_handler, LoadError> Resolve_o_set_invalid_parameter_handler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_set_invalid_parameter_handler>(s_cache, ModuleName, "_o__set_invalid_parameter_handler");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_set_invalid_parameter_handler(void* handler) noexcept
+[[nodiscard]] inline std::expected<_invalid_parameter_handler, LoadError> Invoke_o_set_invalid_parameter_handler(_invalid_parameter_handler handler) noexcept
 {
     const auto fn = Resolve_o_set_invalid_parameter_handler();
     if (!fn)
@@ -22205,13 +22205,13 @@ using TFn_o_set_new_mode = std::int32_t(__cdecl*)(std::int32_t newMode);
     return (*fn)(newMode);
 }
 /// @brief Dynamic wrapper for `_o__set_thread_local_invalid_parameter_handler` (ord=1228 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_set_thread_local_invalid_parameter_handler = void*(__cdecl*)(void* handler);
+using TFn_o_set_thread_local_invalid_parameter_handler = _invalid_parameter_handler(__cdecl*)(_invalid_parameter_handler handler);
 [[nodiscard]] inline std::expected<TFn_o_set_thread_local_invalid_parameter_handler, LoadError> Resolve_o_set_thread_local_invalid_parameter_handler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_set_thread_local_invalid_parameter_handler>(s_cache, ModuleName, "_o__set_thread_local_invalid_parameter_handler");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_o_set_thread_local_invalid_parameter_handler(void* handler) noexcept
+[[nodiscard]] inline std::expected<_invalid_parameter_handler, LoadError> Invoke_o_set_thread_local_invalid_parameter_handler(_invalid_parameter_handler handler) noexcept
 {
     const auto fn = Resolve_o_set_thread_local_invalid_parameter_handler();
     if (!fn)
@@ -23427,20 +23427,20 @@ using TFn_o_ui64tow_s = std::int32_t(__cdecl*)(std::uint64_t value, wchar_t* buf
     return (*fn)(value, buffer, bufferCount, radix);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1304 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_ultoa = char*(__cdecl*)(std::uint32_t flags, char* buffer, std::int32_t value);
+using TFn_o_ultoa = char*(__cdecl*)(std::uint32_t value, char* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_o_ultoa, LoadError> Resolve_o_ultoa() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ultoa>(s_cache, ModuleName, "_o__ultoa");
 }
-[[nodiscard]] inline std::expected<char*, LoadError> Invoke_o_ultoa(std::uint32_t flags, char* buffer, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<char*, LoadError> Invoke_o_ultoa(std::uint32_t value, char* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_o_ultoa();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(flags, buffer, value);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_o__ultoa_s` (ord=1305 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_ultoa_s = std::int32_t(__cdecl*)(std::uint32_t value, char* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -23459,20 +23459,20 @@ using TFn_o_ultoa_s = std::int32_t(__cdecl*)(std::uint32_t value, char* buffer, 
     return (*fn)(value, buffer, bufferCount, radix);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1306 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_o_ultow = wchar_t*(__cdecl*)(std::uint32_t flags, wchar_t* buffer, std::int32_t value);
+using TFn_o_ultow = wchar_t*(__cdecl*)(std::uint32_t value, wchar_t* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_o_ultow, LoadError> Resolve_o_ultow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ultow>(s_cache, ModuleName, "_o__ultow");
 }
-[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_o_ultow(std::uint32_t flags, wchar_t* buffer, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_o_ultow(std::uint32_t value, wchar_t* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_o_ultow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(flags, buffer, value);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_o__ultow_s` (ord=1307 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_ultow_s = std::int32_t(__cdecl*)(std::uint32_t value, wchar_t* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -25784,85 +25784,85 @@ using TFn_o_abort = void(__cdecl*)();
     (*fn)();
     return {};
 }
-/// @brief Dynamic wrapper for `_o_acos` (ord=1451 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_acos = double(__cdecl*)(double xValue);
+/// @brief Computes the principal inverse cosine of a ratio in the interval from minus one to one. This OneCore entry dispatches to acos in the selected CRT state on build 26340. (ord=1451 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_acos = double(__cdecl*)(double cosine);
 [[nodiscard]] inline std::expected<TFn_o_acos, LoadError> Resolve_o_acos() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_acos>(s_cache, ModuleName, "_o_acos");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_acos(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_acos(double cosine) noexcept
 {
     const auto fn = Resolve_o_acos();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(cosine);
 }
-/// @brief Dynamic wrapper for `_o_acosf` (ord=1452 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_acosf = float(__cdecl*)(float xValue);
+/// @brief Computes the principal inverse cosine of a ratio in the interval from minus one to one. This OneCore entry dispatches to acosf in the selected CRT state on build 26340. (ord=1452 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_acosf = float(__cdecl*)(float cosine);
 [[nodiscard]] inline std::expected<TFn_o_acosf, LoadError> Resolve_o_acosf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_acosf>(s_cache, ModuleName, "_o_acosf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_acosf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_acosf(float cosine) noexcept
 {
     const auto fn = Resolve_o_acosf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(cosine);
 }
-/// @brief Dynamic wrapper for `_o_acosh` (ord=1453 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_acosh = double(__cdecl*)(double xValue);
+/// @brief Calculates the nonnegative inverse hyperbolic cosine. This OneCore entry dispatches to acosh in the selected CRT state on build 26340. (ord=1453 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_acosh = double(__cdecl*)(double hyperbolicCosine);
 [[nodiscard]] inline std::expected<TFn_o_acosh, LoadError> Resolve_o_acosh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_acosh>(s_cache, ModuleName, "_o_acosh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_acosh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_acosh(double hyperbolicCosine) noexcept
 {
     const auto fn = Resolve_o_acosh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicCosine);
 }
-/// @brief Dynamic wrapper for `_o_acoshf` (ord=1454 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_acoshf = float(__cdecl*)(float xValue);
+/// @brief Calculates the nonnegative inverse hyperbolic cosine. This OneCore entry dispatches to acoshf in the selected CRT state on build 26340. (ord=1454 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_acoshf = float(__cdecl*)(float hyperbolicCosine);
 [[nodiscard]] inline std::expected<TFn_o_acoshf, LoadError> Resolve_o_acoshf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_acoshf>(s_cache, ModuleName, "_o_acoshf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_acoshf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_acoshf(float hyperbolicCosine) noexcept
 {
     const auto fn = Resolve_o_acoshf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicCosine);
 }
-/// @brief Dynamic wrapper for `_o_acoshl` (ord=1455 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_acoshl = double(__cdecl*)(double xValue);
+/// @brief Calculates the nonnegative inverse hyperbolic cosine. This OneCore entry dispatches to acoshl in the selected CRT state on build 26340. (ord=1455 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_acoshl = double(__cdecl*)(double hyperbolicCosine);
 [[nodiscard]] inline std::expected<TFn_o_acoshl, LoadError> Resolve_o_acoshl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_acoshl>(s_cache, ModuleName, "_o_acoshl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_acoshl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_acoshl(double hyperbolicCosine) noexcept
 {
     const auto fn = Resolve_o_acoshl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicCosine);
 }
 /// @brief Dynamic wrapper for `_o_asctime` (ord=1456 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_asctime = char*(__cdecl*)(const std::tm* tm);
@@ -25896,197 +25896,197 @@ using TFn_o_asctime_s = std::int32_t(__cdecl*)(char* buffer, std::size_t sizeInB
     }
     return (*fn)(buffer, sizeInBytes, tm);
 }
-/// @brief Dynamic wrapper for `_o_asin` (ord=1458 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_asin = double(__cdecl*)(double xValue);
+/// @brief Computes the principal inverse sine of a ratio between minus one and one. This OneCore entry dispatches to asin in the selected CRT state on build 26340. (ord=1458 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_asin = double(__cdecl*)(double sine);
 [[nodiscard]] inline std::expected<TFn_o_asin, LoadError> Resolve_o_asin() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_asin>(s_cache, ModuleName, "_o_asin");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_asin(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_asin(double sine) noexcept
 {
     const auto fn = Resolve_o_asin();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(sine);
 }
-/// @brief Dynamic wrapper for `_o_asinf` (ord=1459 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_asinf = float(__cdecl*)(float xValue);
+/// @brief Computes the principal inverse sine of a ratio between minus one and one. This OneCore entry dispatches to asinf in the selected CRT state on build 26340. (ord=1459 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_asinf = float(__cdecl*)(float sine);
 [[nodiscard]] inline std::expected<TFn_o_asinf, LoadError> Resolve_o_asinf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_asinf>(s_cache, ModuleName, "_o_asinf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_asinf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_asinf(float sine) noexcept
 {
     const auto fn = Resolve_o_asinf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(sine);
 }
-/// @brief Dynamic wrapper for `_o_asinh` (ord=1460 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_asinh = double(__cdecl*)(double xValue);
+/// @brief Calculates the inverse hyperbolic sine and preserves the sign of zero. This OneCore entry dispatches to asinh in the selected CRT state on build 26340. (ord=1460 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_asinh = double(__cdecl*)(double hyperbolicSine);
 [[nodiscard]] inline std::expected<TFn_o_asinh, LoadError> Resolve_o_asinh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_asinh>(s_cache, ModuleName, "_o_asinh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_asinh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_asinh(double hyperbolicSine) noexcept
 {
     const auto fn = Resolve_o_asinh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicSine);
 }
-/// @brief Dynamic wrapper for `_o_asinhf` (ord=1461 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_asinhf = float(__cdecl*)(float xValue);
+/// @brief Calculates the inverse hyperbolic sine and preserves the sign of zero. This OneCore entry dispatches to asinhf in the selected CRT state on build 26340. (ord=1461 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_asinhf = float(__cdecl*)(float hyperbolicSine);
 [[nodiscard]] inline std::expected<TFn_o_asinhf, LoadError> Resolve_o_asinhf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_asinhf>(s_cache, ModuleName, "_o_asinhf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_asinhf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_asinhf(float hyperbolicSine) noexcept
 {
     const auto fn = Resolve_o_asinhf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicSine);
 }
-/// @brief Dynamic wrapper for `_o_asinhl` (ord=1462 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_asinhl = double(__cdecl*)(double xValue);
+/// @brief Calculates the inverse hyperbolic sine and preserves the sign of zero. This OneCore entry dispatches to asinhl in the selected CRT state on build 26340. (ord=1462 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_asinhl = double(__cdecl*)(double hyperbolicSine);
 [[nodiscard]] inline std::expected<TFn_o_asinhl, LoadError> Resolve_o_asinhl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_asinhl>(s_cache, ModuleName, "_o_asinhl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_asinhl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_asinhl(double hyperbolicSine) noexcept
 {
     const auto fn = Resolve_o_asinhl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicSine);
 }
-/// @brief Dynamic wrapper for `_o_atan` (ord=1463 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atan = double(__cdecl*)(double xValue);
+/// @brief Computes the principal inverse tangent of the input ratio. This OneCore entry dispatches to atan in the selected CRT state on build 26340. (ord=1463 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atan = double(__cdecl*)(double tangent);
 [[nodiscard]] inline std::expected<TFn_o_atan, LoadError> Resolve_o_atan() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atan>(s_cache, ModuleName, "_o_atan");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atan(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atan(double tangent) noexcept
 {
     const auto fn = Resolve_o_atan();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(tangent);
 }
-/// @brief Dynamic wrapper for `_o_atan2` (ord=1464 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atan2 = double(__cdecl*)(double yValue, double xValue);
+/// @brief Uses the signs of both Cartesian coordinates to determine the quadrant of the vector angle. This OneCore entry dispatches to atan2 in the selected CRT state on build 26340. (ord=1464 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atan2 = double(__cdecl*)(double vertical, double horizontal);
 [[nodiscard]] inline std::expected<TFn_o_atan2, LoadError> Resolve_o_atan2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atan2>(s_cache, ModuleName, "_o_atan2");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atan2(double yValue, double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atan2(double vertical, double horizontal) noexcept
 {
     const auto fn = Resolve_o_atan2();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(yValue, xValue);
+    return (*fn)(vertical, horizontal);
 }
-/// @brief Dynamic wrapper for `_o_atan2f` (ord=1465 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_atan2f = float(__cdecl*)(float yValue, float xValue);
+/// @brief Uses the signs of both Cartesian coordinates to determine the quadrant of the vector angle. This OneCore entry dispatches to atan2f in the selected CRT state on build 26340. (ord=1465 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_atan2f = float(__cdecl*)(float vertical, float horizontal);
 [[nodiscard]] inline std::expected<TFn_o_atan2f, LoadError> Resolve_o_atan2f() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atan2f>(s_cache, ModuleName, "_o_atan2f");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_atan2f(float yValue, float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_atan2f(float vertical, float horizontal) noexcept
 {
     const auto fn = Resolve_o_atan2f();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(yValue, xValue);
+    return (*fn)(vertical, horizontal);
 }
-/// @brief Dynamic wrapper for `_o_atanf` (ord=1466 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_atanf = float(__cdecl*)(float xValue);
+/// @brief Computes the principal inverse tangent of the input ratio. This OneCore entry dispatches to atanf in the selected CRT state on build 26340. (ord=1466 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_atanf = float(__cdecl*)(float tangent);
 [[nodiscard]] inline std::expected<TFn_o_atanf, LoadError> Resolve_o_atanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atanf>(s_cache, ModuleName, "_o_atanf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_atanf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_atanf(float tangent) noexcept
 {
     const auto fn = Resolve_o_atanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(tangent);
 }
-/// @brief Dynamic wrapper for `_o_atanh` (ord=1467 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atanh = double(__cdecl*)(double xValue);
+/// @brief Calculates the inverse hyperbolic tangent of a real value. This OneCore entry dispatches to atanh in the selected CRT state on build 26340. (ord=1467 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atanh = double(__cdecl*)(double hyperbolicTangent);
 [[nodiscard]] inline std::expected<TFn_o_atanh, LoadError> Resolve_o_atanh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atanh>(s_cache, ModuleName, "_o_atanh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atanh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atanh(double hyperbolicTangent) noexcept
 {
     const auto fn = Resolve_o_atanh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicTangent);
 }
-/// @brief Dynamic wrapper for `_o_atanhf` (ord=1468 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atanhf = float(__cdecl*)(float xValue);
+/// @brief Calculates the inverse hyperbolic tangent of a real value. This OneCore entry dispatches to atanhf in the selected CRT state on build 26340. (ord=1468 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atanhf = float(__cdecl*)(float hyperbolicTangent);
 [[nodiscard]] inline std::expected<TFn_o_atanhf, LoadError> Resolve_o_atanhf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atanhf>(s_cache, ModuleName, "_o_atanhf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_atanhf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_atanhf(float hyperbolicTangent) noexcept
 {
     const auto fn = Resolve_o_atanhf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicTangent);
 }
-/// @brief Dynamic wrapper for `_o_atanhl` (ord=1469 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_atanhl = double(__cdecl*)(double xValue);
+/// @brief Calculates the inverse hyperbolic tangent of a real value. This OneCore entry dispatches to atanhl in the selected CRT state on build 26340. (ord=1469 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_atanhl = double(__cdecl*)(double hyperbolicTangent);
 [[nodiscard]] inline std::expected<TFn_o_atanhl, LoadError> Resolve_o_atanhl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_atanhl>(s_cache, ModuleName, "_o_atanhl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atanhl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_atanhl(double hyperbolicTangent) noexcept
 {
     const auto fn = Resolve_o_atanhl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicTangent);
 }
 /// @brief Dynamic wrapper for `_o_atof` (ord=1470 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_atof = double(__cdecl*)(const char* string);
@@ -26216,69 +26216,69 @@ using TFn_o_calloc = void*(__cdecl*)(std::size_t count, std::size_t size);
     }
     return (*fn)(count, size);
 }
-/// @brief Dynamic wrapper for `_o_cbrt` (ord=1478 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_cbrt = double(__cdecl*)(double xValue);
+/// @brief Computes the real cube root, including for negative arguments. This OneCore entry dispatches to cbrt in the selected CRT state on build 26340. (ord=1478 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_cbrt = double(__cdecl*)(double radicand);
 [[nodiscard]] inline std::expected<TFn_o_cbrt, LoadError> Resolve_o_cbrt() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_cbrt>(s_cache, ModuleName, "_o_cbrt");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_cbrt(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_cbrt(double radicand) noexcept
 {
     const auto fn = Resolve_o_cbrt();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radicand);
 }
-/// @brief Dynamic wrapper for `_o_cbrtf` (ord=1479 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_cbrtf = float(__cdecl*)(float xValue);
+/// @brief Computes the real cube root, including for negative arguments. This OneCore entry dispatches to cbrtf in the selected CRT state on build 26340. (ord=1479 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_cbrtf = float(__cdecl*)(float radicand);
 [[nodiscard]] inline std::expected<TFn_o_cbrtf, LoadError> Resolve_o_cbrtf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_cbrtf>(s_cache, ModuleName, "_o_cbrtf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_cbrtf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_cbrtf(float radicand) noexcept
 {
     const auto fn = Resolve_o_cbrtf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radicand);
 }
-/// @brief Dynamic wrapper for `_o_ceil` (ord=1480 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ceil = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument toward positive infinity. This OneCore entry dispatches to ceil in the selected CRT state on build 26340. (ord=1480 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ceil = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_ceil, LoadError> Resolve_o_ceil() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ceil>(s_cache, ModuleName, "_o_ceil");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_ceil(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_ceil(double number) noexcept
 {
     const auto fn = Resolve_o_ceil();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_ceilf` (ord=1481 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_ceilf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument toward positive infinity. This OneCore entry dispatches to ceilf in the selected CRT state on build 26340. (ord=1481 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_ceilf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_ceilf, LoadError> Resolve_o_ceilf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ceilf>(s_cache, ModuleName, "_o_ceilf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_ceilf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_ceilf(float number) noexcept
 {
     const auto fn = Resolve_o_ceilf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_o_clearerr` (ord=1482 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_clearerr = void(__cdecl*)(FILE* stream);
@@ -26313,165 +26313,165 @@ using TFn_o_clearerr_s = std::int32_t(__cdecl*)(FILE* stream);
     }
     return (*fn)(stream);
 }
-/// @brief Dynamic wrapper for `_o_cos` (ord=1484 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_cos = double(__cdecl*)(double xValue);
+/// @brief Computes the cosine of an angle in radians. This OneCore entry dispatches to cos in the selected CRT state on build 26340. (ord=1484 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_cos = double(__cdecl*)(double radians);
 [[nodiscard]] inline std::expected<TFn_o_cos, LoadError> Resolve_o_cos() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_cos>(s_cache, ModuleName, "_o_cos");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_cos(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_cos(double radians) noexcept
 {
     const auto fn = Resolve_o_cos();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `_o_cosf` (ord=1485 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_cosf = float(__cdecl*)(float xValue);
+/// @brief Computes the cosine of an angle in radians. This OneCore entry dispatches to cosf in the selected CRT state on build 26340. (ord=1485 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_cosf = float(__cdecl*)(float radians);
 [[nodiscard]] inline std::expected<TFn_o_cosf, LoadError> Resolve_o_cosf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_cosf>(s_cache, ModuleName, "_o_cosf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_cosf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_cosf(float radians) noexcept
 {
     const auto fn = Resolve_o_cosf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `_o_cosh` (ord=1486 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_cosh = double(__cdecl*)(double xValue);
+/// @brief Computes half the sum of the exponential of the argument and its reciprocal. This OneCore entry dispatches to cosh in the selected CRT state on build 26340. (ord=1486 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_cosh = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_cosh, LoadError> Resolve_o_cosh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_cosh>(s_cache, ModuleName, "_o_cosh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_cosh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_cosh(double value) noexcept
 {
     const auto fn = Resolve_o_cosh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_coshf` (ord=1487 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_coshf = float(__cdecl*)(float xValue);
+/// @brief Computes half the sum of the exponential of the argument and its reciprocal. This OneCore entry dispatches to coshf in the selected CRT state on build 26340. (ord=1487 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_coshf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFn_o_coshf, LoadError> Resolve_o_coshf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_coshf>(s_cache, ModuleName, "_o_coshf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_coshf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_coshf(float value) noexcept
 {
     const auto fn = Resolve_o_coshf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_erf` (ord=1488 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_erf = double(__cdecl*)(double xValue);
+/// @brief Computes the Gauss error function, an odd function with limits of minus one and one. This OneCore entry dispatches to erf in the selected CRT state on build 26340. (ord=1488 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_erf = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_erf, LoadError> Resolve_o_erf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_erf>(s_cache, ModuleName, "_o_erf");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_erf(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_erf(double value) noexcept
 {
     const auto fn = Resolve_o_erf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_erfc` (ord=1489 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_erfc = double(__cdecl*)(double xValue);
+/// @brief Computes the complement of the Gauss error function directly. This OneCore entry dispatches to erfc in the selected CRT state on build 26340. (ord=1489 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_erfc = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_erfc, LoadError> Resolve_o_erfc() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_erfc>(s_cache, ModuleName, "_o_erfc");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_erfc(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_erfc(double value) noexcept
 {
     const auto fn = Resolve_o_erfc();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_erfcf` (ord=1490 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_erfcf = float(__cdecl*)(float xValue);
+/// @brief Computes the complement of the Gauss error function directly. This OneCore entry dispatches to erfcf in the selected CRT state on build 26340. (ord=1490 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_erfcf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFn_o_erfcf, LoadError> Resolve_o_erfcf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_erfcf>(s_cache, ModuleName, "_o_erfcf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_erfcf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_erfcf(float value) noexcept
 {
     const auto fn = Resolve_o_erfcf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_erfcl` (ord=1491 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_erfcl = double(__cdecl*)(double xValue);
+/// @brief Computes the complement of the Gauss error function directly. This OneCore entry dispatches to erfcl in the selected CRT state on build 26340. (ord=1491 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_erfcl = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_erfcl, LoadError> Resolve_o_erfcl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_erfcl>(s_cache, ModuleName, "_o_erfcl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_erfcl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_erfcl(double value) noexcept
 {
     const auto fn = Resolve_o_erfcl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_erff` (ord=1492 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_erff = float(__cdecl*)(float xValue);
+/// @brief Computes the Gauss error function, an odd function with limits of minus one and one. This OneCore entry dispatches to erff in the selected CRT state on build 26340. (ord=1492 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_erff = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFn_o_erff, LoadError> Resolve_o_erff() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_erff>(s_cache, ModuleName, "_o_erff");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_erff(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_erff(float value) noexcept
 {
     const auto fn = Resolve_o_erff();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_erfl` (ord=1493 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_erfl = double(__cdecl*)(double xValue);
+/// @brief Computes the Gauss error function, an odd function with limits of minus one and one. This OneCore entry dispatches to erfl in the selected CRT state on build 26340. (ord=1493 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_erfl = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_erfl, LoadError> Resolve_o_erfl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_erfl>(s_cache, ModuleName, "_o_erfl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_erfl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_erfl(double value) noexcept
 {
     const auto fn = Resolve_o_erfl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
 /// @brief Dynamic wrapper for `_o_exit` (ord=1494 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_exit_Ord1494 = void(__cdecl*)(std::int32_t code);
@@ -26490,101 +26490,101 @@ using TFn_o_exit_Ord1494 = void(__cdecl*)(std::int32_t code);
     (*fn)(code);
     return {};
 }
-/// @brief Dynamic wrapper for `_o_exp` (ord=1495 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_exp = double(__cdecl*)(double xValue);
+/// @brief Computes the natural exponential of the argument. This OneCore entry dispatches to exp in the selected CRT state on build 26340. (ord=1495 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_exp = double(__cdecl*)(double exponent);
 [[nodiscard]] inline std::expected<TFn_o_exp, LoadError> Resolve_o_exp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_exp>(s_cache, ModuleName, "_o_exp");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_exp(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_exp(double exponent) noexcept
 {
     const auto fn = Resolve_o_exp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `_o_exp2` (ord=1496 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_exp2 = double(__cdecl*)(double xValue);
+/// @brief Computes a power of two from a real exponent. This OneCore entry dispatches to exp2 in the selected CRT state on build 26340. (ord=1496 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_exp2 = double(__cdecl*)(double exponent);
 [[nodiscard]] inline std::expected<TFn_o_exp2, LoadError> Resolve_o_exp2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_exp2>(s_cache, ModuleName, "_o_exp2");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_exp2(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_exp2(double exponent) noexcept
 {
     const auto fn = Resolve_o_exp2();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `_o_exp2f` (ord=1497 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_exp2f = float(__cdecl*)(float xValue);
+/// @brief Computes a power of two from a real exponent. This OneCore entry dispatches to exp2f in the selected CRT state on build 26340. (ord=1497 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_exp2f = float(__cdecl*)(float exponent);
 [[nodiscard]] inline std::expected<TFn_o_exp2f, LoadError> Resolve_o_exp2f() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_exp2f>(s_cache, ModuleName, "_o_exp2f");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_exp2f(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_exp2f(float exponent) noexcept
 {
     const auto fn = Resolve_o_exp2f();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `_o_exp2l` (ord=1498 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_exp2l = double(__cdecl*)(double xValue);
+/// @brief Computes a power of two from a real exponent. This OneCore entry dispatches to exp2l in the selected CRT state on build 26340. (ord=1498 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_exp2l = double(__cdecl*)(double exponent);
 [[nodiscard]] inline std::expected<TFn_o_exp2l, LoadError> Resolve_o_exp2l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_exp2l>(s_cache, ModuleName, "_o_exp2l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_exp2l(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_exp2l(double exponent) noexcept
 {
     const auto fn = Resolve_o_exp2l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `_o_expf` (ord=1499 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_expf = float(__cdecl*)(float xValue);
+/// @brief Computes the natural exponential of the argument. This OneCore entry dispatches to expf in the selected CRT state on build 26340. (ord=1499 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_expf = float(__cdecl*)(float exponent);
 [[nodiscard]] inline std::expected<TFn_o_expf, LoadError> Resolve_o_expf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_expf>(s_cache, ModuleName, "_o_expf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_expf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_expf(float exponent) noexcept
 {
     const auto fn = Resolve_o_expf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `_o_fabs` (ord=1500 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_fabs = double(__cdecl*)(double xValue);
+/// @brief Clears the sign of a floating-point number without changing its magnitude. This OneCore entry dispatches to fabs in the selected CRT state on build 26340. (ord=1500 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_fabs = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_fabs, LoadError> Resolve_o_fabs() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fabs>(s_cache, ModuleName, "_o_fabs");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_fabs(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_fabs(double number) noexcept
 {
     const auto fn = Resolve_o_fabs();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_o_fclose` (ord=1501 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_fclose = std::int32_t(__cdecl*)(FILE* stream);
@@ -26730,117 +26730,117 @@ using TFn_o_fgetws = wchar_t*(__cdecl*)(wchar_t* buffer, std::int32_t bufferCoun
     }
     return (*fn)(buffer, bufferCount, stream);
 }
-/// @brief Dynamic wrapper for `_o_floor` (ord=1510 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_floor = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument toward negative infinity. This OneCore entry dispatches to floor in the selected CRT state on build 26340. (ord=1510 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_floor = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_floor, LoadError> Resolve_o_floor() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_floor>(s_cache, ModuleName, "_o_floor");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_floor(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_floor(double number) noexcept
 {
     const auto fn = Resolve_o_floor();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_floorf` (ord=1511 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_floorf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument toward negative infinity. This OneCore entry dispatches to floorf in the selected CRT state on build 26340. (ord=1511 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_floorf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_floorf, LoadError> Resolve_o_floorf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_floorf>(s_cache, ModuleName, "_o_floorf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_floorf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_floorf(float number) noexcept
 {
     const auto fn = Resolve_o_floorf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_fma` (ord=1512 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_fma = double(__cdecl*)(double xValue, double yValue, double zValue);
+/// @brief Multiplies the first two arguments and adds the third with a single rounding step. This OneCore entry dispatches to fma in the selected CRT state on build 26340. (ord=1512 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_fma = double(__cdecl*)(double multiplicand, double multiplier, double addend);
 [[nodiscard]] inline std::expected<TFn_o_fma, LoadError> Resolve_o_fma() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fma>(s_cache, ModuleName, "_o_fma");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_fma(double xValue, double yValue, double zValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_fma(double multiplicand, double multiplier, double addend) noexcept
 {
     const auto fn = Resolve_o_fma();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(multiplicand, multiplier, addend);
 }
-/// @brief Dynamic wrapper for `_o_fmaf` (ord=1513 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_fmaf = float(__cdecl*)(float xValue, float yValue, float zValue);
+/// @brief Multiplies the first two arguments and adds the third with a single rounding step. This OneCore entry dispatches to fmaf in the selected CRT state on build 26340. (ord=1513 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_fmaf = float(__cdecl*)(float multiplicand, float multiplier, float addend);
 [[nodiscard]] inline std::expected<TFn_o_fmaf, LoadError> Resolve_o_fmaf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fmaf>(s_cache, ModuleName, "_o_fmaf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_fmaf(float xValue, float yValue, float zValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_fmaf(float multiplicand, float multiplier, float addend) noexcept
 {
     const auto fn = Resolve_o_fmaf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(multiplicand, multiplier, addend);
 }
-/// @brief Dynamic wrapper for `_o_fmal` (ord=1514 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_fmal = double(__cdecl*)(double xValue, double yValue, double zValue);
+/// @brief Multiplies the first two arguments and adds the third with a single rounding step. This OneCore entry dispatches to fmal in the selected CRT state on build 26340. (ord=1514 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_fmal = double(__cdecl*)(double multiplicand, double multiplier, double addend);
 [[nodiscard]] inline std::expected<TFn_o_fmal, LoadError> Resolve_o_fmal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fmal>(s_cache, ModuleName, "_o_fmal");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_fmal(double xValue, double yValue, double zValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_fmal(double multiplicand, double multiplier, double addend) noexcept
 {
     const auto fn = Resolve_o_fmal();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(multiplicand, multiplier, addend);
 }
-/// @brief Dynamic wrapper for `_o_fmod` (ord=1515 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_fmod = double(__cdecl*)(double xValue, double yValue);
+/// @brief Divides two values and retains the remainder after truncating the quotient toward zero. This OneCore entry dispatches to fmod in the selected CRT state on build 26340. (ord=1515 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_fmod = double(__cdecl*)(double dividend, double divisor);
 [[nodiscard]] inline std::expected<TFn_o_fmod, LoadError> Resolve_o_fmod() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fmod>(s_cache, ModuleName, "_o_fmod");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_fmod(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_fmod(double dividend, double divisor) noexcept
 {
     const auto fn = Resolve_o_fmod();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(dividend, divisor);
 }
-/// @brief Dynamic wrapper for `_o_fmodf` (ord=1516 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_fmodf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Divides two values and retains the remainder after truncating the quotient toward zero. This OneCore entry dispatches to fmodf in the selected CRT state on build 26340. (ord=1516 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_fmodf = float(__cdecl*)(float dividend, float divisor);
 [[nodiscard]] inline std::expected<TFn_o_fmodf, LoadError> Resolve_o_fmodf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_fmodf>(s_cache, ModuleName, "_o_fmodf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_fmodf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_fmodf(float dividend, float divisor) noexcept
 {
     const auto fn = Resolve_o_fmodf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(dividend, divisor);
 }
 /// @brief Dynamic wrapper for `_o_fopen` (ord=1517 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_fopen = FILE*(__cdecl*)(const char* fileName, const char* mode);
@@ -27019,21 +27019,21 @@ using TFn_o_freopen_s = std::int32_t(__cdecl*)(FILE** stream, const char* fileNa
     }
     return (*fn)(stream, fileName, mode, oldStream);
 }
-/// @brief Dynamic wrapper for `_o_frexp` (ord=1528 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_frexp = double(__cdecl*)(double xValue, std::int32_t* yValue);
+/// @brief Splits a floating-point number into a signed binary fraction and an integer exponent. This OneCore entry dispatches to frexp in the selected CRT state on build 26340. (ord=1528 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_frexp = double(__cdecl*)(double number, std::int32_t* exponent);
 [[nodiscard]] inline std::expected<TFn_o_frexp, LoadError> Resolve_o_frexp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_frexp>(s_cache, ModuleName, "_o_frexp");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_frexp(double xValue, std::int32_t* yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_frexp(double number, std::int32_t* exponent) noexcept
 {
     const auto fn = Resolve_o_frexp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(number, exponent);
 }
 /// @brief Dynamic wrapper for `_o_fseek` (ord=1529 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_fseek = std::int32_t(__cdecl*)(FILE* stream, std::int32_t offset, std::int32_t origin);
@@ -27227,21 +27227,21 @@ using TFn_o_getwchar = std::uint16_t(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `_o_hypot` (ord=1541 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_hypot_Ord1541 = double(__cdecl*)(double xValue, double yValue);
+/// @brief Computes the length of a right triangle's hypotenuse from its two signed legs. This OneCore entry dispatches to hypot in the selected CRT state on build 26340. (ord=1541 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_hypot_Ord1541 = double(__cdecl*)(double firstLeg, double secondLeg);
 [[nodiscard]] inline std::expected<TFn_o_hypot_Ord1541, LoadError> Resolve_o_hypot_Ord1541() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_hypot_Ord1541>(s_cache, ModuleName, "_o_hypot");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_hypot_Ord1541(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_hypot_Ord1541(double firstLeg, double secondLeg) noexcept
 {
     const auto fn = Resolve_o_hypot_Ord1541();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(firstLeg, secondLeg);
 }
 /// @brief Dynamic wrapper for `_o_is_wctype` (ord=1542 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_is_wctype = std::int32_t(__cdecl*)(std::uint16_t ch, std::uint16_t type);
@@ -27691,165 +27691,165 @@ using TFn_o_isxdigit = std::int32_t(__cdecl*)(std::int32_t ch);
     }
     return (*fn)(ch);
 }
-/// @brief Dynamic wrapper for `_o_ldexp` (ord=1570 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_ldexp_Ord1570 = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. This OneCore entry dispatches to ldexp in the selected CRT state on build 26340. (ord=1570 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_ldexp_Ord1570 = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_o_ldexp_Ord1570, LoadError> Resolve_o_ldexp_Ord1570() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_ldexp_Ord1570>(s_cache, ModuleName, "_o_ldexp");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_ldexp_Ord1570(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_ldexp_Ord1570(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_o_ldexp_Ord1570();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `_o_lgamma` (ord=1571 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_lgamma = double(__cdecl*)(double xValue);
+/// @brief Computes the natural logarithm of the absolute value of the gamma function. This OneCore entry dispatches to lgamma in the selected CRT state on build 26340. (ord=1571 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_lgamma = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_lgamma, LoadError> Resolve_o_lgamma() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lgamma>(s_cache, ModuleName, "_o_lgamma");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_lgamma(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_lgamma(double value) noexcept
 {
     const auto fn = Resolve_o_lgamma();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_lgammaf` (ord=1572 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_lgammaf = float(__cdecl*)(float xValue);
+/// @brief Computes the natural logarithm of the absolute value of the gamma function. This OneCore entry dispatches to lgammaf in the selected CRT state on build 26340. (ord=1572 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_lgammaf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFn_o_lgammaf, LoadError> Resolve_o_lgammaf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lgammaf>(s_cache, ModuleName, "_o_lgammaf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_lgammaf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_lgammaf(float value) noexcept
 {
     const auto fn = Resolve_o_lgammaf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_lgammal` (ord=1573 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_lgammal = double(__cdecl*)(double xValue);
+/// @brief Computes the natural logarithm of the absolute value of the gamma function. This OneCore entry dispatches to lgammal in the selected CRT state on build 26340. (ord=1573 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_lgammal = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_lgammal, LoadError> Resolve_o_lgammal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lgammal>(s_cache, ModuleName, "_o_lgammal");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_lgammal(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_lgammal(double value) noexcept
 {
     const auto fn = Resolve_o_lgammal();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_llrint` (ord=1574 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_llrint = std::int64_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. This OneCore entry dispatches to llrint in the selected CRT state on build 26340. (ord=1574 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_llrint = std::int64_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_llrint, LoadError> Resolve_o_llrint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_llrint>(s_cache, ModuleName, "_o_llrint");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llrint(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llrint(double number) noexcept
 {
     const auto fn = Resolve_o_llrint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_llrintf` (ord=1575 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_llrintf = std::int64_t(__cdecl*)(float xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. This OneCore entry dispatches to llrintf in the selected CRT state on build 26340. (ord=1575 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_llrintf = std::int64_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_llrintf, LoadError> Resolve_o_llrintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_llrintf>(s_cache, ModuleName, "_o_llrintf");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llrintf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llrintf(float number) noexcept
 {
     const auto fn = Resolve_o_llrintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_llrintl` (ord=1576 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_llrintl = std::int64_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. This OneCore entry dispatches to llrintl in the selected CRT state on build 26340. (ord=1576 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_llrintl = std::int64_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_llrintl, LoadError> Resolve_o_llrintl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_llrintl>(s_cache, ModuleName, "_o_llrintl");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llrintl(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llrintl(double number) noexcept
 {
     const auto fn = Resolve_o_llrintl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_llround` (ord=1577 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_llround = std::int64_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. This OneCore entry dispatches to llround in the selected CRT state on build 26340. (ord=1577 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_llround = std::int64_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_llround, LoadError> Resolve_o_llround() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_llround>(s_cache, ModuleName, "_o_llround");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llround(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llround(double number) noexcept
 {
     const auto fn = Resolve_o_llround();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_llroundf` (ord=1578 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_llroundf = std::int64_t(__cdecl*)(float xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. This OneCore entry dispatches to llroundf in the selected CRT state on build 26340. (ord=1578 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_llroundf = std::int64_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_llroundf, LoadError> Resolve_o_llroundf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_llroundf>(s_cache, ModuleName, "_o_llroundf");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llroundf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llroundf(float number) noexcept
 {
     const auto fn = Resolve_o_llroundf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_llroundl` (ord=1579 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_llroundl = std::int64_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. This OneCore entry dispatches to llroundl in the selected CRT state on build 26340. (ord=1579 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_llroundl = std::int64_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_llroundl, LoadError> Resolve_o_llroundl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_llroundl>(s_cache, ModuleName, "_o_llroundl");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llroundl(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invoke_o_llroundl(double number) noexcept
 {
     const auto fn = Resolve_o_llroundl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `_o_localeconv` (ord=1580 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_localeconv = void*(__cdecl*)();
@@ -27867,309 +27867,309 @@ using TFn_o_localeconv = void*(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `_o_log` (ord=1581 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_log = double(__cdecl*)(double xValue);
+/// @brief Computes the natural logarithm of a positive number. This OneCore entry dispatches to log in the selected CRT state on build 26340. (ord=1581 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_log = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_log, LoadError> Resolve_o_log() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_log>(s_cache, ModuleName, "_o_log");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log(double number) noexcept
 {
     const auto fn = Resolve_o_log();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_log10` (ord=1582 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_log10 = double(__cdecl*)(double xValue);
+/// @brief Computes the base-ten logarithm of a positive number. This OneCore entry dispatches to log10 in the selected CRT state on build 26340. (ord=1582 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_log10 = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_log10, LoadError> Resolve_o_log10() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_log10>(s_cache, ModuleName, "_o_log10");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log10(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log10(double number) noexcept
 {
     const auto fn = Resolve_o_log10();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_log10f` (ord=1583 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_log10f = float(__cdecl*)(float xValue);
+/// @brief Computes the base-ten logarithm of a positive number. This OneCore entry dispatches to log10f in the selected CRT state on build 26340. (ord=1583 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_log10f = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_log10f, LoadError> Resolve_o_log10f() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_log10f>(s_cache, ModuleName, "_o_log10f");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_log10f(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_log10f(float number) noexcept
 {
     const auto fn = Resolve_o_log10f();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_log1p` (ord=1584 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_log1p = double(__cdecl*)(double xValue);
+/// @brief Computes the natural logarithm of one plus the argument, retaining precision near zero. This OneCore entry dispatches to log1p in the selected CRT state on build 26340. (ord=1584 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_log1p = double(__cdecl*)(double increment);
 [[nodiscard]] inline std::expected<TFn_o_log1p, LoadError> Resolve_o_log1p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_log1p>(s_cache, ModuleName, "_o_log1p");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log1p(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log1p(double increment) noexcept
 {
     const auto fn = Resolve_o_log1p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(increment);
 }
-/// @brief Dynamic wrapper for `_o_log1pf` (ord=1585 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_log1pf = float(__cdecl*)(float xValue);
+/// @brief Computes the natural logarithm of one plus the argument, retaining precision near zero. This OneCore entry dispatches to log1pf in the selected CRT state on build 26340. (ord=1585 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_log1pf = float(__cdecl*)(float increment);
 [[nodiscard]] inline std::expected<TFn_o_log1pf, LoadError> Resolve_o_log1pf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_log1pf>(s_cache, ModuleName, "_o_log1pf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_log1pf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_log1pf(float increment) noexcept
 {
     const auto fn = Resolve_o_log1pf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(increment);
 }
-/// @brief Dynamic wrapper for `_o_log1pl` (ord=1586 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_log1pl = double(__cdecl*)(double xValue);
+/// @brief Computes the natural logarithm of one plus the argument, retaining precision near zero. This OneCore entry dispatches to log1pl in the selected CRT state on build 26340. (ord=1586 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_log1pl = double(__cdecl*)(double increment);
 [[nodiscard]] inline std::expected<TFn_o_log1pl, LoadError> Resolve_o_log1pl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_log1pl>(s_cache, ModuleName, "_o_log1pl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log1pl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log1pl(double increment) noexcept
 {
     const auto fn = Resolve_o_log1pl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(increment);
 }
-/// @brief Dynamic wrapper for `_o_log2` (ord=1587 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_log2 = double(__cdecl*)(double xValue);
+/// @brief Computes the base-two logarithm of a positive number. This OneCore entry dispatches to log2 in the selected CRT state on build 26340. (ord=1587 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_log2 = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_log2, LoadError> Resolve_o_log2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_log2>(s_cache, ModuleName, "_o_log2");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log2(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log2(double number) noexcept
 {
     const auto fn = Resolve_o_log2();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_log2f` (ord=1588 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_log2f = float(__cdecl*)(float xValue);
+/// @brief Computes the base-two logarithm of a positive number. This OneCore entry dispatches to log2f in the selected CRT state on build 26340. (ord=1588 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_log2f = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_log2f, LoadError> Resolve_o_log2f() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_log2f>(s_cache, ModuleName, "_o_log2f");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_log2f(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_log2f(float number) noexcept
 {
     const auto fn = Resolve_o_log2f();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_log2l` (ord=1589 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_log2l = double(__cdecl*)(double xValue);
+/// @brief Computes the base-two logarithm of a positive number. This OneCore entry dispatches to log2l in the selected CRT state on build 26340. (ord=1589 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_log2l = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_log2l, LoadError> Resolve_o_log2l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_log2l>(s_cache, ModuleName, "_o_log2l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log2l(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_log2l(double number) noexcept
 {
     const auto fn = Resolve_o_log2l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_logb` (ord=1590 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_logb_Ord1590 = double(__cdecl*)(double xValue);
+/// @brief Extracts the unbiased binary exponent of the magnitude of a floating-point value. This OneCore entry dispatches to logb in the selected CRT state on build 26340. (ord=1590 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_logb_Ord1590 = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_logb_Ord1590, LoadError> Resolve_o_logb_Ord1590() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_logb_Ord1590>(s_cache, ModuleName, "_o_logb");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_logb_Ord1590(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_logb_Ord1590(double number) noexcept
 {
     const auto fn = Resolve_o_logb_Ord1590();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_logbf` (ord=1591 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_logbf_Ord1591 = float(__cdecl*)(float xValue);
+/// @brief Extracts the unbiased binary exponent of the magnitude of a floating-point value. This OneCore entry dispatches to logbf in the selected CRT state on build 26340. (ord=1591 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_logbf_Ord1591 = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_logbf_Ord1591, LoadError> Resolve_o_logbf_Ord1591() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_logbf_Ord1591>(s_cache, ModuleName, "_o_logbf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_logbf_Ord1591(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_logbf_Ord1591(float number) noexcept
 {
     const auto fn = Resolve_o_logbf_Ord1591();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_logbl` (ord=1592 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_logbl = double(__cdecl*)(double xValue);
+/// @brief Extracts the unbiased binary exponent of the magnitude of a floating-point value. This OneCore entry dispatches to logbl in the selected CRT state on build 26340. (ord=1592 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_logbl = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_logbl, LoadError> Resolve_o_logbl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_logbl>(s_cache, ModuleName, "_o_logbl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_logbl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_logbl(double number) noexcept
 {
     const auto fn = Resolve_o_logbl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_logf` (ord=1593 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_logf = float(__cdecl*)(float xValue);
+/// @brief Computes the natural logarithm of a positive number. This OneCore entry dispatches to logf in the selected CRT state on build 26340. (ord=1593 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_logf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_logf, LoadError> Resolve_o_logf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_logf>(s_cache, ModuleName, "_o_logf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_logf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_logf(float number) noexcept
 {
     const auto fn = Resolve_o_logf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_lrint` (ord=1594 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_lrint = std::int32_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. This OneCore entry dispatches to lrint in the selected CRT state on build 26340. (ord=1594 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_lrint = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_lrint, LoadError> Resolve_o_lrint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lrint>(s_cache, ModuleName, "_o_lrint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lrint(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lrint(double number) noexcept
 {
     const auto fn = Resolve_o_lrint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_lrintf` (ord=1595 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_lrintf = std::int32_t(__cdecl*)(float xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. This OneCore entry dispatches to lrintf in the selected CRT state on build 26340. (ord=1595 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_lrintf = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_lrintf, LoadError> Resolve_o_lrintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lrintf>(s_cache, ModuleName, "_o_lrintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lrintf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lrintf(float number) noexcept
 {
     const auto fn = Resolve_o_lrintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_lrintl` (ord=1596 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_lrintl = std::int32_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. This OneCore entry dispatches to lrintl in the selected CRT state on build 26340. (ord=1596 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_lrintl = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_lrintl, LoadError> Resolve_o_lrintl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lrintl>(s_cache, ModuleName, "_o_lrintl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lrintl(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lrintl(double number) noexcept
 {
     const auto fn = Resolve_o_lrintl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_lround` (ord=1597 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_lround = std::int32_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. This OneCore entry dispatches to lround in the selected CRT state on build 26340. (ord=1597 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_lround = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_lround, LoadError> Resolve_o_lround() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lround>(s_cache, ModuleName, "_o_lround");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lround(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lround(double number) noexcept
 {
     const auto fn = Resolve_o_lround();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_lroundf` (ord=1598 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_lroundf = std::int32_t(__cdecl*)(float xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. This OneCore entry dispatches to lroundf in the selected CRT state on build 26340. (ord=1598 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_lroundf = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_lroundf, LoadError> Resolve_o_lroundf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lroundf>(s_cache, ModuleName, "_o_lroundf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lroundf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lroundf(float number) noexcept
 {
     const auto fn = Resolve_o_lroundf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_lroundl` (ord=1599 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_lroundl = std::int32_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. This OneCore entry dispatches to lroundl in the selected CRT state on build 26340. (ord=1599 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_lroundl = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_lroundl, LoadError> Resolve_o_lroundl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_lroundl>(s_cache, ModuleName, "_o_lroundl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lroundl(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invoke_o_lroundl(double number) noexcept
 {
     const auto fn = Resolve_o_lroundl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1600 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_malloc = void*(__cdecl*)(std::size_t size);
@@ -28379,261 +28379,261 @@ using TFn_o_memset = void*(__cdecl*)(void* objectContext, std::int32_t value, st
     }
     return (*fn)(objectContext, value, count);
 }
-/// @brief Dynamic wrapper for `_o_modf` (ord=1613 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_modf = double(__cdecl*)(double xValue, double* yValue);
+/// @brief Splits a value into an integral part and a signed fractional part. This OneCore entry dispatches to modf in the selected CRT state on build 26340. (ord=1613 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_modf = double(__cdecl*)(double number, double* integralPart);
 [[nodiscard]] inline std::expected<TFn_o_modf, LoadError> Resolve_o_modf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_modf>(s_cache, ModuleName, "_o_modf");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_modf(double xValue, double* yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_modf(double number, double* integralPart) noexcept
 {
     const auto fn = Resolve_o_modf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(number, integralPart);
 }
-/// @brief Dynamic wrapper for `_o_modff` (ord=1614 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_modff = float(__cdecl*)(float xValue, float* yValue);
+/// @brief Splits a value into an integral part and a signed fractional part. This OneCore entry dispatches to modff in the selected CRT state on build 26340. (ord=1614 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_modff = float(__cdecl*)(float number, float* integralPart);
 [[nodiscard]] inline std::expected<TFn_o_modff, LoadError> Resolve_o_modff() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_modff>(s_cache, ModuleName, "_o_modff");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_modff(float xValue, float* yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_modff(float number, float* integralPart) noexcept
 {
     const auto fn = Resolve_o_modff();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(number, integralPart);
 }
-/// @brief Dynamic wrapper for `_o_nan` (ord=1615 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nan = double(__cdecl*)(const char* xValue);
+/// @brief Constructs a quiet NaN from a narrow character tag. This OneCore entry dispatches to nan in the selected CRT state on build 26340. (ord=1615 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nan = double(__cdecl*)(const char* tag);
 [[nodiscard]] inline std::expected<TFn_o_nan, LoadError> Resolve_o_nan() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nan>(s_cache, ModuleName, "_o_nan");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nan(const char* xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nan(const char* tag) noexcept
 {
     const auto fn = Resolve_o_nan();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(tag);
 }
-/// @brief Dynamic wrapper for `_o_nanf` (ord=1616 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nanf = float(__cdecl*)(const char* xValue);
+/// @brief Constructs a quiet NaN from a narrow character tag. This OneCore entry dispatches to nanf in the selected CRT state on build 26340. (ord=1616 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nanf = float(__cdecl*)(const char* tag);
 [[nodiscard]] inline std::expected<TFn_o_nanf, LoadError> Resolve_o_nanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nanf>(s_cache, ModuleName, "_o_nanf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_nanf(const char* xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_nanf(const char* tag) noexcept
 {
     const auto fn = Resolve_o_nanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(tag);
 }
-/// @brief Dynamic wrapper for `_o_nanl` (ord=1617 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nanl = double(__cdecl*)(const char* xValue);
+/// @brief Constructs a quiet NaN from a narrow character tag. This OneCore entry dispatches to nanl in the selected CRT state on build 26340. (ord=1617 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nanl = double(__cdecl*)(const char* tag);
 [[nodiscard]] inline std::expected<TFn_o_nanl, LoadError> Resolve_o_nanl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nanl>(s_cache, ModuleName, "_o_nanl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nanl(const char* xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nanl(const char* tag) noexcept
 {
     const auto fn = Resolve_o_nanl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(tag);
 }
-/// @brief Dynamic wrapper for `_o_nearbyint` (ord=1618 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nearbyint = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument using the current direction without signaling an inexact result. This OneCore entry dispatches to nearbyint in the selected CRT state on build 26340. (ord=1618 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nearbyint = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_nearbyint, LoadError> Resolve_o_nearbyint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nearbyint>(s_cache, ModuleName, "_o_nearbyint");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nearbyint(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nearbyint(double number) noexcept
 {
     const auto fn = Resolve_o_nearbyint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_nearbyintf` (ord=1619 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nearbyintf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument using the current direction without signaling an inexact result. This OneCore entry dispatches to nearbyintf in the selected CRT state on build 26340. (ord=1619 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nearbyintf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_nearbyintf, LoadError> Resolve_o_nearbyintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nearbyintf>(s_cache, ModuleName, "_o_nearbyintf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_nearbyintf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_nearbyintf(float number) noexcept
 {
     const auto fn = Resolve_o_nearbyintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_nearbyintl` (ord=1620 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nearbyintl = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument using the current direction without signaling an inexact result. This OneCore entry dispatches to nearbyintl in the selected CRT state on build 26340. (ord=1620 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nearbyintl = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_nearbyintl, LoadError> Resolve_o_nearbyintl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nearbyintl>(s_cache, ModuleName, "_o_nearbyintl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nearbyintl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nearbyintl(double number) noexcept
 {
     const auto fn = Resolve_o_nearbyintl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_nextafter` (ord=1621 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nextafter_Ord1621 = double(__cdecl*)(double xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. This OneCore entry dispatches to nextafter in the selected CRT state on build 26340. (ord=1621 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nextafter_Ord1621 = double(__cdecl*)(double start, double target);
 [[nodiscard]] inline std::expected<TFn_o_nextafter_Ord1621, LoadError> Resolve_o_nextafter_Ord1621() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nextafter_Ord1621>(s_cache, ModuleName, "_o_nextafter");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nextafter_Ord1621(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nextafter_Ord1621(double start, double target) noexcept
 {
     const auto fn = Resolve_o_nextafter_Ord1621();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `_o_nextafterf` (ord=1622 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nextafterf_Ord1622 = float(__cdecl*)(float xValue, float yValue);
+/// @brief Moves one representable step from the starting value toward the target. This OneCore entry dispatches to nextafterf in the selected CRT state on build 26340. (ord=1622 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nextafterf_Ord1622 = float(__cdecl*)(float start, float target);
 [[nodiscard]] inline std::expected<TFn_o_nextafterf_Ord1622, LoadError> Resolve_o_nextafterf_Ord1622() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nextafterf_Ord1622>(s_cache, ModuleName, "_o_nextafterf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_nextafterf_Ord1622(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_nextafterf_Ord1622(float start, float target) noexcept
 {
     const auto fn = Resolve_o_nextafterf_Ord1622();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `_o_nextafterl` (ord=1623 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nextafterl = double(__cdecl*)(double xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. This OneCore entry dispatches to nextafterl in the selected CRT state on build 26340. (ord=1623 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nextafterl = double(__cdecl*)(double start, double target);
 [[nodiscard]] inline std::expected<TFn_o_nextafterl, LoadError> Resolve_o_nextafterl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nextafterl>(s_cache, ModuleName, "_o_nextafterl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nextafterl(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nextafterl(double start, double target) noexcept
 {
     const auto fn = Resolve_o_nextafterl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `_o_nexttoward` (ord=1624 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nexttoward = double(__cdecl*)(double xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. This OneCore entry dispatches to nexttoward in the selected CRT state on build 26340. (ord=1624 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nexttoward = double(__cdecl*)(double start, double target);
 [[nodiscard]] inline std::expected<TFn_o_nexttoward, LoadError> Resolve_o_nexttoward() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nexttoward>(s_cache, ModuleName, "_o_nexttoward");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nexttoward(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nexttoward(double start, double target) noexcept
 {
     const auto fn = Resolve_o_nexttoward();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `_o_nexttowardf` (ord=1625 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nexttowardf = float(__cdecl*)(float xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. This OneCore entry dispatches to nexttowardf in the selected CRT state on build 26340. (ord=1625 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nexttowardf = float(__cdecl*)(float start, double target);
 [[nodiscard]] inline std::expected<TFn_o_nexttowardf, LoadError> Resolve_o_nexttowardf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nexttowardf>(s_cache, ModuleName, "_o_nexttowardf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_nexttowardf(float xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_nexttowardf(float start, double target) noexcept
 {
     const auto fn = Resolve_o_nexttowardf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `_o_nexttowardl` (ord=1626 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_nexttowardl = double(__cdecl*)(double xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. This OneCore entry dispatches to nexttowardl in the selected CRT state on build 26340. (ord=1626 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_nexttowardl = double(__cdecl*)(double start, double target);
 [[nodiscard]] inline std::expected<TFn_o_nexttowardl, LoadError> Resolve_o_nexttowardl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_nexttowardl>(s_cache, ModuleName, "_o_nexttowardl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nexttowardl(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_nexttowardl(double start, double target) noexcept
 {
     const auto fn = Resolve_o_nexttowardl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `_o_pow` (ord=1627 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_pow = double(__cdecl*)(double xValue, double yValue);
+/// @brief Raises a base to the specified exponent. This OneCore entry dispatches to pow in the selected CRT state on build 26340. (ord=1627 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_pow = double(__cdecl*)(double base, double exponent);
 [[nodiscard]] inline std::expected<TFn_o_pow, LoadError> Resolve_o_pow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_pow>(s_cache, ModuleName, "_o_pow");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_pow(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_pow(double base, double exponent) noexcept
 {
     const auto fn = Resolve_o_pow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(base, exponent);
 }
-/// @brief Dynamic wrapper for `_o_powf` (ord=1628 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_powf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Raises a base to the specified exponent. This OneCore entry dispatches to powf in the selected CRT state on build 26340. (ord=1628 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_powf = float(__cdecl*)(float base, float exponent);
 [[nodiscard]] inline std::expected<TFn_o_powf, LoadError> Resolve_o_powf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_powf>(s_cache, ModuleName, "_o_powf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_powf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_powf(float base, float exponent) noexcept
 {
     const auto fn = Resolve_o_powf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(base, exponent);
 }
 /// @brief Dynamic wrapper for `_o_putc` (ord=1629 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_putc = std::int32_t(__cdecl*)(std::int32_t character, FILE* stream);
@@ -28813,53 +28813,53 @@ using TFn_o_realloc = void*(__cdecl*)(void* block, std::size_t size);
     }
     return (*fn)(block, size);
 }
-/// @brief Dynamic wrapper for `_o_remainder` (ord=1640 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_remainder = double(__cdecl*)(double xValue, double yValue);
+/// @brief Computes the residual after choosing the nearest integer quotient, with ties to even. This OneCore entry dispatches to remainder in the selected CRT state on build 26340. (ord=1640 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_remainder = double(__cdecl*)(double dividend, double divisor);
 [[nodiscard]] inline std::expected<TFn_o_remainder, LoadError> Resolve_o_remainder() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_remainder>(s_cache, ModuleName, "_o_remainder");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_remainder(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_remainder(double dividend, double divisor) noexcept
 {
     const auto fn = Resolve_o_remainder();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(dividend, divisor);
 }
-/// @brief Dynamic wrapper for `_o_remainderf` (ord=1641 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_remainderf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Computes the residual after choosing the nearest integer quotient, with ties to even. This OneCore entry dispatches to remainderf in the selected CRT state on build 26340. (ord=1641 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_remainderf = float(__cdecl*)(float dividend, float divisor);
 [[nodiscard]] inline std::expected<TFn_o_remainderf, LoadError> Resolve_o_remainderf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_remainderf>(s_cache, ModuleName, "_o_remainderf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_remainderf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_remainderf(float dividend, float divisor) noexcept
 {
     const auto fn = Resolve_o_remainderf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(dividend, divisor);
 }
-/// @brief Dynamic wrapper for `_o_remainderl` (ord=1642 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_remainderl = double(__cdecl*)(double xValue, double yValue);
+/// @brief Computes the residual after choosing the nearest integer quotient, with ties to even. This OneCore entry dispatches to remainderl in the selected CRT state on build 26340. (ord=1642 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_remainderl = double(__cdecl*)(double dividend, double divisor);
 [[nodiscard]] inline std::expected<TFn_o_remainderl, LoadError> Resolve_o_remainderl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_remainderl>(s_cache, ModuleName, "_o_remainderl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_remainderl(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_remainderl(double dividend, double divisor) noexcept
 {
     const auto fn = Resolve_o_remainderl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(dividend, divisor);
 }
 /// @brief Dynamic wrapper for `_o_remove` (ord=1643 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_remove = std::int32_t(__cdecl*)(const char* fileName);
@@ -28877,53 +28877,53 @@ using TFn_o_remove = std::int32_t(__cdecl*)(const char* fileName);
     }
     return (*fn)(fileName);
 }
-/// @brief Dynamic wrapper for `_o_remquo` (ord=1644 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_remquo = double(__cdecl*)(double xValue, double yValue, std::int32_t* zValue);
+/// @brief Computes the nearest-quotient remainder and writes signed low-order quotient bits. This OneCore entry dispatches to remquo in the selected CRT state on build 26340. (ord=1644 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_remquo = double(__cdecl*)(double dividend, double divisor, std::int32_t* quotientBits);
 [[nodiscard]] inline std::expected<TFn_o_remquo, LoadError> Resolve_o_remquo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_remquo>(s_cache, ModuleName, "_o_remquo");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_remquo(double xValue, double yValue, std::int32_t* zValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_remquo(double dividend, double divisor, std::int32_t* quotientBits) noexcept
 {
     const auto fn = Resolve_o_remquo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(dividend, divisor, quotientBits);
 }
-/// @brief Dynamic wrapper for `_o_remquof` (ord=1645 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_remquof = float(__cdecl*)(float xValue, float yValue, std::int32_t* zValue);
+/// @brief Computes the nearest-quotient remainder and writes signed low-order quotient bits. This OneCore entry dispatches to remquof in the selected CRT state on build 26340. (ord=1645 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_remquof = float(__cdecl*)(float dividend, float divisor, std::int32_t* quotientBits);
 [[nodiscard]] inline std::expected<TFn_o_remquof, LoadError> Resolve_o_remquof() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_remquof>(s_cache, ModuleName, "_o_remquof");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_remquof(float xValue, float yValue, std::int32_t* zValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_remquof(float dividend, float divisor, std::int32_t* quotientBits) noexcept
 {
     const auto fn = Resolve_o_remquof();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(dividend, divisor, quotientBits);
 }
-/// @brief Dynamic wrapper for `_o_remquol` (ord=1646 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_remquol = double(__cdecl*)(double xValue, double yValue, std::int32_t* zValue);
+/// @brief Computes the nearest-quotient remainder and writes signed low-order quotient bits. This OneCore entry dispatches to remquol in the selected CRT state on build 26340. (ord=1646 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_remquol = double(__cdecl*)(double dividend, double divisor, std::int32_t* quotientBits);
 [[nodiscard]] inline std::expected<TFn_o_remquol, LoadError> Resolve_o_remquol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_remquol>(s_cache, ModuleName, "_o_remquol");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_remquol(double xValue, double yValue, std::int32_t* zValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_remquol(double dividend, double divisor, std::int32_t* quotientBits) noexcept
 {
     const auto fn = Resolve_o_remquol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(dividend, divisor, quotientBits);
 }
 /// @brief Dynamic wrapper for `_o_rename` (ord=1647 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_rename = std::int32_t(__cdecl*)(const char* oldFilename, const char* newFilename);
@@ -28958,197 +28958,197 @@ using TFn_o_rewind = void(__cdecl*)(FILE* stream);
     (*fn)(stream);
     return {};
 }
-/// @brief Dynamic wrapper for `_o_rint` (ord=1649 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_rint = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument using the current rounding direction. This OneCore entry dispatches to rint in the selected CRT state on build 26340. (ord=1649 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_rint = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_rint, LoadError> Resolve_o_rint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_rint>(s_cache, ModuleName, "_o_rint");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_rint(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_rint(double number) noexcept
 {
     const auto fn = Resolve_o_rint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_rintf` (ord=1650 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_rintf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument using the current rounding direction. This OneCore entry dispatches to rintf in the selected CRT state on build 26340. (ord=1650 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_rintf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_rintf, LoadError> Resolve_o_rintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_rintf>(s_cache, ModuleName, "_o_rintf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_rintf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_rintf(float number) noexcept
 {
     const auto fn = Resolve_o_rintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_rintl` (ord=1651 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_rintl = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument using the current rounding direction. This OneCore entry dispatches to rintl in the selected CRT state on build 26340. (ord=1651 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_rintl = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_rintl, LoadError> Resolve_o_rintl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_rintl>(s_cache, ModuleName, "_o_rintl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_rintl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_rintl(double number) noexcept
 {
     const auto fn = Resolve_o_rintl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_round` (ord=1652 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_round = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument to nearest, with halfway cases away from zero. This OneCore entry dispatches to round in the selected CRT state on build 26340. (ord=1652 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_round = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_round, LoadError> Resolve_o_round() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_round>(s_cache, ModuleName, "_o_round");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_round(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_round(double number) noexcept
 {
     const auto fn = Resolve_o_round();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_roundf` (ord=1653 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_roundf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument to nearest, with halfway cases away from zero. This OneCore entry dispatches to roundf in the selected CRT state on build 26340. (ord=1653 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_roundf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFn_o_roundf, LoadError> Resolve_o_roundf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_roundf>(s_cache, ModuleName, "_o_roundf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_roundf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_roundf(float number) noexcept
 {
     const auto fn = Resolve_o_roundf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_roundl` (ord=1654 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_roundl = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument to nearest, with halfway cases away from zero. This OneCore entry dispatches to roundl in the selected CRT state on build 26340. (ord=1654 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_roundl = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFn_o_roundl, LoadError> Resolve_o_roundl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_roundl>(s_cache, ModuleName, "_o_roundl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_roundl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_roundl(double number) noexcept
 {
     const auto fn = Resolve_o_roundl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `_o_scalbln` (ord=1655 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_scalbln = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. This OneCore entry dispatches to scalbln in the selected CRT state on build 26340. (ord=1655 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_scalbln = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_o_scalbln, LoadError> Resolve_o_scalbln() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_scalbln>(s_cache, ModuleName, "_o_scalbln");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_scalbln(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_scalbln(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_o_scalbln();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `_o_scalblnf` (ord=1656 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_scalblnf = float(__cdecl*)(float xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. This OneCore entry dispatches to scalblnf in the selected CRT state on build 26340. (ord=1656 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_scalblnf = float(__cdecl*)(float significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_o_scalblnf, LoadError> Resolve_o_scalblnf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_scalblnf>(s_cache, ModuleName, "_o_scalblnf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_scalblnf(float xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_scalblnf(float significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_o_scalblnf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `_o_scalblnl` (ord=1657 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_scalblnl = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. This OneCore entry dispatches to scalblnl in the selected CRT state on build 26340. (ord=1657 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_scalblnl = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_o_scalblnl, LoadError> Resolve_o_scalblnl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_scalblnl>(s_cache, ModuleName, "_o_scalblnl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_scalblnl(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_scalblnl(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_o_scalblnl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `_o_scalbn` (ord=1658 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_scalbn = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. This OneCore entry dispatches to scalbn in the selected CRT state on build 26340. (ord=1658 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_scalbn = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_o_scalbn, LoadError> Resolve_o_scalbn() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_scalbn>(s_cache, ModuleName, "_o_scalbn");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_scalbn(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_scalbn(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_o_scalbn();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `_o_scalbnf` (ord=1659 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_scalbnf = float(__cdecl*)(float xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. This OneCore entry dispatches to scalbnf in the selected CRT state on build 26340. (ord=1659 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_scalbnf = float(__cdecl*)(float significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_o_scalbnf, LoadError> Resolve_o_scalbnf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_scalbnf>(s_cache, ModuleName, "_o_scalbnf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_scalbnf(float xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_scalbnf(float significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_o_scalbnf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `_o_scalbnl` (ord=1660 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_scalbnl = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. This OneCore entry dispatches to scalbnl in the selected CRT state on build 26340. (ord=1660 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_scalbnl = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_o_scalbnl, LoadError> Resolve_o_scalbnl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_scalbnl>(s_cache, ModuleName, "_o_scalbnl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_scalbnl(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_scalbnl(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_o_scalbnl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1661 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_set_terminate = void*(__cdecl*)(void* objectContext);
@@ -29215,101 +29215,101 @@ using TFn_o_setvbuf = std::int32_t(__cdecl*)(FILE* stream, char* buffer, std::in
     }
     return (*fn)(stream, buffer, mode, size);
 }
-/// @brief Dynamic wrapper for `_o_sin` (ord=1665 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_sin = double(__cdecl*)(double xValue);
+/// @brief Computes the sine of an angle in radians. This OneCore entry dispatches to sin in the selected CRT state on build 26340. (ord=1665 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_sin = double(__cdecl*)(double radians);
 [[nodiscard]] inline std::expected<TFn_o_sin, LoadError> Resolve_o_sin() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_sin>(s_cache, ModuleName, "_o_sin");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_sin(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_sin(double radians) noexcept
 {
     const auto fn = Resolve_o_sin();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `_o_sinf` (ord=1666 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_sinf = float(__cdecl*)(float xValue);
+/// @brief Computes the sine of an angle in radians. This OneCore entry dispatches to sinf in the selected CRT state on build 26340. (ord=1666 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_sinf = float(__cdecl*)(float radians);
 [[nodiscard]] inline std::expected<TFn_o_sinf, LoadError> Resolve_o_sinf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_sinf>(s_cache, ModuleName, "_o_sinf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_sinf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_sinf(float radians) noexcept
 {
     const auto fn = Resolve_o_sinf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `_o_sinh` (ord=1667 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_sinh = double(__cdecl*)(double xValue);
+/// @brief Computes half the difference between the exponential of the argument and its reciprocal. This OneCore entry dispatches to sinh in the selected CRT state on build 26340. (ord=1667 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_sinh = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_sinh, LoadError> Resolve_o_sinh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_sinh>(s_cache, ModuleName, "_o_sinh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_sinh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_sinh(double value) noexcept
 {
     const auto fn = Resolve_o_sinh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_sinhf` (ord=1668 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_sinhf = float(__cdecl*)(float xValue);
+/// @brief Computes half the difference between the exponential of the argument and its reciprocal. This OneCore entry dispatches to sinhf in the selected CRT state on build 26340. (ord=1668 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_sinhf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFn_o_sinhf, LoadError> Resolve_o_sinhf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_sinhf>(s_cache, ModuleName, "_o_sinhf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_sinhf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_sinhf(float value) noexcept
 {
     const auto fn = Resolve_o_sinhf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_sqrt` (ord=1669 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_sqrt = double(__cdecl*)(double xValue);
+/// @brief Computes the principal square root of a nonnegative value. This OneCore entry dispatches to sqrt in the selected CRT state on build 26340. (ord=1669 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_sqrt = double(__cdecl*)(double radicand);
 [[nodiscard]] inline std::expected<TFn_o_sqrt, LoadError> Resolve_o_sqrt() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_sqrt>(s_cache, ModuleName, "_o_sqrt");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_sqrt(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_sqrt(double radicand) noexcept
 {
     const auto fn = Resolve_o_sqrt();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radicand);
 }
-/// @brief Dynamic wrapper for `_o_sqrtf` (ord=1670 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_sqrtf = float(__cdecl*)(float xValue);
+/// @brief Computes the principal square root of a nonnegative value. This OneCore entry dispatches to sqrtf in the selected CRT state on build 26340. (ord=1670 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_sqrtf = float(__cdecl*)(float radicand);
 [[nodiscard]] inline std::expected<TFn_o_sqrtf, LoadError> Resolve_o_sqrtf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_sqrtf>(s_cache, ModuleName, "_o_sqrtf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_sqrtf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_sqrtf(float radicand) noexcept
 {
     const auto fn = Resolve_o_sqrtf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radicand);
 }
 /// @brief Dynamic wrapper for `_o_srand` (ord=1671 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_srand = void(__cdecl*)(std::uint32_t seed);
@@ -29616,69 +29616,69 @@ using TFn_o_system = std::int32_t(__cdecl*)(const char* command);
     }
     return (*fn)(command);
 }
-/// @brief Dynamic wrapper for `_o_tan` (ord=1690 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_tan = double(__cdecl*)(double xValue);
+/// @brief Computes the tangent of an angle in radians. This OneCore entry dispatches to tan in the selected CRT state on build 26340. (ord=1690 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_tan = double(__cdecl*)(double radians);
 [[nodiscard]] inline std::expected<TFn_o_tan, LoadError> Resolve_o_tan() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_tan>(s_cache, ModuleName, "_o_tan");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_tan(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_tan(double radians) noexcept
 {
     const auto fn = Resolve_o_tan();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `_o_tanf` (ord=1691 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_tanf = float(__cdecl*)(float xValue);
+/// @brief Computes the tangent of an angle in radians. This OneCore entry dispatches to tanf in the selected CRT state on build 26340. (ord=1691 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_tanf = float(__cdecl*)(float radians);
 [[nodiscard]] inline std::expected<TFn_o_tanf, LoadError> Resolve_o_tanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_tanf>(s_cache, ModuleName, "_o_tanf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_tanf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_tanf(float radians) noexcept
 {
     const auto fn = Resolve_o_tanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `_o_tanh` (ord=1692 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_tanh = double(__cdecl*)(double xValue);
+/// @brief Computes the ratio of hyperbolic sine to hyperbolic cosine. This OneCore entry dispatches to tanh in the selected CRT state on build 26340. (ord=1692 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_tanh = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_tanh, LoadError> Resolve_o_tanh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_tanh>(s_cache, ModuleName, "_o_tanh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_tanh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_tanh(double value) noexcept
 {
     const auto fn = Resolve_o_tanh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_tanhf` (ord=1693 | minBuild=26100 | abi=ucrt_o_alias).
-using TFn_o_tanhf = float(__cdecl*)(float xValue);
+/// @brief Computes the ratio of hyperbolic sine to hyperbolic cosine. This OneCore entry dispatches to tanhf in the selected CRT state on build 26340. (ord=1693 | minBuild=26100 | abi=ucrt_o_alias)
+using TFn_o_tanhf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFn_o_tanhf, LoadError> Resolve_o_tanhf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_tanhf>(s_cache, ModuleName, "_o_tanhf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_tanhf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_tanhf(float value) noexcept
 {
     const auto fn = Resolve_o_tanhf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1694 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_o_terminate = void(__cdecl*)();
@@ -29697,53 +29697,53 @@ using TFn_o_terminate = void(__cdecl*)();
     (*fn)();
     return {};
 }
-/// @brief Dynamic wrapper for `_o_tgamma` (ord=1695 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_tgamma = double(__cdecl*)(double xValue);
+/// @brief Evaluates the gamma function, which extends the factorial to nonintegral arguments. This OneCore entry dispatches to tgamma in the selected CRT state on build 26340. (ord=1695 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_tgamma = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_tgamma, LoadError> Resolve_o_tgamma() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_tgamma>(s_cache, ModuleName, "_o_tgamma");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_tgamma(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_tgamma(double value) noexcept
 {
     const auto fn = Resolve_o_tgamma();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_tgammaf` (ord=1696 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_tgammaf = float(__cdecl*)(float xValue);
+/// @brief Evaluates the gamma function, which extends the factorial to nonintegral arguments. This OneCore entry dispatches to tgammaf in the selected CRT state on build 26340. (ord=1696 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_tgammaf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFn_o_tgammaf, LoadError> Resolve_o_tgammaf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_tgammaf>(s_cache, ModuleName, "_o_tgammaf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_tgammaf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_o_tgammaf(float value) noexcept
 {
     const auto fn = Resolve_o_tgammaf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `_o_tgammal` (ord=1697 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
-using TFn_o_tgammal = double(__cdecl*)(double xValue);
+/// @brief Evaluates the gamma function, which extends the factorial to nonintegral arguments. This OneCore entry dispatches to tgammal in the selected CRT state on build 26340. (ord=1697 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B)
+using TFn_o_tgammal = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFn_o_tgammal, LoadError> Resolve_o_tgammal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_o_tgammal>(s_cache, ModuleName, "_o_tgammal");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_tgammal(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_o_tgammal(double value) noexcept
 {
     const auto fn = Resolve_o_tgammal();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
 /// @brief Dynamic wrapper for `_o_tmpfile_s` (ord=1698 | minBuild=26100 | abi=ucrt_o_alias | syswow64Ret=0B).
 using TFn_o_tmpfile_s = std::int32_t(__cdecl*)(FILE** stream);
@@ -30803,37 +30803,37 @@ using TFn_rotr64 = std::uint64_t(__cdecl*)(std::uint64_t value, std::int32_t shi
     }
     return (*fn)(value, shift);
 }
-/// @brief Dynamic wrapper for `_scalb` (ord=1764 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_scalb = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. (ord=1764 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFn_scalb = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_scalb, LoadError> Resolve_scalb() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_scalb>(s_cache, ModuleName, "_scalb");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoke_scalb(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoke_scalb(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_scalb();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `_scalbf` (ord=1765 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFn_scalbf = float(__cdecl*)(float xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. (ord=1765 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFn_scalbf = float(__cdecl*)(float significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFn_scalbf, LoadError> Resolve_scalbf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_scalbf>(s_cache, ModuleName, "_scalbf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoke_scalbf(float xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoke_scalbf(float significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolve_scalbf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1766 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFn_searchenv = void(__cdecl*)(const char* str, const char* str2, char* buffer);
@@ -31031,13 +31031,13 @@ using TFn_set_fmode = std::int32_t(__cdecl*)(std::int32_t mode);
     return (*fn)(mode);
 }
 /// @brief Dynamic wrapper for `_set_invalid_parameter_handler` (ord=1778 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_set_invalid_parameter_handler = void*(__cdecl*)(void* handler);
+using TFn_set_invalid_parameter_handler = _invalid_parameter_handler(__cdecl*)(_invalid_parameter_handler handler);
 [[nodiscard]] inline std::expected<TFn_set_invalid_parameter_handler, LoadError> Resolve_set_invalid_parameter_handler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_set_invalid_parameter_handler>(s_cache, ModuleName, "_set_invalid_parameter_handler");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_set_invalid_parameter_handler(void* handler) noexcept
+[[nodiscard]] inline std::expected<_invalid_parameter_handler, LoadError> Invoke_set_invalid_parameter_handler(_invalid_parameter_handler handler) noexcept
 {
     const auto fn = Resolve_set_invalid_parameter_handler();
     if (!fn)
@@ -31127,13 +31127,13 @@ using TFn_set_se_translator = void*(__cdecl*)(std::int32_t newSETranslator);
     return (*fn)(newSETranslator);
 }
 /// @brief Dynamic wrapper for `_set_thread_local_invalid_parameter_handler` (ord=1784 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFn_set_thread_local_invalid_parameter_handler = void*(__cdecl*)(void* handler);
+using TFn_set_thread_local_invalid_parameter_handler = _invalid_parameter_handler(__cdecl*)(_invalid_parameter_handler handler);
 [[nodiscard]] inline std::expected<TFn_set_thread_local_invalid_parameter_handler, LoadError> Resolve_set_thread_local_invalid_parameter_handler() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_set_thread_local_invalid_parameter_handler>(s_cache, ModuleName, "_set_thread_local_invalid_parameter_handler");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> Invoke_set_thread_local_invalid_parameter_handler(void* handler) noexcept
+[[nodiscard]] inline std::expected<_invalid_parameter_handler, LoadError> Invoke_set_thread_local_invalid_parameter_handler(_invalid_parameter_handler handler) noexcept
 {
     const auto fn = Resolve_set_thread_local_invalid_parameter_handler();
     if (!fn)
@@ -32577,20 +32577,20 @@ using TFn_ui64tow_s = std::int32_t(__cdecl*)(std::uint64_t value, wchar_t* buffe
     return (*fn)(value, buffer, bufferCount, radix);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1874 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_ultoa = char*(__cdecl*)(std::uint32_t flags, char* buffer, std::int32_t value);
+using TFn_ultoa = char*(__cdecl*)(std::uint32_t value, char* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_ultoa, LoadError> Resolve_ultoa() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ultoa>(s_cache, ModuleName, "_ultoa");
 }
-[[nodiscard]] inline std::expected<char*, LoadError> Invoke_ultoa(std::uint32_t flags, char* buffer, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<char*, LoadError> Invoke_ultoa(std::uint32_t value, char* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_ultoa();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(flags, buffer, value);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_ultoa_s` (ord=1875 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_ultoa_s = std::int32_t(__cdecl*)(std::uint32_t value, char* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -32609,20 +32609,20 @@ using TFn_ultoa_s = std::int32_t(__cdecl*)(std::uint32_t value, char* buffer, st
     return (*fn)(value, buffer, bufferCount, radix);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=1876 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
-using TFn_ultow = wchar_t*(__cdecl*)(std::uint32_t flags, wchar_t* buffer, std::int32_t value);
+using TFn_ultow = wchar_t*(__cdecl*)(std::uint32_t value, wchar_t* buffer, std::int32_t radix);
 [[nodiscard]] inline std::expected<TFn_ultow, LoadError> Resolve_ultow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFn_ultow>(s_cache, ModuleName, "_ultow");
 }
-[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_ultow(std::uint32_t flags, wchar_t* buffer, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, LoadError> Invoke_ultow(std::uint32_t value, wchar_t* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_ultow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(flags, buffer, value);
+    return (*fn)(value, buffer, radix);
 }
 /// @brief Dynamic wrapper for `_ultow_s` (ord=1877 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFn_ultow_s = std::int32_t(__cdecl*)(std::uint32_t value, wchar_t* buffer, std::size_t bufferCount, std::int32_t radix);
@@ -35245,85 +35245,85 @@ using TFnabs = std::int32_t(__cdecl*)(std::int32_t xValue);
     }
     return (*fn)(xValue);
 }
-/// @brief Dynamic wrapper for `acos` (ord=2040 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnacos = double(__cdecl*)(double xValue);
+/// @brief Computes the principal inverse cosine of a ratio in the interval from minus one to one. (ord=2040 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnacos = double(__cdecl*)(double cosine);
 [[nodiscard]] inline std::expected<TFnacos, LoadError> Resolveacos() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnacos>(s_cache, ModuleName, "acos");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeacos(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeacos(double cosine) noexcept
 {
     const auto fn = Resolveacos();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(cosine);
 }
-/// @brief Dynamic wrapper for `acosf` (ord=2041 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnacosf = float(__cdecl*)(float xValue);
+/// @brief Computes the principal inverse cosine of a ratio in the interval from minus one to one. (ord=2041 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnacosf = float(__cdecl*)(float cosine);
 [[nodiscard]] inline std::expected<TFnacosf, LoadError> Resolveacosf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnacosf>(s_cache, ModuleName, "acosf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeacosf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeacosf(float cosine) noexcept
 {
     const auto fn = Resolveacosf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(cosine);
 }
-/// @brief Dynamic wrapper for `acosh` (ord=2042 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnacosh = double(__cdecl*)(double xValue);
+/// @brief Calculates the nonnegative inverse hyperbolic cosine. (ord=2042 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnacosh = double(__cdecl*)(double hyperbolicCosine);
 [[nodiscard]] inline std::expected<TFnacosh, LoadError> Resolveacosh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnacosh>(s_cache, ModuleName, "acosh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeacosh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeacosh(double hyperbolicCosine) noexcept
 {
     const auto fn = Resolveacosh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicCosine);
 }
-/// @brief Dynamic wrapper for `acoshf` (ord=2043 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnacoshf = float(__cdecl*)(float xValue);
+/// @brief Calculates the nonnegative inverse hyperbolic cosine. (ord=2043 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnacoshf = float(__cdecl*)(float hyperbolicCosine);
 [[nodiscard]] inline std::expected<TFnacoshf, LoadError> Resolveacoshf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnacoshf>(s_cache, ModuleName, "acoshf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeacoshf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeacoshf(float hyperbolicCosine) noexcept
 {
     const auto fn = Resolveacoshf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicCosine);
 }
-/// @brief Dynamic wrapper for `acoshl` (ord=2044 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnacoshl = double(__cdecl*)(double xValue);
+/// @brief Calculates the nonnegative inverse hyperbolic cosine. (ord=2044 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnacoshl = double(__cdecl*)(double hyperbolicCosine);
 [[nodiscard]] inline std::expected<TFnacoshl, LoadError> Resolveacoshl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnacoshl>(s_cache, ModuleName, "acoshl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeacoshl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeacoshl(double hyperbolicCosine) noexcept
 {
     const auto fn = Resolveacoshl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicCosine);
 }
 /// @brief Dynamic wrapper for `asctime` (ord=2045 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnasctime = char*(__cdecl*)(const std::tm* tm);
@@ -35357,197 +35357,197 @@ using TFnasctime_s = std::int32_t(__cdecl*)(char* buffer, std::size_t sizeInByte
     }
     return (*fn)(buffer, sizeInBytes, tm);
 }
-/// @brief Dynamic wrapper for `asin` (ord=2047 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnasin = double(__cdecl*)(double xValue);
+/// @brief Computes the principal inverse sine of a ratio between minus one and one. (ord=2047 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnasin = double(__cdecl*)(double sine);
 [[nodiscard]] inline std::expected<TFnasin, LoadError> Resolveasin() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnasin>(s_cache, ModuleName, "asin");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeasin(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeasin(double sine) noexcept
 {
     const auto fn = Resolveasin();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(sine);
 }
-/// @brief Dynamic wrapper for `asinf` (ord=2048 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnasinf = float(__cdecl*)(float xValue);
+/// @brief Computes the principal inverse sine of a ratio between minus one and one. (ord=2048 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnasinf = float(__cdecl*)(float sine);
 [[nodiscard]] inline std::expected<TFnasinf, LoadError> Resolveasinf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnasinf>(s_cache, ModuleName, "asinf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeasinf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeasinf(float sine) noexcept
 {
     const auto fn = Resolveasinf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(sine);
 }
-/// @brief Dynamic wrapper for `asinh` (ord=2049 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnasinh = double(__cdecl*)(double xValue);
+/// @brief Calculates the inverse hyperbolic sine and preserves the sign of zero. (ord=2049 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnasinh = double(__cdecl*)(double hyperbolicSine);
 [[nodiscard]] inline std::expected<TFnasinh, LoadError> Resolveasinh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnasinh>(s_cache, ModuleName, "asinh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeasinh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeasinh(double hyperbolicSine) noexcept
 {
     const auto fn = Resolveasinh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicSine);
 }
-/// @brief Dynamic wrapper for `asinhf` (ord=2050 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnasinhf = float(__cdecl*)(float xValue);
+/// @brief Calculates the inverse hyperbolic sine and preserves the sign of zero. (ord=2050 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnasinhf = float(__cdecl*)(float hyperbolicSine);
 [[nodiscard]] inline std::expected<TFnasinhf, LoadError> Resolveasinhf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnasinhf>(s_cache, ModuleName, "asinhf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeasinhf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeasinhf(float hyperbolicSine) noexcept
 {
     const auto fn = Resolveasinhf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicSine);
 }
-/// @brief Dynamic wrapper for `asinhl` (ord=2051 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnasinhl = double(__cdecl*)(double xValue);
+/// @brief Calculates the inverse hyperbolic sine and preserves the sign of zero. (ord=2051 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnasinhl = double(__cdecl*)(double hyperbolicSine);
 [[nodiscard]] inline std::expected<TFnasinhl, LoadError> Resolveasinhl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnasinhl>(s_cache, ModuleName, "asinhl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeasinhl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeasinhl(double hyperbolicSine) noexcept
 {
     const auto fn = Resolveasinhl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicSine);
 }
-/// @brief Dynamic wrapper for `atan` (ord=2052 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnatan = double(__cdecl*)(double xValue);
+/// @brief Computes the principal inverse tangent of the input ratio. (ord=2052 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnatan = double(__cdecl*)(double tangent);
 [[nodiscard]] inline std::expected<TFnatan, LoadError> Resolveatan() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatan>(s_cache, ModuleName, "atan");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeatan(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeatan(double tangent) noexcept
 {
     const auto fn = Resolveatan();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(tangent);
 }
-/// @brief Dynamic wrapper for `atan2` (ord=2053 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnatan2 = double(__cdecl*)(double yValue, double xValue);
+/// @brief Uses the signs of both Cartesian coordinates to determine the quadrant of the vector angle. (ord=2053 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnatan2 = double(__cdecl*)(double vertical, double horizontal);
 [[nodiscard]] inline std::expected<TFnatan2, LoadError> Resolveatan2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatan2>(s_cache, ModuleName, "atan2");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeatan2(double yValue, double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeatan2(double vertical, double horizontal) noexcept
 {
     const auto fn = Resolveatan2();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(yValue, xValue);
+    return (*fn)(vertical, horizontal);
 }
-/// @brief Dynamic wrapper for `atan2f` (ord=2054 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnatan2f = float(__cdecl*)(float yValue, float xValue);
+/// @brief Uses the signs of both Cartesian coordinates to determine the quadrant of the vector angle. (ord=2054 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnatan2f = float(__cdecl*)(float vertical, float horizontal);
 [[nodiscard]] inline std::expected<TFnatan2f, LoadError> Resolveatan2f() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatan2f>(s_cache, ModuleName, "atan2f");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeatan2f(float yValue, float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeatan2f(float vertical, float horizontal) noexcept
 {
     const auto fn = Resolveatan2f();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(yValue, xValue);
+    return (*fn)(vertical, horizontal);
 }
-/// @brief Dynamic wrapper for `atanf` (ord=2055 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnatanf = float(__cdecl*)(float xValue);
+/// @brief Computes the principal inverse tangent of the input ratio. (ord=2055 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnatanf = float(__cdecl*)(float tangent);
 [[nodiscard]] inline std::expected<TFnatanf, LoadError> Resolveatanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatanf>(s_cache, ModuleName, "atanf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeatanf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeatanf(float tangent) noexcept
 {
     const auto fn = Resolveatanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(tangent);
 }
-/// @brief Dynamic wrapper for `atanh` (ord=2056 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnatanh = double(__cdecl*)(double xValue);
+/// @brief Calculates the inverse hyperbolic tangent of a real value. (ord=2056 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnatanh = double(__cdecl*)(double hyperbolicTangent);
 [[nodiscard]] inline std::expected<TFnatanh, LoadError> Resolveatanh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatanh>(s_cache, ModuleName, "atanh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeatanh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeatanh(double hyperbolicTangent) noexcept
 {
     const auto fn = Resolveatanh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicTangent);
 }
-/// @brief Dynamic wrapper for `atanhf` (ord=2057 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnatanhf = float(__cdecl*)(float xValue);
+/// @brief Calculates the inverse hyperbolic tangent of a real value. (ord=2057 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnatanhf = float(__cdecl*)(float hyperbolicTangent);
 [[nodiscard]] inline std::expected<TFnatanhf, LoadError> Resolveatanhf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatanhf>(s_cache, ModuleName, "atanhf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeatanhf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeatanhf(float hyperbolicTangent) noexcept
 {
     const auto fn = Resolveatanhf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicTangent);
 }
-/// @brief Dynamic wrapper for `atanhl` (ord=2058 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnatanhl = double(__cdecl*)(double xValue);
+/// @brief Calculates the inverse hyperbolic tangent of a real value. (ord=2058 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnatanhl = double(__cdecl*)(double hyperbolicTangent);
 [[nodiscard]] inline std::expected<TFnatanhl, LoadError> Resolveatanhl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnatanhl>(s_cache, ModuleName, "atanhl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeatanhl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeatanhl(double hyperbolicTangent) noexcept
 {
     const auto fn = Resolveatanhl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(hyperbolicTangent);
 }
 /// @brief Dynamic wrapper for `atof` (ord=2059 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnatof = double(__cdecl*)(const char* string);
@@ -36093,53 +36093,53 @@ using TFncatanl = LComplex(__cdecl*)(LComplex zValue);
     }
     return (*fn)(zValue);
 }
-/// @brief Dynamic wrapper for `cbrt` (ord=2093 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFncbrt = double(__cdecl*)(double xValue);
+/// @brief Computes the real cube root, including for negative arguments. (ord=2093 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFncbrt = double(__cdecl*)(double radicand);
 [[nodiscard]] inline std::expected<TFncbrt, LoadError> Resolvecbrt() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncbrt>(s_cache, ModuleName, "cbrt");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokecbrt(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokecbrt(double radicand) noexcept
 {
     const auto fn = Resolvecbrt();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radicand);
 }
-/// @brief Dynamic wrapper for `cbrtf` (ord=2094 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFncbrtf = float(__cdecl*)(float xValue);
+/// @brief Computes the real cube root, including for negative arguments. (ord=2094 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFncbrtf = float(__cdecl*)(float radicand);
 [[nodiscard]] inline std::expected<TFncbrtf, LoadError> Resolvecbrtf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncbrtf>(s_cache, ModuleName, "cbrtf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokecbrtf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokecbrtf(float radicand) noexcept
 {
     const auto fn = Resolvecbrtf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radicand);
 }
-/// @brief Dynamic wrapper for `cbrtl` (ord=2095 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFncbrtl = double(__cdecl*)(double xValue);
+/// @brief Computes the real cube root, including for negative arguments. (ord=2095 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFncbrtl = double(__cdecl*)(double radicand);
 [[nodiscard]] inline std::expected<TFncbrtl, LoadError> Resolvecbrtl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncbrtl>(s_cache, ModuleName, "cbrtl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokecbrtl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokecbrtl(double radicand) noexcept
 {
     const auto fn = Resolvecbrtl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radicand);
 }
 /// @brief Dynamic wrapper for `ccos` (ord=2096 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnccos = DComplex(__cdecl*)(DComplex zValue);
@@ -36237,37 +36237,37 @@ using TFnccosl = LComplex(__cdecl*)(LComplex zValue);
     }
     return (*fn)(zValue);
 }
-/// @brief Dynamic wrapper for `ceil` (ord=2102 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnceil = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument toward positive infinity. (ord=2102 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnceil = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnceil, LoadError> Resolveceil() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnceil>(s_cache, ModuleName, "ceil");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeceil(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeceil(double number) noexcept
 {
     const auto fn = Resolveceil();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `ceilf` (ord=2103 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnceilf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument toward positive infinity. (ord=2103 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnceilf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnceilf, LoadError> Resolveceilf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnceilf>(s_cache, ModuleName, "ceilf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeceilf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeceilf(float number) noexcept
 {
     const auto fn = Resolveceilf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `cexp` (ord=2104 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFncexp = DComplex(__cdecl*)(DComplex zValue);
@@ -36558,117 +36558,117 @@ using TFnconjl = LComplex(__cdecl*)(LComplex zValue);
     }
     return (*fn)(zValue);
 }
-/// @brief Dynamic wrapper for `copysign` (ord=2122 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFncopysign = double(__cdecl*)(double number, double sign);
+/// @brief Combines the magnitude of the first operand with the sign of the second. (ord=2122 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFncopysign = double(__cdecl*)(double magnitude, double signSource);
 [[nodiscard]] inline std::expected<TFncopysign, LoadError> Resolvecopysign() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncopysign>(s_cache, ModuleName, "copysign");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokecopysign(double number, double sign) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokecopysign(double magnitude, double signSource) noexcept
 {
     const auto fn = Resolvecopysign();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(number, sign);
+    return (*fn)(magnitude, signSource);
 }
-/// @brief Dynamic wrapper for `copysignf` (ord=2123 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFncopysignf = float(__cdecl*)(float number, float sign);
+/// @brief Combines the magnitude of the first operand with the sign of the second. (ord=2123 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFncopysignf = float(__cdecl*)(float magnitude, float signSource);
 [[nodiscard]] inline std::expected<TFncopysignf, LoadError> Resolvecopysignf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncopysignf>(s_cache, ModuleName, "copysignf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokecopysignf(float number, float sign) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokecopysignf(float magnitude, float signSource) noexcept
 {
     const auto fn = Resolvecopysignf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(number, sign);
+    return (*fn)(magnitude, signSource);
 }
-/// @brief Dynamic wrapper for `copysignl` (ord=2124 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFncopysignl = double(__cdecl*)(double number, double sign);
+/// @brief Combines the magnitude of the first operand with the sign of the second. (ord=2124 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFncopysignl = double(__cdecl*)(double magnitude, double signSource);
 [[nodiscard]] inline std::expected<TFncopysignl, LoadError> Resolvecopysignl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncopysignl>(s_cache, ModuleName, "copysignl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokecopysignl(double number, double sign) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokecopysignl(double magnitude, double signSource) noexcept
 {
     const auto fn = Resolvecopysignl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(number, sign);
+    return (*fn)(magnitude, signSource);
 }
-/// @brief Dynamic wrapper for `cos` (ord=2125 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFncos = double(__cdecl*)(double xValue);
+/// @brief Computes the cosine of an angle in radians. (ord=2125 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFncos = double(__cdecl*)(double radians);
 [[nodiscard]] inline std::expected<TFncos, LoadError> Resolvecos() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncos>(s_cache, ModuleName, "cos");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokecos(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokecos(double radians) noexcept
 {
     const auto fn = Resolvecos();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `cosf` (ord=2126 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFncosf = float(__cdecl*)(float xValue);
+/// @brief Computes the cosine of an angle in radians. (ord=2126 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFncosf = float(__cdecl*)(float radians);
 [[nodiscard]] inline std::expected<TFncosf, LoadError> Resolvecosf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncosf>(s_cache, ModuleName, "cosf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokecosf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokecosf(float radians) noexcept
 {
     const auto fn = Resolvecosf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `cosh` (ord=2127 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFncosh = double(__cdecl*)(double xValue);
+/// @brief Computes half the sum of the exponential of the argument and its reciprocal. (ord=2127 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFncosh = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFncosh, LoadError> Resolvecosh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncosh>(s_cache, ModuleName, "cosh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokecosh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokecosh(double value) noexcept
 {
     const auto fn = Resolvecosh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `coshf` (ord=2128 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFncoshf = float(__cdecl*)(float xValue);
+/// @brief Computes half the sum of the exponential of the argument and its reciprocal. (ord=2128 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFncoshf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFncoshf, LoadError> Resolvecoshf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFncoshf>(s_cache, ModuleName, "coshf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokecoshf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokecoshf(float value) noexcept
 {
     const auto fn = Resolvecoshf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
 /// @brief Dynamic wrapper for `cpow` (ord=2129 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFncpow = DComplex(__cdecl*)(DComplex xValue, DComplex yValue);
@@ -37070,101 +37070,101 @@ using TFndiv = std::div_t(__cdecl*)(std::int32_t numerator, std::int32_t denomin
     }
     return (*fn)(numerator, denominator);
 }
-/// @brief Dynamic wrapper for `erf` (ord=2154 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnerf = double(__cdecl*)(double xValue);
+/// @brief Computes the Gauss error function, an odd function with limits of minus one and one. (ord=2154 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnerf = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFnerf, LoadError> Resolveerf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnerf>(s_cache, ModuleName, "erf");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeerf(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeerf(double value) noexcept
 {
     const auto fn = Resolveerf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `erfc` (ord=2155 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnerfc = double(__cdecl*)(double xValue);
+/// @brief Computes the complement of the Gauss error function directly. (ord=2155 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnerfc = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFnerfc, LoadError> Resolveerfc() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnerfc>(s_cache, ModuleName, "erfc");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeerfc(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeerfc(double value) noexcept
 {
     const auto fn = Resolveerfc();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `erfcf` (ord=2156 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnerfcf = float(__cdecl*)(float xValue);
+/// @brief Computes the complement of the Gauss error function directly. (ord=2156 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnerfcf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFnerfcf, LoadError> Resolveerfcf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnerfcf>(s_cache, ModuleName, "erfcf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeerfcf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeerfcf(float value) noexcept
 {
     const auto fn = Resolveerfcf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `erfcl` (ord=2157 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnerfcl = double(__cdecl*)(double xValue);
+/// @brief Computes the complement of the Gauss error function directly. (ord=2157 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnerfcl = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFnerfcl, LoadError> Resolveerfcl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnerfcl>(s_cache, ModuleName, "erfcl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeerfcl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeerfcl(double value) noexcept
 {
     const auto fn = Resolveerfcl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `erff` (ord=2158 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnerff = float(__cdecl*)(float xValue);
+/// @brief Computes the Gauss error function, an odd function with limits of minus one and one. (ord=2158 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnerff = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFnerff, LoadError> Resolveerff() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnerff>(s_cache, ModuleName, "erff");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeerff(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeerff(float value) noexcept
 {
     const auto fn = Resolveerff();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `erfl` (ord=2159 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnerfl = double(__cdecl*)(double xValue);
+/// @brief Computes the Gauss error function, an odd function with limits of minus one and one. (ord=2159 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnerfl = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFnerfl, LoadError> Resolveerfl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnerfl>(s_cache, ModuleName, "erfl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeerfl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeerfl(double value) noexcept
 {
     const auto fn = Resolveerfl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
 /// @brief Dynamic wrapper for `exit` (ord=2160 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnexit = void(__cdecl*)(std::int32_t code);
@@ -37183,149 +37183,149 @@ using TFnexit = void(__cdecl*)(std::int32_t code);
     (*fn)(code);
     return {};
 }
-/// @brief Dynamic wrapper for `exp` (ord=2161 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnexp = double(__cdecl*)(double xValue);
+/// @brief Computes the natural exponential of the argument. (ord=2161 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnexp = double(__cdecl*)(double exponent);
 [[nodiscard]] inline std::expected<TFnexp, LoadError> Resolveexp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnexp>(s_cache, ModuleName, "exp");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeexp(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeexp(double exponent) noexcept
 {
     const auto fn = Resolveexp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `exp2` (ord=2162 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnexp2 = double(__cdecl*)(double xValue);
+/// @brief Computes a power of two from a real exponent. (ord=2162 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnexp2 = double(__cdecl*)(double exponent);
 [[nodiscard]] inline std::expected<TFnexp2, LoadError> Resolveexp2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnexp2>(s_cache, ModuleName, "exp2");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeexp2(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeexp2(double exponent) noexcept
 {
     const auto fn = Resolveexp2();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `exp2f` (ord=2163 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnexp2f = float(__cdecl*)(float xValue);
+/// @brief Computes a power of two from a real exponent. (ord=2163 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnexp2f = float(__cdecl*)(float exponent);
 [[nodiscard]] inline std::expected<TFnexp2f, LoadError> Resolveexp2f() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnexp2f>(s_cache, ModuleName, "exp2f");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeexp2f(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeexp2f(float exponent) noexcept
 {
     const auto fn = Resolveexp2f();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `exp2l` (ord=2164 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnexp2l = double(__cdecl*)(double xValue);
+/// @brief Computes a power of two from a real exponent. (ord=2164 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnexp2l = double(__cdecl*)(double exponent);
 [[nodiscard]] inline std::expected<TFnexp2l, LoadError> Resolveexp2l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnexp2l>(s_cache, ModuleName, "exp2l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeexp2l(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeexp2l(double exponent) noexcept
 {
     const auto fn = Resolveexp2l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `expf` (ord=2165 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnexpf = float(__cdecl*)(float xValue);
+/// @brief Computes the natural exponential of the argument. (ord=2165 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnexpf = float(__cdecl*)(float exponent);
 [[nodiscard]] inline std::expected<TFnexpf, LoadError> Resolveexpf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnexpf>(s_cache, ModuleName, "expf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeexpf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeexpf(float exponent) noexcept
 {
     const auto fn = Resolveexpf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `expm1` (ord=2166 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnexpm1 = double(__cdecl*)(double xValue);
+/// @brief Evaluates the natural exponential minus one without subtracting nearly equal values in caller code. (ord=2166 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnexpm1 = double(__cdecl*)(double exponent);
 [[nodiscard]] inline std::expected<TFnexpm1, LoadError> Resolveexpm1() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnexpm1>(s_cache, ModuleName, "expm1");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeexpm1(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeexpm1(double exponent) noexcept
 {
     const auto fn = Resolveexpm1();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `expm1f` (ord=2167 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnexpm1f = float(__cdecl*)(float xValue);
+/// @brief Evaluates the natural exponential minus one without subtracting nearly equal values in caller code. (ord=2167 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnexpm1f = float(__cdecl*)(float exponent);
 [[nodiscard]] inline std::expected<TFnexpm1f, LoadError> Resolveexpm1f() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnexpm1f>(s_cache, ModuleName, "expm1f");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeexpm1f(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeexpm1f(float exponent) noexcept
 {
     const auto fn = Resolveexpm1f();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `expm1l` (ord=2168 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnexpm1l = double(__cdecl*)(double xValue);
+/// @brief Evaluates the natural exponential minus one without subtracting nearly equal values in caller code. (ord=2168 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnexpm1l = double(__cdecl*)(double exponent);
 [[nodiscard]] inline std::expected<TFnexpm1l, LoadError> Resolveexpm1l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnexpm1l>(s_cache, ModuleName, "expm1l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeexpm1l(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeexpm1l(double exponent) noexcept
 {
     const auto fn = Resolveexpm1l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(exponent);
 }
-/// @brief Dynamic wrapper for `fabs` (ord=2169 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfabs = double(__cdecl*)(double xValue);
+/// @brief Clears the sign of a floating-point number without changing its magnitude. (ord=2169 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfabs = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnfabs, LoadError> Resolvefabs() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfabs>(s_cache, ModuleName, "fabs");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefabs(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefabs(double number) noexcept
 {
     const auto fn = Resolvefabs();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `fclose` (ord=2170 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnfclose = std::int32_t(__cdecl*)(FILE* stream);
@@ -37343,53 +37343,53 @@ using TFnfclose = std::int32_t(__cdecl*)(FILE* stream);
     }
     return (*fn)(stream);
 }
-/// @brief Dynamic wrapper for `fdim` (ord=2171 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfdim = double(__cdecl*)(double xValue, double yValue);
+/// @brief Calculates the positive part of the difference between two values. (ord=2171 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfdim = double(__cdecl*)(double minuend, double subtrahend);
 [[nodiscard]] inline std::expected<TFnfdim, LoadError> Resolvefdim() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfdim>(s_cache, ModuleName, "fdim");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefdim(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefdim(double minuend, double subtrahend) noexcept
 {
     const auto fn = Resolvefdim();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(minuend, subtrahend);
 }
-/// @brief Dynamic wrapper for `fdimf` (ord=2172 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfdimf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Calculates the positive part of the difference between two values. (ord=2172 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfdimf = float(__cdecl*)(float minuend, float subtrahend);
 [[nodiscard]] inline std::expected<TFnfdimf, LoadError> Resolvefdimf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfdimf>(s_cache, ModuleName, "fdimf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokefdimf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokefdimf(float minuend, float subtrahend) noexcept
 {
     const auto fn = Resolvefdimf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(minuend, subtrahend);
 }
-/// @brief Dynamic wrapper for `fdiml` (ord=2173 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfdiml = double(__cdecl*)(double xValue, double yValue);
+/// @brief Calculates the positive part of the difference between two values. (ord=2173 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfdiml = double(__cdecl*)(double minuend, double subtrahend);
 [[nodiscard]] inline std::expected<TFnfdiml, LoadError> Resolvefdiml() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfdiml>(s_cache, ModuleName, "fdiml");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefdiml(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefdiml(double minuend, double subtrahend) noexcept
 {
     const auto fn = Resolvefdiml();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(minuend, subtrahend);
 }
 /// @brief Dynamic wrapper for `feclearexcept` (ord=2174 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnfeclearexcept = std::int32_t(__cdecl*)(std::int32_t flags);
@@ -37663,213 +37663,213 @@ using TFnfgetws = wchar_t*(__cdecl*)(wchar_t* buffer, std::int32_t bufferCount, 
     }
     return (*fn)(buffer, bufferCount, stream);
 }
-/// @brief Dynamic wrapper for `floor` (ord=2191 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfloor = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument toward negative infinity. (ord=2191 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfloor = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnfloor, LoadError> Resolvefloor() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfloor>(s_cache, ModuleName, "floor");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefloor(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefloor(double number) noexcept
 {
     const auto fn = Resolvefloor();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `floorf` (ord=2192 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnfloorf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument toward negative infinity. (ord=2192 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnfloorf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnfloorf, LoadError> Resolvefloorf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfloorf>(s_cache, ModuleName, "floorf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokefloorf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokefloorf(float number) noexcept
 {
     const auto fn = Resolvefloorf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `fma` (ord=2193 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfma = double(__cdecl*)(double xValue, double yValue, double zValue);
+/// @brief Multiplies the first two arguments and adds the third with a single rounding step. (ord=2193 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfma = double(__cdecl*)(double multiplicand, double multiplier, double addend);
 [[nodiscard]] inline std::expected<TFnfma, LoadError> Resolvefma() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfma>(s_cache, ModuleName, "fma");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefma(double xValue, double yValue, double zValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefma(double multiplicand, double multiplier, double addend) noexcept
 {
     const auto fn = Resolvefma();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(multiplicand, multiplier, addend);
 }
-/// @brief Dynamic wrapper for `fmaf` (ord=2194 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfmaf = float(__cdecl*)(float xValue, float yValue, float zValue);
+/// @brief Multiplies the first two arguments and adds the third with a single rounding step. (ord=2194 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfmaf = float(__cdecl*)(float multiplicand, float multiplier, float addend);
 [[nodiscard]] inline std::expected<TFnfmaf, LoadError> Resolvefmaf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfmaf>(s_cache, ModuleName, "fmaf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokefmaf(float xValue, float yValue, float zValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokefmaf(float multiplicand, float multiplier, float addend) noexcept
 {
     const auto fn = Resolvefmaf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(multiplicand, multiplier, addend);
 }
-/// @brief Dynamic wrapper for `fmal` (ord=2195 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfmal = double(__cdecl*)(double xValue, double yValue, double zValue);
+/// @brief Multiplies the first two arguments and adds the third with a single rounding step. (ord=2195 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfmal = double(__cdecl*)(double multiplicand, double multiplier, double addend);
 [[nodiscard]] inline std::expected<TFnfmal, LoadError> Resolvefmal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfmal>(s_cache, ModuleName, "fmal");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefmal(double xValue, double yValue, double zValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefmal(double multiplicand, double multiplier, double addend) noexcept
 {
     const auto fn = Resolvefmal();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(multiplicand, multiplier, addend);
 }
-/// @brief Dynamic wrapper for `fmax` (ord=2196 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfmax = double(__cdecl*)(double xValue, double yValue);
+/// @brief Selects the larger of the two numeric operands. (ord=2196 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfmax = double(__cdecl*)(double first, double second);
 [[nodiscard]] inline std::expected<TFnfmax, LoadError> Resolvefmax() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfmax>(s_cache, ModuleName, "fmax");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefmax(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefmax(double first, double second) noexcept
 {
     const auto fn = Resolvefmax();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
-/// @brief Dynamic wrapper for `fmaxf` (ord=2197 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfmaxf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Selects the larger of the two numeric operands. (ord=2197 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfmaxf = float(__cdecl*)(float first, float second);
 [[nodiscard]] inline std::expected<TFnfmaxf, LoadError> Resolvefmaxf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfmaxf>(s_cache, ModuleName, "fmaxf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokefmaxf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokefmaxf(float first, float second) noexcept
 {
     const auto fn = Resolvefmaxf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
-/// @brief Dynamic wrapper for `fmaxl` (ord=2198 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfmaxl = double(__cdecl*)(double xValue, double yValue);
+/// @brief Selects the larger of the two numeric operands. (ord=2198 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfmaxl = double(__cdecl*)(double first, double second);
 [[nodiscard]] inline std::expected<TFnfmaxl, LoadError> Resolvefmaxl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfmaxl>(s_cache, ModuleName, "fmaxl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefmaxl(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefmaxl(double first, double second) noexcept
 {
     const auto fn = Resolvefmaxl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
-/// @brief Dynamic wrapper for `fmin` (ord=2199 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfmin = double(__cdecl*)(double xValue, double yValue);
+/// @brief Selects the smaller of the two numeric operands. (ord=2199 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfmin = double(__cdecl*)(double first, double second);
 [[nodiscard]] inline std::expected<TFnfmin, LoadError> Resolvefmin() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfmin>(s_cache, ModuleName, "fmin");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefmin(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefmin(double first, double second) noexcept
 {
     const auto fn = Resolvefmin();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
-/// @brief Dynamic wrapper for `fminf` (ord=2200 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfminf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Selects the smaller of the two numeric operands. (ord=2200 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfminf = float(__cdecl*)(float first, float second);
 [[nodiscard]] inline std::expected<TFnfminf, LoadError> Resolvefminf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfminf>(s_cache, ModuleName, "fminf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokefminf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokefminf(float first, float second) noexcept
 {
     const auto fn = Resolvefminf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
-/// @brief Dynamic wrapper for `fminl` (ord=2201 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfminl = double(__cdecl*)(double xValue, double yValue);
+/// @brief Selects the smaller of the two numeric operands. (ord=2201 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfminl = double(__cdecl*)(double first, double second);
 [[nodiscard]] inline std::expected<TFnfminl, LoadError> Resolvefminl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfminl>(s_cache, ModuleName, "fminl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefminl(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefminl(double first, double second) noexcept
 {
     const auto fn = Resolvefminl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(first, second);
 }
-/// @brief Dynamic wrapper for `fmod` (ord=2202 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfmod = double(__cdecl*)(double xValue, double yValue);
+/// @brief Divides two values and retains the remainder after truncating the quotient toward zero. (ord=2202 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfmod = double(__cdecl*)(double dividend, double divisor);
 [[nodiscard]] inline std::expected<TFnfmod, LoadError> Resolvefmod() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfmod>(s_cache, ModuleName, "fmod");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefmod(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefmod(double dividend, double divisor) noexcept
 {
     const auto fn = Resolvefmod();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(dividend, divisor);
 }
-/// @brief Dynamic wrapper for `fmodf` (ord=2203 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnfmodf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Divides two values and retains the remainder after truncating the quotient toward zero. (ord=2203 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnfmodf = float(__cdecl*)(float dividend, float divisor);
 [[nodiscard]] inline std::expected<TFnfmodf, LoadError> Resolvefmodf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfmodf>(s_cache, ModuleName, "fmodf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokefmodf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokefmodf(float dividend, float divisor) noexcept
 {
     const auto fn = Resolvefmodf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(dividend, divisor);
 }
 /// @brief Dynamic wrapper for `fopen` (ord=2204 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnfopen = FILE*(__cdecl*)(const char* fileName, const char* mode);
@@ -38048,21 +38048,21 @@ using TFnfreopen_s = std::int32_t(__cdecl*)(FILE** stream, const char* fileName,
     }
     return (*fn)(stream, fileName, mode, oldStream);
 }
-/// @brief Dynamic wrapper for `frexp` (ord=2215 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnfrexp = double(__cdecl*)(double xValue, std::int32_t* yValue);
+/// @brief Splits a floating-point number into a signed binary fraction and an integer exponent. (ord=2215 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnfrexp = double(__cdecl*)(double number, std::int32_t* exponent);
 [[nodiscard]] inline std::expected<TFnfrexp, LoadError> Resolvefrexp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnfrexp>(s_cache, ModuleName, "frexp");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokefrexp(double xValue, std::int32_t* yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokefrexp(double number, std::int32_t* exponent) noexcept
 {
     const auto fn = Resolvefrexp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(number, exponent);
 }
 /// @brief Dynamic wrapper for `fseek` (ord=2216 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnfseek = std::int32_t(__cdecl*)(FILE* stream, std::int32_t offset, std::int32_t origin);
@@ -38256,69 +38256,69 @@ using TFngetwchar = std::uint16_t(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `hypot` (ord=2228 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnhypot = double(__cdecl*)(double xValue, double yValue);
+/// @brief Computes the length of a right triangle's hypotenuse from its two signed legs. (ord=2228 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnhypot = double(__cdecl*)(double firstLeg, double secondLeg);
 [[nodiscard]] inline std::expected<TFnhypot, LoadError> Resolvehypot() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnhypot>(s_cache, ModuleName, "hypot");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokehypot(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokehypot(double firstLeg, double secondLeg) noexcept
 {
     const auto fn = Resolvehypot();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(firstLeg, secondLeg);
 }
-/// @brief Dynamic wrapper for `ilogb` (ord=2229 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnilogb = std::int32_t(__cdecl*)(double xValue);
+/// @brief Extracts the unbiased binary exponent as an integer. (ord=2229 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnilogb = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnilogb, LoadError> Resolveilogb() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnilogb>(s_cache, ModuleName, "ilogb");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeilogb(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeilogb(double number) noexcept
 {
     const auto fn = Resolveilogb();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `ilogbf` (ord=2230 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnilogbf = std::int32_t(__cdecl*)(float xValue);
+/// @brief Extracts the unbiased binary exponent as an integer. (ord=2230 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnilogbf = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnilogbf, LoadError> Resolveilogbf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnilogbf>(s_cache, ModuleName, "ilogbf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeilogbf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeilogbf(float number) noexcept
 {
     const auto fn = Resolveilogbf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `ilogbl` (ord=2231 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnilogbl = std::int32_t(__cdecl*)(double xValue);
+/// @brief Extracts the unbiased binary exponent as an integer. (ord=2231 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnilogbl = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnilogbl, LoadError> Resolveilogbl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnilogbl>(s_cache, ModuleName, "ilogbl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeilogbl(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokeilogbl(double number) noexcept
 {
     const auto fn = Resolveilogbl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `imaxabs` (ord=2232 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnimaxabs = std::int64_t(__cdecl*)(std::int64_t number);
@@ -38816,21 +38816,21 @@ using TFnlabs = std::int32_t(__cdecl*)(std::int32_t xValue);
     }
     return (*fn)(xValue);
 }
-/// @brief Dynamic wrapper for `ldexp` (ord=2263 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnldexp = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. (ord=2263 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnldexp = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFnldexp, LoadError> Resolveldexp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnldexp>(s_cache, ModuleName, "ldexp");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeldexp(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeldexp(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolveldexp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
 /// @brief Dynamic wrapper for `ldiv` (ord=2264 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnldiv = std::ldiv_t(__cdecl*)(std::int32_t numerator, std::int32_t denominator);
@@ -38848,53 +38848,53 @@ using TFnldiv = std::ldiv_t(__cdecl*)(std::int32_t numerator, std::int32_t denom
     }
     return (*fn)(numerator, denominator);
 }
-/// @brief Dynamic wrapper for `lgamma` (ord=2265 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlgamma = double(__cdecl*)(double xValue);
+/// @brief Computes the natural logarithm of the absolute value of the gamma function. (ord=2265 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlgamma = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFnlgamma, LoadError> Resolvelgamma() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlgamma>(s_cache, ModuleName, "lgamma");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokelgamma(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokelgamma(double value) noexcept
 {
     const auto fn = Resolvelgamma();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `lgammaf` (ord=2266 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlgammaf = float(__cdecl*)(float xValue);
+/// @brief Computes the natural logarithm of the absolute value of the gamma function. (ord=2266 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlgammaf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFnlgammaf, LoadError> Resolvelgammaf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlgammaf>(s_cache, ModuleName, "lgammaf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokelgammaf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokelgammaf(float value) noexcept
 {
     const auto fn = Resolvelgammaf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `lgammal` (ord=2267 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlgammal = double(__cdecl*)(double xValue);
+/// @brief Computes the natural logarithm of the absolute value of the gamma function. (ord=2267 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlgammal = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFnlgammal, LoadError> Resolvelgammal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlgammal>(s_cache, ModuleName, "lgammal");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokelgammal(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokelgammal(double value) noexcept
 {
     const auto fn = Resolvelgammal();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (MFPLAT.pdb). (ord=2268 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFnllabs = std::int64_t(__cdecl*)(std::int64_t signedValue64);
@@ -38928,101 +38928,101 @@ using TFnlldiv = std::lldiv_t(__cdecl*)(std::int64_t numerator, std::int64_t den
     }
     return (*fn)(numerator, denominator);
 }
-/// @brief Dynamic wrapper for `llrint` (ord=2270 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnllrint = std::int64_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. (ord=2270 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnllrint = std::int64_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnllrint, LoadError> Resolvellrint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnllrint>(s_cache, ModuleName, "llrint");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellrint(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellrint(double number) noexcept
 {
     const auto fn = Resolvellrint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `llrintf` (ord=2271 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnllrintf = std::int64_t(__cdecl*)(float xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. (ord=2271 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnllrintf = std::int64_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnllrintf, LoadError> Resolvellrintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnllrintf>(s_cache, ModuleName, "llrintf");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellrintf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellrintf(float number) noexcept
 {
     const auto fn = Resolvellrintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `llrintl` (ord=2272 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnllrintl = std::int64_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. (ord=2272 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnllrintl = std::int64_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnllrintl, LoadError> Resolvellrintl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnllrintl>(s_cache, ModuleName, "llrintl");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellrintl(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellrintl(double number) noexcept
 {
     const auto fn = Resolvellrintl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `llround` (ord=2273 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnllround = std::int64_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. (ord=2273 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnllround = std::int64_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnllround, LoadError> Resolvellround() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnllround>(s_cache, ModuleName, "llround");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellround(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellround(double number) noexcept
 {
     const auto fn = Resolvellround();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `llroundf` (ord=2274 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnllroundf = std::int64_t(__cdecl*)(float xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. (ord=2274 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnllroundf = std::int64_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnllroundf, LoadError> Resolvellroundf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnllroundf>(s_cache, ModuleName, "llroundf");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellroundf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellroundf(float number) noexcept
 {
     const auto fn = Resolvellroundf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `llroundl` (ord=2275 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnllroundl = std::int64_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. (ord=2275 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnllroundl = std::int64_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnllroundl, LoadError> Resolvellroundl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnllroundl>(s_cache, ModuleName, "llroundl");
 }
-[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellroundl(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int64_t, LoadError> Invokellroundl(double number) noexcept
 {
     const auto fn = Resolvellroundl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Dynamic wrapper for `localeconv` (ord=2276 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnlocaleconv = void*(__cdecl*)();
@@ -39040,213 +39040,213 @@ using TFnlocaleconv = void*(__cdecl*)();
     }
     return (*fn)();
 }
-/// @brief Dynamic wrapper for `log` (ord=2277 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlog = double(__cdecl*)(double xValue);
+/// @brief Computes the natural logarithm of a positive number. (ord=2277 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlog = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnlog, LoadError> Resolvelog() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlog>(s_cache, ModuleName, "log");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokelog(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokelog(double number) noexcept
 {
     const auto fn = Resolvelog();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `log10` (ord=2278 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlog10 = double(__cdecl*)(double xValue);
+/// @brief Computes the base-ten logarithm of a positive number. (ord=2278 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlog10 = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnlog10, LoadError> Resolvelog10() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlog10>(s_cache, ModuleName, "log10");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokelog10(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokelog10(double number) noexcept
 {
     const auto fn = Resolvelog10();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `log10f` (ord=2279 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnlog10f = float(__cdecl*)(float xValue);
+/// @brief Computes the base-ten logarithm of a positive number. (ord=2279 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnlog10f = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnlog10f, LoadError> Resolvelog10f() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlog10f>(s_cache, ModuleName, "log10f");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokelog10f(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokelog10f(float number) noexcept
 {
     const auto fn = Resolvelog10f();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `log1p` (ord=2280 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlog1p = double(__cdecl*)(double xValue);
+/// @brief Computes the natural logarithm of one plus the argument, retaining precision near zero. (ord=2280 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlog1p = double(__cdecl*)(double increment);
 [[nodiscard]] inline std::expected<TFnlog1p, LoadError> Resolvelog1p() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlog1p>(s_cache, ModuleName, "log1p");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokelog1p(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokelog1p(double increment) noexcept
 {
     const auto fn = Resolvelog1p();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(increment);
 }
-/// @brief Dynamic wrapper for `log1pf` (ord=2281 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlog1pf = float(__cdecl*)(float xValue);
+/// @brief Computes the natural logarithm of one plus the argument, retaining precision near zero. (ord=2281 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlog1pf = float(__cdecl*)(float increment);
 [[nodiscard]] inline std::expected<TFnlog1pf, LoadError> Resolvelog1pf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlog1pf>(s_cache, ModuleName, "log1pf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokelog1pf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokelog1pf(float increment) noexcept
 {
     const auto fn = Resolvelog1pf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(increment);
 }
-/// @brief Dynamic wrapper for `log1pl` (ord=2282 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlog1pl = double(__cdecl*)(double xValue);
+/// @brief Computes the natural logarithm of one plus the argument, retaining precision near zero. (ord=2282 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlog1pl = double(__cdecl*)(double increment);
 [[nodiscard]] inline std::expected<TFnlog1pl, LoadError> Resolvelog1pl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlog1pl>(s_cache, ModuleName, "log1pl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokelog1pl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokelog1pl(double increment) noexcept
 {
     const auto fn = Resolvelog1pl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(increment);
 }
-/// @brief Dynamic wrapper for `log2` (ord=2283 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlog2 = double(__cdecl*)(double xValue);
+/// @brief Computes the base-two logarithm of a positive number. (ord=2283 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlog2 = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnlog2, LoadError> Resolvelog2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlog2>(s_cache, ModuleName, "log2");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokelog2(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokelog2(double number) noexcept
 {
     const auto fn = Resolvelog2();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `log2f` (ord=2284 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlog2f = float(__cdecl*)(float xValue);
+/// @brief Computes the base-two logarithm of a positive number. (ord=2284 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlog2f = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnlog2f, LoadError> Resolvelog2f() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlog2f>(s_cache, ModuleName, "log2f");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokelog2f(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokelog2f(float number) noexcept
 {
     const auto fn = Resolvelog2f();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `log2l` (ord=2285 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlog2l = double(__cdecl*)(double xValue);
+/// @brief Computes the base-two logarithm of a positive number. (ord=2285 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlog2l = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnlog2l, LoadError> Resolvelog2l() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlog2l>(s_cache, ModuleName, "log2l");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokelog2l(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokelog2l(double number) noexcept
 {
     const auto fn = Resolvelog2l();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `logb` (ord=2286 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlogb = double(__cdecl*)(double xValue);
+/// @brief Extracts the unbiased binary exponent of the magnitude of a floating-point value. (ord=2286 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlogb = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnlogb, LoadError> Resolvelogb() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlogb>(s_cache, ModuleName, "logb");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokelogb(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokelogb(double number) noexcept
 {
     const auto fn = Resolvelogb();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `logbf` (ord=2287 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlogbf = float(__cdecl*)(float xValue);
+/// @brief Extracts the unbiased binary exponent of the magnitude of a floating-point value. (ord=2287 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlogbf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnlogbf, LoadError> Resolvelogbf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlogbf>(s_cache, ModuleName, "logbf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokelogbf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokelogbf(float number) noexcept
 {
     const auto fn = Resolvelogbf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `logbl` (ord=2288 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlogbl = double(__cdecl*)(double xValue);
+/// @brief Extracts the unbiased binary exponent of the magnitude of a floating-point value. (ord=2288 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlogbl = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnlogbl, LoadError> Resolvelogbl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlogbl>(s_cache, ModuleName, "logbl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokelogbl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokelogbl(double number) noexcept
 {
     const auto fn = Resolvelogbl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `logf` (ord=2289 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnlogf = float(__cdecl*)(float xValue);
+/// @brief Computes the natural logarithm of a positive number. (ord=2289 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnlogf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnlogf, LoadError> Resolvelogf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlogf>(s_cache, ModuleName, "logf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokelogf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokelogf(float number) noexcept
 {
     const auto fn = Resolvelogf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=2290 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFnlongjmp = void(__cdecl*)(void* sETJMP_FLOAT128, std::int32_t value);
@@ -39265,101 +39265,101 @@ using TFnlongjmp = void(__cdecl*)(void* sETJMP_FLOAT128, std::int32_t value);
     (*fn)(sETJMP_FLOAT128, value);
     return {};
 }
-/// @brief Dynamic wrapper for `lrint` (ord=2291 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlrint = std::int32_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. (ord=2291 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlrint = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnlrint, LoadError> Resolvelrint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlrint>(s_cache, ModuleName, "lrint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelrint(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelrint(double number) noexcept
 {
     const auto fn = Resolvelrint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `lrintf` (ord=2292 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlrintf = std::int32_t(__cdecl*)(float xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. (ord=2292 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlrintf = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnlrintf, LoadError> Resolvelrintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlrintf>(s_cache, ModuleName, "lrintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelrintf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelrintf(float number) noexcept
 {
     const auto fn = Resolvelrintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `lrintl` (ord=2293 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlrintl = std::int32_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer using the current rounding direction. (ord=2293 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlrintl = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnlrintl, LoadError> Resolvelrintl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlrintl>(s_cache, ModuleName, "lrintl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelrintl(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelrintl(double number) noexcept
 {
     const auto fn = Resolvelrintl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `lround` (ord=2294 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlround = std::int32_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. (ord=2294 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlround = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnlround, LoadError> Resolvelround() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlround>(s_cache, ModuleName, "lround");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelround(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelround(double number) noexcept
 {
     const auto fn = Resolvelround();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `lroundf` (ord=2295 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlroundf = std::int32_t(__cdecl*)(float xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. (ord=2295 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlroundf = std::int32_t(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnlroundf, LoadError> Resolvelroundf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlroundf>(s_cache, ModuleName, "lroundf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelroundf(float xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelroundf(float number) noexcept
 {
     const auto fn = Resolvelroundf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `lroundl` (ord=2296 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnlroundl = std::int32_t(__cdecl*)(double xValue);
+/// @brief Rounds the floating-point argument to an integer with halfway cases away from zero. (ord=2296 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnlroundl = std::int32_t(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnlroundl, LoadError> Resolvelroundl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnlroundl>(s_cache, ModuleName, "lroundl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelroundl(double xValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokelroundl(double number) noexcept
 {
     const auto fn = Resolvelroundl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (WinTypes.pdb). (ord=2297 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFnmalloc = void*(__cdecl*)(std::size_t size);
@@ -39649,229 +39649,229 @@ using TFnmemset = void*(__cdecl*)(void* objectContext, std::int32_t value, std::
     }
     return (*fn)(objectContext, value, count);
 }
-/// @brief Dynamic wrapper for `modf` (ord=2315 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnmodf = double(__cdecl*)(double xValue, double* yValue);
+/// @brief Splits a value into an integral part and a signed fractional part. (ord=2315 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnmodf = double(__cdecl*)(double number, double* integralPart);
 [[nodiscard]] inline std::expected<TFnmodf, LoadError> Resolvemodf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnmodf>(s_cache, ModuleName, "modf");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokemodf(double xValue, double* yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokemodf(double number, double* integralPart) noexcept
 {
     const auto fn = Resolvemodf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(number, integralPart);
 }
-/// @brief Dynamic wrapper for `modff` (ord=2316 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnmodff = float(__cdecl*)(float xValue, float* yValue);
+/// @brief Splits a value into an integral part and a signed fractional part. (ord=2316 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnmodff = float(__cdecl*)(float number, float* integralPart);
 [[nodiscard]] inline std::expected<TFnmodff, LoadError> Resolvemodff() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnmodff>(s_cache, ModuleName, "modff");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokemodff(float xValue, float* yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokemodff(float number, float* integralPart) noexcept
 {
     const auto fn = Resolvemodff();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(number, integralPart);
 }
-/// @brief Dynamic wrapper for `nan` (ord=2317 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnan = double(__cdecl*)(const char* xValue);
+/// @brief Constructs a quiet NaN from a narrow character tag. (ord=2317 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnan = double(__cdecl*)(const char* tag);
 [[nodiscard]] inline std::expected<TFnnan, LoadError> Resolvenan() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnan>(s_cache, ModuleName, "nan");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokenan(const char* xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokenan(const char* tag) noexcept
 {
     const auto fn = Resolvenan();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(tag);
 }
-/// @brief Dynamic wrapper for `nanf` (ord=2318 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnanf = float(__cdecl*)(const char* xValue);
+/// @brief Constructs a quiet NaN from a narrow character tag. (ord=2318 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnanf = float(__cdecl*)(const char* tag);
 [[nodiscard]] inline std::expected<TFnnanf, LoadError> Resolvenanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnanf>(s_cache, ModuleName, "nanf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokenanf(const char* xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokenanf(const char* tag) noexcept
 {
     const auto fn = Resolvenanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(tag);
 }
-/// @brief Dynamic wrapper for `nanl` (ord=2319 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnanl = double(__cdecl*)(const char* xValue);
+/// @brief Constructs a quiet NaN from a narrow character tag. (ord=2319 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnanl = double(__cdecl*)(const char* tag);
 [[nodiscard]] inline std::expected<TFnnanl, LoadError> Resolvenanl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnanl>(s_cache, ModuleName, "nanl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokenanl(const char* xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokenanl(const char* tag) noexcept
 {
     const auto fn = Resolvenanl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(tag);
 }
-/// @brief Dynamic wrapper for `nearbyint` (ord=2320 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnearbyint = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument using the current direction without signaling an inexact result. (ord=2320 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnearbyint = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnnearbyint, LoadError> Resolvenearbyint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnearbyint>(s_cache, ModuleName, "nearbyint");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokenearbyint(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokenearbyint(double number) noexcept
 {
     const auto fn = Resolvenearbyint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `nearbyintf` (ord=2321 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnearbyintf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument using the current direction without signaling an inexact result. (ord=2321 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnearbyintf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnnearbyintf, LoadError> Resolvenearbyintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnearbyintf>(s_cache, ModuleName, "nearbyintf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokenearbyintf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokenearbyintf(float number) noexcept
 {
     const auto fn = Resolvenearbyintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `nearbyintl` (ord=2322 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnearbyintl = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument using the current direction without signaling an inexact result. (ord=2322 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnearbyintl = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnnearbyintl, LoadError> Resolvenearbyintl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnearbyintl>(s_cache, ModuleName, "nearbyintl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokenearbyintl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokenearbyintl(double number) noexcept
 {
     const auto fn = Resolvenearbyintl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `nextafter` (ord=2323 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnextafter = double(__cdecl*)(double xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. (ord=2323 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnextafter = double(__cdecl*)(double start, double target);
 [[nodiscard]] inline std::expected<TFnnextafter, LoadError> Resolvenextafter() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnextafter>(s_cache, ModuleName, "nextafter");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokenextafter(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokenextafter(double start, double target) noexcept
 {
     const auto fn = Resolvenextafter();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `nextafterf` (ord=2324 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnextafterf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Moves one representable step from the starting value toward the target. (ord=2324 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnextafterf = float(__cdecl*)(float start, float target);
 [[nodiscard]] inline std::expected<TFnnextafterf, LoadError> Resolvenextafterf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnextafterf>(s_cache, ModuleName, "nextafterf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokenextafterf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokenextafterf(float start, float target) noexcept
 {
     const auto fn = Resolvenextafterf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `nextafterl` (ord=2325 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnextafterl = double(__cdecl*)(double xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. (ord=2325 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnextafterl = double(__cdecl*)(double start, double target);
 [[nodiscard]] inline std::expected<TFnnextafterl, LoadError> Resolvenextafterl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnextafterl>(s_cache, ModuleName, "nextafterl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokenextafterl(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokenextafterl(double start, double target) noexcept
 {
     const auto fn = Resolvenextafterl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `nexttoward` (ord=2326 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnexttoward = double(__cdecl*)(double xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. (ord=2326 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnexttoward = double(__cdecl*)(double start, double target);
 [[nodiscard]] inline std::expected<TFnnexttoward, LoadError> Resolvenexttoward() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnexttoward>(s_cache, ModuleName, "nexttoward");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokenexttoward(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokenexttoward(double start, double target) noexcept
 {
     const auto fn = Resolvenexttoward();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `nexttowardf` (ord=2327 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnexttowardf = float(__cdecl*)(float xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. (ord=2327 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnexttowardf = float(__cdecl*)(float start, double target);
 [[nodiscard]] inline std::expected<TFnnexttowardf, LoadError> Resolvenexttowardf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnexttowardf>(s_cache, ModuleName, "nexttowardf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokenexttowardf(float xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokenexttowardf(float start, double target) noexcept
 {
     const auto fn = Resolvenexttowardf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
-/// @brief Dynamic wrapper for `nexttowardl` (ord=2328 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnnexttowardl = double(__cdecl*)(double xValue, double yValue);
+/// @brief Moves one representable step from the starting value toward the target. (ord=2328 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnnexttowardl = double(__cdecl*)(double start, double target);
 [[nodiscard]] inline std::expected<TFnnexttowardl, LoadError> Resolvenexttowardl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnnexttowardl>(s_cache, ModuleName, "nexttowardl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokenexttowardl(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokenexttowardl(double start, double target) noexcept
 {
     const auto fn = Resolvenexttowardl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(start, target);
 }
 /// @brief Dynamic wrapper for `norm` (ord=2329 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnnorm = double(__cdecl*)(DComplex zValue);
@@ -39938,37 +39938,37 @@ using TFnperror = void(__cdecl*)(const char* errorMessage);
     (*fn)(errorMessage);
     return {};
 }
-/// @brief Dynamic wrapper for `pow` (ord=2333 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnpow = double(__cdecl*)(double xValue, double yValue);
+/// @brief Raises a base to the specified exponent. (ord=2333 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnpow = double(__cdecl*)(double base, double exponent);
 [[nodiscard]] inline std::expected<TFnpow, LoadError> Resolvepow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnpow>(s_cache, ModuleName, "pow");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokepow(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokepow(double base, double exponent) noexcept
 {
     const auto fn = Resolvepow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(base, exponent);
 }
-/// @brief Dynamic wrapper for `powf` (ord=2334 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnpowf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Raises a base to the specified exponent. (ord=2334 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnpowf = float(__cdecl*)(float base, float exponent);
 [[nodiscard]] inline std::expected<TFnpowf, LoadError> Resolvepowf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnpowf>(s_cache, ModuleName, "powf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokepowf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokepowf(float base, float exponent) noexcept
 {
     const auto fn = Resolvepowf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(base, exponent);
 }
 /// @brief Dynamic wrapper for `putc` (ord=2335 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnputc = std::int32_t(__cdecl*)(std::int32_t character, FILE* stream);
@@ -40165,53 +40165,53 @@ using TFnrealloc = void*(__cdecl*)(void* block, std::size_t size);
     }
     return (*fn)(block, size);
 }
-/// @brief Dynamic wrapper for `remainder` (ord=2347 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnremainder = double(__cdecl*)(double xValue, double yValue);
+/// @brief Computes the residual after choosing the nearest integer quotient, with ties to even. (ord=2347 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnremainder = double(__cdecl*)(double dividend, double divisor);
 [[nodiscard]] inline std::expected<TFnremainder, LoadError> Resolveremainder() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnremainder>(s_cache, ModuleName, "remainder");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeremainder(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeremainder(double dividend, double divisor) noexcept
 {
     const auto fn = Resolveremainder();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(dividend, divisor);
 }
-/// @brief Dynamic wrapper for `remainderf` (ord=2348 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnremainderf = float(__cdecl*)(float xValue, float yValue);
+/// @brief Computes the residual after choosing the nearest integer quotient, with ties to even. (ord=2348 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnremainderf = float(__cdecl*)(float dividend, float divisor);
 [[nodiscard]] inline std::expected<TFnremainderf, LoadError> Resolveremainderf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnremainderf>(s_cache, ModuleName, "remainderf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeremainderf(float xValue, float yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeremainderf(float dividend, float divisor) noexcept
 {
     const auto fn = Resolveremainderf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(dividend, divisor);
 }
-/// @brief Dynamic wrapper for `remainderl` (ord=2349 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnremainderl = double(__cdecl*)(double xValue, double yValue);
+/// @brief Computes the residual after choosing the nearest integer quotient, with ties to even. (ord=2349 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnremainderl = double(__cdecl*)(double dividend, double divisor);
 [[nodiscard]] inline std::expected<TFnremainderl, LoadError> Resolveremainderl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnremainderl>(s_cache, ModuleName, "remainderl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeremainderl(double xValue, double yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeremainderl(double dividend, double divisor) noexcept
 {
     const auto fn = Resolveremainderl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(dividend, divisor);
 }
 /// @brief Dynamic wrapper for `remove` (ord=2350 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnremove = std::int32_t(__cdecl*)(const char* fileName);
@@ -40229,53 +40229,53 @@ using TFnremove = std::int32_t(__cdecl*)(const char* fileName);
     }
     return (*fn)(fileName);
 }
-/// @brief Dynamic wrapper for `remquo` (ord=2351 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnremquo = double(__cdecl*)(double xValue, double yValue, std::int32_t* zValue);
+/// @brief Computes the nearest-quotient remainder and writes signed low-order quotient bits. (ord=2351 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnremquo = double(__cdecl*)(double dividend, double divisor, std::int32_t* quotientBits);
 [[nodiscard]] inline std::expected<TFnremquo, LoadError> Resolveremquo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnremquo>(s_cache, ModuleName, "remquo");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeremquo(double xValue, double yValue, std::int32_t* zValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeremquo(double dividend, double divisor, std::int32_t* quotientBits) noexcept
 {
     const auto fn = Resolveremquo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(dividend, divisor, quotientBits);
 }
-/// @brief Dynamic wrapper for `remquof` (ord=2352 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnremquof = float(__cdecl*)(float xValue, float yValue, std::int32_t* zValue);
+/// @brief Computes the nearest-quotient remainder and writes signed low-order quotient bits. (ord=2352 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnremquof = float(__cdecl*)(float dividend, float divisor, std::int32_t* quotientBits);
 [[nodiscard]] inline std::expected<TFnremquof, LoadError> Resolveremquof() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnremquof>(s_cache, ModuleName, "remquof");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeremquof(float xValue, float yValue, std::int32_t* zValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeremquof(float dividend, float divisor, std::int32_t* quotientBits) noexcept
 {
     const auto fn = Resolveremquof();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(dividend, divisor, quotientBits);
 }
-/// @brief Dynamic wrapper for `remquol` (ord=2353 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnremquol = double(__cdecl*)(double xValue, double yValue, std::int32_t* zValue);
+/// @brief Computes the nearest-quotient remainder and writes signed low-order quotient bits. (ord=2353 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnremquol = double(__cdecl*)(double dividend, double divisor, std::int32_t* quotientBits);
 [[nodiscard]] inline std::expected<TFnremquol, LoadError> Resolveremquol() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnremquol>(s_cache, ModuleName, "remquol");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeremquol(double xValue, double yValue, std::int32_t* zValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeremquol(double dividend, double divisor, std::int32_t* quotientBits) noexcept
 {
     const auto fn = Resolveremquol();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue, zValue);
+    return (*fn)(dividend, divisor, quotientBits);
 }
 /// @brief Dynamic wrapper for `rename` (ord=2354 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnrename = std::int32_t(__cdecl*)(const char* oldFilename, const char* newFilename);
@@ -40310,197 +40310,197 @@ using TFnrewind = void(__cdecl*)(FILE* stream);
     (*fn)(stream);
     return {};
 }
-/// @brief Dynamic wrapper for `rint` (ord=2356 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnrint = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument using the current rounding direction. (ord=2356 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnrint = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnrint, LoadError> Resolverint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnrint>(s_cache, ModuleName, "rint");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokerint(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokerint(double number) noexcept
 {
     const auto fn = Resolverint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `rintf` (ord=2357 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnrintf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument using the current rounding direction. (ord=2357 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnrintf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnrintf, LoadError> Resolverintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnrintf>(s_cache, ModuleName, "rintf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokerintf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokerintf(float number) noexcept
 {
     const auto fn = Resolverintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `rintl` (ord=2358 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnrintl = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument using the current rounding direction. (ord=2358 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnrintl = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnrintl, LoadError> Resolverintl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnrintl>(s_cache, ModuleName, "rintl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokerintl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokerintl(double number) noexcept
 {
     const auto fn = Resolverintl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `round` (ord=2359 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnround = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument to nearest, with halfway cases away from zero. (ord=2359 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnround = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnround, LoadError> Resolveround() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnround>(s_cache, ModuleName, "round");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeround(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeround(double number) noexcept
 {
     const auto fn = Resolveround();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `roundf` (ord=2360 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnroundf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument to nearest, with halfway cases away from zero. (ord=2360 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnroundf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFnroundf, LoadError> Resolveroundf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnroundf>(s_cache, ModuleName, "roundf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokeroundf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokeroundf(float number) noexcept
 {
     const auto fn = Resolveroundf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `roundl` (ord=2361 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnroundl = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument to nearest, with halfway cases away from zero. (ord=2361 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnroundl = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFnroundl, LoadError> Resolveroundl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnroundl>(s_cache, ModuleName, "roundl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokeroundl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokeroundl(double number) noexcept
 {
     const auto fn = Resolveroundl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `scalbln` (ord=2362 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnscalbln = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. (ord=2362 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnscalbln = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFnscalbln, LoadError> Resolvescalbln() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnscalbln>(s_cache, ModuleName, "scalbln");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokescalbln(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokescalbln(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolvescalbln();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `scalblnf` (ord=2363 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnscalblnf = float(__cdecl*)(float xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. (ord=2363 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnscalblnf = float(__cdecl*)(float significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFnscalblnf, LoadError> Resolvescalblnf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnscalblnf>(s_cache, ModuleName, "scalblnf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokescalblnf(float xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokescalblnf(float significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolvescalblnf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `scalblnl` (ord=2364 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnscalblnl = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. (ord=2364 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnscalblnl = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFnscalblnl, LoadError> Resolvescalblnl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnscalblnl>(s_cache, ModuleName, "scalblnl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokescalblnl(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokescalblnl(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolvescalblnl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `scalbn` (ord=2365 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnscalbn = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. (ord=2365 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnscalbn = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFnscalbn, LoadError> Resolvescalbn() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnscalbn>(s_cache, ModuleName, "scalbn");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokescalbn(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokescalbn(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolvescalbn();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `scalbnf` (ord=2366 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnscalbnf = float(__cdecl*)(float xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. (ord=2366 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnscalbnf = float(__cdecl*)(float significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFnscalbnf, LoadError> Resolvescalbnf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnscalbnf>(s_cache, ModuleName, "scalbnf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokescalbnf(float xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokescalbnf(float significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolvescalbnf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
-/// @brief Dynamic wrapper for `scalbnl` (ord=2367 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnscalbnl = double(__cdecl*)(double xValue, std::int32_t yValue);
+/// @brief Scales a significand by an integer power of two. (ord=2367 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnscalbnl = double(__cdecl*)(double significand, std::int32_t exponent);
 [[nodiscard]] inline std::expected<TFnscalbnl, LoadError> Resolvescalbnl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnscalbnl>(s_cache, ModuleName, "scalbnl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokescalbnl(double xValue, std::int32_t yValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokescalbnl(double significand, std::int32_t exponent) noexcept
 {
     const auto fn = Resolvescalbnl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue, yValue);
+    return (*fn)(significand, exponent);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=2368 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFnset_terminate = void*(__cdecl*)(void* objectContext);
@@ -40615,101 +40615,101 @@ using TFnsignal = void*(__cdecl*)(std::int32_t signal, void* function);
     }
     return (*fn)(signal, function);
 }
-/// @brief Dynamic wrapper for `sin` (ord=2375 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnsin = double(__cdecl*)(double xValue);
+/// @brief Computes the sine of an angle in radians. (ord=2375 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnsin = double(__cdecl*)(double radians);
 [[nodiscard]] inline std::expected<TFnsin, LoadError> Resolvesin() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnsin>(s_cache, ModuleName, "sin");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokesin(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokesin(double radians) noexcept
 {
     const auto fn = Resolvesin();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `sinf` (ord=2376 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnsinf = float(__cdecl*)(float xValue);
+/// @brief Computes the sine of an angle in radians. (ord=2376 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnsinf = float(__cdecl*)(float radians);
 [[nodiscard]] inline std::expected<TFnsinf, LoadError> Resolvesinf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnsinf>(s_cache, ModuleName, "sinf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokesinf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokesinf(float radians) noexcept
 {
     const auto fn = Resolvesinf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `sinh` (ord=2377 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnsinh = double(__cdecl*)(double xValue);
+/// @brief Computes half the difference between the exponential of the argument and its reciprocal. (ord=2377 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnsinh = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFnsinh, LoadError> Resolvesinh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnsinh>(s_cache, ModuleName, "sinh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokesinh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokesinh(double value) noexcept
 {
     const auto fn = Resolvesinh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `sinhf` (ord=2378 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnsinhf = float(__cdecl*)(float xValue);
+/// @brief Computes half the difference between the exponential of the argument and its reciprocal. (ord=2378 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnsinhf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFnsinhf, LoadError> Resolvesinhf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnsinhf>(s_cache, ModuleName, "sinhf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokesinhf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokesinhf(float value) noexcept
 {
     const auto fn = Resolvesinhf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `sqrt` (ord=2379 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFnsqrt = double(__cdecl*)(double xValue);
+/// @brief Computes the principal square root of a nonnegative value. (ord=2379 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFnsqrt = double(__cdecl*)(double radicand);
 [[nodiscard]] inline std::expected<TFnsqrt, LoadError> Resolvesqrt() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnsqrt>(s_cache, ModuleName, "sqrt");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invokesqrt(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invokesqrt(double radicand) noexcept
 {
     const auto fn = Resolvesqrt();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radicand);
 }
-/// @brief Dynamic wrapper for `sqrtf` (ord=2380 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFnsqrtf = float(__cdecl*)(float xValue);
+/// @brief Computes the principal square root of a nonnegative value. (ord=2380 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFnsqrtf = float(__cdecl*)(float radicand);
 [[nodiscard]] inline std::expected<TFnsqrtf, LoadError> Resolvesqrtf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnsqrtf>(s_cache, ModuleName, "sqrtf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invokesqrtf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invokesqrtf(float radicand) noexcept
 {
     const auto fn = Resolvesqrtf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radicand);
 }
 /// @brief Dynamic wrapper for `srand` (ord=2381 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFnsrand = void(__cdecl*)(std::uint32_t seed);
@@ -41288,69 +41288,69 @@ using TFnsystem = std::int32_t(__cdecl*)(const char* command);
     }
     return (*fn)(command);
 }
-/// @brief Dynamic wrapper for `tan` (ord=2417 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntan = double(__cdecl*)(double xValue);
+/// @brief Computes the tangent of an angle in radians. (ord=2417 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntan = double(__cdecl*)(double radians);
 [[nodiscard]] inline std::expected<TFntan, LoadError> Resolvetan() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntan>(s_cache, ModuleName, "tan");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoketan(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoketan(double radians) noexcept
 {
     const auto fn = Resolvetan();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `tanf` (ord=2418 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFntanf = float(__cdecl*)(float xValue);
+/// @brief Computes the tangent of an angle in radians. (ord=2418 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFntanf = float(__cdecl*)(float radians);
 [[nodiscard]] inline std::expected<TFntanf, LoadError> Resolvetanf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntanf>(s_cache, ModuleName, "tanf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoketanf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoketanf(float radians) noexcept
 {
     const auto fn = Resolvetanf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(radians);
 }
-/// @brief Dynamic wrapper for `tanh` (ord=2419 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntanh = double(__cdecl*)(double xValue);
+/// @brief Computes the ratio of hyperbolic sine to hyperbolic cosine. (ord=2419 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntanh = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFntanh, LoadError> Resolvetanh() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntanh>(s_cache, ModuleName, "tanh");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoketanh(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoketanh(double value) noexcept
 {
     const auto fn = Resolvetanh();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `tanhf` (ord=2420 | minBuild=26100 | abi=ucrt_sdk_header).
-using TFntanhf = float(__cdecl*)(float xValue);
+/// @brief Computes the ratio of hyperbolic sine to hyperbolic cosine. (ord=2420 | minBuild=26100 | abi=ucrt_sdk_header)
+using TFntanhf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFntanhf, LoadError> Resolvetanhf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntanhf>(s_cache, ModuleName, "tanhf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoketanhf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoketanhf(float value) noexcept
 {
     const auto fn = Resolvetanhf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (combase.pdb). (ord=2421 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFnterminate = void(__cdecl*)();
@@ -41369,53 +41369,53 @@ using TFnterminate = void(__cdecl*)();
     (*fn)();
     return {};
 }
-/// @brief Dynamic wrapper for `tgamma` (ord=2422 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntgamma = double(__cdecl*)(double xValue);
+/// @brief Evaluates the gamma function, which extends the factorial to nonintegral arguments. (ord=2422 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntgamma = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFntgamma, LoadError> Resolvetgamma() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntgamma>(s_cache, ModuleName, "tgamma");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoketgamma(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoketgamma(double value) noexcept
 {
     const auto fn = Resolvetgamma();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `tgammaf` (ord=2423 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntgammaf = float(__cdecl*)(float xValue);
+/// @brief Evaluates the gamma function, which extends the factorial to nonintegral arguments. (ord=2423 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntgammaf = float(__cdecl*)(float value);
 [[nodiscard]] inline std::expected<TFntgammaf, LoadError> Resolvetgammaf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntgammaf>(s_cache, ModuleName, "tgammaf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoketgammaf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoketgammaf(float value) noexcept
 {
     const auto fn = Resolvetgammaf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
-/// @brief Dynamic wrapper for `tgammal` (ord=2424 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntgammal = double(__cdecl*)(double xValue);
+/// @brief Evaluates the gamma function, which extends the factorial to nonintegral arguments. (ord=2424 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntgammal = double(__cdecl*)(double value);
 [[nodiscard]] inline std::expected<TFntgammal, LoadError> Resolvetgammal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntgammal>(s_cache, ModuleName, "tgammal");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoketgammal(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoketgammal(double value) noexcept
 {
     const auto fn = Resolvetgammal();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(value);
 }
 /// @brief Dynamic wrapper for `tmpfile` (ord=2425 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
 using TFntmpfile = FILE*(__cdecl*)();
@@ -41561,53 +41561,53 @@ using TFntowupper = std::uint16_t(__cdecl*)(std::uint16_t ch);
     }
     return (*fn)(ch);
 }
-/// @brief Dynamic wrapper for `trunc` (ord=2434 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntrunc = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument toward zero. (ord=2434 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntrunc = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFntrunc, LoadError> Resolvetrunc() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntrunc>(s_cache, ModuleName, "trunc");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoketrunc(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoketrunc(double number) noexcept
 {
     const auto fn = Resolvetrunc();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `truncf` (ord=2435 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntruncf = float(__cdecl*)(float xValue);
+/// @brief Rounds the argument toward zero. (ord=2435 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntruncf = float(__cdecl*)(float number);
 [[nodiscard]] inline std::expected<TFntruncf, LoadError> Resolvetruncf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntruncf>(s_cache, ModuleName, "truncf");
 }
-[[nodiscard]] inline std::expected<float, LoadError> Invoketruncf(float xValue) noexcept
+[[nodiscard]] inline std::expected<float, LoadError> Invoketruncf(float number) noexcept
 {
     const auto fn = Resolvetruncf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
-/// @brief Dynamic wrapper for `truncl` (ord=2436 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B).
-using TFntruncl = double(__cdecl*)(double xValue);
+/// @brief Rounds the argument toward zero. (ord=2436 | minBuild=26100 | abi=ucrt_sdk_header | syswow64Ret=0B)
+using TFntruncl = double(__cdecl*)(double number);
 [[nodiscard]] inline std::expected<TFntruncl, LoadError> Resolvetruncl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFntruncl>(s_cache, ModuleName, "truncl");
 }
-[[nodiscard]] inline std::expected<double, LoadError> Invoketruncl(double xValue) noexcept
+[[nodiscard]] inline std::expected<double, LoadError> Invoketruncl(double number) noexcept
 {
     const auto fn = Resolvetruncl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(xValue);
+    return (*fn)(number);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (ucrtbased.pdb). (ord=2437 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=0B)
 using TFnunexpected = void(__cdecl*)();

@@ -160,7 +160,7 @@ struct LocalCfgCallTargetInfo
 void SuppressChildCrashUi() noexcept
 {
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
-    static_cast<void>(KB::InvokeWerSetFlags(kWerFaultReportingNoUi));
+    ::CbNt::Testing::ExpectValEq(KB::InvokeWerSetFlags(kWerFaultReportingNoUi), 0U, "WerSetFlags");
 }
 
 // ============================================================================
@@ -271,7 +271,7 @@ public:
     {
         if (m_ptr != nullptr)
         {
-            static_cast<void>(KB::InvokeVirtualFree(m_ptr, 0U, MEM_RELEASE));
+            ::CbNt::Testing::ExpectBoolTrue(KB::InvokeVirtualFree(m_ptr, 0U, MEM_RELEASE), "VirtualFree");
         }
         m_ptr = next;
     }
@@ -300,7 +300,7 @@ public:
     {
         if (m_ptr != nullptr)
         {
-            static_cast<void>(KB::InvokeLocalFree(m_ptr));
+            ::CbNt::Testing::ExpectPtrNull(KB::InvokeLocalFree(m_ptr), "LocalFree");
         }
         m_ptr = next;
     }
@@ -371,7 +371,7 @@ public:
     {
         if (m_sd != nullptr)
         {
-            static_cast<void>(KB::InvokeDestroyPrivateObjectSecurity(&m_sd));
+            ::CbNt::Testing::ExpectBoolTrue(KB::InvokeDestroyPrivateObjectSecurity(&m_sd), "DestroyPrivateObjectSecurity");
             m_sd = nullptr;
         }
     }
@@ -493,7 +493,7 @@ public:
     {
         if (m_marker != nullptr)
         {
-            static_cast<void>(KB::InvokePssWalkMarkerFree(m_marker));
+            ::CbNt::Testing::ExpectValEq(KB::InvokePssWalkMarkerFree(m_marker), 0U, "PssWalkMarkerFree");
         }
     }
 
@@ -516,7 +516,7 @@ public:
     {
         if (m_reg != nullptr)
         {
-            static_cast<void>(KB::InvokeUnregisterBadMemoryNotification(m_reg));
+            ::CbNt::Testing::ExpectBoolTrue(KB::InvokeUnregisterBadMemoryNotification(m_reg), "UnregisterBadMemoryNotification");
         }
         m_reg = next;
     }
@@ -545,7 +545,7 @@ public:
     {
         if (m_slot != TLS_OUT_OF_INDEXES)
         {
-            static_cast<void>(KB::InvokeTlsFree(m_slot));
+            ::CbNt::Testing::ExpectBoolTrue(KB::InvokeTlsFree(m_slot), "TlsFree");
         }
         m_slot = next;
     }
@@ -943,7 +943,7 @@ int ChildW4KbP2ConsoleAndStdio()
     }
 
     // 3. Console subsystem setup (isolated to this child process)
-    static_cast<void>(KB::InvokeFreeConsole());
+    ::CbNt::Testing::ExpectBoolTrue(KB::InvokeFreeConsole(), "FreeConsole");
     const auto rAlloc = KB::InvokeAllocConsole();
     const bool hasConsole = (rAlloc.has_value() && *rAlloc != 0);
 
@@ -1289,7 +1289,7 @@ int ChildW4KbP2ConsoleAndStdio()
             if (realIn)
             {
                 ::FlushConsoleInputBuffer(inTarget);
-                static_cast<void>(KB::InvokeWriteConsoleInputA(inTarget, &keyRecA, 1U, &cnt));
+                ::CbNt::Testing::ExpectBoolTrue(KB::InvokeWriteConsoleInputA(inTarget, &keyRecA, 1U, &cnt), "WriteConsoleInputA");
                 ChildVerifyBoolTrueOrNotFound(
                     v,
                     KB::InvokeReadConsoleInputExA(inTarget, &rdRec, 1U, &rdCnt, kConsoleReadNoWait),
@@ -1311,7 +1311,7 @@ int ChildW4KbP2ConsoleAndStdio()
             if (realIn)
             {
                 ::FlushConsoleInputBuffer(inTarget);
-                static_cast<void>(KB::InvokeWriteConsoleInputW(inTarget, &keyRecW, 1U, &cnt));
+                ::CbNt::Testing::ExpectBoolTrue(KB::InvokeWriteConsoleInputW(inTarget, &keyRecW, 1U, &cnt), "WriteConsoleInputW");
                 ChildVerifyBoolTrueOrNotFound(
                     v,
                     KB::InvokeReadConsoleInputExW(inTarget, &rdRec, 1U, &rdCnt, kConsoleReadNoWait),
@@ -1393,12 +1393,12 @@ int ChildW4KbP2ConsoleAndStdio()
         v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleCP(65001U), "SetConsoleCP[utf8]");
         if (origInCp != 0U)
         {
-            static_cast<void>(KB::InvokeSetConsoleCP(origInCp));
+            ::CbNt::Testing::ExpectBoolTrue(KB::InvokeSetConsoleCP(origInCp), "SetConsoleCP");
         }
         v.VerifyNonZeroOrLastError(KB::InvokeSetConsoleOutputCP(65001U), "SetConsoleOutputCP[utf8]");
         if (origOutCp != 0U)
         {
-            static_cast<void>(KB::InvokeSetConsoleOutputCP(origOutCp));
+            ::CbNt::Testing::ExpectBoolTrue(KB::InvokeSetConsoleOutputCP(origOutCp), "SetConsoleOutputCP");
         }
 
         CONSOLE_HISTORY_INFO hi{};
@@ -1430,7 +1430,7 @@ int ChildW4KbP2ConsoleAndStdio()
     hConOut.Reset();
     if (hasConsole)
     {
-        static_cast<void>(KB::InvokeFreeConsole());
+        ::CbNt::Testing::ExpectBoolTrue(KB::InvokeFreeConsole(), "FreeConsole");
     }
     return v.ExitCode();
 }
@@ -1513,7 +1513,7 @@ int ChildW4KbP2WerIsolated()
         v.VerifyStatusZeroOrNeg(rAppDump, "WerRegisterAppLocalDump[rel]");
         if (rAppDump.has_value() && *rAppDump == 0)
         {
-            static_cast<void>(KB::InvokeWerUnregisterAppLocalDump());
+            ::CbNt::Testing::ExpectValEq(KB::InvokeWerUnregisterAppLocalDump(), 0U, "WerUnregisterAppLocalDump");
         }
         // Traversal path with ".." is safely rejected with E_INVALIDARG (note: nullptr AVs inside wcslen)
         v.VerifyHrErr(KB::InvokeWerRegisterAppLocalDump(L"..\\invalid_rel_path"), "WerRegisterAppLocalDump[traversal_neg]");
@@ -2520,7 +2520,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, VirtualMemoryAndBadMemoryNotificationRaii
                 if (!rUex.has_value())
                 {
                     EXPECT_EQ(rUex.error().code, LoadErrorCode::ExportNotFound);
-                    static_cast<void>(KB::InvokeVirtualUnlock(mem.Get(), pageSize));
+                    ::CbNt::Testing::ExpectBoolTrue(KB::InvokeVirtualUnlock(mem.Get(), pageSize), "VirtualUnlock");
                 }
                 else
                 {
@@ -3360,10 +3360,13 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, FileIoScatterGatherLockingDirAndReplaceRa
 // ============================================================================
 TEST(FuncMulti_Wave4_KernelBase_Part2, RegistryVolatileValuesSecurityAndMuiRaii)
 {
-    // Cold-start MUI/NLS cache warmup before measuring handle delta
+    // Establish the predefined HKCU mapping before measuring volatile keys.
+    // The caller-owned open must close successfully, including on a cold run.
     {
-        ULONG warmCnt = 0UL, warmBuf = 0UL;
-        static_cast<void>(::GetSystemPreferredUILanguages(MUI_LANGUAGE_NAME, &warmCnt, nullptr, &warmBuf));
+        HKEY software = nullptr;
+        ASSERT_EQ(::RegOpenKeyExW(HKEY_CURRENT_USER, L"Software", 0U, KEY_QUERY_VALUE, &software), ERROR_SUCCESS);
+        ASSERT_NE(software, nullptr);
+        ASSERT_EQ(::RegCloseKey(software), ERROR_SUCCESS);
     }
     Fix::ScopedHandleLeakGuard handleGuard;
     {

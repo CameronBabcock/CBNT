@@ -223,7 +223,7 @@ public:
     {
         if (m_hsurf != nullptr)
         {
-            static_cast<void>(GDI::InvokeEngDeleteSurface(m_hsurf));
+            ::CbNt::Testing::ExpectBoolTrue(GDI::InvokeEngDeleteSurface(m_hsurf), "EngDeleteSurface");
         }
     }
 
@@ -252,7 +252,7 @@ public:
     {
         if (m_cache != nullptr)
         {
-            static_cast<void>(GDI::InvokeScriptFreeCache(&m_cache));
+            ::CbNt::Testing::ExpectValEq(GDI::InvokeScriptFreeCache(&m_cache), 0U, "ScriptFreeCache");
         }
     }
 

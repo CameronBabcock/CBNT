@@ -11,6 +11,11 @@
 
 namespace CbNt::Native
 {
+struct WnfUserSubscription;
+using WnfNotificationCallback = NtStatus(CBNT_NTAPI*)(
+    WnfStateName, WnfChangeStamp, const WnfTypeId*, void*, const void*, std::uint32_t);
+using WnfCompletionCallback = void(CBNT_NTAPI*)(void*);
+
 /// @brief Exported ntdll routine `ApiSetGetImplementationHost` (clean-room binary inference, ordinal 27, RVA 0x1627F0).
 /// @param contractName [in] Source type `PCSTR`.
 /// @param contractNameLength [in] Source type `ULONG_PTR`.
@@ -530,19 +535,19 @@ using TFnRtlQueryWnfStateDataWithExplicitScope = NtStatus(CBNT_NTAPI*)(
 }
 
 /// @brief Exported ntdll routine `RtlRegisterForWnfMetaNotification` (manual-audited, ordinal 1442, RVA 0x104220).
-/// @param subscription [out] Source type `PVOID*`.
+/// @param subscription [out] Source type `PWNF_USER_SUBSCRIPTION*`.
 /// @param stateName [in] Source type `WNF_STATE_NAME`.
 /// @param eventMask [in] Source type `ULONG`.
-/// @param callback [in] Source type `PVOID`.
+/// @param callback [in] Source type `PWNF_USER_CALLBACK`.
 /// @param callbackContext [in,optional] Source type `PVOID`.
 /// @return `NtStatus`.
-/// @note Verified against wntdll.pdb `_RtlRegisterForWnfMetaNotification@24` (4+8+4+4+4=24B).
+/// @note Registers for events concerning a state subscription. The entry clears the output handle before validating the event mask.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtSubscribeWnfStateChange`
 using TFnRtlRegisterForWnfMetaNotification = NtStatus(CBNT_NTAPI*)(
-    void** subscription,
+    WnfUserSubscription** subscription,
     WnfStateName stateName,
     std::uint32_t eventMask,
-    void* callback,
+    WnfNotificationCallback callback,
     void* callbackContext);
 /// @brief Dynamically resolves `RtlRegisterForWnfMetaNotification` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlRegisterForWnfMetaNotification, NativeError> ResolveRtlRegisterForWnfMetaNotification() noexcept
@@ -551,10 +556,10 @@ using TFnRtlRegisterForWnfMetaNotification = NtStatus(CBNT_NTAPI*)(
     return ResolveExportCached<TFnRtlRegisterForWnfMetaNotification>(s_cache, ModuleNames::NtDll, "RtlRegisterForWnfMetaNotification");
 }
 [[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlRegisterForWnfMetaNotification(
-    void** subscription,
+    WnfUserSubscription** subscription,
     WnfStateName stateName,
     std::uint32_t eventMask,
-    void* callback,
+    WnfNotificationCallback callback,
     void* callbackContext) noexcept
 {
     const auto fn = ResolveRtlRegisterForWnfMetaNotification();
@@ -566,25 +571,25 @@ using TFnRtlRegisterForWnfMetaNotification = NtStatus(CBNT_NTAPI*)(
 }
 
 /// @brief Exported ntdll routine `RtlSubscribeWnfStateChangeNotification` (manual-audited, ordinal 1565, RVA 0x89650).
-/// @param subscriptionHandle [out] Source type `PVOID*`.
-/// @param stateName [in] Source type `ULONGLONG`.
-/// @param changeStamp [in] Source type `ULONG`.
-/// @param callback [in] Source type `PVOID`.
+/// @param subscription [out] Source type `PWNF_USER_SUBSCRIPTION*`.
+/// @param stateName [in] Source type `WNF_STATE_NAME`.
+/// @param changeStamp [in] Source type `WNF_CHANGE_STAMP`.
+/// @param callback [in] Source type `PWNF_USER_CALLBACK`.
 /// @param callbackContext [in,optional] Source type `PVOID`.
-/// @param typeIdValue [in,optional] Source type `const void*`.
-/// @param serializationGroup [in,optional] Source type `ULONG`.
-/// @param flags [in,optional] Source type `ULONG`.
+/// @param typeId [in,optional] Source type `PCWNF_TYPE_ID`.
+/// @param serializationGroup [in] Source type `ULONG`.
+/// @param flags [in] Source type `ULONG`.
 /// @return `NtStatus`.
-/// @note Subscribed callback WNF notification registration. 8 params verified via SysWOW64 ret 24h (8B WNF_STATE_NAME + 7x4B = 36B); 8th flags arg is ignored in body on x64/x86 but popped by x86 __stdcall.
+/// @note Registers a callback for changes to a named notification state. The subscription retains the callback and its context until removal has completed.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtSubscribeWnfStateChange`
 /// @note Win32 callers: `authz!AuthzRegisterCapChangeNotification`, `cfgmgr32!CMP_Register_Notification`, `dnsapi!DnsStartMulticastQuery`, `kernel32!RegisterWaitUntilOOBECompleted`, `kernelbase!RegisterBadMemoryNotification`, `powrprof!PowerRegisterForEffectivePowerModeNotifications`
 using TFnRtlSubscribeWnfStateChangeNotification = NtStatus(CBNT_NTAPI*)(
-    void** subscriptionHandle,
-    std::uint64_t stateName,
-    std::uint32_t changeStamp,
-    void* callback,
+    WnfUserSubscription** subscription,
+    WnfStateName stateName,
+    WnfChangeStamp changeStamp,
+    WnfNotificationCallback callback,
     void* callbackContext,
-    const void* typeIdValue,
+    const WnfTypeId* typeId,
     std::uint32_t serializationGroup,
     std::uint32_t flags);
 /// @brief Dynamically resolves `RtlSubscribeWnfStateChangeNotification` (build-adaptive, lock-free cached).
@@ -594,12 +599,12 @@ using TFnRtlSubscribeWnfStateChangeNotification = NtStatus(CBNT_NTAPI*)(
     return ResolveExportCached<TFnRtlSubscribeWnfStateChangeNotification>(s_cache, ModuleNames::NtDll, "RtlSubscribeWnfStateChangeNotification");
 }
 [[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlSubscribeWnfStateChangeNotification(
-    void** subscriptionHandle,
-    std::uint64_t stateName,
-    std::uint32_t changeStamp,
-    void* callback,
+    WnfUserSubscription** subscription,
+    WnfStateName stateName,
+    WnfChangeStamp changeStamp,
+    WnfNotificationCallback callback,
     void* callbackContext,
-    const void* typeIdValue,
+    const WnfTypeId* typeId,
     std::uint32_t serializationGroup,
     std::uint32_t flags) noexcept
 {
@@ -608,7 +613,7 @@ using TFnRtlSubscribeWnfStateChangeNotification = NtStatus(CBNT_NTAPI*)(
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(subscriptionHandle, stateName, changeStamp, callback, callbackContext, typeIdValue, serializationGroup, flags);
+    return (*fn)(subscription, stateName, changeStamp, callback, callbackContext, typeId, serializationGroup, flags);
 }
 
 /// @brief Exported ntdll routine `RtlTestAndPublishWnfStateData` (manual-audited, ordinal 1570, RVA 0xEF2B0).
@@ -650,74 +655,81 @@ using TFnRtlTestAndPublishWnfStateData = NtStatus(CBNT_NTAPI*)(
     return (*fn)(stateName, typeIdValue, buffer, length, explicitScope, matchingChangeStamp);
 }
 
-/// @brief Exported ntdll routine `RtlUnsubscribeWnfNotificationWaitForCompletion` (clean-room binary inference, ordinal 1623, RVA 0x891B0).
-/// @param wnfUserSubscription [in,out] Source type `PVOID`.
+/// @brief Exported ntdll routine `RtlUnsubscribeWnfNotificationWaitForCompletion` (manual-audited, ordinal 1623, RVA 0x891B0).
+/// @param subscription [in,out] Source type `PWNF_USER_SUBSCRIPTION`.
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @note Unlinks a subscription and waits for its notification callback to finish. The caller can release the callback context after synchronous removal.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtSubscribeWnfStateChange`, `NtTraceEvent`, `NtUnsubscribeWnfStateChange`
 /// @note Win32 callers: `authz!AuthzUnregisterCapChangeNotification`, `cfgmgr32!CM_Unregister_Notification`, `dnsapi!DnsStopMulticastQuery`, `powrprof!PowerSettingUnregisterNotification`, `powrprof!PowerUnregisterFromEffectivePowerModeNotifications`, `sechost!UnsubscribeServiceChangeNotifications`
-using TFnRtlUnsubscribeWnfNotificationWaitForCompletion = NtStatus(CBNT_NTAPI*)(void* wnfUserSubscription);
+using TFnRtlUnsubscribeWnfNotificationWaitForCompletion = NtStatus(CBNT_NTAPI*)(WnfUserSubscription* subscription);
 /// @brief Dynamically resolves `RtlUnsubscribeWnfNotificationWaitForCompletion` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlUnsubscribeWnfNotificationWaitForCompletion, NativeError> ResolveRtlUnsubscribeWnfNotificationWaitForCompletion() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlUnsubscribeWnfNotificationWaitForCompletion>(s_cache, ModuleNames::NtDll, "RtlUnsubscribeWnfNotificationWaitForCompletion");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlUnsubscribeWnfNotificationWaitForCompletion(void* wnfUserSubscription) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlUnsubscribeWnfNotificationWaitForCompletion(WnfUserSubscription* subscription) noexcept
 {
     const auto fn = ResolveRtlUnsubscribeWnfNotificationWaitForCompletion();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wnfUserSubscription);
+    return (*fn)(subscription);
 }
 
-/// @brief Exported ntdll routine `RtlUnsubscribeWnfNotificationWithCompletionCallback` (clean-room binary inference, ordinal 1624, RVA 0x109CE0).
-/// @param wnfUserSubscription [in,out] Source type `PVOID`.
-/// @param parameter [in] Source type `ULONG_PTR`.
-/// @param parameter2 [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `RtlUnsubscribeWnfNotificationWithCompletionCallback` (manual-audited, ordinal 1624, RVA 0x109CE0).
+/// @param subscription [in,out] Source type `PWNF_USER_SUBSCRIPTION`.
+/// @param completionCallback [in,optional] Source type `PWNF_COMPLETION_CALLBACK`.
+/// @param completionContext [in,optional] Source type `PVOID`.
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=12B, callconv=NTAPI).
+/// @note Attaches a completion routine to the subscription and requests removal. The final release supplies the caller's context to that routine.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtSubscribeWnfStateChange`, `NtTraceEvent`, `NtUnsubscribeWnfStateChange`
 /// @note Win32 callers: `powrprof!PowerSettingUnregisterNotification`
-using TFnRtlUnsubscribeWnfNotificationWithCompletionCallback = NtStatus(CBNT_NTAPI*)(void* wnfUserSubscription, ULongPtr parameter, ULongPtr parameter2);
+using TFnRtlUnsubscribeWnfNotificationWithCompletionCallback = NtStatus(CBNT_NTAPI*)(
+    WnfUserSubscription* subscription,
+    WnfCompletionCallback completionCallback,
+    void* completionContext);
 /// @brief Dynamically resolves `RtlUnsubscribeWnfNotificationWithCompletionCallback` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlUnsubscribeWnfNotificationWithCompletionCallback, NativeError> ResolveRtlUnsubscribeWnfNotificationWithCompletionCallback() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlUnsubscribeWnfNotificationWithCompletionCallback>(s_cache, ModuleNames::NtDll, "RtlUnsubscribeWnfNotificationWithCompletionCallback");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlUnsubscribeWnfNotificationWithCompletionCallback(void* wnfUserSubscription, ULongPtr parameter, ULongPtr parameter2) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlUnsubscribeWnfNotificationWithCompletionCallback(
+    WnfUserSubscription* subscription,
+    WnfCompletionCallback completionCallback,
+    void* completionContext) noexcept
 {
     const auto fn = ResolveRtlUnsubscribeWnfNotificationWithCompletionCallback();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wnfUserSubscription, parameter, parameter2);
+    return (*fn)(subscription, completionCallback, completionContext);
 }
 
-/// @brief Exported ntdll routine `RtlUnsubscribeWnfStateChangeNotification` (PDB-IPI-verified, ordinal 1625, RVA 0x89230).
-/// @param wnfUserSubscription [in,out] Source type `PVOID`.
+/// @brief Exported ntdll routine `RtlUnsubscribeWnfStateChangeNotification` (manual-audited, ordinal 1625, RVA 0x89230).
+/// @param subscription [in,out] Source type `PWNF_USER_SUBSCRIPTION`.
 /// @return `NtStatus`.
+/// @note Removes an active notification subscription. An ordinary external caller waits for outstanding work unless a separate completion mechanism is installed.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtSubscribeWnfStateChange`, `NtTraceEvent`, `NtUnsubscribeWnfStateChange`
 /// @note Win32 callers: `cfgmgr32!CMP_Register_Notification`, `kernel32!UnregisterWaitUntilOOBECompleted`, `kernelbase!UnregisterBadMemoryNotification`, `powrprof!PowerRegisterForEffectivePowerModeNotifications`, `tbs!GetDeviceIDWithTimeout`
-using TFnRtlUnsubscribeWnfStateChangeNotification = NtStatus(CBNT_NTAPI*)(void* wnfUserSubscription);
+using TFnRtlUnsubscribeWnfStateChangeNotification = NtStatus(CBNT_NTAPI*)(WnfUserSubscription* subscription);
 /// @brief Dynamically resolves `RtlUnsubscribeWnfStateChangeNotification` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlUnsubscribeWnfStateChangeNotification, NativeError> ResolveRtlUnsubscribeWnfStateChangeNotification() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlUnsubscribeWnfStateChangeNotification>(s_cache, ModuleNames::NtDll, "RtlUnsubscribeWnfStateChangeNotification");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlUnsubscribeWnfStateChangeNotification(void* wnfUserSubscription) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlUnsubscribeWnfStateChangeNotification(WnfUserSubscription* subscription) noexcept
 {
     const auto fn = ResolveRtlUnsubscribeWnfStateChangeNotification();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wnfUserSubscription);
+    return (*fn)(subscription);
 }
 
 /// @brief Exported ntdll routine `RtlWaitForWnfMetaNotification` (manual-audited, ordinal 1656, RVA 0xF5670).

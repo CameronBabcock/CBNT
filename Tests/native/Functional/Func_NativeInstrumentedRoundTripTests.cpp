@@ -1,10 +1,10 @@
-/// @file NativeInstrumentedRoundTripTests.cpp
+/// @file Func_NativeInstrumentedRoundTripTests.cpp
 /// @brief Deep, multi-mode, byte-and-value-verified RAII round-trip GTests for `ntdll.dll` and
 ///        `win32u.dll`, isolated child-process termination/tombstone checks, and 17 live NT
 ///        information-class enum upper-bound drift detectors.
 
-#include "../Common/EnumDriftDetector.h"
-#include "../Common/TestFixtures.h"
+#include "../../Common/EnumDriftDetector.h"
+#include "../../Common/TestFixtures.h"
 
 #include "Native/WindowsNative.h"
 
@@ -31,15 +31,37 @@ constexpr NtStatus kNtInvalidHandle = static_cast<NtStatus>(0xC0000008UL);
 constexpr NtStatus kNtObjectNameNotFound = static_cast<NtStatus>(0xC0000034UL);
 constexpr NtStatus kNtPending = static_cast<NtStatus>(0x00000103UL);
 constexpr NtStatus kNtTimeout = static_cast<NtStatus>(0x00000102UL);
-constexpr std::uint32_t kStatusStackBufferOverrun = 0xC0000409UL;
 constexpr std::uint32_t kStatusFailFastException = 0xC0000602UL;
+
+// Exiting the initial thread need not end the process while a runtime worker
+// is still alive. Measure the worker's exit code directly inside the child.
+template<std::uint32_t Code>
+int ExitUserThreadChild()
+{
+    const ScopedWinHandle worker{ ::CreateThread(nullptr, 0U,
+        [](void*) noexcept -> DWORD
+        {
+            const auto unexpected = InvokeRtlExitUserThread(Code);
+            if (!unexpected) return 1U;
+            ADD_FAILURE() << "RtlExitUserThread returned status " << *unexpected;
+            return 2U;
+        }, nullptr, 0U, nullptr) };
+    if (!worker.Valid()) return 3;
+    if (::WaitForSingleObject(worker.Get(), 5000U) != WAIT_OBJECT_0) return 4;
+    DWORD actual{};
+    if (!::GetExitCodeThread(worker.Get(), &actual)) return 5;
+    return static_cast<int>(actual);
+}
+
+const ChildSpecRegistrar exitThread88{ "ntdll!RtlExitUserThread:88", &ExitUserThreadChild<88U> };
+const ChildSpecRegistrar exitThread93{ "ntdll!RtlExitUserThread:93", &ExitUserThreadChild<93U> };
 
 // ---------------------------------------------------------------------------
 // 1. Native File I/O (NtCreateFile / NtOpenFile / NtWriteFile / NtReadFile
 //    multi-mode + NtQueryInformationFile + NtSetInformationFile + NtFlushBuffersFile
 //    + NtLockFile/NtUnlockFile + NtCreateSection/NtMapViewOfSection + NtQueryDirectoryFile)
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, FileIoMultiModeExactBytesAndMetadata)
+TEST(Func_InstrumentedNativeRoundTrip, FileIoMultiModeExactBytesAndMetadata)
 {
     ScopedTempDir dir{ L"cbnt_nt_fio" };
     ASSERT_TRUE(dir.Valid());
@@ -236,7 +258,7 @@ TEST(Light_NativeRoundTrip, FileIoMultiModeExactBytesAndMetadata)
 // ---------------------------------------------------------------------------
 // 2. Native Virtual Memory (NtAllocate/Write/Read/Protect/Query/Free)
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, VirtualMemoryReadWriteProtectQueryFree)
+TEST(Func_InstrumentedNativeRoundTrip, VirtualMemoryReadWriteProtectQueryFree)
 {
     const HANDLE curProc = std::bit_cast<HANDLE>(static_cast<std::intptr_t>(-1));
     void* base = nullptr;
@@ -286,7 +308,7 @@ TEST(Light_NativeRoundTrip, VirtualMemoryReadWriteProtectQueryFree)
 // ---------------------------------------------------------------------------
 // 3. Native Synchronization Objects (Event, Mutant, Semaphore, IoCompletion, Timer)
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, SyncObjectsEventMutantSemaphoreIoCompletionTimer)
+TEST(Func_InstrumentedNativeRoundTrip, SyncObjectsEventMutantSemaphoreIoCompletionTimer)
 {
     LARGE_INTEGER zeroTimeout{};
     zeroTimeout.QuadPart = 0;
@@ -355,7 +377,7 @@ TEST(Light_NativeRoundTrip, SyncObjectsEventMutantSemaphoreIoCompletionTimer)
 // ---------------------------------------------------------------------------
 // 4. Native RTL Compression (LZNT1), CRC-32, Strings & BitMap Exact Verification
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, RtlCrc32Lznt1CompressionAndStrings)
+TEST(Func_InstrumentedNativeRoundTrip, RtlCrc32Lznt1CompressionAndStrings)
 {
     // IEEE 802.3 CRC-32 standard test vector: "123456789" == 0xCBF43926
     constexpr std::string_view kCrcVec = "123456789";
@@ -414,7 +436,7 @@ TEST(Light_NativeRoundTrip, RtlCrc32Lznt1CompressionAndStrings)
 // ---------------------------------------------------------------------------
 // 5. Native Registry (volatile HKCU key via NtSetValueKey / NtQueryValueKey / NtDeleteValueKey)
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, RegistryVolatileKeyValueExactRoundTrip)
+TEST(Func_InstrumentedNativeRoundTrip, RegistryVolatileKeyValueExactRoundTrip)
 {
     ScopedVolatileRegKey reg{ L"nt_reg" };
     ASSERT_TRUE(reg.Valid());
@@ -445,7 +467,7 @@ TEST(Light_NativeRoundTrip, RegistryVolatileKeyValueExactRoundTrip)
 // ---------------------------------------------------------------------------
 // 6. Win32u Syscall Direct GDI / User Round-Trip
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, Win32uDirectPixelAndRegionRoundTrip)
+TEST(Func_InstrumentedNativeRoundTrip, Win32uDirectPixelAndRegionRoundTrip)
 {
     ScopedMemoryDc memDc{ 16, 16 };
     ASSERT_TRUE(memDc.Valid());
@@ -495,7 +517,7 @@ TEST(Light_NativeRoundTrip, Win32uDirectPixelAndRegionRoundTrip)
 // ---------------------------------------------------------------------------
 // 7. Child-Process Isolated Termination & Failfast Tombstone Verification
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, ChildIsolatedTerminationAndTombstones)
+TEST(Func_InstrumentedNativeRoundTrip, ChildIsolatedTerminationAndTombstones)
 {
     const auto r1 = RunSelfChildProbe("ntdll!RtlExitUserProcess:73");
     ASSERT_TRUE(r1.launched) << "launchError=" << r1.launchError;
@@ -516,9 +538,7 @@ TEST(Light_NativeRoundTrip, ChildIsolatedTerminationAndTombstones)
     const auto r4 = RunSelfChildProbe("win32u_tombstone!NtUserYieldTask");
     ASSERT_TRUE(r4.launched);
     EXPECT_FALSE(r4.timedOut);
-    // Accept either 0xC0000409 (tombstone fastfail), 0 (older OS where YieldTask still returned), or 0x7F01 (absent)
-    EXPECT_TRUE(r4.exitCode == kStatusFailFastException || r4.exitCode == kStatusStackBufferOverrun || r4.exitCode == 0U || r4.exitCode == 0x7F01U)
-        << "Unexpected exitCode=0x" << std::hex << r4.exitCode;
+    EXPECT_EQ(r4.exitCode, kStatusFailFastException);
 }
 
 // ---------------------------------------------------------------------------
@@ -526,7 +546,7 @@ TEST(Light_NativeRoundTrip, ChildIsolatedTerminationAndTombstones)
 //    Probes `maxKnown + 1 .. maxKnown + 16` and raises structured EnumBoundAlert
 //    whenever a newer Windows build introduces an undocumented info class.
 // ---------------------------------------------------------------------------
-TEST(Light_NativeEnumDrift, DetectorSelfTestAndProbableShiftClassifier)
+TEST(Func_InstrumentedNativeEnumDrift, DetectorSelfTestAndProbableShiftClassifier)
 {
     EXPECT_TRUE(IsProbableEnumShift(0xC0000003ULL, 0xC0000004ULL, false)); // INVALID_INFO_CLASS -> INFO_LENGTH_MISMATCH
     EXPECT_TRUE(IsProbableEnumShift(0xC000000DULL, 0x00000000ULL, false)); // INVALID_PARAMETER -> SUCCESS
@@ -539,7 +559,7 @@ TEST(Light_NativeEnumDrift, DetectorSelfTestAndProbableShiftClassifier)
     EXPECT_FALSE(IsAcceptedNtInfoClassStatus(0xC0000002UL));
 }
 
-TEST(Light_NativeEnumDrift, SweepSeventeenNtInfoClassUpperBounds)
+TEST(Func_InstrumentedNativeEnumDrift, SweepSeventeenNtInfoClassUpperBounds)
 {
     ScopedTempDir dir{ L"cbnt_enum_swp" };
     ASSERT_TRUE(dir.Valid());
@@ -787,7 +807,7 @@ TEST(Light_NativeEnumDrift, SweepSeventeenNtInfoClassUpperBounds)
 // ---------------------------------------------------------------------------
 // 9. Live End-to-End Proof of v0.5.0 Fixed ntdll ABIs (Ldr* + Rtl* Security/Norm/LZNT1)
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, LdrAndRtlFixedAbiLiveRoundTrip)
+TEST(Func_InstrumentedNativeRoundTrip, LdrAndRtlFixedAbiLiveRoundTrip)
 {
     // Load read-only system DLL via LdrLoadDll (previously truncated SearchPath & DllCharacteristics to ULONG!)
     std::array<wchar_t, 16U> dllName{ L"version.dll" };
@@ -846,8 +866,8 @@ TEST(Light_NativeRoundTrip, LdrAndRtlFixedAbiLiveRoundTrip)
     EXPECT_EQ(InvokeRtlCreateAcl(acl.data(), static_cast<std::uint32_t>(acl.size()), 2U).value(), 0);
 
     alignas(8) std::array<std::uint8_t, 64U> sid{};
-    std::array<std::uint8_t, 6U> worldAuth{ 0U, 0U, 0U, 0U, 0U, 1U };
-    EXPECT_EQ(InvokeRtlInitializeSid(std::bit_cast<std::uintptr_t>(sid.data()), worldAuth.data(), 1U).value(), 0);
+    SID_IDENTIFIER_AUTHORITY worldAuth = SECURITY_WORLD_SID_AUTHORITY;
+    EXPECT_EQ(InvokeRtlInitializeSid(sid.data(), &worldAuth, 1U).value(), 0);
     NtBoolean isMember = 0U;
     EXPECT_EQ(InvokeRtlCheckTokenMembership(nullptr, sid.data(), &isMember).value(), 0);
     EXPECT_NE(isMember, 0U);
@@ -882,7 +902,7 @@ TEST(Light_NativeRoundTrip, LdrAndRtlFixedAbiLiveRoundTrip)
 // ---------------------------------------------------------------------------
 // 10. Private Object Directory, Symbolic Link, Atom, Job, ALPC & WaitPacket Round-Trip
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, ObjectNamespaceAtomJobAndAlpcRoundTrip)
+TEST(Func_InstrumentedNativeRoundTrip, ObjectNamespaceAtomJobAndAlpcRoundTrip)
 {
     ObjectAttributes oaDir{};
     oaDir.length = static_cast<std::uint32_t>(sizeof(ObjectAttributes));
@@ -954,7 +974,7 @@ TEST(Light_NativeRoundTrip, ObjectNamespaceAtomJobAndAlpcRoundTrip)
 // ---------------------------------------------------------------------------
 // 11. Extended NT Info-Class Upper-Bound Sweeps (+16 enums -> 33 NT enums total!)
 // ---------------------------------------------------------------------------
-TEST(Light_NativeEnumDrift, ExtendedNtInfoClassUpperBounds)
+TEST(Func_InstrumentedNativeEnumDrift, ExtendedNtInfoClassUpperBounds)
 {
     constexpr wchar_t kAtomNm[] = L"CbNtEnumSweepAtom";
     std::uint16_t atom = 0U;
@@ -984,7 +1004,7 @@ TEST(Light_NativeEnumDrift, ExtendedNtInfoClassUpperBounds)
             *rl = out;
             return r.has_value() ? static_cast<std::uint32_t>(*r) : 0xC0000002U;
         }, &atom).probedCount;
-    static_cast<void>(InvokeNtDeleteAtom(atom));
+    EXPECT_EQ(InvokeNtDeleteAtom(atom).value(), kNtSuccess);
 
     NtHandle hp = hPort.Get();
     totalProbes += SweepNtEnumUpperBound("AlpcPortInformationClass", "ntdll!NtAlpcQueryInformation", 12U, 10U,
@@ -1128,7 +1148,7 @@ TEST(Light_NativeEnumDrift, ExtendedNtInfoClassUpperBounds)
 // ---------------------------------------------------------------------------
 // 13. Native RTL Strings, BitMap, TimeFields, IPv4/IPv6, GUID, Private Heap & Clock Round-Trips
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, RtlMemoryStringsBitsTimeAndMathRoundTrip)
+TEST(Func_InstrumentedNativeRoundTrip, RtlMemoryStringsBitsTimeAndMathRoundTrip)
 {
     // UnicodeString / AnsiString comparison, hashing, case, numeric, and conversion round-trips
     UnicodeString uA{};
@@ -1195,22 +1215,11 @@ TEST(Light_NativeRoundTrip, RtlMemoryStringsBitsTimeAndMathRoundTrip)
     EXPECT_EQ(runStart, 35U);
 
     // Fixed ABI RtlTimeFieldsToTime + RtlTimeToTimeFields + RtlSecondsSince1970ToTime + RtlTimeToSecondsSince1970!
-    struct TimeFields
-    {
-        std::int16_t year;
-        std::int16_t month;
-        std::int16_t day;
-        std::int16_t hour;
-        std::int16_t minute;
-        std::int16_t second;
-        std::int16_t milliseconds;
-        std::int16_t weekday;
-    };
-    TimeFields tfIn{ 2026, 12, 7, 15, 30, 45, 123, 0 };
+    RtlTimeFields tfIn{ 2026, 12, 7, 15, 30, 45, 123, 0 };
     LARGE_INTEGER ntTime{};
     EXPECT_NE(InvokeRtlTimeFieldsToTime(&tfIn, &ntTime).value(), 0U);
-    TimeFields tfOut{};
-    static_cast<void>(InvokeRtlTimeToTimeFields(&ntTime, &tfOut).value());
+    RtlTimeFields tfOut{};
+    InvokeRtlTimeToTimeFields(&ntTime, &tfOut).value();
     EXPECT_EQ(tfOut.year, 2026);
     EXPECT_EQ(tfOut.month, 12);
     EXPECT_EQ(tfOut.day, 7);
@@ -1218,6 +1227,23 @@ TEST(Light_NativeRoundTrip, RtlMemoryStringsBitsTimeAndMathRoundTrip)
     EXPECT_EQ(tfOut.minute, 30);
     EXPECT_EQ(tfOut.second, 45);
     EXPECT_EQ(tfOut.milliseconds, 123);
+    EXPECT_EQ(tfOut.weekday, 1);
+
+    RtlTimeFields leap{ 2024, 2, 29, 23, 59, 59, 999, 0 };
+    LARGE_INTEGER leapInstant{};
+    ASSERT_EQ(InvokeRtlTimeFieldsToTime(&leap, &leapInstant).value(), 1U);
+    RtlTimeFields back{};
+    InvokeRtlTimeToTimeFields(&leapInstant, &back).value();
+    EXPECT_EQ(back.year, leap.year);
+    EXPECT_EQ(back.month, 2);
+    EXPECT_EQ(back.day, 29);
+    EXPECT_EQ(back.weekday, 4);
+    EXPECT_EQ(back.milliseconds, 999);
+    leap.year = 2023;
+    EXPECT_EQ(InvokeRtlTimeFieldsToTime(&leap, &leapInstant).value(), 0U);
+    leap.year = 2024;
+    leap.milliseconds = 1000;
+    EXPECT_EQ(InvokeRtlTimeFieldsToTime(&leap, &leapInstant).value(), 0U);
 
     LARGE_INTEGER epochTime{};
     InvokeRtlSecondsSince1970ToTime(1700000000U, &epochTime).value();
@@ -1262,7 +1288,7 @@ TEST(Light_NativeRoundTrip, RtlMemoryStringsBitsTimeAndMathRoundTrip)
     ASSERT_NE(pMem, nullptr);
     EXPECT_EQ(InvokeRtlSizeHeap(hHeap, 0U, pMem).value(), 96U);
     EXPECT_NE(InvokeRtlFreeHeap(hHeap, 0U, pMem).value(), 0U);
-    EXPECT_TRUE(InvokeRtlDestroyHeap(hHeap).has_value());
+    EXPECT_EQ(InvokeRtlDestroyHeap(hHeap).value(), nullptr);
 
     constexpr char kCrcInput[] = "123456789";
     EXPECT_EQ(InvokeRtlComputeCrc32(0U, kCrcInput, 9U).value(), 0xCBF43926U);
@@ -1270,7 +1296,9 @@ TEST(Light_NativeRoundTrip, RtlMemoryStringsBitsTimeAndMathRoundTrip)
     int ptrTarget = 7;
     void* const encPtr = InvokeRtlEncodePointer(&ptrTarget).value();
     EXPECT_EQ(InvokeRtlDecodePointer(encPtr).value(), &ptrTarget);
-    EXPECT_NE(InvokeRtlGetCurrentPeb().value(), nullptr);
+    const auto peb = InvokeRtlGetCurrentPeb().value();
+    ASSERT_NE(peb, nullptr);
+    EXPECT_EQ(InvokeRtlGetCurrentPeb().value(), peb);
 
     std::uint32_t maj = 0U;
     std::uint32_t min = 0U;
@@ -1293,7 +1321,7 @@ TEST(Light_NativeRoundTrip, RtlMemoryStringsBitsTimeAndMathRoundTrip)
 // ---------------------------------------------------------------------------
 // 14. Direct win32u.dll Syscall Round-Trips (DC, Bitmap, Pixels, Brush, Regions, Save/RestoreDC, User)
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, Win32uGdiRegionBitmapAndUserRoundTrip)
+TEST(Func_InstrumentedNativeRoundTrip, Win32uGdiRegionBitmapAndUserRoundTrip)
 {
     const HDC hDc = InvokeNtGdiCreateCompatibleDC(nullptr).value();
     ASSERT_NE(hDc, nullptr);
@@ -1305,11 +1333,16 @@ TEST(Light_NativeRoundTrip, Win32uGdiRegionBitmapAndUserRoundTrip)
     const std::int32_t saved = InvokeNtGdiSaveDC(hDc).value();
     EXPECT_GT(saved, 0);
     EXPECT_GT(InvokeNtGdiGetDeviceCaps(hDc, BITSPIXEL).value(), 0);
-    static_cast<void>(InvokeNtGdiSetPixel(hDc, 3, 5, 0x00102030U).value());
-    static_cast<void>(InvokeNtGdiGetPixel(hDc, 3, 5).value());
+    // A compatible memory DC may have a monochrome surface. Black and white
+    // are representable exactly in either a monochrome or a color bitmap.
+    EXPECT_EQ(InvokeNtGdiSetPixel(hDc, 3, 5, 0x00000000U).value(), 0x00000000U);
+    EXPECT_EQ(InvokeNtGdiGetPixel(hDc, 3, 5).value(), 0x00000000U);
+    EXPECT_EQ(InvokeNtGdiSetPixel(hDc, 3, 5, 0x00FFFFFFU).value(), 0x00FFFFFFU);
+    EXPECT_EQ(InvokeNtGdiGetPixel(hDc, 3, 5).value(), 0x00FFFFFFU);
+    EXPECT_EQ(InvokeNtGdiGetPixel(hDc, -1, -1).value(), 0xFFFFFFFFU);
     EXPECT_NE(InvokeNtGdiRestoreDC(hDc, saved).value(), 0);
 
-    static_cast<void>(InvokeNtGdiSelectBitmap(hDc, std::bit_cast<void*>(oldBmp)).value());
+    EXPECT_EQ(InvokeNtGdiSelectBitmap(hDc, std::bit_cast<void*>(oldBmp)).value(), std::bit_cast<ULongPtr>(hBmp));
     EXPECT_NE(InvokeNtGdiDeleteObjectApp(hBmp).value(), 0);
     EXPECT_NE(InvokeNtGdiDeleteObjectApp(hDc).value(), 0);
 
@@ -1344,7 +1377,7 @@ TEST(Light_NativeRoundTrip, Win32uGdiRegionBitmapAndUserRoundTrip)
 // ---------------------------------------------------------------------------
 // 15. Extended Child-Isolated Native Termination & Win32u Tombstone Batch
 // ---------------------------------------------------------------------------
-TEST(Light_NativeRoundTrip, ChildIsolatedNtAndTombstoneBatch)
+TEST(Func_InstrumentedNativeRoundTrip, ChildIsolatedNtAndTombstoneBatch)
 {
     const auto rZwTerm = RunSelfChildProbe("ntdll!ZwTerminateProcess:0x1235");
     ASSERT_TRUE(rZwTerm.launched) << "launchError=" << rZwTerm.launchError;
@@ -1362,13 +1395,14 @@ TEST(Light_NativeRoundTrip, ChildIsolatedNtAndTombstoneBatch)
                 const NtHandle curThr = std::bit_cast<NtHandle>(static_cast<std::intptr_t>(-2));
                 if (c->zw)
                 {
-                    static_cast<void>(InvokeZwTerminateThread(curThr, static_cast<NtStatus>(c->st)));
+                    const auto failed = InvokeZwTerminateThread(curThr, static_cast<NtStatus>(c->st));
+                    return failed ? static_cast<DWORD>(*failed) : ERROR_PROC_NOT_FOUND;
                 }
                 else
                 {
-                    static_cast<void>(InvokeNtTerminateThread(curThr, static_cast<NtStatus>(c->st)));
+                    const auto failed = InvokeNtTerminateThread(curThr, static_cast<NtStatus>(c->st));
+                    return failed ? static_cast<DWORD>(*failed) : ERROR_PROC_NOT_FOUND;
                 }
-                return 0U;
             },
             &ctx, 0U, nullptr) };
         if (!hThr.Valid())
@@ -1387,27 +1421,93 @@ TEST(Light_NativeRoundTrip, ChildIsolatedNtAndTombstoneBatch)
     ASSERT_TRUE(rRtlExitP.launched);
     EXPECT_EQ(rRtlExitP.exitCode, 73U);
 
-    const auto rRtlExitT = RunSelfChildProbe("ntdll!RtlExitUserThread:88");
+    const auto rRtlExitT = RunSelfChildProbe("ntdll!RtlExitUserThread:93", 15000U);
     ASSERT_TRUE(rRtlExitT.launched);
-    EXPECT_EQ(rRtlExitT.exitCode, 88U);
+    EXPECT_FALSE(rRtlExitT.timedOut);
+    EXPECT_EQ(rRtlExitT.exitCode, 93U);
 
-    // On Windows 11 Build 26340+, verify retired win32u failfast tombstones emit 0xC0000409 in isolated children
-    if (QueryLiveOsBuildInfo().buildNumber >= 26340U)
+    // These names share one retired entry in the 26340 image, except for
+    // a tail-call variant. On 26100 four of the names still have live bodies.
+    // Never dispatch a name that resolves to an unrelated active implementation.
+    const auto reference = ResolveNtUserIsQueueAttached();
+    ASSERT_TRUE(reference.has_value());
+    ASSERT_NE(*reference, nullptr);
+    const auto build = QueryLiveOsBuildInfo().buildNumber;
+    const auto module = ::GetModuleHandleW(L"win32u.dll");
+    ASSERT_NE(module, nullptr);
+    constexpr std::array<const char*, 45U> retired{
+        "NtCompositionInputThread",
+        "NtDCompositionGetMaterialProperty",
+        "NtDCompositionSetMaterialProperty",
+        "NtRIMRegisterForInput",
+        "NtUserAllowForegroundActivation",
+        "NtUserCallHwnd",
+        "NtUserCallHwndLock",
+        "NtUserCallHwndLockSafe",
+        "NtUserCallHwndOpt",
+        "NtUserCallHwndParam",
+        "NtUserCallHwndParamLock",
+        "NtUserCallHwndParamLockSafe",
+        "NtUserCallHwndSafe",
+        "NtUserCallNoParam",
+        "NtUserCallOneParam",
+        "NtUserCallTwoParam",
+        "NtUserCanBrokerForceForeground",
+        "NtUserCheckAccessForIntegrityLevel",
+        "NtUserDeferredDesktopRotation",
+        "NtUserDirectedYield",
+        "NtUserEnablePerMonitorMenuScaling",
+        "NtUserForceMaxTouchpadSensitivityForCurrentProcess",
+        "NtUserGetAltTabInfo",
+        "NtUserGetInternalWindowPos",
+        "NtUserGetPrecisionTouchPadConfiguration",
+        "NtUserGetSuppressedWindowActions",
+        "NtUserInitTask",
+        "NtUserInitializePointerDeviceInjection",
+        "NtUserInitializePointerDeviceInjectionEx",
+        "NtUserInternalStartMoveSize",
+        "NtUserIsQueueAttached",
+        "NtUserPromotePrimaryPointerToDrag",
+        "NtUserQuerySendMessage",
+        "NtUserRegisterPrecisionTouchpadWindow",
+        "NtUserRegisterShellPTPListener",
+        "NtUserRegisterUserHungAppHandlers",
+        "NtUserSetCursorContents",
+        "NtUserSetFallbackForeground",
+        "NtUserSetPrecisionTouchPadConfiguration",
+        "NtUserSetWindowArrangement",
+        "NtUserSuppressWindowActions",
+        "NtUserWOWCleanup",
+        "NtUserWOWModuleUnload",
+        "NtUserWaitForMsgAndEvent",
+        "NtUserYieldTask",
+    };
+    for (const char* name : retired)
     {
-        constexpr std::array<const char*, 6U> kTombstones{
-            "win32u_tombstone!NtUserCallHwnd",
-            "win32u_tombstone!NtUserCallHwndLock",
-            "win32u_tombstone!NtUserCallHwndOpt",
-            "win32u_tombstone!NtUserCallHwndParam",
-            "win32u_tombstone!NtUserCallHwndParamLock",
-            "win32u_tombstone!NtUserAllowForegroundActivation",
-        };
-        for (const char* const spec : kTombstones)
+        SCOPED_TRACE(name);
+        const auto resolved = ::GetProcAddress(module, name);
+        ASSERT_NE(resolved, nullptr);
+        const std::string_view symbol{ name };
+        if (std::bit_cast<std::uintptr_t>(resolved) != std::bit_cast<std::uintptr_t>(*reference))
         {
-            const auto r = RunSelfChildProbe(spec);
-            ASSERT_TRUE(r.launched) << spec;
-            EXPECT_FALSE(r.timedOut) << spec;
-            EXPECT_TRUE(r.exitCode == kStatusStackBufferOverrun || r.exitCode == 0xC0000602U) << spec << " exit=0x" << std::hex << r.exitCode;
+            if (build == 26100U && (symbol == "NtUserDeferredDesktopRotation" || symbol == "NtUserGetAltTabInfo"
+                || symbol == "NtUserPromotePrimaryPointerToDrag" || symbol == "NtUserQuerySendMessage"))
+            {
+                // The 26100 PE table identifies a syscall for each of these four exports.
+                // None is called through the parameterless retired-entry ABI.
+                continue;
+            }
+            ASSERT_EQ(symbol, "NtUserDeferredDesktopRotation");
+            ASSERT_EQ(build, 26340U);
+            ASSERT_EQ(std::bit_cast<std::uintptr_t>(resolved) - std::bit_cast<std::uintptr_t>(module), 0x1040U);
+        }
+        const std::string spec = std::string("win32u_tombstone!") + name;
+        for (int invocation = 0; invocation < 2; ++invocation)
+        {
+            const auto result = RunSelfChildProbe(spec.c_str());
+            ASSERT_TRUE(result.launched);
+            ASSERT_FALSE(result.timedOut);
+            EXPECT_EQ(result.exitCode, kStatusFailFastException);
         }
     }
 }
@@ -1415,7 +1515,7 @@ TEST(Light_NativeRoundTrip, ChildIsolatedNtAndTombstoneBatch)
 // ---------------------------------------------------------------------------
 // 16. Extended NT SetInformation & Directory Enum Upper-Bound Sweeps (+11 NT enums -> 44 NT total!)
 // ---------------------------------------------------------------------------
-TEST(Light_NativeEnumDrift, SetAndDirectoryNtInfoClassUpperBounds)
+TEST(Func_InstrumentedNativeEnumDrift, SetAndDirectoryNtInfoClassUpperBounds)
 {
     ScopedTempDir dir{ L"cbnt_nt_setenum" };
     ScopedTempFile f{ dir, L"f.bin", "CBNT" };

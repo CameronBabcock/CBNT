@@ -22,7 +22,7 @@ Executes Win32 Advanced Security/Registry `saferi register extension dll` operat
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeOrdinal_1000(0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -136,7 +136,7 @@ Stops a system shutdown that has been initiated. In `advapi32.dll`, it accepts 1
 | 0 | `machineName` | `wchar_t*` | `in, opt` | `8/4B` | The network name of the computer where the shutdown is to be stopped. If lpMachineName is NULL or an empty string, the function stops the shutdown on the local computer. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 wchar_t machineNameBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeAbortSystemShutdownW(machineNameBuf);
@@ -267,10 +267,10 @@ The AccessCheckByType function determines whether a security descriptor grants a
 | 1 | `principalSelfSid` | `void*` | `in, opt` | `8/4B` | A pointer to a security identifier (SID). If the security descriptor is associated with an object that represents a principal (for example, a user object), the PrincipalSelfSid parameter should be the SID of the object. |
 | 2 | `clientToken` | `HANDLE` | `in` | `8/4B` | A handle to an impersonation token that represents the client attempting to gain access. The handle must have TOKEN_QUERY access to the token; otherwise, the function fails with ERROR_ACCESS_DENIED. |
 | 3 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | Access mask that specifies the access rights to check. This mask must have been mapped by the MapGenericMask function to contain no generic access rights. |
-| 4 | `objectTypeList` | `void*` | `inout, opt` | `8/4B` | A pointer to an array of OBJECT_TYPE_LIST structures that identify the hierarchy of object types for which to check access. |
+| 4 | `objectTypeList` | `OBJECT_TYPE_LIST*` | `inout, opt` | `8/4B` | A pointer to an array of OBJECT_TYPE_LIST structures that identify the hierarchy of object types for which to check access. |
 | 5 | `objectTypeListLength` | `std::uint32_t` | `in` | `4/4B` | Specifies the number of elements in the ObjectTypeList array. |
-| 6 | `genericMapping` | `void*` | `in` | `8/4B` | A pointer to the GENERIC_MAPPING structure associated with the object for which access is being checked. |
-| 7 | `privilegeSet` | `void*` | `out, opt` | `8/4B` | A pointer to a PRIVILEGE_SET structure that receives the privileges used to perform the access validation. If no privileges were used, the function sets the PrivilegeCount member to zero. |
+| 6 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | A pointer to the GENERIC_MAPPING structure associated with the object for which access is being checked. |
+| 7 | `privilegeSet` | `PRIVILEGE_SET*` | `out, opt` | `8/4B` | A pointer to a PRIVILEGE_SET structure that receives the privileges used to perform the access validation. If no privileges were used, the function sets the PrivilegeCount member to zero. |
 | 8 | `privilegeSetLength` | `std::uint32_t*` | `inout` | `8/4B` | Specifies the size, in bytes, of the buffer pointed to by the PrivilegeSet parameter. |
 | 9 | `grantedAccess` | `std::uint32_t*` | `out` | `8/4B` | A pointer to an access mask that receives the granted access rights. If AccessStatus is set to FALSE , the function sets the access mask to zero. If the function fails, it does not set the access mask. |
 | 10 | `accessStatus` | `std::int32_t*` | `out` | `8/4B` | A pointer to a variable that receives the results of the access check. If the security descriptor allows the requested access rights to the client identified by the access token, AccessStatus is set to TRUE . |
@@ -281,7 +281,7 @@ The AccessCheckByType function determines whether a security descriptor grants a
 std::uint32_t privilegeSetLengthVal{};
 std::uint32_t grantedAccessVal{};
 std::int32_t accessStatusVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByType(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, PRIVILEGE_SET* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccess, std::int32_t* accessStatus);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByType(nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, &privilegeSetLengthVal, &grantedAccessVal, &accessStatusVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -307,7 +307,7 @@ The AccessCheckByTypeAndAuditAlarm function determines whether a security descri
 | 6 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | An access mask that specifies the access rights to check. This mask must have been mapped by the MapGenericMask function to contain no generic access rights. |
 | 7 | `auditType` | `std::uint32_t` | `in` | `4/4B` | The type of audit to be generated. This can be one of the values from the AUDIT_EVENT_TYPE enumeration type. |
 | 8 | `flags` | `std::uint32_t` | `in` | `4/4B` | A flag that controls the function's behavior if the calling process does not have the SE_AUDIT_NAME privilege enabled. |
-| 9 | `objectTypeList` | `void*` | `inout, opt` | `8/4B` | A pointer to an array of OBJECT_TYPE_LIST structures that identify the hierarchy of object types for which to check access. |
+| 9 | `objectTypeList` | `OBJECT_TYPE_LIST*` | `inout, opt` | `8/4B` | A pointer to an array of OBJECT_TYPE_LIST structures that identify the hierarchy of object types for which to check access. |
 | 10 | `objectTypeListLength` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the ObjectTypeList array. |
 | 11 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | A pointer to the GENERIC_MAPPING structure associated with the object for which access is being checked. |
 | 12 | `objectCreation` | `std::int32_t` | `in` | `4/4B` | A flag that determines whether the calling application will create a new object when access is granted. A value of TRUE indicates the application will create a new object. A value of FALSE indicates the application will open an existing object. |
@@ -321,7 +321,7 @@ The AccessCheckByTypeAndAuditAlarm function determines whether a security descri
 std::uint32_t grantedAccessVal{};
 std::int32_t accessStatusVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeAndAuditAlarmA(const char* subsystemName, void* handleId, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeAndAuditAlarmA("", nullptr, "", "", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessVal, &accessStatusVal, &pfGenerateOnCloseVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -347,7 +347,7 @@ Checks access for check by type and audit alarm w within the Win32 Advanced Secu
 | 6 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 | 7 | `auditType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying audit type. |
 | 8 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 9 | `objectTypeList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object type list storage. |
+| 9 | `objectTypeList` | `OBJECT_TYPE_LIST*` | `in` | `8/4B` | Pointer (`void*`) referencing object type list storage. |
 | 10 | `objectTypeListLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of object type list length. |
 | 11 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | Pointer (`GENERIC_MAPPING*`) referencing generic mapping storage. |
 | 12 | `objectCreation` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying object creation. |
@@ -361,7 +361,7 @@ Checks access for check by type and audit alarm w within the Win32 Advanced Secu
 std::uint32_t grantedAccessVal{};
 std::int32_t accessStatusVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeAndAuditAlarmW(L"", nullptr, L"", L"", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessVal, &accessStatusVal, &pfGenerateOnCloseVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -382,10 +382,10 @@ The AccessCheckByTypeResultList function determines whether a security descripto
 | 1 | `principalSelfSid` | `void*` | `in, opt` | `8/4B` | A pointer to a security identifier (SID). If the security descriptor is associated with an object that represents a principal (for example, a user object), the PrincipalSelfSid parameter should be the SID of the object. |
 | 2 | `clientToken` | `HANDLE` | `in` | `8/4B` | A handle to an impersonation token that represents the client attempting to gain access. The handle must have TOKEN_QUERY access to the token; otherwise, the function fails with ERROR_ACCESS_DENIED. |
 | 3 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | An access mask that specifies the access rights to check. This mask must have been mapped by the MapGenericMask function to contain no generic access rights. |
-| 4 | `objectTypeList` | `void*` | `inout, opt` | `8/4B` | A pointer to an array of OBJECT_TYPE_LIST structures that identify the hierarchy of object types for which to check access. |
+| 4 | `objectTypeList` | `OBJECT_TYPE_LIST*` | `inout, opt` | `8/4B` | A pointer to an array of OBJECT_TYPE_LIST structures that identify the hierarchy of object types for which to check access. |
 | 5 | `objectTypeListLength` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the ObjectTypeList array. This is also the number of elements in the arrays pointed to by the GrantedAccessList and AccessStatusList parameters. |
-| 6 | `genericMapping` | `void*` | `out` | `8/4B` | A pointer to the GENERIC_MAPPING structure associated with the object for which access is being checked. |
-| 7 | `privilegeSet` | `void*` | `out, opt` | `8/4B` | A pointer to a PRIVILEGE_SET structure that receives the privileges used to perform the access validation. If no privileges were used, the function sets the PrivilegeCount member to zero. |
+| 6 | `genericMapping` | `GENERIC_MAPPING*` | `out` | `8/4B` | A pointer to the GENERIC_MAPPING structure associated with the object for which access is being checked. |
+| 7 | `privilegeSet` | `PRIVILEGE_SET*` | `out, opt` | `8/4B` | A pointer to a PRIVILEGE_SET structure that receives the privileges used to perform the access validation. If no privileges were used, the function sets the PrivilegeCount member to zero. |
 | 8 | `privilegeSetLength` | `std::uint32_t*` | `inout` | `8/4B` | The size, in bytes, of the buffer pointed to by the PrivilegeSet parameter. |
 | 9 | `grantedAccessList` | `std::uint32_t*` | `out` | `8/4B` | A pointer to an array of access masks. The function sets each access mask to indicate the access rights granted to the corresponding element in the object type list. If the function fails, it does not set the access masks. |
 | 10 | `accessStatusList` | `std::uint32_t*` | `out` | `8/4B` | A pointer to an array of status codes for the corresponding elements in the object type list. |
@@ -396,7 +396,7 @@ The AccessCheckByTypeResultList function determines whether a security descripto
 std::uint32_t privilegeSetLengthVal{};
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultList(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, PRIVILEGE_SET* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultList(nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, &privilegeSetLengthVal, &grantedAccessListVal, &accessStatusListVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -422,7 +422,7 @@ The AccessCheckByTypeResultListAndAuditAlarm function determines whether a secur
 | 6 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | An access mask that specifies the access rights to check. This mask must have been mapped by the MapGenericMask function so that it contains no generic access rights. |
 | 7 | `auditType` | `std::uint32_t` | `in` | `4/4B` | The type of audit to be generated. This can be one of the values from the AUDIT_EVENT_TYPE enumeration type. |
 | 8 | `flags` | `std::uint32_t` | `in` | `4/4B` | A flag that controls the function's behavior if the calling process does not have the SE_AUDIT_NAME privilege enabled. |
-| 9 | `objectTypeList` | `void*` | `inout, opt` | `8/4B` | A pointer to an array of OBJECT_TYPE_LIST structures that identify the hierarchy of object types for which to check access. |
+| 9 | `objectTypeList` | `OBJECT_TYPE_LIST*` | `inout, opt` | `8/4B` | A pointer to an array of OBJECT_TYPE_LIST structures that identify the hierarchy of object types for which to check access. |
 | 10 | `objectTypeListLength` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the ObjectTypeList array. |
 | 11 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | A pointer to the GENERIC_MAPPING structure associated with the object for which access is being checked. |
 | 12 | `objectCreation` | `std::int32_t` | `in` | `4/4B` | A flag that determines whether the calling application will create a new object when access is granted. A value of TRUE indicates the application will create a new object. A value of FALSE indicates the application will open an existing object. |
@@ -436,7 +436,7 @@ The AccessCheckByTypeResultListAndAuditAlarm function determines whether a secur
 std::uint32_t grantedAccessVal{};
 std::uint32_t accessStatusListVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmA(const char* subsystemName, void* handleId, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmA("", nullptr, "", "", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessVal, &accessStatusListVal, &pfGenerateOnCloseVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -463,7 +463,7 @@ The AccessCheckByTypeResultListAndAuditAlarmByHandle function determines whether
 | 7 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | An access mask that specifies the access rights to check. This mask must have been mapped by the MapGenericMask function so that it contains no generic access rights. |
 | 8 | `auditType` | `std::uint32_t` | `in` | `4/4B` | The type of audit to be generated. This can be one of the values from the AUDIT_EVENT_TYPE enumeration type. |
 | 9 | `flags` | `std::uint32_t` | `in` | `4/4B` | A flag that controls the function's behavior if the calling process does not have the SE_AUDIT_NAME privilege enabled. |
-| 10 | `objectTypeList` | `void*` | `inout, opt` | `8/4B` | A pointer to an array of OBJECT_TYPE_LIST structures that identify the hierarchy of object types for which to check access. |
+| 10 | `objectTypeList` | `OBJECT_TYPE_LIST*` | `inout, opt` | `8/4B` | A pointer to an array of OBJECT_TYPE_LIST structures that identify the hierarchy of object types for which to check access. |
 | 11 | `objectTypeListLength` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the ObjectTypeList array. |
 | 12 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | A pointer to the GENERIC_MAPPING structure associated with the object for which access is being checked. |
 | 13 | `objectCreation` | `std::int32_t` | `in` | `4/4B` | A flag that determines whether the calling application will create a new object when access is granted. A value of TRUE indicates the application will create a new object. A value of FALSE indicates the application will open an existing object. |
@@ -477,7 +477,7 @@ The AccessCheckByTypeResultListAndAuditAlarmByHandle function determines whether
 std::uint32_t grantedAccessVal{};
 std::uint32_t accessStatusListVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleA(const char* subsystemName, void* handleId, HANDLE clientToken, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleA("", nullptr, nullptr, "", "", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessVal, &accessStatusListVal, &pfGenerateOnCloseVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -504,7 +504,7 @@ Checks access for check by type result list and audit alarm by handle w within t
 | 7 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 | 8 | `auditType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying audit type. |
 | 9 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 10 | `objectTypeList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object type list storage. |
+| 10 | `objectTypeList` | `OBJECT_TYPE_LIST*` | `in` | `8/4B` | Pointer (`void*`) referencing object type list storage. |
 | 11 | `objectTypeListLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of object type list length. |
 | 12 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | Pointer (`GENERIC_MAPPING*`) referencing generic mapping storage. |
 | 13 | `objectCreation` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying object creation. |
@@ -518,7 +518,7 @@ Checks access for check by type result list and audit alarm by handle w within t
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(const wchar_t* subsystemName, void* handleId, HANDLE clientToken, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(L"", nullptr, nullptr, L"", L"", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessListVal, &accessStatusListVal, &pfGenerateOnCloseVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -544,7 +544,7 @@ Checks access for check by type result list and audit alarm w within the Win32 A
 | 6 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 | 7 | `auditType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying audit type. |
 | 8 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 9 | `objectTypeList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object type list storage. |
+| 9 | `objectTypeList` | `OBJECT_TYPE_LIST*` | `in` | `8/4B` | Pointer (`void*`) referencing object type list storage. |
 | 10 | `objectTypeListLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of object type list length. |
 | 11 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | Pointer (`GENERIC_MAPPING*`) referencing generic mapping storage. |
 | 12 | `objectCreation` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying object creation. |
@@ -558,7 +558,7 @@ Checks access for check by type result list and audit alarm w within the Win32 A
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmW(L"", nullptr, L"", L"", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessListVal, &accessStatusListVal, &pfGenerateOnCloseVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -854,14 +854,14 @@ The AddConditionalAce function adds a conditional access control entry (ACE) to 
 | 3 | `aceType` | `std::uint8_t` | `in` | `1/1B` | The type of the ACE. This can be one of the following values. |
 | 4 | `accessMask` | `std::uint32_t` | `in` | `4/4B` | Specifies the mask of access rights to be granted to the specified SID. |
 | 5 | `pSid` | `void*` | `in` | `8/4B` | A pointer to the SID that represents a user, group, or logon account being granted access. |
-| 6 | `conditionStr` | `void*` | `in` | `8/4B` | A string that specifies the conditional statement to be evaluated for the ACE. |
+| 6 | `conditionStr` | `wchar_t*` | `in` | `8/4B` | A string that specifies the conditional statement to be evaluated for the ACE. |
 | 7 | `returnLength` | `std::uint32_t*` | `out` | `8/4B` | The size, in bytes, of the ACL. If the buffer specified by the pACL parameter is not of sufficient size, the value of this parameter is the required size. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError . The following are possible error values.
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 std::uint32_t returnLengthVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAddConditionalAce(ACL* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint8_t aceType, std::uint32_t accessMask, void* pSid, wchar_t* conditionStr, std::uint32_t* returnLength);
+const auto res = CbNt::Layers::AdvApi32::InvokeAddConditionalAce(nullptr, 0U, 0U, 0U, 0U, nullptr, nullptr, &returnLengthVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -1066,7 +1066,7 @@ The AreAllAccessesGranted function checks whether a set of requested access righ
 | 1 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | An access mask that specifies the access rights that have been requested. This mask must have been mapped from generic to specific and standard access rights, usually by calling the MapGenericMask function. |
 
 - **Returns:** If all requested access rights have been granted, the return value is nonzero. If not all requested access rights have been granted, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAreAllAccessesGranted(0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1088,7 +1088,7 @@ The AreAnyAccessesGranted function tests whether any of a set of requested acces
 | 1 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | Specifies the access mask to be requested. This mask must have been mapped from generic to specific and standard access rights, usually by calling the MapGenericMask function. |
 
 - **Returns:** If any of the requested access rights have been granted, the return value is nonzero. If none of the requested access rights have been granted, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeAreAnyAccessesGranted(0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1157,7 +1157,7 @@ The AuditEnumerateCategories function enumerates the available audit-policy cate
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ppAuditCategoriesArray` | `void**` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to GUID structures and the structures themselves. |
+| 0 | `ppAuditCategoriesArray` | `GUID**` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to GUID structures and the structures themselves. |
 | 1 | `pdwCountReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the number of elements in the ppAuditCategoriesArray array. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
@@ -1165,7 +1165,7 @@ The AuditEnumerateCategories function enumerates the available audit-policy cate
 ```cpp
 void* ppAuditCategoriesArrayOut = nullptr;
 std::uint32_t pdwCountReturnedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditEnumerateCategories(GUID** ppAuditCategoriesArray, std::uint32_t* pdwCountReturned);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditEnumerateCategories(&ppAuditCategoriesArrayOut, &pdwCountReturnedVal);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1205,9 +1205,9 @@ The AuditEnumerateSubCategories function enumerates the available audit-policy s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pAuditCategoryGuid` | `const void*` | `in` | `8/4B` | The GUID of an audit-policy category for which subcategories are enumerated. If the value of the bRetrieveAllSubCategories parameter is TRUE , this parameter is ignored. |
+| 0 | `pAuditCategoryGuid` | `const GUID*` | `in` | `8/4B` | The GUID of an audit-policy category for which subcategories are enumerated. If the value of the bRetrieveAllSubCategories parameter is TRUE , this parameter is ignored. |
 | 1 | `bRetrieveAllSubCategories` | `std::uint8_t` | `in` | `1/1B` | TRUE to enumerate all audit-policy subcategories; FALSE to enumerate only the subcategories of the audit-policy category specified by the pAuditCategoryGuid parameter. |
-| 2 | `ppAuditSubCategoriesArray` | `void**` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to GUID structures and the structures themselves. |
+| 2 | `ppAuditSubCategoriesArray` | `GUID**` | `out` | `8/4B` | A pointer to a single buffer that contains both an array of pointers to GUID structures and the structures themselves. |
 | 3 | `pdwCountReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the number of audit-policy subcategories returned in the ppAuditSubCategoriesArray array. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
@@ -1215,7 +1215,7 @@ The AuditEnumerateSubCategories function enumerates the available audit-policy s
 ```cpp
 void* ppAuditSubCategoriesArrayOut = nullptr;
 std::uint32_t pdwCountReturnedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditEnumerateSubCategories(const GUID* pAuditCategoryGuid, std::uint8_t bRetrieveAllSubCategories, GUID** ppAuditSubCategoriesArray, std::uint32_t* pdwCountReturned);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditEnumerateSubCategories(nullptr, 0U, &ppAuditSubCategoriesArrayOut, &pdwCountReturnedVal);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1299,12 +1299,12 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pAuditCategoryGuid` | `const GUID*` | `in` | `8/4B` | A pointer to a GUID structure that specifies an audit-policy category. |
-| 1 | `ppszCategoryName` | `void*` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy category specified by the pAuditCategoryGuid function. When you have finished using this string, free it by calling the AuditFree function. |
+| 1 | `ppszCategoryName` | `char**` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy category specified by the pAuditCategoryGuid function. When you have finished using this string, free it by calling the AuditFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupCategoryNameA(const GUID* pAuditCategoryGuid, char** ppszCategoryName);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupCategoryNameA(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1322,12 +1322,12 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pAuditCategoryGuid` | `const GUID*` | `in` | `8/4B` | A pointer to a GUID structure that specifies an audit-policy category. |
-| 1 | `ppszCategoryName` | `void*` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy category specified by the pAuditCategoryGuid function. When you have finished using this string, free it by calling the AuditFree function. |
+| 1 | `ppszCategoryName` | `wchar_t**` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy category specified by the pAuditCategoryGuid function. When you have finished using this string, free it by calling the AuditFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupCategoryNameW(const GUID* pAuditCategoryGuid, wchar_t** ppszCategoryName);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupCategoryNameW(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1345,12 +1345,12 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pAuditSubCategoryGuid` | `const GUID*` | `in` | `8/4B` | A pointer to a GUID structure that specifies an audit-policy subcategory. |
-| 1 | `ppszSubCategoryName` | `void*` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy subcategory specified by the pAuditSubCategoryGuid parameter. When you have finished using this string, free it by calling the AuditFree function. |
+| 1 | `ppszSubCategoryName` | `char**` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy subcategory specified by the pAuditSubCategoryGuid parameter. When you have finished using this string, free it by calling the AuditFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupSubCategoryNameA(const GUID* pAuditSubCategoryGuid, char** ppszSubCategoryName);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupSubCategoryNameA(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1369,12 +1369,12 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pAuditSubCategoryGuid` | `const GUID*` | `in` | `8/4B` | A pointer to a GUID structure that specifies an audit-policy subcategory. |
-| 1 | `ppszSubCategoryName` | `void*` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy subcategory specified by the pAuditSubCategoryGuid parameter. When you have finished using this string, free it by calling the AuditFree function. |
+| 1 | `ppszSubCategoryName` | `wchar_t**` | `out` | `8/4B` | The address of a pointer to a null-terminated string that contains the display name of the audit-policy subcategory specified by the pAuditSubCategoryGuid parameter. When you have finished using this string, free it by calling the AuditFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupSubCategoryNameW(const GUID* pAuditSubCategoryGuid, wchar_t** ppszSubCategoryName);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupSubCategoryNameW(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1392,12 +1392,12 @@ The AuditQueryGlobalSacl function retrieves a global system access control list 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectTypeName` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string specifying the type of object being accessed. This parameter must be either "File" or "Key", depending on whether the object is a file or registry. This string appears in any audit message that the function generates. |
-| 1 | `acl` | `void*` | `out` | `8/4B` | A pointer to an ACL structure that contains the SACL information. This should be freed later by calling the LocalFree function. |
+| 1 | `acl` | `ACL**` | `out` | `8/4B` | A pointer to an ACL structure that contains the SACL information. This should be freed later by calling the LocalFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditQueryGlobalSaclA(const char* objectTypeName, ACL** acl);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditQueryGlobalSaclA("", nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1415,12 +1415,12 @@ The AuditQueryGlobalSacl function retrieves a global system access control list 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `objectTypeName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string specifying the type of object being accessed. This parameter must be either "File" or "Key", depending on whether the object is a file or registry. This string appears in any audit message that the function generates. |
-| 1 | `acl` | `void*` | `out` | `8/4B` | A pointer to an ACL structure that contains the SACL information. This should be freed later by calling the LocalFree function. |
+| 1 | `acl` | `ACL**` | `out` | `8/4B` | A pointer to an ACL structure that contains the SACL information. This should be freed later by calling the LocalFree function. |
 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditQueryGlobalSaclW(const wchar_t* objectTypeName, ACL** acl);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditQueryGlobalSaclW(L"", nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1678,7 +1678,7 @@ Executes Win32 Base subsystem `reg close key` operation in `advapi32.dll`; deleg
 | 0 | `outKey` | `HKEY*` | `out, opt` | `8/4B` | Pointer (`HKEY*`) to caller-supplied storage receiving out key on output. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegCloseKey(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1707,7 +1707,7 @@ Executes Win32 Base subsystem `reg create key` operation in `advapi32.dll`; dele
 | 7 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegCreateKey(0ULL, 0ULL, 0ULL, 0, 0, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1732,7 +1732,7 @@ Executes Win32 Base subsystem `reg delete key ex` operation in `advapi32.dll`; d
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegDeleteKeyEx(0ULL, 0ULL, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -1755,7 +1755,7 @@ Executes Win32 Base subsystem `reg delete value` operation in `advapi32.dll`; de
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegDeleteValue(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1777,7 +1777,7 @@ Executes Win32 Base subsystem `reg flush key` operation in `advapi32.dll`; deleg
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegFlushKey(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1800,7 +1800,7 @@ Executes Win32 Base subsystem `reg get version` operation in `advapi32.dll`; del
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegGetVersion(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1824,7 +1824,7 @@ Executes Win32 Base subsystem `reg load key` operation in `advapi32.dll`; delega
 | 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegLoadKey(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1850,7 +1850,7 @@ Executes Win32 Base subsystem `reg open key` operation in `advapi32.dll`; delega
 | 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegOpenKey(0ULL, 0ULL, 0, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1874,7 +1874,7 @@ Executes Win32 Base subsystem `reg restore key` operation in `advapi32.dll`; del
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegRestoreKey(0ULL, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -1899,7 +1899,7 @@ Executes Win32 Base subsystem `reg save key ex` operation in `advapi32.dll`; del
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegSaveKeyEx(0ULL, 0ULL, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -1923,7 +1923,7 @@ Executes Win32 Base subsystem `reg set key security` operation in `advapi32.dll`
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegSetKeySecurity(0ULL, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1949,7 +1949,7 @@ Executes Win32 Base subsystem `reg set value` operation in `advapi32.dll`; deleg
 | 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegSetValue(0ULL, 0ULL, 0, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -1972,7 +1972,7 @@ Executes Win32 Base subsystem `reg un load key` operation in `advapi32.dll`; del
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeBaseRegUnLoadKey(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1997,7 +1997,7 @@ The BuildExplicitAccessWithName function initializes an EXPLICIT_ACCESS structur
 | 4 | `inheritance` | `std::uint32_t` | `in` | `4/4B` | Specifies an inheritance type for the grfInheritance member of the EXPLICIT_ACCESS structure. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     char pTrusteeNameBuf[64]{};
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildExplicitAccessWithNameA(nullptr, pTrusteeNameBuf, 0U, 0U, 0U); !res.has_value()) { /* handle load error */ }
@@ -2022,7 +2022,7 @@ The BuildExplicitAccessWithName function initializes an EXPLICIT_ACCESS structur
 | 4 | `inheritance` | `std::uint32_t` | `in` | `4/4B` | Specifies an inheritance type for the grfInheritance member of the EXPLICIT_ACCESS structure. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     wchar_t pTrusteeNameBuf[64]{};
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildExplicitAccessWithNameW(nullptr, pTrusteeNameBuf, 0U, 0U, 0U); !res.has_value()) { /* handle load error */ }
@@ -2047,7 +2047,7 @@ Constructs impersonate explicit access with name a within the Win32 Advanced Sec
 | 5 | `inheritance` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying inheritance. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     char pTrusteeNameBuf[64]{};
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildImpersonateExplicitAccessWithNameA(nullptr, pTrusteeNameBuf, nullptr, 0U, 0U, 0U); !res.has_value()) { /* handle load error */ }
@@ -2072,7 +2072,7 @@ Constructs impersonate explicit access with name w within the Win32 Advanced Sec
 | 5 | `inheritance` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying inheritance. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     wchar_t pTrusteeNameBuf[64]{};
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildImpersonateExplicitAccessWithNameW(nullptr, pTrusteeNameBuf, nullptr, 0U, 0U, 0U); !res.has_value()) { /* handle load error */ }
@@ -2094,7 +2094,7 @@ Constructs impersonate trustee a within the Win32 Advanced Security/Registry (AN
 | 1 | `pImpersonateTrustee` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing impersonate trustee storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildImpersonateTrusteeA(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2115,7 +2115,7 @@ Constructs impersonate trustee w within the Win32 Advanced Security/Registry (UT
 | 1 | `pImpersonateTrustee` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing impersonate trustee storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildImpersonateTrusteeW(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2199,7 +2199,7 @@ The BuildTrusteeWithName function initializes a TRUSTEE structure. The caller sp
 | 1 | `pName` | `char*` | `in, opt` | `8/4B` | A pointer to a null-terminated string that contains the name of the trustee for the ptstrName member of the TRUSTEE structure. The BuildTrusteeWithName function sets the other members of the TRUSTEE structure as follows. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     char pNameBuf[64]{};
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildTrusteeWithNameA(nullptr, pNameBuf); !res.has_value()) { /* handle load error */ }
@@ -2221,7 +2221,7 @@ The BuildTrusteeWithName function initializes a TRUSTEE structure. The caller sp
 | 1 | `pName` | `wchar_t*` | `in, opt` | `8/4B` | A pointer to a null-terminated string that contains the name of the trustee for the ptstrName member of the TRUSTEE structure. The BuildTrusteeWithName function sets the other members of the TRUSTEE structure as follows. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     wchar_t pNameBuf[64]{};
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildTrusteeWithNameW(nullptr, pNameBuf); !res.has_value()) { /* handle load error */ }
@@ -2246,7 +2246,7 @@ The BuildTrusteeWithObjectsAndName function initializes a TRUSTEE structure with
 | 5 | `name` | `char*` | `in, opt` | `8/4B` | A pointer to a string that specifies the name used to identify the trustee. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     char objectTypeNameBuf[64]{};
     char inheritedObjectTypeNameBuf[64]{};
@@ -2273,7 +2273,7 @@ The BuildTrusteeWithObjectsAndName function initializes a TRUSTEE structure with
 | 5 | `name` | `wchar_t*` | `in, opt` | `8/4B` | A pointer to a string that specifies the name used to identify the trustee. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     wchar_t objectTypeNameBuf[64]{};
     wchar_t inheritedObjectTypeNameBuf[64]{};
@@ -2300,7 +2300,7 @@ The BuildTrusteeWithObjectsAndSid function initializes a TRUSTEE structure with 
 | 4 | `pSid` | `void*` | `in, opt` | `8/4B` | A pointer to a SID structure that identifies the trustee. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildTrusteeWithObjectsAndSidA(nullptr, nullptr, nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2324,7 +2324,7 @@ The BuildTrusteeWithObjectsAndSid function initializes a TRUSTEE structure with 
 | 4 | `pSid` | `void*` | `in, opt` | `8/4B` | A pointer to a SID structure that identifies the trustee. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildTrusteeWithObjectsAndSidW(nullptr, nullptr, nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2345,7 +2345,7 @@ The BuildTrusteeWithSid function initializes a TRUSTEE structure. The caller spe
 | 1 | `pSid` | `void*` | `in, opt` | `8/4B` | A pointer to a SID structure that identifies the trustee. The BuildTrusteeWithSid function assigns this pointer to the ptstrName member of the TRUSTEE structure. The function sets the other members of the TRUSTEE structure as follows. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildTrusteeWithSidA(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2366,7 +2366,7 @@ The BuildTrusteeWithSid function initializes a TRUSTEE structure. The caller spe
 | 1 | `pSid` | `void*` | `in, opt` | `8/4B` | A pointer to a SID structure that identifies the trustee. The BuildTrusteeWithSid function assigns this pointer to the ptstrName member of the TRUSTEE structure. The function sets the other members of the TRUSTEE structure as follows. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeBuildTrusteeWithSidW(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2526,7 +2526,7 @@ Checks for hiberboot within the Win32 Advanced Security/Registry; delegates to `
 | 1 | `bClearFlag` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying clear flag. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCheckForHiberboot(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2598,7 +2598,7 @@ Clears the specified event log, and optionally saves the current copy of the log
 | 1 | `backupFileName` | `const wchar_t*` | `in` | `8/4B` | The absolute or relative path of the backup file. If this file already exists, the function fails. If the lpBackupFileName parameter is NULL , the event log is not backed up. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . The ClearEventLog function can fail if the event log is empty or the backup file already exists.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeClearEventLogW(nullptr, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2642,7 +2642,7 @@ Closes an encrypted file after a backup or restore operation, and frees associat
 | 0 | `pvContext` | `void*` | `in` | `8/4B` | A pointer to a system-defined context block. The OpenEncryptedFileRaw function returns the context block. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeCloseEncryptedFileRaw(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -2995,7 +2995,7 @@ Executes COM runtime `nvert sd to string sd domain w` operation in `advapi32.dll
 | 6 | `stringSecurityDescriptorLen` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 wchar_t* stringSecurityDescriptorOut = nullptr;
 std::uint32_t stringSecurityDescriptorLenVal{};
@@ -3052,7 +3052,7 @@ Executes COM runtime `nvert sd to string sd root domain w` operation in `advapi3
 | 5 | `stringSecurityDescriptorLen` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 wchar_t* stringSecurityDescriptorOut = nullptr;
 std::uint32_t stringSecurityDescriptorLenVal{};
@@ -3081,7 +3081,7 @@ Executes COM runtime `nvert security descriptor to access a` operation in `advap
 | 6 | `outBuffer` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned out buffer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 void* outPointer2Out = nullptr;
@@ -3112,7 +3112,7 @@ Executes COM runtime `nvert security descriptor to access named a` operation in 
 | 6 | `outBuffer` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned out buffer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 void* outPointer2Out = nullptr;
@@ -3143,7 +3143,7 @@ Executes COM runtime `nvert security descriptor to access named w` operation in 
 | 6 | `outPointer4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer4. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 void* outPointer2Out = nullptr;
@@ -3174,7 +3174,7 @@ Executes COM runtime `nvert security descriptor to access w` operation in `advap
 | 6 | `outPointer4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer4. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 void* outPointer2Out = nullptr;
@@ -3337,7 +3337,7 @@ Executes COM runtime `nvert string sd to sd domain w` operation in `advapi32.dll
 | 5 | `securityDescriptorSize` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 wchar_t stringSecurityDescriptorBuf[64]{};
 std::uint32_t securityDescriptorSizeVal{};
@@ -3392,7 +3392,7 @@ Executes COM runtime `nvert string sd to sd root domain w` operation in `advapi3
 | 4 | `securityDescriptorSize` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer to a `SECURITY_DESCRIPTOR` controlling object access permissions. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 wchar_t stringSecurityDescriptorBuf[64]{};
 std::uint32_t securityDescriptorSizeVal{};
@@ -3524,7 +3524,7 @@ The ConvertToAutoInheritPrivateObjectSecurity function converts a security descr
 | 5 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | A pointer to a GENERIC_MAPPING structure that specifies the mapping from each generic right to specific rights for the object. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* newSecurityDescriptorOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeConvertToAutoInheritPrivateObjectSecurity(nullptr, nullptr, &newSecurityDescriptorOut, nullptr, 0U, nullptr);
@@ -3605,7 +3605,7 @@ The CreatePrivateObjectSecurity function allocates and initializes a self-relati
 | 5 | `genericMapping` | `GENERIC_MAPPING*` | `in` | `8/4B` | A pointer to a GENERIC_MAPPING structure that specifies the mapping from each generic right to specific rights for the object. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* newDescriptorOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeCreatePrivateObjectSecurity(nullptr, nullptr, &newDescriptorOut, 0, nullptr, nullptr);
@@ -3659,7 +3659,7 @@ The CreatePrivateObjectSecurityWithMultipleInheritance function allocates and in
 | 0 | `parentDescriptor` | `void*` | `in, opt` | `8/4B` | A pointer to the security descriptor for the parent container of the object. If there is no parent container, this parameter is NULL . |
 | 1 | `creatorDescriptor` | `void*` | `in, opt` | `8/4B` | A pointer to a security descriptor provided by the creator of the object. If the object's creator does not explicitly pass security information for the new object, this parameter can be NULL . |
 | 2 | `newDescriptor` | `void**` | `out` | `8/4B` | A pointer to a variable to receive a pointer to the newly allocated self-relative security descriptor. When you have finished using the security descriptor, free it by calling the DestroyPrivateObjectSecurity function. |
-| 3 | `objectTypes` | `void**` | `in, opt` | `8/4B` | An array of pointers to GUID structures that identify the object types or classes of the object associated with NewDescriptor . |
+| 3 | `objectTypes` | `GUID**` | `in, opt` | `8/4B` | An array of pointers to GUID structures that identify the object types or classes of the object associated with NewDescriptor . |
 | 4 | `guidCount` | `std::uint32_t` | `in` | `4/4B` | The number of GUIDs present in the ObjectTypes parameter. |
 | 5 | `isContainerObject` | `std::int32_t` | `in` | `4/4B` | Specifies whether the new object can contain other objects. A value of TRUE indicates that the new object is a container. A value of FALSE indicates that the new object is not a container. |
 | 6 | `autoInheritFlags` | `std::uint32_t` | `in` | `4/4B` | A set of bit flags that control how access control entries (ACEs) are inherited from ParentDescriptor . This parameter can be a combination of the following values. |
@@ -3671,7 +3671,7 @@ The CreatePrivateObjectSecurityWithMultipleInheritance function allocates and in
 ```cpp
 void* newDescriptorOut = nullptr;
 void* objectTypesOut = nullptr;
-const auto res = CbNt::Layers::AdvApi32::InvokeCreatePrivateObjectSecurityWithMultipleInheritance(void* parentDescriptor, void* creatorDescriptor, void** newDescriptor, GUID** objectTypes, std::uint32_t guidCount, std::int32_t isContainerObject, std::uint32_t autoInheritFlags, HANDLE token, GENERIC_MAPPING* genericMapping);
+const auto res = CbNt::Layers::AdvApi32::InvokeCreatePrivateObjectSecurityWithMultipleInheritance(nullptr, nullptr, &newDescriptorOut, &objectTypesOut, 0U, 0, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3768,7 +3768,7 @@ Creates a new process and its primary thread. Then the new process runs the spec
 | 10 | `processInformation` | `PROCESS_INFORMATION*` | `out` | `8/4B` | A pointer to a PROCESS_INFORMATION structure that receives identification information for the new process, including a handle to the process. Handles in PROCESS_INFORMATION must be closed with the CloseHandle function when they are not needed. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is 0 (zero).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t commandLineBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCreateProcessWithLogonW(L"", L"", L"", 0U, L"", commandLineBuf, 0U, nullptr, L"", nullptr, nullptr);
@@ -3799,7 +3799,7 @@ Creates a new process and its primary thread. The new process runs in the securi
 | 8 | `processInformation` | `PROCESS_INFORMATION*` | `out` | `8/4B` | A pointer to a PROCESS_INFORMATION structure that receives identification information for the new process, including a handle to the process. Handles in PROCESS_INFORMATION must be closed with the CloseHandle function when they are no longer needed. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t commandLineBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCreateProcessWithTokenW(nullptr, 0U, L"", commandLineBuf, 0U, nullptr, L"", nullptr, nullptr);
@@ -3823,18 +3823,18 @@ The CreateRestrictedToken function creates a new access token that is a restrict
 | 0 | `existingTokenHandle` | `HANDLE` | `in` | `8/4B` | A handle to a primary or impersonation token. The token can also be a restricted token. The handle must have TOKEN_DUPLICATE access to the token. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies additional privilege options. This parameter can be zero or a combination of the following values. |
 | 2 | `disableSidCount` | `std::uint32_t` | `in` | `4/4B` | Specifies the number of entries in the *SidsToDisable* array. |
-| 3 | `sidsToDisable` | `void*` | `in, opt` | `8/4B` | A pointer to an array of SID_AND_ATTRIBUTES structures that specify the deny-only SIDs in the restricted token. |
+| 3 | `sidsToDisable` | `SID_AND_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to an array of SID_AND_ATTRIBUTES structures that specify the deny-only SIDs in the restricted token. |
 | 4 | `deletePrivilegeCount` | `std::uint32_t` | `in` | `4/4B` | Specifies the number of entries in the *PrivilegesToDelete* array. |
-| 5 | `privilegesToDelete` | `void*` | `in, opt` | `8/4B` | A pointer to an array of LUID_AND_ATTRIBUTES structures that specify the privileges to delete in the restricted token. |
+| 5 | `privilegesToDelete` | `LUID_AND_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to an array of LUID_AND_ATTRIBUTES structures that specify the privileges to delete in the restricted token. |
 | 6 | `restrictedSidCount` | `std::uint32_t` | `in` | `4/4B` | Specifies the number of entries in the *SidsToRestrict* array. |
-| 7 | `sidsToRestrict` | `void*` | `in, opt` | `8/4B` | A pointer to an array of SID_AND_ATTRIBUTES structures that specify a list of restricting SIDs for the new token. |
+| 7 | `sidsToRestrict` | `SID_AND_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to an array of SID_AND_ATTRIBUTES structures that specify a list of restricting SIDs for the new token. |
 | 8 | `newTokenHandle` | `HANDLE*` | `out` | `8/4B` | A pointer to a variable that receives a handle to the new restricted token. This handle has the same access rights as *ExistingTokenHandle*. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError.
 - **Possible Error / Status Codes:** `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 HANDLE newTokenHandleVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeCreateRestrictedToken(HANDLE existingTokenHandle, std::uint32_t flags, std::uint32_t disableSidCount, SID_AND_ATTRIBUTES* sidsToDisable, std::uint32_t deletePrivilegeCount, LUID_AND_ATTRIBUTES* privilegesToDelete, std::uint32_t restrictedSidCount, SID_AND_ATTRIBUTES* sidsToRestrict, HANDLE* newTokenHandle);
+const auto res = CbNt::Layers::AdvApi32::InvokeCreateRestrictedToken(nullptr, 0U, 0U, nullptr, 0U, nullptr, 0U, nullptr, &newTokenHandleVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4087,7 +4087,7 @@ Encrypts and marshal binary blob within the Credential Manager; delegates to `se
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t srcBuf[64]{};
 wchar_t pszCredentialsBuf[64]{};
@@ -4405,12 +4405,12 @@ The CredMarshalCredential function transforms a credential into a text string. H
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `credType` | `std::uint32_t` | `in` | `4/4B` | Type of the credential to marshal. |
 | 1 | `credential` | `void*` | `in` | `8/4B` | Credential to marshal. This is one of the CRED_MARSHAL_TYPE values. If CredType is CertCredential , Credential points to a CERT_CREDENTIAL_INFO structure. |
-| 2 | `marshaledCredential` | `void*` | `out` | `8/4B` | Pointer to a null -terminated string that contains the marshaled credential. The caller should free the returned buffer using CredFree . |
+| 2 | `marshaledCredential` | `char**` | `out` | `8/4B` | Pointer to a null -terminated string that contains the marshaled credential. The caller should free the returned buffer using CredFree . |
 
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER CredType is not valid.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeCredMarshalCredentialA(std::uint32_t credType, void* credential, char** marshaledCredential);
+const auto res = CbNt::Layers::AdvApi32::InvokeCredMarshalCredentialA(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4430,12 +4430,12 @@ The CredMarshalCredential function transforms a credential into a text string. H
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `credType` | `std::uint32_t` | `in` | `4/4B` | Type of the credential to marshal. |
 | 1 | `credential` | `void*` | `in` | `8/4B` | Credential to marshal. This is one of the CRED_MARSHAL_TYPE values. If CredType is CertCredential , Credential points to a CERT_CREDENTIAL_INFO structure. |
-| 2 | `marshaledCredential` | `void*` | `out` | `8/4B` | Pointer to a null -terminated string that contains the marshaled credential. The caller should free the returned buffer using CredFree . |
+| 2 | `marshaledCredential` | `wchar_t**` | `out` | `8/4B` | Pointer to a null -terminated string that contains the marshaled credential. The caller should free the returned buffer using CredFree . |
 
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER CredType is not valid.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeCredMarshalCredentialW(std::uint32_t credType, void* credential, wchar_t** marshaledCredential);
+const auto res = CbNt::Layers::AdvApi32::InvokeCredMarshalCredentialW(0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -5059,7 +5059,7 @@ Decodes credential within the Credential Manager internal; delegates to `sechost
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredpDecodeCredential(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5080,7 +5080,7 @@ Encodes credential within the Credential Manager internal; delegates to `sechost
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeCredpEncodeCredential(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -5105,7 +5105,7 @@ Encodes secret within the Credential Manager internal; delegates to `sechost!Cre
 | 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeCredpEncodeSecret(0, nullptr, 0ULL, nullptr, &outValueVal);
@@ -6293,7 +6293,7 @@ The DestroyPrivateObjectSecurity function deletes a private object's security de
 | 0 | `objectDescriptor` | `void**` | `inout` | `8/4B` | A pointer to a pointer to the SECURITY_DESCRIPTOR structure to be deleted. This security descriptor must have been created by a call to the CreatePrivateObjectSecurity function. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* objectDescriptorOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeDestroyPrivateObjectSecurity(&objectDescriptorOut);
@@ -6573,7 +6573,7 @@ Retrieves the name and status of each service that depends on the specified serv
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_ENUMERATE_DEPENDENTS access right. For more information, see Service Security and Access Rights . |
 | 1 | `dwServiceState` | `std::uint32_t` | `in` | `4/4B` | The state of the services to be enumerated. This parameter can be one of the following values. |
-| 2 | `services` | `void*` | `out, opt` | `8/4B` | A pointer to an array of ENUM_SERVICE_STATUS structures that receives the name and service status information for each dependent service in the database. |
+| 2 | `services` | `ENUM_SERVICE_STATUSA*` | `out, opt` | `8/4B` | A pointer to an array of ENUM_SERVICE_STATUS structures that receives the name and service status information for each dependent service in the database. |
 | 3 | `cbBufSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpServices parameter, in bytes. |
 | 4 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to store the array of service entries. |
 | 5 | `servicesReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of service entries returned. |
@@ -6583,7 +6583,7 @@ Retrieves the name and status of each service that depends on the specified serv
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t servicesReturnedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeEnumDependentServicesA(SC_HANDLE hService, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSA* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned);
+const auto res = CbNt::Layers::AdvApi32::InvokeEnumDependentServicesA(nullptr, 0U, nullptr, 0U, &pcbBytesNeededVal, &servicesReturnedVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6603,7 +6603,7 @@ Retrieves the name and status of each service that depends on the specified serv
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_ENUMERATE_DEPENDENTS access right. For more information, see Service Security and Access Rights . |
 | 1 | `dwServiceState` | `std::uint32_t` | `in` | `4/4B` | The state of the services to be enumerated. This parameter can be one of the following values. |
-| 2 | `services` | `void*` | `out, opt` | `8/4B` | A pointer to an array of ENUM_SERVICE_STATUS structures that receives the name and service status information for each dependent service in the database. |
+| 2 | `services` | `ENUM_SERVICE_STATUSW*` | `out, opt` | `8/4B` | A pointer to an array of ENUM_SERVICE_STATUS structures that receives the name and service status information for each dependent service in the database. |
 | 3 | `cbBufSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpServices parameter, in bytes. |
 | 4 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to store the array of service entries. |
 | 5 | `servicesReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of service entries returned. |
@@ -6613,7 +6613,7 @@ Retrieves the name and status of each service that depends on the specified serv
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t servicesReturnedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeEnumDependentServicesW(SC_HANDLE hService, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSW* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned);
+const auto res = CbNt::Layers::AdvApi32::InvokeEnumDependentServicesW(nullptr, 0U, nullptr, 0U, &pcbBytesNeededVal, &servicesReturnedVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6664,7 +6664,7 @@ Enumerates service group w within the Win32 Advanced Security/Registry (UTF-16 w
 | 8 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t resumeHandleVal{};
@@ -6788,7 +6788,7 @@ Enumerates services in the specified service control manager database. The name 
 | 0 | `hSCManager` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service control manager database. This handle is returned by the OpenSCManager function, and must have the SC_MANAGER_ENUMERATE_SERVICE access right. For more information, see Service Security and Access Rights . |
 | 1 | `dwServiceType` | `std::uint32_t` | `in` | `4/4B` | The type of services to be enumerated. This parameter can be one or more of the following values. |
 | 2 | `dwServiceState` | `std::uint32_t` | `in` | `4/4B` | The state of the services to be enumerated. This parameter can be one of the following values. |
-| 3 | `services` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that contains an array of ENUM_SERVICE_STATUS structures that receive the name and service status information for each service in the database. |
+| 3 | `services` | `ENUM_SERVICE_STATUSW*` | `out, opt` | `8/4B` | A pointer to a buffer that contains an array of ENUM_SERVICE_STATUS structures that receive the name and service status information for each service in the database. |
 | 4 | `cbBufSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpServices parameter, in bytes. |
 | 5 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to return the remaining service entries, if the buffer is too small. |
 | 6 | `servicesReturned` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of service entries returned. |
@@ -6800,7 +6800,7 @@ Enumerates services in the specified service control manager database. The name 
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t servicesReturnedVal{};
 std::uint32_t resumeHandleVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeEnumServicesStatusW(SC_HANDLE hSCManager, std::uint32_t dwServiceType, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSW* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned, std::uint32_t* resumeHandle);
+const auto res = CbNt::Layers::AdvApi32::InvokeEnumServicesStatusW(nullptr, 0U, 0U, nullptr, 0U, &pcbBytesNeededVal, &servicesReturnedVal, &resumeHandleVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6971,7 +6971,7 @@ Retrieves the permissions for the specified controller or provider. In `advapi32
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `guid` | `void*` | `in` | `8/4B` | GUID that uniquely identifies the provider or session. |
+| 0 | `guid` | `GUID*` | `in` | `8/4B` | GUID that uniquely identifies the provider or session. |
 | 1 | `buffer` | `void*` | `inout` | `8/4B` | Application-allocated buffer that will contain the security descriptor of the controller or provider. |
 | 2 | `bufferSize` | `std::uint32_t*` | `inout` | `8/4B` | Size of the security descriptor buffer, in bytes. If the function succeeds, this parameter receives the size of the buffer used. |
 
@@ -6979,7 +6979,7 @@ Retrieves the permissions for the specified controller or provider. In `advapi32
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 std::uint32_t bufferSizeVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeEventAccessQuery(GUID* guid, void* buffer, std::uint32_t* bufferSize);
+const auto res = CbNt::Layers::AdvApi32::InvokeEventAccessQuery(nullptr, nullptr, &bufferSizeVal);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7044,7 +7044,7 @@ Determines whether an event provider should generate a particular event based on
 | 1 | `eventDescriptor` | `const void*` | `in` | `8/4B` | EVENT_DESCRIPTOR that provides information that will be used to determine whether the event is enabled. This includes the event's Level (severity) and Keyword (categories). |
 
 - **Returns:** Returns FALSE if the provider should skip generating the event, i.e. returns FALSE if ETW can quickly determine that no event collection session would record an event from the given provider with the specified descriptor.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventEnabled(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7067,7 +7067,7 @@ Determines whether an event provider should generate a particular event based on
 | 2 | `keyword` | `std::uint64_t` | `in` | `8/8B` | A 64-bit bitmask used to indicate an event's membership in a set of event categories. See EVENT_DESCRIPTOR for more information about event keyword values. |
 
 - **Returns:** Returns FALSE if ETW can quickly determine that no session is listening for a specified event from the given provider. Otherwise returns TRUE.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeEventProviderEnabled(0ULL, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7342,7 +7342,7 @@ Retrieves the encryption status of the specified file. In `advapi32.dll`, it acc
 | 1 | `status` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the encryption status of the file. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t statusVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeFileEncryptionStatusW(L"", &statusVal);
@@ -7388,7 +7388,7 @@ Flushes efs cache within the Win32 Advanced Security/Registry; delegates to `adv
 | 0 | `p_pszDest` | `wchar_t*` | `inout, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for p psz dest. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t p_pszDestBuf[64]{};
 const auto res = CbNt::Layers::AdvApi32::InvokeFlushEfsCache(p_pszDestBuf);
@@ -7459,7 +7459,7 @@ Releases encrypted file key info within the Win32 Advanced Security/Registry; in
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeFreeEncryptedFileKeyInfo(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7479,7 +7479,7 @@ Releases encrypted file metadata within the Win32 Advanced Security/Registry; op
 | 0 | `pbMetadata` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb metadata storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeFreeEncryptedFileMetadata(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7499,7 +7499,7 @@ Frees a certificate hash list. In `advapi32.dll`, it accepts 1 parameter(s) (`pU
 | 0 | `pUsers` | `void*` | `in` | `8/4B` | A pointer to a certificate hash list structure, ENCRYPTION_CERTIFICATE_HASH_LIST , which was returned by the QueryUsersOnEncryptedFile or QueryRecoveryAgentsOnEncryptedFile function. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeFreeEncryptionCertificateHashList(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -7545,7 +7545,7 @@ The FreeSid function frees a security identifier (SID) previously allocated by u
 | 0 | `pSid` | `void*` | `in` | `8/4B` | A pointer to the SID structure to free. |
 
 - **Returns:** If the function succeeds, the function returns NULL . If the function fails, it returns a pointer to the SID structure represented by the pSid parameter.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeFreeSid(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -7858,7 +7858,7 @@ Retrieves encrypted file metadata within the Win32 Advanced Security/Registry; o
 | 2 | `outputData2` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data2 on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetEncryptedFileMetadata(L"", nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7904,7 +7904,7 @@ The GetExplicitEntriesFromAcl function retrieves an array of structures that des
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pacl` | `void*` | `in` | `8/4B` | A pointer to an ACL structure from which to get ACE information. |
+| 0 | `pacl` | `ACL*` | `in` | `8/4B` | A pointer to an ACL structure from which to get ACE information. |
 | 1 | `pcCountOfExplicitEntries` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of EXPLICIT_ACCESS structures returned in the pListOfExplicitEntries array. |
 | 2 | `pListOfExplicitEntries` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to an array of EXPLICIT_ACCESS structures that describe the ACEs in the ACL. If the function succeeds, you must call the LocalFree function to free the returned buffer. |
 
@@ -7912,7 +7912,7 @@ The GetExplicitEntriesFromAcl function retrieves an array of structures that des
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`
 ```cpp
 std::uint32_t pcCountOfExplicitEntriesVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeGetExplicitEntriesFromAclA(ACL* pacl, std::uint32_t* pcCountOfExplicitEntries, void* pListOfExplicitEntries);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetExplicitEntriesFromAclA(nullptr, &pcCountOfExplicitEntriesVal, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7929,7 +7929,7 @@ The GetExplicitEntriesFromAcl function retrieves an array of structures that des
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pacl` | `void*` | `in` | `8/4B` | A pointer to an ACL structure from which to get ACE information. |
+| 0 | `pacl` | `ACL*` | `in` | `8/4B` | A pointer to an ACL structure from which to get ACE information. |
 | 1 | `pcCountOfExplicitEntries` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of EXPLICIT_ACCESS structures returned in the pListOfExplicitEntries array. |
 | 2 | `pListOfExplicitEntries` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to an array of EXPLICIT_ACCESS structures that describe the ACEs in the ACL. If the function succeeds, you must call the LocalFree function to free the returned buffer. |
 
@@ -7937,7 +7937,7 @@ The GetExplicitEntriesFromAcl function retrieves an array of structures that des
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`
 ```cpp
 std::uint32_t pcCountOfExplicitEntriesVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeGetExplicitEntriesFromAclW(ACL* pacl, std::uint32_t* pcCountOfExplicitEntries, void* pListOfExplicitEntries);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetExplicitEntriesFromAclW(nullptr, &pcCountOfExplicitEntriesVal, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8103,7 +8103,7 @@ The GetInheritanceSource function returns information about the source of inheri
 | 1 | `objectType` | `std::uint32_t` | `in` | `4/4B` | The type of object indicated by pObjectName . The possible values are SE_FILE_OBJECT, SE_REGISTRY_KEY, SE_DS_OBJECT, and SE_DS_OBJECT_ALL. |
 | 2 | `securityInfo` | `std::uint32_t` | `in` | `4/4B` | The type of ACL used with the object. The possible values are DACL_SECURITY_INFORMATION or SACL_SECURITY_INFORMATION. |
 | 3 | `container` | `std::int32_t` | `in` | `4/4B` | TRUE if the object is a container object or FALSE if the object is a leaf object. Note that the only leaf object is SE_FILE_OBJECT. |
-| 4 | `pObjectClassGuids` | `void**` | `in, opt` | `8/4B` | Optional list of GUIDs that identify the object types or names associated with pObjectName . This may be NULL if the object manager only supports one object class or has no GUID associated with the object class. |
+| 4 | `pObjectClassGuids` | `GUID**` | `in, opt` | `8/4B` | Optional list of GUIDs that identify the object types or names associated with pObjectName . This may be NULL if the object manager only supports one object class or has no GUID associated with the object class. |
 | 5 | `guidCount` | `std::uint32_t` | `in` | `4/4B` | Number of GUIDs pointed to by pObjectClassGuids . |
 | 6 | `pAcl` | `ACL*` | `in` | `8/4B` | The ACL for the object. |
 | 7 | `pfnArray` | `void*` | `in, opt` | `8/4B` | Reserved. Set this parameter to NULL . |
@@ -8115,7 +8115,7 @@ The GetInheritanceSource function returns information about the source of inheri
 ```cpp
 wchar_t pObjectNameBuf[64]{};
 void* pObjectClassGuidsOut = nullptr;
-const auto res = CbNt::Layers::AdvApi32::InvokeGetInheritanceSourceW(wchar_t* pObjectName, std::uint32_t objectType, std::uint32_t securityInfo, std::int32_t container, GUID** pObjectClassGuids, std::uint32_t guidCount, ACL* pAcl, void* pfnArray, GENERIC_MAPPING* pGenericMapping, void* pInheritArray);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetInheritanceSourceW(pObjectNameBuf, 0U, 0U, 0, &pObjectClassGuidsOut, 0U, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8281,7 +8281,7 @@ Retrieves multiple trustee a within the Win32 Advanced Security/Registry (ANSI n
 | 0 | `pTrustee` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing trustee storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetMultipleTrusteeA(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -8301,7 +8301,7 @@ Retrieves multiple trustee operation a within the Win32 Advanced Security/Regist
 | 0 | `pTrustee` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing trustee storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetMultipleTrusteeOperationA(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8321,7 +8321,7 @@ Retrieves multiple trustee operation w within the Win32 Advanced Security/Regist
 | 0 | `pTrustee` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing trustee storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetMultipleTrusteeOperationW(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8341,7 +8341,7 @@ Retrieves multiple trustee w within the Win32 Advanced Security/Registry (UTF-16
 | 0 | `pTrustee` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing trustee storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetMultipleTrusteeW(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -8464,15 +8464,15 @@ The GetNamedSecurityInfo function retrieves a copy of the security descriptor fo
 | 2 | `securityInfo` | `std::uint32_t` | `in` | `4/4B` | A set of bit flags that indicate the type of security information to retrieve. This parameter can be a combination of the SECURITY_INFORMATION bit flags. |
 | 3 | `ppsidOwner` | `void*` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the owner SID in the security descriptor returned in ppSecurityDescriptor or NULL if the security descriptor has no owner SID. |
 | 4 | `ppsidGroup` | `void*` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the primary group SID in the returned security descriptor or NULL if the security descriptor has no group SID. |
-| 5 | `ppDacl` | `void*` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the DACL in the returned security descriptor or NULL if the security descriptor has no DACL. |
-| 6 | `ppSacl` | `void*` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the SACL in the returned security descriptor or NULL if the security descriptor has no SACL. |
+| 5 | `ppDacl` | `ACL**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the DACL in the returned security descriptor or NULL if the security descriptor has no DACL. |
+| 6 | `ppSacl` | `ACL**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the SACL in the returned security descriptor or NULL if the security descriptor has no SACL. |
 | 7 | `ppSecurityDescriptor` | `void**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the security descriptor of the object. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`
 ```cpp
 void* ppSecurityDescriptorOut = nullptr;
-const auto res = CbNt::Layers::AdvApi32::InvokeGetNamedSecurityInfoW(const wchar_t* pObjectName, std::uint32_t objectType, std::uint32_t securityInfo, void* ppsidOwner, void* ppsidGroup, ACL** ppDacl, ACL** ppSacl, void** ppSecurityDescriptor);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetNamedSecurityInfoW(L"", 0U, 0U, nullptr, nullptr, nullptr, nullptr, &ppSecurityDescriptorOut);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8620,7 +8620,7 @@ The GetSecurityDescriptorDacl function retrieves a pointer to the discretionary 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pSecurityDescriptor` | `void*` | `in` | `8/4B` | A pointer to the SECURITY_DESCRIPTOR structure that contains the DACL. The function retrieves a pointer to it. |
 | 1 | `daclPresent` | `std::int32_t*` | `out` | `8/4B` | A pointer to a value that indicates the presence of a DACL in the specified security descriptor. |
-| 2 | `pDacl` | `void*` | `out` | `8/4B` | A pointer to a pointer to an access control list (ACL). If a DACL exists, the function sets the pointer pointed to by pDacl to the address of the security descriptor's DACL. |
+| 2 | `pDacl` | `ACL**` | `out` | `8/4B` | A pointer to a pointer to an access control list (ACL). If a DACL exists, the function sets the pointer pointed to by pDacl to the address of the security descriptor's DACL. |
 | 3 | `daclDefaulted` | `std::int32_t*` | `out` | `8/4B` | A pointer to a flag set to the value of the SE_DACL_DEFAULTED flag in the SECURITY_DESCRIPTOR_CONTROL structure if a DACL exists for the security descriptor. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
@@ -8628,7 +8628,7 @@ The GetSecurityDescriptorDacl function retrieves a pointer to the discretionary 
 ```cpp
 std::int32_t daclPresentVal{};
 std::int32_t daclDefaultedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorDacl(void* pSecurityDescriptor, std::int32_t* daclPresent, ACL** pDacl, std::int32_t* daclDefaulted);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorDacl(nullptr, &daclPresentVal, nullptr, &daclDefaultedVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8673,7 +8673,7 @@ The GetSecurityDescriptorLength function returns the length, in bytes, of a stru
 | 0 | `pSecurityDescriptor` | `void*` | `in` | `8/4B` | A pointer to the SECURITY_DESCRIPTOR structure whose length the function returns. The pointer is assumed to be valid. |
 
 - **Returns:** If the function succeeds, the function returns the length, in bytes, of the SECURITY_DESCRIPTOR structure. If the SECURITY_DESCRIPTOR structure is not valid, the return value is undefined.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorLength(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8741,7 +8741,7 @@ The GetSecurityDescriptorSacl function retrieves a pointer to the system access 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pSecurityDescriptor` | `void*` | `in` | `8/4B` | A pointer to the SECURITY_DESCRIPTOR structure that contains the SACL to which the function retrieves a pointer. |
 | 1 | `saclPresent` | `std::int32_t*` | `out` | `8/4B` | A pointer to a flag the function sets to indicate the presence of a SACL in the specified security descriptor. |
-| 2 | `pSacl` | `void*` | `out` | `8/4B` | A pointer to a pointer to an access control list (ACL). If a SACL exists, the function sets the pointer pointed to by pSacl to the address of the security descriptor's SACL. |
+| 2 | `pSacl` | `ACL**` | `out` | `8/4B` | A pointer to a pointer to an access control list (ACL). If a SACL exists, the function sets the pointer pointed to by pSacl to the address of the security descriptor's SACL. |
 | 3 | `saclDefaulted` | `std::int32_t*` | `out` | `8/4B` | A pointer to a flag that is set to the value of the SE_SACL_DEFAULTED flag in the SECURITY_DESCRIPTOR_CONTROL structure if a SACL exists for the security descriptor. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
@@ -8749,7 +8749,7 @@ The GetSecurityDescriptorSacl function retrieves a pointer to the system access 
 ```cpp
 std::int32_t saclPresentVal{};
 std::int32_t saclDefaultedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorSacl(void* pSecurityDescriptor, std::int32_t* saclPresent, ACL** pSacl, std::int32_t* saclDefaulted);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorSacl(nullptr, &saclPresentVal, nullptr, &saclDefaultedVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8771,15 +8771,15 @@ The GetSecurityInfo function retrieves a copy of the security descriptor for an 
 | 2 | `securityInfo` | `std::uint32_t` | `in` | `4/4B` | A set of bit flags that indicate the type of security information to retrieve. This parameter can be a combination of the SECURITY_INFORMATION bit flags. |
 | 3 | `ppsidOwner` | `void*` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the owner SID in the security descriptor returned in ppSecurityDescriptor . |
 | 4 | `ppsidGroup` | `void*` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the primary group SID in the returned security descriptor . The returned pointer is valid only if you set the GROUP_SECURITY_INFORMATION flag. This parameter can be NULL if you do not need the group SID. |
-| 5 | `ppDacl` | `void*` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the DACL in the returned security descriptor. The returned pointer is valid only if you set the DACL_SECURITY_INFORMATION flag. This parameter can be NULL if you do not need the DACL. |
-| 6 | `ppSacl` | `void*` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the SACL in the returned security descriptor. The returned pointer is valid only if you set the SACL_SECURITY_INFORMATION flag. This parameter can be NULL if you do not need the SACL. |
+| 5 | `ppDacl` | `ACL**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the DACL in the returned security descriptor. The returned pointer is valid only if you set the DACL_SECURITY_INFORMATION flag. This parameter can be NULL if you do not need the DACL. |
+| 6 | `ppSacl` | `ACL**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the SACL in the returned security descriptor. The returned pointer is valid only if you set the SACL_SECURITY_INFORMATION flag. This parameter can be NULL if you do not need the SACL. |
 | 7 | `ppSecurityDescriptor` | `void**` | `out, opt` | `8/4B` | A pointer to a variable that receives a pointer to the security descriptor of the object. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a nonzero error code defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`
 ```cpp
 void* ppSecurityDescriptorOut = nullptr;
-const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityInfo(HANDLE handle, std::uint32_t objectType, std::uint32_t securityInfo, void* ppsidOwner, void* ppsidGroup, ACL** ppDacl, ACL** ppSacl, void** ppSecurityDescriptor);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityInfo(nullptr, 0U, 0U, nullptr, nullptr, nullptr, nullptr, &ppSecurityDescriptorOut);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8870,7 +8870,7 @@ Retrieves the display name of the specified service. In `advapi32.dll`, it accep
 | 3 | `buffer` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the size of the buffer pointed to by lpDisplayName , in TCHARs . |
 
 - **Returns:** If the functions succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 char displayNameBuf[64]{};
 std::uint32_t bufferVal{};
@@ -8924,7 +8924,7 @@ Retrieves the service name of the specified service. In `advapi32.dll`, it accep
 | 3 | `buffer` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to variable that specifies the size of the buffer pointed to by the lpServiceName parameter, in TCHARs . |
 
 - **Returns:** If the functions succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 char serviceNameBuf[64]{};
 std::uint32_t bufferVal{};
@@ -8998,7 +8998,7 @@ The GetSidLengthRequired function returns the length, in bytes, of the buffer re
 | 0 | `nSubAuthorityCount` | `std::uint8_t` | `in` | `1/1B` | Specifies the number of subauthorities to be stored in the SID structure. |
 
 - **Returns:** The return value is the length, in bytes, of the buffer required to store the SID structure. This function cannot fail.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetSidLengthRequired(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -9069,7 +9069,7 @@ Retrieves string condition from binary within the Win32 Advanced Security/Regist
 | 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 std::uint64_t outQwordVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeGetStringConditionFromBinary(nullptr, 0U, 0ULL, &outQwordVal);
@@ -9214,7 +9214,7 @@ The GetTrusteeForm function retrieves the trustee name from the specified TRUSTE
 | 0 | `pTrustee` | `void*` | `in` | `8/4B` | A pointer to a TRUSTEE structure. |
 
 - **Returns:** The return value is one of the constants from the TRUSTEE_FORM enumeration.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetTrusteeFormA(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9234,7 +9234,7 @@ The GetTrusteeForm function retrieves the trustee name from the specified TRUSTE
 | 0 | `pTrustee` | `void*` | `in` | `8/4B` | A pointer to a TRUSTEE structure. |
 
 - **Returns:** The return value is one of the constants from the TRUSTEE_FORM enumeration.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetTrusteeFormW(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9255,7 +9255,7 @@ The GetTrusteeName function retrieves the trustee name from the specified TRUSTE
 | 0 | `pTrustee` | `void*` | `in` | `8/4B` | A pointer to a TRUSTEE structure. |
 
 - **Returns:** If the TrusteeForm member of the TRUSTEE structure is TRUSTEE_IS_NAME, the return value is the pointer assigned to the ptstrName member of the structure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetTrusteeNameA(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -9276,7 +9276,7 @@ The GetTrusteeName function retrieves the trustee name from the specified TRUSTE
 | 0 | `pTrustee` | `void*` | `in` | `8/4B` | A pointer to a TRUSTEE structure. |
 
 - **Returns:** If the TrusteeForm member of the TRUSTEE structure is TRUSTEE_IS_NAME, the return value is the pointer assigned to the ptstrName member of the structure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetTrusteeNameW(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -9296,7 +9296,7 @@ The GetTrusteeType function retrieves the trustee type from the specified TRUSTE
 | 0 | `pTrustee` | `void*` | `in, opt` | `8/4B` | A pointer to a TRUSTEE structure. |
 
 - **Returns:** The return value is one of the constants from the TRUSTEE_TYPE enumeration.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetTrusteeTypeA(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9316,7 +9316,7 @@ The GetTrusteeType function retrieves the trustee type from the specified TRUSTE
 | 0 | `pTrustee` | `void*` | `in, opt` | `8/4B` | A pointer to a TRUSTEE structure. |
 
 - **Returns:** The return value is one of the constants from the TRUSTEE_TYPE enumeration.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeGetTrusteeTypeW(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9339,7 +9339,7 @@ Retrieves the name of the user associated with the current thread. Use the GetUs
 | 1 | `pcbBuffer` | `std::uint32_t*` | `inout` | `8/4B` | On input, this variable specifies the size of the lpBuffer buffer, in TCHARs . On output, the variable receives the number of TCHARs copied to the buffer, including the terminating null character. |
 
 - **Returns:** If the function succeeds, the return value is a nonzero value, and the variable pointed to by lpnSize contains the number of TCHARs copied to the buffer specified by lpBuffer , including the terminating null character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t pcbBufferVal{};
@@ -9364,7 +9364,7 @@ Retrieves the name of the user associated with the current thread. Use the GetUs
 | 1 | `pcbBuffer` | `std::uint32_t*` | `inout` | `8/4B` | On input, this variable specifies the size of the lpBuffer buffer, in TCHARs . On output, the variable receives the number of TCHARs copied to the buffer, including the terminating null character. |
 
 - **Returns:** If the function succeeds, the return value is a nonzero value, and the variable pointed to by lpnSize contains the number of TCHARs copied to the buffer specified by lpBuffer , including the terminating null character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t bufferBuf[64]{};
 std::uint32_t pcbBufferVal{};
@@ -9415,7 +9415,7 @@ Executes Windows Security/SCM host `i query tag information` operation in `secho
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeI_QueryTagInformation(0ULL, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -9437,7 +9437,7 @@ Retrieves current group state w within the Service Control Manager internal (UTF
 | 2 | `outputData2` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data2 on output. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeI_ScGetCurrentGroupStateW(L"", nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9454,7 +9454,7 @@ Tests whether security process within the Service Control Manager internal; invo
 - **Signature:** `void CBNT_WINAPI I_ScIsSecurityProcess()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::AdvApi32::InvokeI_ScIsSecurityProcess(); !res.has_value()) { /* handle load error */ }
 ```
@@ -9476,7 +9476,7 @@ Executes Service Control Manager internal `pn p get service name` operation in `
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char bufferBuf[64]{};
 char buffer2Buf[64]{};
@@ -9797,7 +9797,7 @@ The ImpersonateSelf function obtains an access token that impersonates the secur
 | 0 | `impersonationLevel` | `std::uint32_t` | `in` | `4/4B` | Specifies a SECURITY_IMPERSONATION_LEVEL enumerated type that supplies the impersonation level of the new token. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeImpersonateSelf(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9864,13 +9864,13 @@ The InitializeSid function initializes a security identifier (SID). In `advapi32
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `sid` | `void*` | `out` | `8/4B` | A pointer to a SID structure to be initialized. |
-| 1 | `pIdentifierAuthority` | `void*` | `in` | `8/4B` | A pointer to a SID_IDENTIFIER_AUTHORITY structure to set in the SID structure. |
+| 1 | `pIdentifierAuthority` | `SID_IDENTIFIER_AUTHORITY*` | `in` | `8/4B` | A pointer to a SID_IDENTIFIER_AUTHORITY structure to set in the SID structure. |
 | 2 | `nSubAuthorityCount` | `std::uint8_t` | `in` | `1/1B` | Specifies the number of subauthorities to set in the SID . Values of the subauthority must be set separately, as described in the following Remarks section. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeInitializeSid(void* sid, SID_IDENTIFIER_AUTHORITY* pIdentifierAuthority, std::uint8_t nSubAuthorityCount);
+const auto res = CbNt::Layers::AdvApi32::InvokeInitializeSid(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10086,7 +10086,7 @@ Determines if a buffer is likely to contain a form of Unicode text. In `advapi32
 | 2 | `result` | `std::int32_t*` | `inout, opt` | `8/4B` | On input, pointer to the tests to apply to the input buffer text. On output, this parameter receives the results of the specified tests: 1 if the contents of the buffer pass a test, 0 for failure. |
 
 - **Returns:** Returns a nonzero value if the data in the buffer passes the specified tests. The function returns 0 if the data in the buffer does not pass the specified tests.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t resultVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeIsTextUnicode(nullptr, 0, &resultVal);
@@ -10329,7 +10329,7 @@ The LogonUser function attempts to log a user on to the local computer. The loca
 | 5 | `phToken` | `HANDLE*` | `out` | `8/4B` | A pointer to a handle variable that receives a handle to a token that represents the specified user. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 HANDLE phTokenVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeLogonUserA("", "", "", 0U, 0U, &phTokenVal);
@@ -10357,14 +10357,14 @@ The LogonUserEx function attempts to log a user on to the local computer. The lo
 | 6 | `ppLogonSid` | `void*` | `out, opt` | `8/4B` | A pointer to a pointer to a security identifier (SID) that receives the SID of the user logged on. When you have finished using the SID, free it by calling the LocalFree function. |
 | 7 | `ppProfileBuffer` | `void*` | `out, opt` | `8/4B` | A pointer to a pointer that receives the address of a buffer that contains the logged on user's profile. |
 | 8 | `pdwProfileLength` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the length of the profile buffer. |
-| 9 | `pQuotaLimits` | `void*` | `out, opt` | `8/4B` | A pointer to a QUOTA_LIMITS structure that receives information about the quotas for the logged on user. |
+| 9 | `pQuotaLimits` | `QUOTA_LIMITS*` | `out, opt` | `8/4B` | A pointer to a QUOTA_LIMITS structure that receives information about the quotas for the logged on user. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 HANDLE phTokenVal{};
 std::uint32_t pdwProfileLengthVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeLogonUserExA(const char* username, const char* domain, const char* password, std::uint32_t dwLogonType, std::uint32_t dwLogonProvider, HANDLE* phToken, void* ppLogonSid, void* ppProfileBuffer, std::uint32_t* pdwProfileLength, QUOTA_LIMITS* pQuotaLimits);
+const auto res = CbNt::Layers::AdvApi32::InvokeLogonUserExA("", "", "", 0U, 0U, &phTokenVal, nullptr, nullptr, &pdwProfileLengthVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10393,7 +10393,7 @@ Executes Win32 Advanced Security/Registry `logon user ex ex w` operation in `adv
 | 10 | `quotaLimits` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing quota limits storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 HANDLE outTokenVal{};
 void* outLogonSidOut = nullptr;
@@ -10425,14 +10425,14 @@ The LogonUserEx function attempts to log a user on to the local computer. The lo
 | 6 | `ppLogonSid` | `void*` | `out, opt` | `8/4B` | A pointer to a pointer to a security identifier (SID) that receives the SID of the user logged on. When you have finished using the SID, free it by calling the LocalFree function. |
 | 7 | `ppProfileBuffer` | `void*` | `out, opt` | `8/4B` | A pointer to a pointer that receives the address of a buffer that contains the logged on user's profile. |
 | 8 | `pdwProfileLength` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a DWORD that receives the length of the profile buffer. |
-| 9 | `pQuotaLimits` | `void*` | `out, opt` | `8/4B` | A pointer to a QUOTA_LIMITS structure that receives information about the quotas for the logged on user. |
+| 9 | `pQuotaLimits` | `QUOTA_LIMITS*` | `out, opt` | `8/4B` | A pointer to a QUOTA_LIMITS structure that receives information about the quotas for the logged on user. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 HANDLE phTokenVal{};
 std::uint32_t pdwProfileLengthVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeLogonUserExW(const wchar_t* username, const wchar_t* domain, const wchar_t* password, std::uint32_t dwLogonType, std::uint32_t dwLogonProvider, HANDLE* phToken, void* ppLogonSid, void* ppProfileBuffer, std::uint32_t* pdwProfileLength, QUOTA_LIMITS* pQuotaLimits);
+const auto res = CbNt::Layers::AdvApi32::InvokeLogonUserExW(L"", L"", L"", 0U, 0U, &phTokenVal, nullptr, nullptr, &pdwProfileLengthVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10457,7 +10457,7 @@ The LogonUser function attempts to log a user on to the local computer. The loca
 | 5 | `phToken` | `HANDLE*` | `out` | `8/4B` | A pointer to a handle variable that receives a handle to a token that represents the specified user. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 HANDLE phTokenVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeLogonUserW(L"", L"", L"", 0U, 0U, &phTokenVal);
@@ -10517,7 +10517,7 @@ The LookupAccountName function accepts the name of a system and an account as in
 | 6 | `peUse` | `void*` | `out` | `8/4B` | A pointer to a SID_NAME_USE enumerated type that indicates the type of the account when the function returns. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t cbSidVal{};
 wchar_t referencedDomainNameBuf[64]{};
@@ -10913,7 +10913,7 @@ Configures auto logon credentials within the Local Security Authority; delegates
 - **Signature:** `std::intptr_t CBNT_WINAPI LsaConfigureAutoLogonCredentials()`
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaConfigureAutoLogonCredentials();
 if (res.has_value()) { /* consume *res */ }
@@ -11080,7 +11080,7 @@ Disables user arso within the Local Security Authority; delegates to `rpcrt4!Ndr
 | 0 | `userSid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying user sid input data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaDisableUserArso(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11102,7 +11102,7 @@ Enables user arso within the Local Security Authority; delegates to `rpcrt4!NdrC
 | 0 | `userSid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying user sid input data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaEnableUserArso(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11373,12 +11373,12 @@ Retrieves quotas for account within the Local Security Authority; delegates to `
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `accountHandle` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing account handle storage. |
-| 1 | `quotaLimits` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing quota limits storage. |
+| 1 | `quotaLimits` | `QUOTA_LIMITS*` | `in` | `8/4B` | Pointer (`void*`) referencing quota limits storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeLsaGetQuotasForAccount(void* accountHandle, QUOTA_LIMITS* quotaLimits);
+const auto res = CbNt::Layers::AdvApi32::InvokeLsaGetQuotasForAccount(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -11476,7 +11476,7 @@ Executes Local Security Authority `ic lookup names` operation in `advapi32.dll`;
 | 9 | `destinationSid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing destination sid storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaICLookupNames(nullptr, 0, 0U, nullptr, nullptr, nullptr, 0, char{}, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11508,7 +11508,7 @@ Executes Local Security Authority `ic lookup names with creds` operation in `adv
 | 11 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t outQwordVal{};
 std::uint64_t outQword2Val{};
@@ -11574,7 +11574,7 @@ Executes Local Security Authority `ic lookup sids with creds` operation in `adva
 | 11 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaICLookupSidsWithCreds(L"", nullptr, 0U, 0U, nullptr, 0U, 0, 0ULL, nullptr, nullptr, 0, &outValueVal);
@@ -11594,14 +11594,14 @@ Invokes trust scanner within the Local Security Authority; delegates to `rpcrt4!
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 1 | `contextValue2` | `wchar_t*` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `contextValue3` | `wchar_t*` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeLsaInvokeTrustScanner(std::uintptr_t contextValue, wchar_t* contextValue2, std::int32_t value, wchar_t* contextValue3);
+const auto res = CbNt::Layers::AdvApi32::InvokeLsaInvokeTrustScanner(0ULL, 0ULL, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -11621,7 +11621,7 @@ Tests whether user arso allowed within the Local Security Authority; delegates t
 | 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaIsUserArsoAllowed(&outValueVal);
@@ -11645,7 +11645,7 @@ Tests whether user arso enabled within the Local Security Authority; delegates t
 | 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaIsUserArsoEnabled(0ULL, &outValueVal);
@@ -11949,7 +11949,7 @@ Opens a handle or reference to policy sce within the Local Security Authority; d
 | 3 | `policyHandle` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned policy handle. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* policyHandleOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaOpenPolicySce(nullptr, nullptr, 0U, &policyHandleOut);
@@ -12047,7 +12047,7 @@ Executes Local Security Authority `profile deleted` operation in `advapi32.dll`;
 | 0 | `userSid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying user sid input data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaProfileDeleted(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12064,7 +12064,7 @@ Purges local system access table within the Local Security Authority; delegates 
 - **Signature:** `std::int32_t CBNT_WINAPI LsaPurgeLocalSystemAccessTable()`
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaPurgeLocalSystemAccessTable();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12160,7 +12160,7 @@ Queries forest trust information2 within the Local Security Authority; delegates
 | 3 | `forestTrustInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing forest trust info storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaQueryForestTrustInformation2(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12230,7 +12230,7 @@ Queries local system access within the Local Security Authority; delegates to `a
 | 1 | `systemAccessLocal` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving system access local on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t systemAccessLocalVal{};
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaQueryLocalSystemAccess(nullptr, &systemAccessLocalVal);
@@ -12252,7 +12252,7 @@ Queries local system access all within the Local Security Authority; delegates t
 | 0 | `ppLocalAccessRightAssignments` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing local access right assignments storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaQueryLocalSystemAccessAll(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12521,7 +12521,7 @@ Updates or configures forest trust information2 within the Local Security Author
 | 5 | `collisionInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing collision info storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetForestTrustInformation2(nullptr, nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12588,7 +12588,7 @@ Updates or configures local system access within the Local Security Authority; d
 | 0 | `pLocalAccessRightAssignments` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing local access right assignments storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetLocalSystemAccess(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12607,12 +12607,12 @@ Updates or configures quotas for account within the Local Security Authority; de
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `accountHandle` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing account handle storage. |
-| 1 | `quotaLimits` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing quota limits storage. |
+| 1 | `quotaLimits` | `QUOTA_LIMITS*` | `in` | `8/4B` | Pointer (`void*`) referencing quota limits storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetQuotasForAccount(void* accountHandle, QUOTA_LIMITS* quotaLimits);
+const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetQuotasForAccount(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12773,7 +12773,7 @@ Validates proc unique luid within the Local Security Authority; delegates to `rp
 | 0 | `processLuid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying process luid input data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeLsaValidateProcUniqueLuid(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12816,7 +12816,7 @@ Executes NtCrt `md4 init` operation in `ntdll.dll`; delegates to `ntdll!SymCrypt
 | 0 | `outputStruct` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output struct on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeMD4Init(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12883,7 +12883,7 @@ Executes NtCrt `md5 init` operation in `ntdll.dll`; delegates to `ntdll!SymCrypt
 | 0 | `outputStruct` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output struct on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeMD5Init(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13578,7 +13578,7 @@ Opens a handle to the specified event log. In `advapi32.dll`, it accepts 2 param
 | 1 | `sourceName` | `const char*` | `in` | `8/4B` | The name of the log. If you specify a custom log and it cannot be found, the event logging service opens the Application log; however, there will be no associated message or category string file. |
 
 - **Returns:** If the function succeeds, the return value is the handle to an event log. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenEventLogA("", "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13601,7 +13601,7 @@ Opens a handle to the specified event log. In `advapi32.dll`, it accepts 2 param
 | 1 | `sourceName` | `const wchar_t*` | `in` | `8/4B` | The name of the log. If you specify a custom log and it cannot be found, the event logging service opens the Application log; however, there will be no associated message or category string file. |
 
 - **Returns:** If the function succeeds, the return value is the handle to an event log. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeOpenEventLogW(L"", L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14439,7 +14439,7 @@ Executes Win32 Advanced Security/Registry `perf reg query value` operation in `a
 | 6 | `outValue4` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value4 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -14734,7 +14734,7 @@ Processes idle tasks within the Win32 Advanced Security/Registry; delegates to `
 - **Signature:** `std::intptr_t CBNT_WINAPI ProcessIdleTasks()`
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeProcessIdleTasks();
 if (res.has_value()) { /* consume *res */ }
@@ -14759,7 +14759,7 @@ Processes idle tasks w within the Win32 Advanced Security/Registry (UTF-16 wide-
 | 3 | `showCommand` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying show command. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeProcessIdleTasksW(nullptr, nullptr, L"", 0);
 if (res.has_value()) { /* consume *res */ }
@@ -14906,7 +14906,7 @@ The QuerySecurityAccessMask function creates an access mask that represents the 
 | 1 | `desiredAccess` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the access mask that this function creates. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t desiredAccessVal{};
 if (auto res = CbNt::Layers::AdvApi32::InvokeQuerySecurityAccessMask(0U, &desiredAccessVal); !res.has_value()) { /* handle load error */ }
@@ -14981,7 +14981,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_QUERY_CONFIG access right. For more information, see Service Security and Access Rights . |
-| 1 | `serviceConfig` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the service configuration information. The format of the data is a QUERY_SERVICE_CONFIG structure. |
+| 1 | `serviceConfig` | `QUERY_SERVICE_CONFIGA*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the service configuration information. The format of the data is a QUERY_SERVICE_CONFIG structure. |
 | 2 | `cbBufSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpServiceConfig parameter, in bytes. |
 | 3 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to store all the configuration information, if the function fails with ERROR_INSUFFICIENT_BUFFER. |
 
@@ -14989,7 +14989,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfigA(SC_HANDLE hService, QUERY_SERVICE_CONFIGA* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded);
+const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfigA(nullptr, nullptr, 0U, &pcbBytesNeededVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -15008,7 +15008,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_QUERY_CONFIG access right. For more information, see Service Security and Access Rights . |
-| 1 | `serviceConfig` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the service configuration information. The format of the data is a QUERY_SERVICE_CONFIG structure. |
+| 1 | `serviceConfig` | `QUERY_SERVICE_CONFIGW*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the service configuration information. The format of the data is a QUERY_SERVICE_CONFIG structure. |
 | 2 | `cbBufSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpServiceConfig parameter, in bytes. |
 | 3 | `pcbBytesNeeded` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes needed to store all the configuration information, if the function fails with ERROR_INSUFFICIENT_BUFFER. |
 
@@ -15016,7 +15016,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfigW(SC_HANDLE hService, QUERY_SERVICE_CONFIGW* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded);
+const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfigW(nullptr, nullptr, 0U, &pcbBytesNeededVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -16197,7 +16197,7 @@ Enumerates the subkeys of the specified open registry key. The function retrieve
 | 4 | `reserved` | `std::uint32_t*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 | 5 | `buffer` | `char*` | `inout` | `8/4B` | A pointer to a buffer that receives the user-defined class of the enumerated subkey. This parameter can be NULL . |
 | 6 | `outValue` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer specified by the lpClass parameter, in characters. |
-| 7 | `lastWriteTime` | `void*` | `out, opt` | `8/4B` | A pointer to FILETIME structure that receives the time at which the enumerated subkey was last written. This parameter can be NULL . |
+| 7 | `lastWriteTime` | `FILETIME*` | `out, opt` | `8/4B` | A pointer to FILETIME structure that receives the time at which the enumerated subkey was last written. This parameter can be NULL . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
@@ -16207,7 +16207,7 @@ std::uint32_t name2Val{};
 std::uint32_t reservedVal{};
 char bufferBuf[64]{};
 std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeRegEnumKeyExA(HKEY hKey, std::uint32_t dwIndex, char* name, std::uint32_t* name2, std::uint32_t* reserved, char* buffer, std::uint32_t* outValue, FILETIME* lastWriteTime);
+const auto res = CbNt::Layers::AdvApi32::InvokeRegEnumKeyExA(nullptr, 0U, nameBuf, &name2Val, &reservedVal, bufferBuf, &outValueVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -16232,7 +16232,7 @@ Enumerates the subkeys of the specified open registry key. The function retrieve
 | 4 | `reserved` | `std::uint32_t*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
 | 5 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | A pointer to a buffer that receives the user-defined class of the enumerated subkey. This parameter can be NULL . |
 | 6 | `outValue` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to a variable that specifies the size of the buffer specified by the lpClass parameter, in characters. |
-| 7 | `lastWriteTime` | `void*` | `out, opt` | `8/4B` | A pointer to FILETIME structure that receives the time at which the enumerated subkey was last written. This parameter can be NULL . |
+| 7 | `lastWriteTime` | `FILETIME*` | `out, opt` | `8/4B` | A pointer to FILETIME structure that receives the time at which the enumerated subkey was last written. This parameter can be NULL . |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code .
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_NO_MORE_ITEMS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
@@ -16242,7 +16242,7 @@ std::uint32_t name2Val{};
 std::uint32_t reservedVal{};
 wchar_t wideBufferBuf[64]{};
 std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeRegEnumKeyExW(HKEY hKey, std::uint32_t dwIndex, wchar_t* name, std::uint32_t* name2, std::uint32_t* reserved, wchar_t* wideBuffer, std::uint32_t* outValue, FILETIME* lastWriteTime);
+const auto res = CbNt::Layers::AdvApi32::InvokeRegEnumKeyExW(nullptr, 0U, nameBuf, &name2Val, &reservedVal, wideBufferBuf, &outValueVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -16948,7 +16948,7 @@ Retrieves information about the specified registry key. In `advapi32.dll`, it ac
 | 8 | `maxValueNameLen` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the size of the key's longest value name, in Unicode characters. The size does not include the terminating null character. This parameter can be NULL . |
 | 9 | `maxValueLen` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the size of the longest data component among the key's values, in bytes. This parameter can be NULL . |
 | 10 | `securityDescriptor` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the size of the key's security descriptor, in bytes. This parameter can be NULL . |
-| 11 | `lastWriteTime` | `void*` | `out, opt` | `8/4B` | A pointer to a FILETIME structure that receives the last write time. This parameter can be NULL . The function sets the members of the FILETIME structure to indicate the last time that the key or any of its value entries is modified. |
+| 11 | `lastWriteTime` | `FILETIME*` | `out, opt` | `8/4B` | A pointer to a FILETIME structure that receives the last write time. This parameter can be NULL . The function sets the members of the FILETIME structure to indicate the last time that the key or any of its value entries is modified. |
 
 - **Returns:** If the function succeeds, the return value is ERROR_SUCCESS. If the function fails, the return value is a system error code . If the lpClass buffer is too small to receive the name of the class, the function returns ERROR_MORE_DATA.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_GEN_FAILURE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
@@ -16963,7 +16963,7 @@ std::uint32_t cValuesVal{};
 std::uint32_t maxValueNameLenVal{};
 std::uint32_t maxValueLenVal{};
 std::uint32_t securityDescriptorVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeRegQueryInfoKeyW(HKEY hKey, wchar_t* wideBuffer, std::uint32_t* outValue, std::uint32_t* reserved, std::uint32_t* cSubKeys, std::uint32_t* maxSubKeyLen, std::uint32_t* maxClassLen, std::uint32_t* cValues, std::uint32_t* maxValueNameLen, std::uint32_t* maxValueLen, std::uint32_t* securityDescriptor, FILETIME* lastWriteTime);
+const auto res = CbNt::Layers::AdvApi32::InvokeRegQueryInfoKeyW(nullptr, wideBufferBuf, &outValueVal, &reservedVal, &cSubKeysVal, &maxSubKeyLenVal, &maxClassLenVal, &cValuesVal, &maxValueNameLenVal, &maxValueLenVal, &securityDescriptorVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -17897,7 +17897,7 @@ Executes Win32 Advanced Security/Registry `remote reg enum key wrapper` operatio
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRemoteRegEnumKeyWrapper(0ULL, 0U, 0ULL, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17925,7 +17925,7 @@ Executes Win32 Advanced Security/Registry `remote reg enum value wrapper` operat
 | 6 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRemoteRegEnumValueWrapper(0ULL, 0U, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17956,7 +17956,7 @@ Executes Win32 Advanced Security/Registry `remote reg query info key wrapper` op
 | 9 | `contextValue8` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value8. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRemoteRegQueryInfoKeyWrapper(nullptr, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18038,7 +18038,7 @@ Executes Win32 Advanced Security/Registry `remote reg query value wrapper` opera
 | 5 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeRemoteRegQueryValueWrapper(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18189,7 +18189,7 @@ Executes Win32 Advanced Security/Registry `safe base reg get key security` opera
 | 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSafeBaseRegGetKeySecurity(0ULL, 0, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18663,7 +18663,7 @@ Executes Security Reference Monitor `t encrypted file metadata` operation in `ad
 | 5 | `pCertificatesAdded` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing certificates added storage. |
 
 - **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSetEncryptedFileMetadata(L"", nullptr, nullptr, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18689,7 +18689,7 @@ Executes Security Reference Monitor `t entries in access list a` operation in `a
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char bufferBuf[64]{};
 char multiByteStringBuf[64]{};
@@ -18718,7 +18718,7 @@ Executes Security Reference Monitor `t entries in access list w` operation in `a
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char bufferBuf[64]{};
 void* outPointerOut = nullptr;
@@ -18743,12 +18743,12 @@ The SetEntriesInAcl function creates a new access control list (ACL) by merging 
 | 0 | `cCountOfExplicitEntries` | `std::uint32_t` | `in` | `4/4B` | The number of EXPLICIT_ACCESS structures in the pListOfExplicitEntries array. |
 | 1 | `pListOfExplicitEntries` | `void*` | `in, opt` | `8/4B` | A pointer to an array of EXPLICIT_ACCESS structures that describe the access control information to merge into the existing ACL. |
 | 2 | `oldAcl` | `ACL*` | `in, opt` | `8/4B` | A pointer to the existing ACL. This parameter can be NULL , in which case, the function creates a new ACL based on the EXPLICIT_ACCESS entries. |
-| 3 | `newAcl` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the new ACL. If the function succeeds, you must call the LocalFree function to free the returned buffer. |
+| 3 | `newAcl` | `ACL**` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the new ACL. If the function succeeds, you must call the LocalFree function to free the returned buffer. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeSetEntriesInAclA(std::uint32_t cCountOfExplicitEntries, void* pListOfExplicitEntries, ACL* oldAcl, ACL** newAcl);
+const auto res = CbNt::Layers::AdvApi32::InvokeSetEntriesInAclA(0U, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -18768,12 +18768,12 @@ The SetEntriesInAcl function creates a new access control list (ACL) by merging 
 | 0 | `cCountOfExplicitEntries` | `std::uint32_t` | `in` | `4/4B` | The number of EXPLICIT_ACCESS structures in the pListOfExplicitEntries array. |
 | 1 | `pListOfExplicitEntries` | `void*` | `in, opt` | `8/4B` | A pointer to an array of EXPLICIT_ACCESS structures that describe the access control information to merge into the existing ACL. |
 | 2 | `oldAcl` | `ACL*` | `in, opt` | `8/4B` | A pointer to the existing ACL. This parameter can be NULL , in which case, the function creates a new ACL based on the EXPLICIT_ACCESS entries. |
-| 3 | `newAcl` | `void*` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the new ACL. If the function succeeds, you must call the LocalFree function to free the returned buffer. |
+| 3 | `newAcl` | `ACL**` | `out` | `8/4B` | A pointer to a variable that receives a pointer to the new ACL. If the function succeeds, you must call the LocalFree function to free the returned buffer. |
 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeSetEntriesInAclW(std::uint32_t cCountOfExplicitEntries, void* pListOfExplicitEntries, ACL* oldAcl, ACL** newAcl);
+const auto res = CbNt::Layers::AdvApi32::InvokeSetEntriesInAclW(0U, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -18797,7 +18797,7 @@ Executes Security Reference Monitor `t entries in audit list a` operation in `ad
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char bufferBuf[64]{};
 char multiByteStringBuf[64]{};
@@ -18826,7 +18826,7 @@ Executes Security Reference Monitor `t entries in audit list w` operation in `ad
 | 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char bufferBuf[64]{};
 void* outPointerOut = nullptr;
@@ -19108,7 +19108,7 @@ The SetPrivateObjectSecurity function modifies a private object's security descr
 | 4 | `token` | `HANDLE` | `in, opt` | `8/4B` | A handle to the access token for the client on whose behalf the private object's security is being modified. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* objectsSecurityDescriptorOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeSetPrivateObjectSecurity(0U, nullptr, &objectsSecurityDescriptorOut, nullptr, nullptr);
@@ -19137,7 +19137,7 @@ The SetPrivateObjectSecurityEx function modifies the security descriptor of a pr
 | 5 | `token` | `HANDLE` | `in, opt` | `8/4B` | Identifies the access token for the client on whose behalf the private object's security is being modified. |
 
 - **Returns:** If the function succeeds, the function returns nonzero. If the function fails, it returns zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* objectsSecurityDescriptorOut = nullptr;
 const auto res = CbNt::Layers::AdvApi32::InvokeSetPrivateObjectSecurityEx(0U, nullptr, &objectsSecurityDescriptorOut, 0U, nullptr, nullptr);
@@ -19160,7 +19160,7 @@ The SetSecurityAccessMask function creates an access mask that represents the ac
 | 1 | `desiredAccess` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the access mask that this function creates. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t desiredAccessVal{};
 if (auto res = CbNt::Layers::AdvApi32::InvokeSetSecurityAccessMask(0U, &desiredAccessVal); !res.has_value()) { /* handle load error */ }
@@ -19615,12 +19615,12 @@ Starts a service. In `advapi32.dll`, it accepts 3 parameter(s) (`hService`, `dwN
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_START access right. For more information, see Service Security and Access Rights . |
 | 1 | `dwNumServiceArgs` | `std::uint32_t` | `in` | `4/4B` | The number of strings in the lpServiceArgVectors array. If lpServiceArgVectors is NULL, this parameter can be zero. |
-| 2 | `serviceArgVectors` | `void*` | `in, opt` | `8/4B` | The null-terminated strings to be passed to the ServiceMain function for the service as arguments. |
+| 2 | `serviceArgVectors` | `const char**` | `in, opt` | `8/4B` | The null-terminated strings to be passed to the ServiceMain function for the service as arguments. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceA(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const char** serviceArgVectors);
+const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceA(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -19684,12 +19684,12 @@ Starts a service. In `advapi32.dll`, it accepts 3 parameter(s) (`hService`, `dwN
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hService` | `SC_HANDLE` | `in` | `8/4B` | A handle to the service. This handle is returned by the OpenService or CreateService function, and it must have the SERVICE_START access right. For more information, see Service Security and Access Rights . |
 | 1 | `dwNumServiceArgs` | `std::uint32_t` | `in` | `4/4B` | The number of strings in the lpServiceArgVectors array. If lpServiceArgVectors is NULL, this parameter can be zero. |
-| 2 | `serviceArgVectors` | `void*` | `in, opt` | `8/4B` | The null-terminated strings to be passed to the ServiceMain function for the service as arguments. |
+| 2 | `serviceArgVectors` | `const wchar_t**` | `in, opt` | `8/4B` | The null-terminated strings to be passed to the ServiceMain function for the service as arguments. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceW(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const wchar_t** serviceArgVectors);
+const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceW(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -19858,7 +19858,7 @@ Executes AdvApi32 cryptographic/OWF helper `003` operation in `cryptbase.dll`; d
 | 1 | `outputBytes2` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes2 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction003(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19973,7 +19973,7 @@ Executes AdvApi32 cryptographic/OWF helper `008` operation in `cryptsp.dll`; del
 | 2 | `outResponse` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out response on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction008(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19996,7 +19996,7 @@ Executes AdvApi32 cryptographic/OWF helper `009` operation in `cryptsp.dll`; del
 | 2 | `outResponse` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out response on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction009(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20019,7 +20019,7 @@ Executes AdvApi32 cryptographic/OWF helper `010` operation in `cryptsp.dll`; del
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction010(0ULL, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20042,7 +20042,7 @@ Executes AdvApi32 cryptographic/OWF helper `011` operation in `cryptsp.dll`; del
 | 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction011(0ULL, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20065,7 +20065,7 @@ Executes AdvApi32 cryptographic/OWF helper `012` operation in `cryptsp.dll`; del
 | 2 | `outCypher` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out cypher on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction012(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20088,7 +20088,7 @@ Executes AdvApi32 cryptographic/OWF helper `013` operation in `cryptsp.dll`; del
 | 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -20113,7 +20113,7 @@ Executes AdvApi32 cryptographic/OWF helper `014` operation in `cryptsp.dll`; del
 | 2 | `outCypher` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out cypher on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction014(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20136,7 +20136,7 @@ Executes AdvApi32 cryptographic/OWF helper `015` operation in `cryptsp.dll`; del
 | 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -20161,7 +20161,7 @@ Executes AdvApi32 cryptographic/OWF helper `016` operation in `cryptsp.dll`; del
 | 2 | `outCypher` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out cypher on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction016(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20185,7 +20185,7 @@ Executes AdvApi32 cryptographic/OWF helper `017` operation in `advapi32.dll`; de
 | 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -20210,7 +20210,7 @@ Executes AdvApi32 cryptographic/OWF helper `018` operation in `cryptsp.dll`; del
 | 2 | `outCypher` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out cypher on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction018(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20234,7 +20234,7 @@ Executes AdvApi32 cryptographic/OWF helper `019` operation in `advapi32.dll`; de
 | 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -20259,7 +20259,7 @@ Executes AdvApi32 cryptographic/OWF helper `020` operation in `cryptsp.dll`; del
 | 2 | `outCypher` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out cypher on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction020(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20282,7 +20282,7 @@ Executes AdvApi32 cryptographic/OWF helper `021` operation in `cryptsp.dll`; del
 | 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -20307,7 +20307,7 @@ Executes AdvApi32 cryptographic/OWF helper `022` operation in `cryptsp.dll`; del
 | 2 | `outCypher` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out cypher on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction022(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20330,7 +20330,7 @@ Executes AdvApi32 cryptographic/OWF helper `023` operation in `cryptsp.dll`; del
 | 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::uint32_t outValue2Val{};
@@ -20355,7 +20355,7 @@ Executes AdvApi32 cryptographic/OWF helper `024` operation in `cryptsp.dll`; del
 | 2 | `outCypherOwf` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out cypher owf on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction024(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20378,7 +20378,7 @@ Executes AdvApi32 cryptographic/OWF helper `025` operation in `cryptsp.dll`; del
 | 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 char bufferBuf[64]{};
@@ -20404,7 +20404,7 @@ Executes AdvApi32 cryptographic/OWF helper `026` operation in `cryptsp.dll`; del
 | 2 | `outCypherOwf` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out cypher owf on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction026(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20427,7 +20427,7 @@ Executes AdvApi32 cryptographic/OWF helper `027` operation in `cryptsp.dll`; del
 | 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 char bufferBuf[64]{};
@@ -20452,7 +20452,7 @@ Executes AdvApi32 cryptographic/OWF helper `028` operation in `cryptbase.dll`; d
 | 1 | `source1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing source1 storage. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction028(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20497,7 +20497,7 @@ Executes AdvApi32 cryptographic/OWF helper `030` operation in `cryptsp.dll`; del
 | 1 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 
 - **Returns:** Returns `bool`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction030(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20519,7 +20519,7 @@ Executes AdvApi32 cryptographic/OWF helper `031` operation in `cryptsp.dll`; del
 | 1 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 
 - **Returns:** Returns `bool`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction031(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20541,7 +20541,7 @@ Executes AdvApi32 cryptographic/OWF helper `032` operation in `cryptsp.dll`; del
 | 1 | `key` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying key input data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction032(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20563,7 +20563,7 @@ Executes AdvApi32 cryptographic/OWF helper `033` operation in `cryptsp.dll`; del
 | 1 | `key` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying key input data. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction033(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20608,7 +20608,7 @@ Checks signature in file within the cryptsp.dll; delegates to `cryptsp!CheckSign
 | 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying file name. |
 
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction035(L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20630,7 +20630,7 @@ Executes AdvApi32 cryptographic/OWF helper `036` operation in `cryptbase.dll`; d
 | 1 | `randomBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of random buffer length. |
 
 - **Returns:** Returns `std::uint8_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeSystemFunction036(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -21083,7 +21083,7 @@ Unregisters idle task within the Win32 Advanced Security/Registry; delegates to 
 | 2 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeUnregisterIdleTask(0ULL, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21723,7 +21723,7 @@ Queries guid information within the WMI instrumentation; delegates to `ntdll!Rtl
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::AdvApi32::InvokeWmiQueryGuidInformation(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }

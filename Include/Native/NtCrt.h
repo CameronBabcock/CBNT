@@ -409,7 +409,7 @@ using TFn_errno = std::int32_t*(__cdecl*)();
 }
 
 /// @brief Exported ntdll routine `_i64toa` (SDK-verified, ordinal 2356, RVA 0x127BA0).
-/// @param value [in] Source type `__int64`.
+/// @param value [in] Source type `LONGLONG`.
 /// @param buffer [out] Source type `char*`.
 /// @param radix [in] Source type `int`.
 /// @return `char*`.
@@ -431,7 +431,7 @@ using TFn_i64toa = char*(__cdecl*)(std::int64_t value, char* buffer, std::int32_
 }
 
 /// @brief Exported ntdll routine `_i64toa_s` (SDK-verified, ordinal 2357, RVA 0x1325D0).
-/// @param value [in] Source type `__int64`.
+/// @param value [in] Source type `LONGLONG`.
 /// @param buffer [out] Source type `char*`.
 /// @param bufferCount [in] Source type `size_t`.
 /// @param radix [in] Source type `int`.
@@ -454,7 +454,7 @@ using TFn_i64toa_s = std::int32_t(__cdecl*)(std::int64_t value, char* buffer, Si
 }
 
 /// @brief Exported ntdll routine `_i64tow` (SDK-verified, ordinal 2358, RVA 0x127D30).
-/// @param value [in] Source type `__int64`.
+/// @param value [in] Source type `LONGLONG`.
 /// @param buffer [out] Source type `wchar_t*`.
 /// @param radix [in] Source type `int`.
 /// @return `wchar_t*`.
@@ -476,7 +476,7 @@ using TFn_i64tow = wchar_t*(__cdecl*)(std::int64_t value, wchar_t* buffer, std::
 }
 
 /// @brief Exported ntdll routine `_i64tow_s` (SDK-verified, ordinal 2359, RVA 0x1328D0).
-/// @param value [in] Source type `__int64`.
+/// @param value [in] Source type `LONGLONG`.
 /// @param buffer [out] Source type `wchar_t*`.
 /// @param bufferCount [in] Source type `size_t`.
 /// @param radix [in] Source type `int`.
@@ -507,25 +507,25 @@ using TFn_i64tow_s = std::int32_t(__cdecl*)(
 }
 
 /// @brief Exported ntdll routine `_itoa` (PDB-IPI-verified, ordinal 2360, RVA 0x127BD0).
-/// @param value1 [in] Source type `LONG`.
-/// @param string [in,out] Source type `PSTR`.
-/// @param value3 [in] Source type `LONG`.
+/// @param value [in] Source type `int`.
+/// @param buffer [out] Source type `char*`.
+/// @param radix [in] Source type `int`.
 /// @return `char*`.
-using TFn_itoa = char*(__cdecl*)(std::int32_t value1, char* string, std::int32_t value3);
+using TFn_itoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t radix);
 /// @brief Dynamically resolves `_itoa` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_itoa, NativeError> Resolve_itoa() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_itoa>(s_cache, ModuleNames::NtDll, "_itoa");
 }
-[[nodiscard]] inline std::expected<char*, NativeError> Invoke_itoa(std::int32_t value1, char* string, std::int32_t value3) noexcept
+[[nodiscard]] inline std::expected<char*, NativeError> Invoke_itoa(std::int32_t value, char* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_itoa();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value1, string, value3);
+    return (*fn)(value, buffer, radix);
 }
 
 /// @brief Exported ntdll routine `_itoa_s` (SDK-verified, ordinal 2361, RVA 0x132600).
@@ -552,25 +552,25 @@ using TFn_itoa_s = std::int32_t(__cdecl*)(std::int32_t value, char* buffer, Size
 }
 
 /// @brief Exported ntdll routine `_itow` (PDB-IPI-verified, ordinal 2362, RVA 0x127D60).
-/// @param value1 [in] Source type `LONG`.
-/// @param string [in,out] Source type `PWSTR`.
-/// @param value3 [in] Source type `LONG`.
+/// @param value [in] Source type `int`.
+/// @param buffer [out] Source type `wchar_t*`.
+/// @param radix [in] Source type `int`.
 /// @return `wchar_t*`.
-using TFn_itow = wchar_t*(__cdecl*)(std::int32_t value1, wchar_t* string, std::int32_t value3);
+using TFn_itow = wchar_t*(__cdecl*)(std::int32_t value, wchar_t* buffer, std::int32_t radix);
 /// @brief Dynamically resolves `_itow` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_itow, NativeError> Resolve_itow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_itow>(s_cache, ModuleNames::NtDll, "_itow");
 }
-[[nodiscard]] inline std::expected<wchar_t*, NativeError> Invoke_itow(std::int32_t value1, wchar_t* string, std::int32_t value3) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, NativeError> Invoke_itow(std::int32_t value, wchar_t* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_itow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value1, string, value3);
+    return (*fn)(value, buffer, radix);
 }
 
 /// @brief Exported ntdll routine `_itow_s` (SDK-verified, ordinal 2363, RVA 0x132900).
@@ -664,30 +664,30 @@ using TFn_local_unwind = void(__cdecl*)(void* buffer, void* buffer2);
 }
 
 /// @brief Exported ntdll routine `_ltoa` (PDB-IPI-verified, ordinal 2366, RVA 0x127BD0).
-/// @param value1 [in] Source type `LONG`.
-/// @param string [in,out] Source type `PSTR`.
-/// @param value3 [in] Source type `LONG`.
+/// @param value [in] Source type `long`.
+/// @param buffer [out] Source type `char*`.
+/// @param radix [in] Source type `int`.
 /// @return `char*`.
-using TFn_ltoa = char*(__cdecl*)(std::int32_t value1, char* string, std::int32_t value3);
+using TFn_ltoa = char*(__cdecl*)(std::int32_t value, char* buffer, std::int32_t radix);
 /// @brief Dynamically resolves `_ltoa` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_ltoa, NativeError> Resolve_ltoa() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_ltoa>(s_cache, ModuleNames::NtDll, "_ltoa");
 }
-[[nodiscard]] inline std::expected<char*, NativeError> Invoke_ltoa(std::int32_t value1, char* string, std::int32_t value3) noexcept
+[[nodiscard]] inline std::expected<char*, NativeError> Invoke_ltoa(std::int32_t value, char* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_ltoa();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value1, string, value3);
+    return (*fn)(value, buffer, radix);
 }
 
 /// @brief Exported ntdll routine `_ltoa_s` (SDK-verified, ordinal 2367, RVA 0x132600).
 /// @param value [in] Source type `long`.
-/// @param buffer [in] Source type `char*`.
+/// @param buffer [out] Source type `char*`.
 /// @param bufferCount [in] Source type `size_t`.
 /// @param radix [in] Source type `int`.
 /// @return `std::int32_t`.
@@ -709,30 +709,30 @@ using TFn_ltoa_s = std::int32_t(__cdecl*)(std::int32_t value, char* buffer, Size
 }
 
 /// @brief Exported ntdll routine `_ltow` (PDB-IPI-verified, ordinal 2368, RVA 0x127D60).
-/// @param value1 [in] Source type `LONG`.
-/// @param string [in,out] Source type `PWSTR`.
-/// @param value3 [in] Source type `LONG`.
+/// @param value [in] Source type `long`.
+/// @param buffer [out] Source type `wchar_t*`.
+/// @param radix [in] Source type `int`.
 /// @return `wchar_t*`.
-using TFn_ltow = wchar_t*(__cdecl*)(std::int32_t value1, wchar_t* string, std::int32_t value3);
+using TFn_ltow = wchar_t*(__cdecl*)(std::int32_t value, wchar_t* buffer, std::int32_t radix);
 /// @brief Dynamically resolves `_ltow` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_ltow, NativeError> Resolve_ltow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_ltow>(s_cache, ModuleNames::NtDll, "_ltow");
 }
-[[nodiscard]] inline std::expected<wchar_t*, NativeError> Invoke_ltow(std::int32_t value1, wchar_t* string, std::int32_t value3) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, NativeError> Invoke_ltow(std::int32_t value, wchar_t* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_ltow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(value1, string, value3);
+    return (*fn)(value, buffer, radix);
 }
 
 /// @brief Exported ntdll routine `_ltow_s` (SDK-verified, ordinal 2369, RVA 0x132900).
 /// @param value [in] Source type `long`.
-/// @param buffer [in] Source type `wchar_t*`.
+/// @param buffer [out] Source type `wchar_t*`.
 /// @param bufferCount [in] Source type `size_t`.
 /// @param radix [in] Source type `int`.
 /// @return `std::int32_t`.
@@ -1365,8 +1365,8 @@ using TFn_swprintf = std::int32_t(__cdecl*)(wchar_t* wcharTconst, wchar_t* wchar
 }
 
 /// @brief Exported ntdll routine `_ui64toa` (SDK-verified, ordinal 2393, RVA 0x127C00).
-/// @param value [in] Source type `unsigned __int64`.
-/// @param buffer [in] Source type `char*`.
+/// @param value [in] Source type `ULONGLONG`.
+/// @param buffer [out] Source type `char*`.
 /// @param radix [in] Source type `int`.
 /// @return `char*`.
 using TFn_ui64toa = char*(__cdecl*)(std::uint64_t value, char* buffer, std::int32_t radix);
@@ -1387,8 +1387,8 @@ using TFn_ui64toa = char*(__cdecl*)(std::uint64_t value, char* buffer, std::int3
 }
 
 /// @brief Exported ntdll routine `_ui64toa_s` (SDK-verified, ordinal 2394, RVA 0x132630).
-/// @param value [in] Source type `unsigned __int64`.
-/// @param buffer [in] Source type `char*`.
+/// @param value [in] Source type `ULONGLONG`.
+/// @param buffer [out] Source type `char*`.
 /// @param bufferCount [in] Source type `size_t`.
 /// @param radix [in] Source type `int`.
 /// @return `std::int32_t`.
@@ -1410,8 +1410,8 @@ using TFn_ui64toa_s = std::int32_t(__cdecl*)(std::uint64_t value, char* buffer, 
 }
 
 /// @brief Exported ntdll routine `_ui64tow` (SDK-verified, ordinal 2395, RVA 0x127D90).
-/// @param value [in] Source type `unsigned __int64`.
-/// @param buffer [in] Source type `wchar_t*`.
+/// @param value [in] Source type `ULONGLONG`.
+/// @param buffer [out] Source type `wchar_t*`.
 /// @param radix [in] Source type `int`.
 /// @return `wchar_t*`.
 using TFn_ui64tow = wchar_t*(__cdecl*)(std::uint64_t value, wchar_t* buffer, std::int32_t radix);
@@ -1432,8 +1432,8 @@ using TFn_ui64tow = wchar_t*(__cdecl*)(std::uint64_t value, wchar_t* buffer, std
 }
 
 /// @brief Exported ntdll routine `_ui64tow_s` (SDK-verified, ordinal 2396, RVA 0x132930).
-/// @param value [in] Source type `unsigned __int64`.
-/// @param buffer [in] Source type `wchar_t*`.
+/// @param value [in] Source type `ULONGLONG`.
+/// @param buffer [out] Source type `wchar_t*`.
 /// @param bufferCount [in] Source type `size_t`.
 /// @param radix [in] Source type `int`.
 /// @return `std::int32_t`.
@@ -1463,30 +1463,30 @@ using TFn_ui64tow_s = std::int32_t(__cdecl*)(
 }
 
 /// @brief Exported ntdll routine `_ultoa` (PDB-IPI-verified, ordinal 2397, RVA 0x127C20).
-/// @param unsignedlong [in] Source type `ULONG`.
-/// @param string [in,out] Source type `PSTR`.
-/// @param value3 [in] Source type `LONG`.
+/// @param value [in] Source type `unsigned long`.
+/// @param buffer [out] Source type `char*`.
+/// @param radix [in] Source type `int`.
 /// @return `char*`.
-using TFn_ultoa = char*(__cdecl*)(std::uint32_t unsignedlong, char* string, std::int32_t value3);
+using TFn_ultoa = char*(__cdecl*)(std::uint32_t value, char* buffer, std::int32_t radix);
 /// @brief Dynamically resolves `_ultoa` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_ultoa, NativeError> Resolve_ultoa() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_ultoa>(s_cache, ModuleNames::NtDll, "_ultoa");
 }
-[[nodiscard]] inline std::expected<char*, NativeError> Invoke_ultoa(std::uint32_t unsignedlong, char* string, std::int32_t value3) noexcept
+[[nodiscard]] inline std::expected<char*, NativeError> Invoke_ultoa(std::uint32_t value, char* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_ultoa();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unsignedlong, string, value3);
+    return (*fn)(value, buffer, radix);
 }
 
 /// @brief Exported ntdll routine `_ultoa_s` (SDK-verified, ordinal 2398, RVA 0x132650).
 /// @param value [in] Source type `unsigned long`.
-/// @param buffer [in] Source type `char*`.
+/// @param buffer [out] Source type `char*`.
 /// @param bufferCount [in] Source type `size_t`.
 /// @param radix [in] Source type `int`.
 /// @return `std::int32_t`.
@@ -1508,30 +1508,30 @@ using TFn_ultoa_s = std::int32_t(__cdecl*)(std::uint32_t value, char* buffer, Si
 }
 
 /// @brief Exported ntdll routine `_ultow` (PDB-IPI-verified, ordinal 2399, RVA 0x127DB0).
-/// @param unsignedlong [in] Source type `ULONG`.
-/// @param string [in,out] Source type `PWSTR`.
-/// @param value3 [in] Source type `LONG`.
+/// @param value [in] Source type `unsigned long`.
+/// @param buffer [out] Source type `wchar_t*`.
+/// @param radix [in] Source type `int`.
 /// @return `wchar_t*`.
-using TFn_ultow = wchar_t*(__cdecl*)(std::uint32_t unsignedlong, wchar_t* string, std::int32_t value3);
+using TFn_ultow = wchar_t*(__cdecl*)(std::uint32_t value, wchar_t* buffer, std::int32_t radix);
 /// @brief Dynamically resolves `_ultow` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFn_ultow, NativeError> Resolve_ultow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFn_ultow>(s_cache, ModuleNames::NtDll, "_ultow");
 }
-[[nodiscard]] inline std::expected<wchar_t*, NativeError> Invoke_ultow(std::uint32_t unsignedlong, wchar_t* string, std::int32_t value3) noexcept
+[[nodiscard]] inline std::expected<wchar_t*, NativeError> Invoke_ultow(std::uint32_t value, wchar_t* buffer, std::int32_t radix) noexcept
 {
     const auto fn = Resolve_ultow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unsignedlong, string, value3);
+    return (*fn)(value, buffer, radix);
 }
 
 /// @brief Exported ntdll routine `_ultow_s` (SDK-verified, ordinal 2400, RVA 0x132950).
 /// @param value [in] Source type `unsigned long`.
-/// @param buffer [in] Source type `wchar_t*`.
+/// @param buffer [out] Source type `wchar_t*`.
 /// @param bufferCount [in] Source type `size_t`.
 /// @param radix [in] Source type `int`.
 /// @return `std::int32_t`.

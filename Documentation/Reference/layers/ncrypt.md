@@ -51,7 +51,7 @@ Adds context function provider within the CNG cryptographic; delegates to `bcryp
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptAddContextFunctionProvider(0, nullptr, 0, nullptr, nullptr, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1302,7 +1302,7 @@ Removes context function provider within the CNG cryptographic; delegates to `bc
 | 4 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptRemoveContextFunctionProvider(0, nullptr, 0, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1503,7 +1503,7 @@ Unregisters provider within the CNG cryptographic; delegates to `bcrypt!IoPack_R
 | 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeBCryptUnregisterProvider(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -1629,22 +1629,21 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `65` | **RVA:** `0xB110` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptcloseprotectiondescriptor)
 
-The NCryptCloseProtectionDescriptor function zeros and frees a protection descriptor object and releases its handle.
+Releases a protection descriptor previously created or returned while decrypting. A successful close ends the descriptor's lifetime.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Close descriptors after their streams.
 - **Direct Callees:** `ncrypt!CNG_FreeProtectionDescriptor`, `ncrypt!NCryptMsgClose`, `ncrypt!MSCryptFree`, `ncrypt!WPP_SF_sDsd`
 - **Callers (41 across corpus):** `certpkicmdlet!sub_1800081A8`, `cryptowinrt!Windows::Security::Cryptography::Core::CDataProtecti`, `cryptuiwizard!sub_18001138C`, `efscore!EfsxStreamDpapiNgProtectorDataCreate`, `efscore!EfsxStreamExtractDpapiNgFileKey`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptCloseProtectionDescriptor(void* hDescriptor)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI NCryptCloseProtectionDescriptor(NCRYPT_DESCRIPTOR_HANDLE hDescriptor)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDescriptor` | `void*` | `in` | `8/4B` | Handle of a protection descriptor created by calling NCryptCreateProtectionDescriptor . |
+| 0 | `hDescriptor` | `NCRYPT_DESCRIPTOR_HANDLE` | `in` | `8/4B` | Protection descriptor created for the recipient rule. |
 
-- **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_HANDLE`
+- **Returns:** Returns ERROR_SUCCESS (0) on success or a nonzero SECURITY_STATUS on failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptCloseProtectionDescriptor(nullptr);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::NCrypt::ResolveNCryptCloseProtectionDescriptor();
 ```
 
 ### `ncrypt!NCryptCreateClaim`
@@ -1711,25 +1710,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `68` | **RVA:** `0x14410` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptcreateprotectiondescriptor)
 
-The NCryptCreateProtectionDescriptor function retrieves a handle to a protection descriptor object.
+Parses a recipient rule or looks up a named rule and returns a protection descriptor for subsequent protection operations.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xFFFFFFDE`; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A LOCAL=user rule targets the current user.
 - **Direct Callees:** `ncrypt!I_CreateProtectionDescriptor`, `ncrypt!WPP_SF_sDsd`, `ncrypt!NCryptQueryProtectionDescriptorName`, `ncrypt!VerifyStackAvailable`, `ntdll!memset`, `ncrypt!DebugTraceError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (18 across corpus):** `certpkicmdlet!sub_1800081A8`, `cryptowinrt!Windows::Security::Cryptography::Core::CDataProtecti`, `cryptuiwizard!sub_18001138C`, `efscore!EfsxStreamDpapiNgProtectorDataCreate`, `efscore!PFileWrapInRMSLicense`, `efscore!CDplProtectorTest::Protect`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptCreateProtectionDescriptor(const wchar_t* pwszDescriptorString, std::uint32_t dwFlags, void* phDescriptor)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI NCryptCreateProtectionDescriptor(LPCWSTR pwszDescriptorString, DWORD dwFlags, NCRYPT_DESCRIPTOR_HANDLE* phDescriptor)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pwszDescriptorString` | `const wchar_t*` | `in` | `8/4B` | Null-terminated Unicode string that contains a protection descriptor rule string or a registered display name for the rule. |
-| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flag that specifies whether the string in pwszDescriptorString represents the display name of a protection descriptor and, if so, where in the registry the function should search for the associated protection rule string. |
-| 2 | `phDescriptor` | `void*` | `out` | `8/4B` | Pointer to a protection descriptor object handle. |
+| 0 | `pwszDescriptorString` | `LPCWSTR` | `in` | `8/4B` | Recipient rule or the registered name of a rule. |
+| 1 | `dwFlags` | `DWORD` | `in` | `4/4B` | Pass zero for a literal rule or NCRYPT_NAMED_DESCRIPTOR_FLAG for a registered name. |
+| 2 | `phDescriptor` | `NCRYPT_DESCRIPTOR_HANDLE*` | `out` | `8/4B` | Receives a descriptor to release with NCryptCloseProtectionDescriptor. |
 
-- **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `NTE_NO_MEMORY`, `NTE_NOT_FOUND`, `S_OK`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns ERROR_SUCCESS (0) on success or a nonzero SECURITY_STATUS on failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_BAD_DATA`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptCreateProtectionDescriptor(L"", 0U, nullptr);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::NCrypt::ResolveNCryptCreateProtectionDescriptor();
 ```
 
 ### `ncrypt!NCryptDecapsulate`
@@ -2145,26 +2143,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `84` | **RVA:** `0x1C020` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptgetprotectiondescriptorinfo)
 
-The NCryptGetProtectionDescriptorInfo function retrieves a protection descriptor rule string.
+Reads the requested representation of a protection rule. For descriptor strings it returns an allocated, null-terminated wide string.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Read a rule using default allocation.
 - **Direct Callees:** `ncrypt!CNG_DescriptorInfoToString`, `ncrypt!DebugTraceError`
 - **Callers (6 across corpus):** `efscore!EfsxStreamExtractDpapiNgFileKey`, `efswrt!I_StreamOutputCallbackEx`, `efswrt!I_UnprotectSecret`, `fveapi!CFveApiBase::GetProtectionDescriptorFromDpapiNgInfo`, `fveapibase!CFveApiBase::GetProtectionDescriptorFromDpapiNgInfo`, `laps!GetNcryptSidProtectionString`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptGetProtectionDescriptorInfo(void* hDescriptor, const void* pMemPara, std::uint32_t dwInfoType, void** ppvInfo)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI NCryptGetProtectionDescriptorInfo(NCRYPT_DESCRIPTOR_HANDLE hDescriptor, const NCRYPT_ALLOC_PARA* pMemPara, DWORD dwInfoType, void** ppvInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDescriptor` | `void*` | `in` | `8/4B` | Protection descriptor handle created by calling NCryptCreateProtectionDescriptor . |
-| 1 | `pMemPara` | `const void*` | `in, opt` | `8/4B` | Pointer to an NCRYPT_ALLOC_PARA structure that you can use to specify custom memory management functions. |
-| 2 | `dwInfoType` | `std::uint32_t` | `in` | `4/4B` | Specifies how to return descriptor information to the ppvInfo parameter. This can be the following value: |
-| 3 | `ppvInfo` | `void**` | `out` | `8/4B` | Pointer to the descriptor information. |
+| 0 | `hDescriptor` | `NCRYPT_DESCRIPTOR_HANDLE` | `in` | `8/4B` | Protection descriptor created for the recipient rule. |
+| 1 | `pMemPara` | `const NCRYPT_ALLOC_PARA*` | `in, opt` | `8/4B` | Optional allocation and release routines. Null selects the default allocator. |
+| 2 | `dwInfoType` | `DWORD` | `in` | `4/4B` | NCRYPT_PROTECTION_INFO_TYPE_DESCRIPTOR_STRING requests the text of the rule. |
+| 3 | `ppvInfo` | `void**` | `out` | `8/4B` | Receives allocated information of the selected type. Use the matching deallocator. |
 
-- **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`, `S_OK`
+- **Returns:** Returns ERROR_SUCCESS (0) on success or a nonzero SECURITY_STATUS on failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`
 ```cpp
-void* ppvInfoOut = nullptr;
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptGetProtectionDescriptorInfo(nullptr, nullptr, 0U, &ppvInfoOut);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::NCrypt::ResolveNCryptGetProtectionDescriptorInfo();
 ```
 
 ### `ncrypt!NCryptImportKey`
@@ -2237,7 +2233,7 @@ The NCryptIsKeyHandle function determines if the specified handle is a CNG key h
 | 0 | `hKey` | `std::uintptr_t` | `in` | `8/4B` | The handle of the key to test. |
 
 - **Returns:** Returns a nonzero value if the handle is a key handle or zero otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::NCrypt::InvokeNCryptIsKeyHandle(0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2409,32 +2405,29 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `94` | **RVA:** `0xC880` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptprotectsecret)
 
-The NCryptProtectSecret function encrypts data to a specified protection descriptor. Call NCryptUnprotectSecret to decrypt the data.
+Protects the input bytes for the recipients described by the rule and allocates the encoded result.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Release returned storage with the allocator selected for this call.
 - **Direct Callees:** `ntdll!memset`, `ncrypt!KeyProtRouter_GetSettings`, `ncrypt!CNG_FindBCryptOidInfo`, `ncrypt!WPP_SF_sDsd`, `ncrypt!VerifyStackAvailable`, `bcrypt!BCryptGenRandom`, `ncrypt!CMSG_InitEnveloped`, `ncrypt!I_CMsgFree`, `ncrypt!I_AddRecipientsAndEncodeMessage`, `ncrypt!NCryptMsgClose`
 - **Syscall Reach:** `NtReleaseSemaphore`, `NtRaiseException`
 - **Callers (12 across corpus):** `crypt32!PfxProtectPassword`, `cryptowinrt!Windows::Security::Cryptography::Core::CDataProtecti`, `efscore!EfsxStreamDpapiNgProtectorDataCreate`, `efscore!PFileWrapInRMSLicense`, `efscore!CDplProtectorTest::Protect`, `efscore!CDplAccount::Serialize`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptProtectSecret(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, std::uint8_t** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI NCryptProtectSecret(NCRYPT_DESCRIPTOR_HANDLE hDescriptor, DWORD dwFlags, const BYTE* pbData, ULONG cbData, const NCRYPT_ALLOC_PARA* pMemPara, HWND hWnd, BYTE** ppbProtectedBlob, ULONG* pcbProtectedBlob)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDescriptor` | `void*` | `in` | `8/4B` | Handle of the protection descriptor object. Create the handle by calling NCryptCreateProtectionDescriptor . |
-| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The flag can be zero or the following value. |
-| 2 | `pbData` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the byte array to be protected. |
-| 3 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Number of bytes in the binary array specified by the pbData parameter. |
-| 4 | `pMemPara` | `const void*` | `in, opt` | `8/4B` | Pointer to an NCRYPT_ALLOC_PARA structure that you can use to specify custom memory management functions. |
-| 5 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Handle to the parent window of the user interface, if any, to be displayed. |
-| 6 | `ppbProtectedBlob` | `void**` | `out` | `8/4B` | Address of a variable that receives a pointer to the encrypted data. |
-| 7 | `pcbProtectedBlob` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a ULONG variable that contains the size, in bytes, of the encrypted data pointed to by the ppbProtectedBlob variable. |
+| 0 | `hDescriptor` | `NCRYPT_DESCRIPTOR_HANDLE` | `in` | `8/4B` | Protection descriptor created for the recipient rule. |
+| 1 | `dwFlags` | `DWORD` | `in` | `4/4B` | Pass zero for default behavior or NCRYPT_SILENT_FLAG to disallow a user interface. |
+| 2 | `pbData` | `const BYTE*` | `in` | `8/4B` | Input plaintext bytes. |
+| 3 | `cbData` | `ULONG` | `in` | `4/4B` | Input length in bytes. |
+| 4 | `pMemPara` | `const NCRYPT_ALLOC_PARA*` | `in, opt` | `8/4B` | Optional allocation and release routines. Null selects the default allocator. |
+| 5 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Optional parent window if a user interface is allowed. |
+| 6 | `ppbProtectedBlob` | `BYTE**` | `out` | `8/4B` | Receives allocated ciphertext. |
+| 7 | `pcbProtectedBlob` | `ULONG*` | `out` | `8/4B` | Receives the number of bytes in the output. |
 
-- **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `NTE_BAD_FLAGS`, `NTE_NOT_SUPPORTED`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_SEMAPHORE_LIMIT_EXCEEDED`
+- **Returns:** Returns ERROR_SUCCESS (0) on success or a nonzero SECURITY_STATUS on failure.
+- **Status and boundary behavior** NTE_INVALID_HANDLE for a null descriptor. NTE_INVALID_PARAMETER for a zero length. NTE_BAD_FLAGS for bit 0x2.
 ```cpp
-void* ppbProtectedBlobOut = nullptr;
-std::uint32_t pcbProtectedBlobVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptProtectSecret(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, std::uint8_t** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::NCrypt::ResolveNCryptProtectSecret();
 ```
 
 ### `ncrypt!NCryptQueryProtectionDescriptorName`
@@ -2601,124 +2594,120 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `101` | **RVA:** `0x15760` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamclose)
 
-The NCryptStreamClose function closes a data protection stream object opened by using the NCryptStreamOpenToProtect or NCryptStreamOpenToUnprotect functions.
+Disposes of a protection or unprotection stream and its buffered state. Send the final update before closing when output is required.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Release a protection stream; Release an unprotection stream.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!I_StreamFree`
 - **Callers (7 across corpus):** `cryptowinrt!Windows::Security::Cryptography::Core::CDataProtecti`, `efswrt!I_StreamClose`, `efswrt!I_StreamCloseEx`, `laps!EncryptOrDecrypt`, `roamingsecurity!sub_180001590`, `xblauthmanager!ReadEncryptedFile`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptStreamClose(void* hStream)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI NCryptStreamClose(NCRYPT_STREAM_HANDLE hStream)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hStream` | `void*` | `in` | `8/4B` | Data stream handle returned by NCryptStreamOpenToProtect or NCryptStreamOpenToUnprotect . |
+| 0 | `hStream` | `NCRYPT_STREAM_HANDLE` | `in` | `8/4B` | Open protection or unprotection stream. The handle is valid until closed. |
 
-- **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_HANDLE`
+- **Returns:** Returns zero when a valid stream is released. A null stream returns NTE_INVALID_HANDLE.
+- **Status and boundary behavior** NTE_INVALID_HANDLE (0x80090026).
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptStreamClose(nullptr);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::NCrypt::ResolveNCryptStreamClose();
 ```
 
 ### `ncrypt!NCryptStreamOpenToProtect`
 
 **Kind:** `Function` | **Ordinal:** `102` | **RVA:** `0xECF0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamopentoprotect)
 
-The NCryptStreamOpenToProtect function opens a stream object that can be used to encrypt large amounts of data to a given protection descriptor. Call NCryptStreamUpdate to encrypt the content. To encrypt smaller messages such as keys and passwords, call NCryptProtectSecret .
+Opens a stream that protects successive input blocks and sends the encoded output to the supplied callback.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xDFFFFF3F`; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A machine-local descriptor delivered an encoded header when the stream opened; A user-local descriptor returned NTE_ENCRYPTION_FAILURE (0x80090034) in the tested noninteractive session.
 - **Direct Callees:** `ntdll!memset`, `ncrypt!KeyProtRouter_GetSettings`, `ncrypt!CNG_FindBCryptOidInfo`, `ncrypt!I_DefaultExtrenalAlloc`, `bcrypt!BCryptGenRandom`, `ncrypt!NCryptMsgCreate`, `ncrypt!I_AddRecipientsAndEncodeMessage`, `ncrypt!WPP_SF_sDsd`, `kernelbase!LocalFree`, `ncrypt!DebugTraceError`
 - **Syscall Reach:** `NtReleaseSemaphore`, `NtRaiseException`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`
 - **Callers (5 across corpus):** `cryptowinrt!Windows::Security::Cryptography::Core::CDataProtecti`, `efswrt!I_StreamOpenToProtectToIdentity`, `laps!EncryptOrDecrypt`, `roamingsecurity!sub_180001590`, `xblauthmanager!WriteEncryptedFile`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptStreamOpenToProtect(void* hDescriptor, std::uint32_t dwFlags, HWND hWnd, void* pStreamInfo, void* phStream)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI NCryptStreamOpenToProtect(NCRYPT_DESCRIPTOR_HANDLE hDescriptor, DWORD dwFlags, HWND hWnd, NCRYPT_PROTECT_STREAM_INFO* pStreamInfo, NCRYPT_STREAM_HANDLE* phStream)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDescriptor` | `void*` | `in` | `8/4B` | Handle of the protection descriptor. Create the handle by calling NCryptCreateProtectionDescriptor . |
-| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The flag can be zero or the following value. |
-| 2 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Handle to the parent window of the user interface, if any, to be displayed. |
-| 3 | `pStreamInfo` | `void*` | `in` | `8/4B` | Pointer to an NCRYPT_PROTECT_STREAM_INFO structure that contains the address of a user defined callback function to receive the encrypted data and a pointer to user-defined context data. |
-| 4 | `phStream` | `void*` | `out` | `8/4B` | Pointer to the stream object handle. |
+| 0 | `hDescriptor` | `NCRYPT_DESCRIPTOR_HANDLE` | `in` | `8/4B` | Protection descriptor created for the recipient rule. |
+| 1 | `dwFlags` | `DWORD` | `in` | `4/4B` | Pass zero for default behavior or NCRYPT_SILENT_FLAG to disallow a user interface. |
+| 2 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Optional parent window if a user interface is allowed. |
+| 3 | `pStreamInfo` | `NCRYPT_PROTECT_STREAM_INFO*` | `in` | `8/4B` | Output callback and caller context. |
+| 4 | `phStream` | `NCRYPT_STREAM_HANDLE*` | `out` | `8/4B` | Receives the new stream handle. Close it even after a later update fails. |
 
-- **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_SEMAPHORE_LIMIT_EXCEEDED`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns ERROR_SUCCESS (0) on success or a nonzero SECURITY_STATUS on failure.
+- **Status and boundary behavior** NTE_INVALID_PARAMETER. NTE_BAD_FLAGS. NTE_ENCRYPTION_FAILURE (0x80090034).
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptStreamOpenToProtect(nullptr, 0U, nullptr, nullptr, nullptr);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::NCrypt::ResolveNCryptStreamOpenToProtect();
 ```
 
 ### `ncrypt!NCryptStreamOpenToUnprotect`
 
 **Kind:** `Function` | **Ordinal:** `103` | **RVA:** `0xFDC0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamopentounprotect)
 
-The NCryptStreamOpenToUnprotect function opens a stream object that can be used to decrypt large amounts of data to the same protection descriptor used for encryption. Call NCryptStreamUpdate to perform the decryption. To decrypt smaller messages such as keys and passwords, call NCryptUnprotectSecret .
+Opens a stream that delivers recovered bytes to the caller's output callback.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xDFFFFF3F`; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Supply an output callback before sending any chunks; Close the stream after the final update.
 - **Direct Callees:** `ncrypt!DebugTraceError`, `ncrypt!I_StreamOpenToUnprotect`, `ncrypt!WPP_SF_sDsd`, `ncrypt!I_StreamFree`
 - **Callers (5 across corpus):** `cryptowinrt!Windows::Security::Cryptography::Core::CDataProtecti`, `efswrt!I_StreamOpenToUnprotect`, `laps!EncryptOrDecrypt`, `roamingsecurity!sub_180001590`, `xblauthmanager!ReadEncryptedFile`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptStreamOpenToUnprotect(void* pStreamInfo, std::uint32_t dwFlags, HWND hWnd, void* phStream)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI NCryptStreamOpenToUnprotect(NCRYPT_PROTECT_STREAM_INFO* pStreamInfo, DWORD dwFlags, HWND hWnd, NCRYPT_STREAM_HANDLE* phStream)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pStreamInfo` | `void*` | `in` | `8/4B` | Pointer to an NCRYPT_PROTECT_STREAM_INFO structure that contains the address of a user defined callback function to receive the decrypted data and a pointer to user-defined context data. |
-| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A flag that specifies additional information for the key service provider. This can be zero or the following value. |
-| 2 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Handle to the parent window of the user interface, if any, to be displayed. |
-| 3 | `phStream` | `void*` | `out` | `8/4B` | Pointer to the handle of the decrypted stream of data. |
+| 0 | `pStreamInfo` | `NCRYPT_PROTECT_STREAM_INFO*` | `in` | `8/4B` | Output callback and caller context. |
+| 1 | `dwFlags` | `DWORD` | `in` | `4/4B` | Pass zero for default behavior or NCRYPT_SILENT_FLAG to disallow a user interface. |
+| 2 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Optional parent window if a user interface is allowed. |
+| 3 | `phStream` | `NCRYPT_STREAM_HANDLE*` | `out` | `8/4B` | Receives the new stream handle. Close it even after a later update fails. |
 
-- **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`
+- **Returns:** Returns ERROR_SUCCESS (0) on success or a nonzero SECURITY_STATUS on failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptStreamOpenToUnprotect(nullptr, 0U, nullptr, nullptr);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::NCrypt::ResolveNCryptStreamOpenToUnprotect();
 ```
 
 ### `ncrypt!NCryptStreamOpenToUnprotectEx`
 
 **Kind:** `Function` | **Ordinal:** `104` | **RVA:** `0x1C400` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamopentounprotectex)
 
-Opens a stream object that can be used to decrypt large amounts of data to the same protection descriptor used for encryption.Call NCryptStreamUpdate to perform the decryption. To decrypt smaller messages such as keys and passwords, call NCryptUnprotectSecret .
+Opens a stream that delivers recovered bytes to the caller's extended callback together with the protection descriptor.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xFFFFFF3E`; Validates nullable/required pointer parameter(s) before body execution.
+- **Documentation difference** Microsoft Learn lists NCRYPT_SILENT_FLAG as the only supported option. On Build 26340 the extended entry also accepted NCRYPT_UNPROTECT_NO_DECRYPT (0x1) and delivered the descriptor without plaintext. The basic entry rejected 0x1 with NTE_BAD_FLAGS.
+- **Internal Behavior / Modes:** An ordinary final update reports the descriptor separately before the plaintext; With NCRYPT_UNPROTECT_NO_DECRYPT the callback receives the descriptor without any plaintext.
 - **Direct Callees:** `ncrypt!DebugTraceError`, `ncrypt!I_StreamOpenToUnprotect`, `ncrypt!I_StreamFree`
 - **Callers (1 across corpus):** `efswrt!I_StreamOpenToUnprotectEx`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptStreamOpenToUnprotectEx(void* pStreamInfo, std::uint32_t dwFlags, HWND hWnd, void* phStream)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI NCryptStreamOpenToUnprotectEx(NCRYPT_PROTECT_STREAM_INFO_EX* pStreamInfo, DWORD dwFlags, HWND hWnd, NCRYPT_STREAM_HANDLE* phStream)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pStreamInfo` | `void*` | `in` | `8/4B` | A pointer to NCRYPT_PROTECT_STREAM_INFO_EX. |
-| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Only the NCRYPT_SILENT_FLAG is supported. |
-| 2 | `hWnd` | `HWND` | `in, opt` | `8/4B` | A window handle to be used as the parent of any user interface that is displayed. |
-| 3 | `phStream` | `void*` | `out` | `8/4B` | Receives a pointer to a stream handle. |
+| 0 | `pStreamInfo` | `NCRYPT_PROTECT_STREAM_INFO_EX*` | `in` | `8/4B` | Output callback and caller context. The extended callback also receives the protection descriptor. |
+| 1 | `dwFlags` | `DWORD` | `in` | `4/4B` | The SDK documents NCRYPT_SILENT_FLAG. On the inspected build bit zero also requests the descriptor without plaintext. |
+| 2 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Optional parent window if a user interface is allowed. |
+| 3 | `phStream` | `NCRYPT_STREAM_HANDLE*` | `out` | `8/4B` | Receives the new stream handle. Close it even after a later update fails. |
 
-- **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to: ERROR_SUCCESS NTE_INVALID_PARAMETER NTE_BAD_FLAGS NTE_BAD_DATA NTE_NO_MEMORY NTE_NOT_FOUND NTE_NOT_SUPPORTED NTE_INVALID_HANDLE NTE_BAD_KEY NTE_BAD_PROVIDER...
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `NTE_BAD_DATA`, `NTE_NO_MEMORY`, `NTE_NOT_FOUND`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`, `NTE_BAD_KEY`, `NTE_BAD_PROVIDER`, `NTE_BAD_TYPE`, `NTE_DECRYPTION_FAILURE`
+- **Returns:** Returns zero and a stream when successful. An unsupported flag such as 0x2 returns NTE_BAD_FLAGS. The observed descriptor-only option is implementation behavior.
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptStreamOpenToUnprotectEx(nullptr, 0U, nullptr, nullptr);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::NCrypt::ResolveNCryptStreamOpenToUnprotectEx();
 ```
 
 ### `ncrypt!NCryptStreamUpdate`
 
 **Kind:** `Function` | **Ordinal:** `105` | **RVA:** `0xF0E0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamupdate)
 
-The NCryptStreamUpdate function encrypts and decrypts blocks of data.
+Processes a chunk on an open stream and delivers available output to the registered callback. A final update finishes the message.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Pass an intermediate chunk followed by a final chunk; Supply an entire encoded message in one update.
 - **Direct Callees:** `ntasn1!ASN1DER_DecTagLength`, `ncrypt!I_DefaultExtrenalAlloc`, `ntdll!memmove`, `ntdll!memset`, `ncrypt!I_StreamOpenProtectedMessage`, `ncrypt!WPP_SF_sDsd`, `ncrypt!CMSG_UpdateStream`, `ncrypt!DebugTraceError`, `ncrypt!CMSG_ImportContentEncryptionKey`
 - **Callers (7 across corpus):** `cryptowinrt!Windows::Security::Cryptography::Core::CDataProtecti`, `efswrt!I_StreamDoProtectOrUnprotectWork`, `efswrt!I_StreamUpdate`, `laps!EncryptOrDecrypt`, `roamingsecurity!sub_180002140`, `xblauthmanager!ReadEncryptedFile`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptStreamUpdate(void* hStream, const std::uint8_t* pbData, std::size_t cbData, std::int32_t fFinal)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI NCryptStreamUpdate(NCRYPT_STREAM_HANDLE hStream, const BYTE* pbData, SIZE_T cbData, BOOL fFinal)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hStream` | `void*` | `in` | `8/4B` | Handle to the stream object created by calling NCryptStreamOpenToProtect or NCryptStreamOpenToUnprotect . |
-| 1 | `pbData` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to the byte array to be processed. |
-| 2 | `cbData` | `std::size_t` | `in` | `8/4B` | Number of bytes in the binary array specified by the pbData parameter. |
-| 3 | `fFinal` | `std::int32_t` | `in` | `4/4B` | A Boolean value that specifies whether the last block of data has been processed. |
+| 0 | `hStream` | `NCRYPT_STREAM_HANDLE` | `in` | `8/4B` | Open protection or unprotection stream. The handle is valid until closed. |
+| 1 | `pbData` | `const BYTE*` | `in` | `8/4B` | Input bytes. The supplied length includes any embedded zero bytes. |
+| 2 | `cbData` | `SIZE_T` | `in` | `8/4B` | Length of this input chunk in bytes. |
+| 3 | `fFinal` | `BOOL` | `in` | `4/4B` | TRUE signals the last input chunk. FALSE permits more input. |
 
-- **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_DATA`, `NTE_INVALID_HANDLE`, `NTE_NO_MEMORY`, `STATUS_LONGJUMP`, `STATUS_INTEGER_OVERFLOW`, `STATUS_DEVICE_PAPER_EMPTY`
+- **Returns:** Returns zero on success and NTE_INVALID_HANDLE for a null stream.
+- **Status and boundary behavior** NTE_INVALID_HANDLE (0x80090026).
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptStreamUpdate(nullptr, nullptr, 0ULL, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::NCrypt::ResolveNCryptStreamUpdate();
 ```
 
 ### `ncrypt!NCryptTranslateHandle`
@@ -2783,31 +2772,28 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `108` | **RVA:** `0xAD40` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptunprotectsecret)
 
-The NCryptUnprotectSecret function decrypts data to a specified protection descriptor. Call NCryptProtectSecret to encrypt the data.
+Reads the protection rule from an encoded blob and, when requested, recovers the original bytes for an authorized recipient.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xFFFFFFBE`; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Release returned storage with the allocator selected for this call.
 - **Direct Callees:** `ncrypt!I_OpenProtectedMessage`, `ncrypt!CMSG_ImportContentEncryptionKey`, `ncrypt!CMSG_DecryptAndAllocate`, `ncrypt!NCryptCloseProtectionDescriptor`, `ncrypt!WPP_SF_sDsd`, `ncrypt!I_GetProcessName`, `ncrypt!McTemplateU0ddz_EventWriteTransfer`, `ncrypt!DebugTraceError`
 - **Callers (20 across corpus):** `crypt32!PfxGetPassword`, `cryptowinrt!Windows::Security::Cryptography::Core::CDataProtecti`, `cryptuiwizard!sub_180019104`, `efscore!EfsxStreamExtractDpapiNgFileKey`, `efscore!PFileUnwrapRMSLicense`, `efscore!CDplUser::RecoveryIngestionHelper`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptUnprotectSecret(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, std::uint8_t** ppbData, std::uint32_t* pcbData)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI NCryptUnprotectSecret(NCRYPT_DESCRIPTOR_HANDLE* phDescriptor, DWORD dwFlags, const BYTE* pbProtectedBlob, ULONG cbProtectedBlob, const NCRYPT_ALLOC_PARA* pMemPara, HWND hWnd, BYTE** ppbData, ULONG* pcbData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `phDescriptor` | `void*` | `out, opt` | `8/4B` | Pointer to the protection descriptor handle. |
-| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The flag can be zero or a bitwise OR of the following values. |
-| 2 | `pbProtectedBlob` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to an array of bytes that contains the data to decrypt. |
-| 3 | `cbProtectedBlob` | `std::uint32_t` | `in` | `4/4B` | The number of bytes in the array pointed to by the pbProtectedBlob parameter. |
-| 4 | `pMemPara` | `const void*` | `in, opt` | `8/4B` | Pointer to an NCRYPT_ALLOC_PARA structure that you can use to specify custom memory management functions. |
-| 5 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Handle to the parent window of the user interface, if any, to be displayed. |
-| 6 | `ppbData` | `void**` | `out` | `8/4B` | Address of a variable that receives a pointer to the decrypted data. |
-| 7 | `pcbData` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a ULONG variable that contains the size, in bytes, of the decrypted data pointed to by the ppbData variable. |
+| 0 | `phDescriptor` | `NCRYPT_DESCRIPTOR_HANDLE*` | `out, opt` | `8/4B` | Receives a descriptor to release with NCryptCloseProtectionDescriptor. |
+| 1 | `dwFlags` | `DWORD` | `in` | `4/4B` | Zero requests ordinary decryption. NCRYPT_UNPROTECT_NO_DECRYPT requests descriptor information without plaintext. |
+| 2 | `pbProtectedBlob` | `const BYTE*` | `in` | `8/4B` | Complete encoded protection blob. |
+| 3 | `cbProtectedBlob` | `ULONG` | `in` | `4/4B` | Input length in bytes. |
+| 4 | `pMemPara` | `const NCRYPT_ALLOC_PARA*` | `in, opt` | `8/4B` | Optional allocation and release routines. Null selects the default allocator. |
+| 5 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Optional parent window if a user interface is allowed. |
+| 6 | `ppbData` | `BYTE**` | `out` | `8/4B` | Receives the allocated plaintext buffer. |
+| 7 | `pcbData` | `ULONG*` | `out` | `8/4B` | Receives the number of bytes in the output. |
 
-- **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_BAD_DATA`, `S_OK`, `NTE_INVALID_HANDLE`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
+- **Returns:** Returns ERROR_SUCCESS (0) on success or a nonzero SECURITY_STATUS on failure.
+- **Status and boundary behavior** NTE_INVALID_PARAMETER for missing input. NTE_BAD_FLAGS for bit 0x2.
 ```cpp
-void* ppbDataOut = nullptr;
-std::uint32_t pcbDataVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptUnprotectSecret(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, std::uint8_t** ppbData, std::uint32_t* pcbData);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::NCrypt::ResolveNCryptUnprotectSecret();
 ```
 
 ### `ncrypt!NCryptVerifyClaim`
@@ -2871,21 +2857,21 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `111` | **RVA:** `0x19740` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslchangenotify)
 
-Not implemented and cannot be used. In `ncrypt.dll`, it accepts 2 parameter(s) (`unused1`, `unused2`); returns `std::int32_t`.
+Accepts an event and a flags word for a provider change notification. The inspected implementation returns NTE_NOT_SUPPORTED immediately, even for a valid event. No notification is registered.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
-- **Signature:** `std::int32_t CBNT_WINAPI SslChangeNotify(std::uintptr_t unused1, std::uintptr_t unused2)`
+- **Internal Behavior / Modes:** A valid manual-reset event remained unsignaled. A null event with flag 1 gave the same status.
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslChangeNotify(HANDLE hEvent, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
-| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
+| 0 | `hEvent` | `HANDLE` | `in` | `8/4B` | Caller-owned event intended for a change notification. |
+| 1 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns NTE_NOT_SUPPORTED (0x80090029) on the inspected build.
+- **Possible Error / Status Codes:** `NTE_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeSslChangeNotify(0ULL, 0ULL);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(HANDLE, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslChangeNotify, ProviderFunction>);
 ```
 
 ### `ncrypt!SslCombineKeys`
@@ -2921,87 +2907,85 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `113` | **RVA:** `0x111E0` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslcomputeclientauthhash)
 
-Computes a hash to use during certificate authentication. In `ncrypt.dll`, it accepts 8 parameter(s) (`sslProvider`, `masterKey`, `handshakeHash`, `algId` (+4 more)); delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`; returns `std::int32_t`.
+Finishes a client authentication hash using the accumulated handshake transcript, the specified master key and hash algorithm. The result byte count describes the output, not the input transcript.
 
-- **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
+- **Internal Behavior / Modes:** A valid provider with no authentication hash or key rejected the SHA256 request before writing output.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!ValidateSslHashHandle`, `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`
 - **Callers (2 across corpus):** `schannel!CheckClientVerifyMessage`, `schannel!CSsl3TlsClientContext::GenerateCertVerify`
-- **Signature:** `std::int32_t CBNT_WINAPI SslComputeClientAuthHash(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uintptr_t handshakeHash, const wchar_t* algId, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslComputeClientAuthHash(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, NCRYPT_HASH_HANDLE hHandshakeHash, LPCWSTR pszAlgId, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `masterKey` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying master key. |
-| 2 | `handshakeHash` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying handshake hash. |
-| 3 | `algId` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying alg id. |
-| 4 | `output` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output on output. |
-| 5 | `outputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output bytes. |
-| 6 | `resultBytes` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving result bytes on output. |
-| 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hMasterKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Open master-key handle for the current session. |
+| 2 | `hHandshakeHash` | `NCRYPT_HASH_HANDLE` | `in` | `8/4B` | Open transcript hash associated with this provider. |
+| 3 | `pszAlgId` | `LPCWSTR` | `in` | `8/4B` | Null-terminated Unicode name of the hash algorithm. |
+| 4 | `pbOutput` | `PBYTE` | `out` | `8/4B` | Receives the result in caller-provided storage of cbOutput bytes. |
+| 5 | `cbOutput` | `DWORD` | `in` | `4/4B` | Capacity of the output buffer in bytes. |
+| 6 | `pcbResult` | `DWORD*` | `out` | `8/4B` | Receives the size in bytes of the result. |
+| 7 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-std::uint32_t resultBytesVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslComputeClientAuthHash(0ULL, 0ULL, 0ULL, L"", nullptr, 0U, &resultBytesVal, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, NCRYPT_HASH_HANDLE, LPCWSTR, PBYTE, DWORD, DWORD*, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslComputeClientAuthHash, ProviderFunction>);
 ```
 
 ### `ncrypt!SslComputeEapKeyBlock`
 
 **Kind:** `Function` | **Ordinal:** `114` | **RVA:** `0x198F0` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslcomputeeapkeyblock)
 
-Computes the key block used by the Extensible Authentication Protocol (EAP).
+Requests the EAP key block for an established master key and supplied random values. The caller supplies the output capacity and receives the result length separately.
 
-- **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
+- **Internal Behavior / Modes:** With the provider open, a 64-byte input and an absent master key yielded no output block.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!CSsl3TlsContext::QueryEapKeyBlock`
-- **Signature:** `std::int32_t CBNT_WINAPI SslComputeEapKeyBlock(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uint8_t* randoms, std::uint32_t randomsBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslComputeEapKeyBlock(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, PBYTE pbRandoms, DWORD cbRandoms, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `masterKey` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying master key. |
-| 2 | `randoms` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing randoms storage. |
-| 3 | `randomsBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of randoms bytes. |
-| 4 | `output` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output on output. |
-| 5 | `outputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output bytes. |
-| 6 | `resultBytes` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving result bytes on output. |
-| 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hMasterKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Open master-key handle for the current session. |
+| 2 | `pbRandoms` | `PBYTE` | `in` | `8/4B` | Protocol random values for this session. |
+| 3 | `cbRandoms` | `DWORD` | `in` | `4/4B` | Size of the supplied protocol random values in bytes. |
+| 4 | `pbOutput` | `PBYTE` | `out, opt` | `8/4B` | Receives the result in caller-provided storage of cbOutput bytes. |
+| 5 | `cbOutput` | `DWORD` | `in` | `4/4B` | Capacity of the output buffer in bytes. |
+| 6 | `pcbResult` | `DWORD*` | `out` | `8/4B` | Receives the size in bytes of the result. |
+| 7 | `dwFlags` | `DWORD` | `in` | `4/4B` | Use NCRYPT_SSL_SERVER_FLAG for the server side of the session. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-std::uint32_t resultBytesVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslComputeEapKeyBlock(0ULL, 0ULL, nullptr, 0U, nullptr, 0U, &resultBytesVal, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, PBYTE, DWORD, PBYTE, DWORD, DWORD*, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslComputeEapKeyBlock, ProviderFunction>);
 ```
 
 ### `ncrypt!SslComputeFinishedHash`
 
 **Kind:** `Function` | **Ordinal:** `115` | **RVA:** `0x11530` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslcomputefinishedhash)
 
-Computes the hash sent in the finished message of the Secure Sockets Layer protocol (SSL) handshake.
+Computes the verification bytes for a Finished message from a handshake hash and a master key. The flags distinguish the endpoint whose transcript is being checked.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The missing transcript and key were rejected with both an empty request and a populated destination.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`
 - **Callers (7 across corpus):** `schannel!CSsl3TlsContext::DigestFinish`, `schannel!CTls13Context::GenerateBinderData`, `schannel!CSsl3TlsContext::GenerateCcsAndFinishMessage`, `schannel!CTls13Handshake<...>::GenerateFinished`, `schannel!CTls13Handshake<...>::ParseFinished`
-- **Signature:** `std::int32_t CBNT_WINAPI SslComputeFinishedHash(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uintptr_t handshakeHash, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslComputeFinishedHash(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, NCRYPT_HASH_HANDLE hHandshakeHash, PBYTE pbOutput, DWORD cbOutput, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `masterKey` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying master key. |
-| 2 | `handshakeHash` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying handshake hash. |
-| 3 | `output` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output on output. |
-| 4 | `outputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output bytes. |
-| 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hMasterKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Open master-key handle for the current session. |
+| 2 | `hHandshakeHash` | `NCRYPT_HASH_HANDLE` | `in` | `8/4B` | Open transcript hash associated with this provider. |
+| 3 | `pbOutput` | `PBYTE` | `out` | `8/4B` | Receives the result in caller-provided storage of cbOutput bytes. |
+| 4 | `cbOutput` | `DWORD` | `in` | `4/4B` | Capacity of the output buffer in bytes. |
+| 5 | `dwFlags` | `DWORD` | `in` | `4/4B` | Selects the endpoint whose Finished value is required. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeSslComputeFinishedHash(0ULL, 0ULL, 0ULL, nullptr, 0U, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, NCRYPT_HASH_HANDLE, PBYTE, DWORD, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslComputeFinishedHash, ProviderFunction>);
 ```
 
 ### `ncrypt!SslComputeSessionHash`
@@ -3037,146 +3021,142 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `117` | **RVA:** `0x52E0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslcreateclientauthhash)
 
-Retrieves a handle to the handshake hash that is used for client authentication.
+Creates a hash object for client authentication. The protocol, cipher suite and algorithm identifier determine the transcript hash. Release a successful handle with SslFreeObject.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
+- **Internal Behavior / Modes:** Requesting SHA256 for TLS 1.2 with no provider left the hash output empty.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CSsl3TlsContext::InitHandshakeHash`
-- **Signature:** `std::int32_t CBNT_WINAPI SslCreateClientAuthHash(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::int32_t value)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslCreateClientAuthHash(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_HASH_HANDLE* phHandshakeHash, DWORD dwProtocol, DWORD dwCipherSuite, LPCWSTR pszHashAlgId, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `phHandshakeHash` | `NCRYPT_HASH_HANDLE*` | `out` | `8/4B` | Receives a new transcript hash handle on success. |
+| 2 | `dwProtocol` | `DWORD` | `in` | `4/4B` | Protocol version identifier understood by the provider. |
+| 3 | `dwCipherSuite` | `DWORD` | `in` | `4/4B` | Numeric cipher suite identifier for the selected protocol. |
+| 4 | `pszHashAlgId` | `LPCWSTR` | `in` | `8/4B` | Null-terminated Unicode name of the transcript hash algorithm. |
+| 5 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`
 ```cpp
-std::uint64_t outQwordVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslCreateClientAuthHash(0ULL, &outQwordVal, 0ULL, 0U, 0ULL, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_HASH_HANDLE*, DWORD, DWORD, LPCWSTR, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslCreateClientAuthHash, ProviderFunction>);
 ```
 
 ### `ncrypt!SslCreateEphemeralKey`
 
 **Kind:** `Function` | **Ordinal:** `118` | **RVA:** `0x123D0` | **CC:** `stdcall` | **x86 stack:** `36B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslcreateephemeralkey)
 
-Creates an ephemeral key for use during the authentication that occurs during the Secure Sockets Layer protocol (SSL) handshake.
+Requests an ephemeral key for a protocol and cipher suite. The requested key type, bit length and provider parameters must be compatible. The caller owns the returned key handle.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
+- **Internal Behavior / Modes:** The provider check rejected the request before a key could be returned for the supplied suite.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (6 across corpus):** `schannel!KemKeyFactory::ConstructTls13EphemeralKey`, `schannel!DhGetEphemKey`, `schannel!CSsl3TlsClientContext::EccGenerateClientExchangeValu`, `schannel!EccGetEphemKey`, `schannel!CSslCredential::GetSingleUseEcdheKeyInfo`, `schannel!CSsl3TlsServerContext::RsaGenerateServerExchangeValu`
-- **Signature:** `std::int32_t CBNT_WINAPI SslCreateEphemeralKey(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::uint8_t* outputBytes, std::int32_t value, std::uintptr_t contextValue3, std::int32_t value2, std::int32_t value3)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslCreateEphemeralKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE* phEphemeralKey, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, DWORD dwKeyBitLen, PBYTE pbParams, DWORD cbParams, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 7 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 8 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `phEphemeralKey` | `NCRYPT_KEY_HANDLE*` | `out` | `8/4B` | Receives an ephemeral key handle on success. |
+| 2 | `dwProtocol` | `DWORD` | `in` | `4/4B` | Protocol version identifier understood by the provider. |
+| 3 | `dwCipherSuite` | `DWORD` | `in` | `4/4B` | Numeric cipher suite identifier for the selected protocol. |
+| 4 | `dwKeyType` | `DWORD` | `in` | `4/4B` | Key type to use when interpreting the cipher suite. |
+| 5 | `dwKeyBitLen` | `DWORD` | `in` | `4/4B` | Requested length of the new key in bits. |
+| 6 | `pbParams` | `PBYTE` | `in` | `8/4B` | Provider parameters for the requested key type. |
+| 7 | `cbParams` | `DWORD` | `in` | `4/4B` | Length of the provider parameter block in bytes. |
+| 8 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`
 ```cpp
-std::uint64_t outQwordVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslCreateEphemeralKey(0ULL, &outQwordVal, 0ULL, 0U, nullptr, 0, 0ULL, 0, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE*, DWORD, DWORD, DWORD, DWORD, PBYTE, DWORD, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslCreateEphemeralKey, ProviderFunction>);
 ```
 
 ### `ncrypt!SslCreateHandshakeHash`
 
 **Kind:** `Function` | **Ordinal:** `119` | **RVA:** `0x11E30` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslcreatehandshakehash)
 
-Obtains a hash handle that is used to hash handshake messages. In `ncrypt.dll`, it accepts 5 parameter(s) (`contextValue`, `outQword`, `contextValue2`, `flags` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Starts a transcript for the selected protocol and cipher suite. Pass the returned handle to SslHashHandshake to record messages and to SslFreeObject when the transcript is no longer needed.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
+- **Internal Behavior / Modes:** The TLS 1.2 request for suite 0xC02F returned a usable hash with a valid provider and failed without one.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (3 across corpus):** `schannel!CTls13ClientHandshake::GenerateBinderEntry`, `schannel!CSsl3TlsContext::InitHandshakeHash`, `schannel!CTls13ServerContext::VerifyBinder`
-- **Signature:** `std::int32_t CBNT_WINAPI SslCreateHandshakeHash(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::int32_t value)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslCreateHandshakeHash(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_HASH_HANDLE* phHandshakeHash, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `phHandshakeHash` | `NCRYPT_HASH_HANDLE*` | `out` | `8/4B` | Receives a new transcript hash handle on success. |
+| 2 | `dwProtocol` | `DWORD` | `in` | `4/4B` | Protocol version identifier understood by the provider. |
+| 3 | `dwCipherSuite` | `DWORD` | `in` | `4/4B` | Numeric cipher suite identifier for the selected protocol. |
+| 4 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`
 ```cpp
-std::uint64_t outQwordVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslCreateHandshakeHash(0ULL, &outQwordVal, 0ULL, 0U, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_HASH_HANDLE*, DWORD, DWORD, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslCreateHandshakeHash, ProviderFunction>);
 ```
 
 ### `ncrypt!SslDecrementProviderReferenceCount`
 
 **Kind:** `Function` | **Ordinal:** `120` | **RVA:** `0x9650` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/ssldecrementproviderreferencecount)
 
-Decrements the references to the Secure Sockets Layer protocol (SSL) provider.
+Drops one reference acquired on a protocol provider. Balance each successful increment and keep the original provider handle alive until all users have finished.
 
-- **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~37 decompiled lines.
+- **Internal Behavior / Modes:** After an increment and a matching decrement, both default and named provider handles still accepted a suite lookup.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!UnloadProvider`, `ntdll!memset`, `ncrypt!MSCryptFree`
 - **Callers (4 across corpus):** `schannel!CSslUserContext::`vector deleting destructor'`, `schannel!CSslUserContext::CleanupUserContext`, `schannel!CCipherMill::DeferenceProvider`, `schannel!CTls13ClientContext::GenerateHello`
-- **Signature:** `std::int32_t CBNT_WINAPI SslDecrementProviderReferenceCount(std::uintptr_t sslProvider)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslDecrementProviderReferenceCount(NCRYPT_PROV_HANDLE hSslProvider)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `STATUS_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeSslDecrementProviderReferenceCount(0ULL);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslDecrementProviderReferenceCount, ProviderFunction>);
 ```
 
 ### `ncrypt!SslDecryptPacket`
 
 **Kind:** `Function` | **Ordinal:** `121` | **RVA:** `0x8080` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/ssldecryptpacket)
 
-Decrypts a single Secure Sockets Layer protocol (SSL) packet. In `ncrypt.dll`, it accepts 9 parameter(s) (`sslProvider`, `key`, `input`, `inputBytes` (+5 more)); delegates to `ncrypt!WPP_SF_sDsd`; returns `std::int32_t`.
+Processes one incoming protocol record with the read key and sequence number. The output count describes the recovered record bytes. Treat the output as invalid on a failing status.
 
-- **Internal Behavior / Modes:** Dispatches `switch (hr)` across 4 case(s) (incl. `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_DLL_NOT_FOUND`); Checks flag/bitmask branch(es): `hr & 0x1FFF0000`.
+- **Internal Behavior / Modes:** The missing read key left the record pointer and the supplied destination unchanged.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`
 - **Callers (4 across corpus):** `schannel!Tls13DecryptHandler`, `schannel!TlsDecryptHandler`, `schannel!TlsDecryptMessage`, `schannel!CSsl3TlsContext::UnwrapMessage`
-- **Signature:** `std::int32_t CBNT_WINAPI SslDecryptPacket(std::uintptr_t sslProvider, std::uintptr_t key, const std::uint8_t* input, std::uint32_t inputBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint64_t sequenceNumber, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslDecryptPacket(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, PBYTE* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG SequenceNumber, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `key` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying key. |
-| 2 | `input` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying input input data. |
-| 3 | `inputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of input bytes. |
-| 4 | `output` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output on output. |
-| 5 | `outputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output bytes. |
-| 6 | `resultBytes` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving result bytes on output. |
-| 7 | `sequenceNumber` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying sequence number. |
-| 8 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hKey` | `NCRYPT_KEY_HANDLE` | `inout` | `8/4B` | Protocol key handle for this operation. |
+| 2 | `pbInput` | `PBYTE*` | `in` | `8/4B` | Record or handshake data to process, limited by cbInput. |
+| 3 | `cbInput` | `DWORD` | `in` | `4/4B` | Number of input bytes to consume. |
+| 4 | `pbOutput` | `PBYTE` | `out` | `8/4B` | Receives the result in caller-provided storage of cbOutput bytes. |
+| 5 | `cbOutput` | `DWORD` | `in` | `4/4B` | Capacity of the output buffer in bytes. |
+| 6 | `pcbResult` | `DWORD*` | `out` | `8/4B` | Receives the size in bytes of the result. |
+| 7 | `SequenceNumber` | `ULONGLONG` | `in` | `8/8B` | Sequence number associated with this record. |
+| 8 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `S_OK`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `NTE_INTERNAL_ERROR`, `NTE_PROV_DLL_NOT_FOUND`, `NTE_BAD_SIGNATURE`, `NTE_PROVIDER_DLL_FAIL`, `NTE_INVALID_PARAMETER`, `RO_E_CANNOT_ACTIVATE_UNIVERSAL_APPLICATION_SERVER`, `NTE_BUFFER_TOO_SMALL`, `ERROR_INVALID_PASSWORDNAME`, `ERROR_CANCELLED`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_DLL_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_DLL_INIT_FAILED`, `STATUS_ENTRYPOINT_NOT_FOUND`, `STATUS_INVALID_SIGNATURE`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-std::uint32_t resultBytesVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslDecryptPacket(0ULL, 0ULL, nullptr, 0U, nullptr, 0U, &resultBytesVal, 0ULL, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, PBYTE*, DWORD, PBYTE, DWORD, DWORD*, ULONGLONG, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslDecryptPacket, ProviderFunction>);
 ```
 
 ### `ncrypt!SslDeriveSessionTicketKey`
@@ -3241,62 +3221,58 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `124` | **RVA:** `0x6E40` | **CC:** `stdcall` | **x86 stack:** `44B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslencryptpacket)
 
-Encrypts a single Secure Sockets Layer protocol (SSL) packet. In `ncrypt.dll`, it accepts 10 parameter(s) (`sslProvider`, `key`, `input`, `inputBytes` (+6 more)); delegates to `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`; returns `std::int32_t`.
+Produces one protocol record for the supplied write key, content type and sequence number. The result count includes the record data written by the provider.
 
-- **Internal Behavior / Modes:** Dispatches `switch (hr)` across 14 case(s) (incl. `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_DLL_NOT_FOUND`, `1359`, `2`); Checks flag/bitmask branch(es): `hr & 0x1FFF0000`.
+- **Internal Behavior / Modes:** With a missing write key the application-data request left both input pointer and output bytes unchanged.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`
 - **Callers (5 across corpus):** `schannel!CTls13Record::EncryptRecord`, `schannel!CSslUserContext::GenerateKeyUpdateRecord`, `schannel!SslSealMessageConnection`, `schannel!SslSealMessageStream`, `schannel!CSsl3TlsContext::WrapMessage`
-- **Signature:** `std::int32_t CBNT_WINAPI SslEncryptPacket(std::uintptr_t sslProvider, std::uintptr_t key, const std::uint8_t* input, std::uint32_t inputBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint64_t sequenceNumber, std::uint32_t contentType, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslEncryptPacket(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, PBYTE* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG SequenceNumber, DWORD dwContentType, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `key` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying key. |
-| 2 | `input` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying input input data. |
-| 3 | `inputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of input bytes. |
-| 4 | `output` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output on output. |
-| 5 | `outputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output bytes. |
-| 6 | `resultBytes` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving result bytes on output. |
-| 7 | `sequenceNumber` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying sequence number. |
-| 8 | `contentType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying content type. |
-| 9 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hKey` | `NCRYPT_KEY_HANDLE` | `inout` | `8/4B` | Protocol key handle for this operation. |
+| 2 | `pbInput` | `PBYTE*` | `in` | `8/4B` | Record or handshake data to process, limited by cbInput. |
+| 3 | `cbInput` | `DWORD` | `in` | `4/4B` | Number of input bytes to consume. |
+| 4 | `pbOutput` | `PBYTE` | `out` | `8/4B` | Receives the result in caller-provided storage of cbOutput bytes. |
+| 5 | `cbOutput` | `DWORD` | `in` | `4/4B` | Capacity of the output buffer in bytes. |
+| 6 | `pcbResult` | `DWORD*` | `out` | `8/4B` | Receives the size in bytes of the result. |
+| 7 | `SequenceNumber` | `ULONGLONG` | `in` | `8/8B` | Sequence number associated with this record. |
+| 8 | `dwContentType` | `DWORD` | `in` | `4/4B` | Protocol content type for the record. |
+| 9 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `S_OK`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `NTE_INTERNAL_ERROR`, `NTE_PROV_DLL_NOT_FOUND`, `NTE_BAD_SIGNATURE`, `ERROR_INVALID_PASSWORDNAME`, `ERROR_CANCELLED`, `ERROR_INVALID_WINDOW_HANDLE`, `NTE_INVALID_PARAMETER`, `RO_E_CANNOT_ACTIVATE_UNIVERSAL_APPLICATION_SERVER`, `NTE_BUFFER_TOO_SMALL`, `NTE_PROVIDER_DLL_FAIL`, `ERROR_ARITHMETIC_OVERFLOW`, `NTE_NOT_FOUND`, `NTE_PERM`, `ERROR_DISK_FULL`, `NTE_EXISTS`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_DLL_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-std::uint32_t resultBytesVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslEncryptPacket(0ULL, 0ULL, nullptr, 0U, nullptr, 0U, &resultBytesVal, 0ULL, 0U, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, PBYTE*, DWORD, PBYTE, DWORD, DWORD*, ULONGLONG, DWORD, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslEncryptPacket, ProviderFunction>);
 ```
 
 ### `ncrypt!SslEnumCipherSuites`
 
 **Kind:** `Function` | **Ordinal:** `125` | **RVA:** `0x18B30` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslenumciphersuites)
 
-Enumerates the cipher suites supported by a Secure Sockets Layer protocol (SSL) protocol provider.
+Advances a provider's list of cipher suites. A null enumeration state starts the list. Keep the state between calls and release the returned suite and state with SslFreeBuffer.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The first call allocated state. Reusing it returned a second, separately owned suite buffer.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!WPP_SF_sDsd`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!CCipherMill::LoadCipherTables`
-- **Signature:** `std::int32_t CBNT_WINAPI SslEnumCipherSuites(std::uint32_t* outValue, std::uintptr_t contextValue, std::uint64_t* outQword, std::uint64_t* outQword2, std::int32_t value)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslEnumCipherSuites(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, NCRYPT_SSL_CIPHER_SUITE** ppCipherSuite, PVOID* ppEnumState, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 3 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
-| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hPrivateKey` | `NCRYPT_KEY_HANDLE` | `in, opt` | `8/4B` | Private-key handle associated with the selected provider. |
+| 2 | `ppCipherSuite` | `NCRYPT_SSL_CIPHER_SUITE**` | `out` | `8/4B` | Receives the next provider-allocated suite descriptor. |
+| 3 | `ppEnumState` | `PVOID*` | `inout` | `8/4B` | Address of the enumeration state. Initialize it to null before the first call. |
+| 4 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_NO_MEMORY`, `NTE_NO_MORE_ITEMS`
 ```cpp
-std::uint32_t outValueVal{};
-std::uint64_t outQwordVal{};
-std::uint64_t outQword2Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslEnumCipherSuites(&outValueVal, 0ULL, &outQwordVal, &outQword2Val, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, CbNt::Layers::NCrypt::NCRYPT_SSL_CIPHER_SUITE**, PVOID*, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslEnumCipherSuites, ProviderFunction>);
 ```
 
 ### `ncrypt!SslEnumCipherSuitesEx`
@@ -3388,26 +3364,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `129` | **RVA:** `0x135B0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslenumprotocolproviders)
 
-Returns an array of installed Secure Sockets Layer protocol (SSL) protocol providers.
+Enumerates installed protocol providers and returns the element count and a provider-allocated array of names. Release the array once with SslFreeBuffer.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Omitting either output returned NTE_INVALID_PARAMETER. Flag 1 returned NTE_BAD_FLAGS. Zero flags produced a list containing Microsoft SSL Protocol Provider.
 - **Direct Callees:** `bcrypt!BCryptResolveProviders`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!NormalizeNteStatus`, `ntdll!memmove`, `ncrypt!DebugTraceError`, `bcrypt!BCryptFreeBuffer`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `schannel!CCipherMill::LoadProviderList`
-- **Signature:** `std::int32_t CBNT_WINAPI SslEnumProtocolProviders(std::uint32_t* outValue, void* context, std::int32_t value)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslEnumProtocolProviders(DWORD* pdwProviderCount, NCryptProviderName** ppProviderList, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 0 | `pdwProviderCount` | `DWORD*` | `out` | `8/4B` | Receives the number of provider names in the returned array. |
+| 1 | `ppProviderList` | `NCryptProviderName**` | `out` | `8/4B` | Receives the provider-allocated array. Release it with SslFreeBuffer. |
+| 2 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `NTE_NO_MEMORY`
 ```cpp
-std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslEnumProtocolProviders(&outValueVal, nullptr, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(DWORD*, NCryptProviderName**, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslEnumProtocolProviders, ProviderFunction>);
 ```
 
 ### `ncrypt!SslExpandBinderKey`
@@ -3638,60 +3613,59 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `137` | **RVA:** `0x7C60` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslexportkey)
 
-Returns an Secure Sockets Layer protocol (SSL) session key or public ephemeral key into a serialized BLOB.
+Asks the protocol provider for a key blob in the requested format. The result length supports a capacity query before allocating the destination.
 
-- **Internal Behavior / Modes:** Dispatches `switch (hr)` across 4 case(s) (incl. `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_DLL_NOT_FOUND`); Checks flag/bitmask branch(es): `hr & 0x1FFF0000`.
+- **Internal Behavior / Modes:** A named opaque blob request without a key left the destination untouched.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`
 - **Callers (8 across corpus):** `schannel!CSessionCacheServerItem::ComputeSerializedCacheItemL`, `schannel!CSsl3TlsClientContext::EccGenerateClientExchangeValu`, `schannel!CTls13Context::ExportRawSecretBytes`, `schannel!GetEphemBlobFromKey`, `schannel!EphemeralKey::GetKeyBlob`, `schannel!GetUserKeysCallback`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExportKey(std::uintptr_t sslProvider, std::uintptr_t key, const wchar_t* blobType, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslExportKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, LPCWSTR pszBlobType, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `key` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying key. |
-| 2 | `blobType` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying blob type. |
-| 3 | `output` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output on output. |
-| 4 | `outputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output bytes. |
-| 5 | `resultBytes` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving result bytes on output. |
-| 6 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Protocol key handle for this operation. |
+| 2 | `pszBlobType` | `LPCWSTR` | `in` | `8/4B` | Null-terminated Unicode identifier of the blob format. |
+| 3 | `pbOutput` | `PBYTE` | `out, opt` | `8/4B` | Receives the result in caller-provided storage of cbOutput bytes. |
+| 4 | `cbOutput` | `DWORD` | `in` | `4/4B` | Capacity of the output buffer in bytes. |
+| 5 | `pcbResult` | `DWORD*` | `out` | `8/4B` | Receives the size in bytes of the result. |
+| 6 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `S_OK`, `NTE_NO_MEMORY`, `NTE_NOT_SUPPORTED`, `NTE_INTERNAL_ERROR`, `NTE_PROV_DLL_NOT_FOUND`, `NTE_BAD_SIGNATURE`, `NTE_PROVIDER_DLL_FAIL`, `NTE_INVALID_PARAMETER`, `RO_E_CANNOT_ACTIVATE_UNIVERSAL_APPLICATION_SERVER`, `NTE_BUFFER_TOO_SMALL`, `ERROR_INVALID_PASSWORDNAME`, `ERROR_CANCELLED`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_DLL_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_DLL_INIT_FAILED`, `STATUS_ENTRYPOINT_NOT_FOUND`, `STATUS_INVALID_SIGNATURE`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-std::uint32_t resultBytesVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExportKey(0ULL, 0ULL, L"", nullptr, 0U, &resultBytesVal, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, LPCWSTR, PBYTE, DWORD, DWORD*, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslExportKey, ProviderFunction>);
 ```
 
 ### `ncrypt!SslExportKeyingMaterial`
 
 **Kind:** `Function` | **Ordinal:** `138` | **RVA:** `0x19F30` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslexportkeyingmaterial)
 
-Exports keying material per the RFC 5705 standard. In `ncrypt.dll`, it accepts 10 parameter(s) (`sslProvider`, `masterKey`, `label`, `randoms` (+6 more)); delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`; returns `std::int32_t`.
+Requests protocol-specific output for a session using the label, random values and optional context. The requested output size is expressed in bytes.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Supplying a label, random input and context did not substitute for a missing key handle.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`
 - **Callers (4 across corpus):** `schannel!CTls13Handshake<...>::ParseFinished`, `schannel!CSsl3TlsContext::QueryKeyingMaterialCommon`, `schannel!CSsl3TlsContext::SetUniqueBindings`, `schannel!SpQueryKeyingMaterial`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExportKeyingMaterial(std::uintptr_t sslProvider, std::uintptr_t masterKey, const char* label, std::uint8_t* randoms, std::uint32_t randomsBytes, std::uint8_t* contextValue, std::uint16_t contextValueBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslExportKeyingMaterial(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, PCHAR sLabel, PBYTE pbRandoms, DWORD cbRandoms, PBYTE pbContextValue, WORD cbContextValue, PBYTE pbOutput, DWORD cbOutput, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `masterKey` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying master key. |
-| 2 | `label` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying label. |
-| 3 | `randoms` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing randoms storage. |
-| 4 | `randomsBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of randoms bytes. |
-| 5 | `contextValue` | `std::uint8_t*` | `inout, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing context value storage. |
-| 6 | `contextValueBytes` | `std::uint16_t` | `in` | `2/2B` | Count or size value (`std::uint16_t`) specifying the extent of context value bytes. |
-| 7 | `output` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output on output. |
-| 8 | `outputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of output bytes. |
-| 9 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hMasterKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Open master-key handle for the current session. |
+| 2 | `sLabel` | `PCHAR` | `in` | `8/4B` | Character string identifying the exporter label. |
+| 3 | `pbRandoms` | `PBYTE` | `in` | `8/4B` | Protocol random values for this session. |
+| 4 | `cbRandoms` | `DWORD` | `in` | `4/4B` | Size of the supplied protocol random values in bytes. |
+| 5 | `pbContextValue` | `PBYTE` | `in, opt` | `8/4B` | Optional context bytes accompanying the exporter label. |
+| 6 | `cbContextValue` | `WORD` | `in` | `2/2B` | Length of the optional context in bytes. |
+| 7 | `pbOutput` | `PBYTE` | `out` | `8/4B` | Receives the result in caller-provided storage of cbOutput bytes. |
+| 8 | `cbOutput` | `DWORD` | `in` | `4/4B` | Capacity of the output buffer in bytes. |
+| 9 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_NOT_SUPPORTED`, `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeSslExportKeyingMaterial(0ULL, 0ULL, "", nullptr, 0U, nullptr, 0U, nullptr, 0U, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, PCHAR, PBYTE, DWORD, PBYTE, WORD, PBYTE, DWORD, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslExportKeyingMaterial, ProviderFunction>);
 ```
 
 ### `ncrypt!SslExtractEarlyKey`
@@ -3797,84 +3771,82 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `142` | **RVA:** `0x128A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslfreebuffer)
 
-Used to free memory that was allocated by one of the Secure Sockets Layer protocol (SSL) provider functions.
+Releases memory that the protocol provider allocated for an enumeration or property query. A pointer must come from the matching provider API. It cannot be reused after a successful release.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
+- **Internal Behavior / Modes:** Provider-name arrays, enumeration state and suite descriptors were released separately after their last use.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
 - **Direct Callees:** `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlFreeHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DereferenceSslProvHandle`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (9 across corpus):** `schannel!wil::details::unique_storage<wil::details::resource_`, `schannel!MasterKeyExchangeInfo::Construct`, `schannel!CCipherMill::DeleteProviderList`, `schannel!CCipherMill::GetEccCurveType`, `schannel!CTls13Context::GetKeyLength`, `schannel!GetRsaKeyModulus`
-- **Signature:** `std::int32_t CBNT_WINAPI SslFreeBuffer(void* baseAddress)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslFreeBuffer(PVOID pvInput)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `baseAddress` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing base address storage. |
+| 0 | `pvInput` | `PVOID` | `in` | `8/4B` | Address originally returned by a provider allocation. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeSslFreeBuffer(nullptr);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(PVOID);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslFreeBuffer, ProviderFunction>);
 ```
 
 ### `ncrypt!SslFreeObject`
 
 **Kind:** `Function` | **Ordinal:** `143` | **RVA:** `0x6910` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslfreeobject)
 
-Frees a key, hash, or provider object. In `ncrypt.dll`, it accepts 2 parameter(s) (`baseAddress`, `contextValue`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Releases a handle returned by a protocol provider, including a provider, key or transcript hash. A successful release ends the caller's ownership of that handle.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (hr)` across 14 case(s) (incl. `2`, `3`, `5`, `8`, `14`, `87`); Checks flag/bitmask branch(es): `hr & 0x1FFF0000`.
+- **Internal Behavior / Modes:** A valid provider or handshake hash could be released. A zero handle was rejected.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `ncrypt!DebugTraceError`, `ncrypt!UnloadProvider`, `ntdll!memset`, `ncrypt!MSCryptFree`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DereferenceSslProvHandle`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (62 across corpus):** `schannel!CSessionCacheItem::~CSessionCacheItem`, `schannel!CSsl3TlsClientContext::~CSsl3TlsClientContext`, `schannel!CSslServerKey::~CSslServerKey`, `schannel!CTls13Context::~CTls13Context`, `schannel!CTls13ServerContext::~CTls13ServerContext`, `schannel!EphemeralKey::~EphemeralKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslFreeObject(std::int32_t* baseAddress, std::uintptr_t contextValue)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslFreeObject(NCRYPT_HANDLE hObject, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `baseAddress` | `std::int32_t*` | `in, opt` | `8/4B` | Pointer (`std::int32_t*`) referencing base address storage. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `hObject` | `NCRYPT_HANDLE` | `in` | `8/4B` | Live protocol object to release. The handle is consumed on success. |
+| 1 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `NTE_NOT_FOUND`, `NTE_PERM`, `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `ERROR_DISK_FULL`, `NTE_BUFFER_TOO_SMALL`, `NTE_EXISTS`, `NTE_INTERNAL_ERROR`, `ERROR_INVALID_PASSWORDNAME`, `ERROR_CANCELLED`, `ERROR_INVALID_WINDOW_HANDLE`, `RO_E_CANNOT_ACTIVATE_UNIVERSAL_APPLICATION_SERVER`, `NTE_PROVIDER_DLL_FAIL`, `NTE_NOT_SUPPORTED`, `NTE_PROV_DLL_NOT_FOUND`, `NTE_BAD_SIGNATURE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_DLL_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `STATUS_INVALID_HANDLE`
 ```cpp
-std::int32_t baseAddressVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslFreeObject(&baseAddressVal, 0ULL);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_HANDLE, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslFreeObject, ProviderFunction>);
 ```
 
 ### `ncrypt!SslGenerateMasterKey`
 
 **Kind:** `Function` | **Ordinal:** `144` | **RVA:** `0x41D0` | **CC:** `stdcall` | **x86 stack:** `44B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslgeneratemasterkey)
 
-Computes the Secure Sockets Layer protocol (SSL) master secret key. In `ncrypt.dll`, it accepts 11 parameter(s) (`contextValue`, `outValue`, `contextValue2`, `context` (+7 more)); delegates to `ncrypt!ValidateSslKeyHandle`, `ncrypt!ValidateSslProvHandle`; returns `std::int32_t`.
+Asks a protocol provider to create the session master key from the supplied protocol, suite and key parameters. It returns a handle separately from any output message bytes.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Without a provider the request returned NTE_INVALID_HANDLE. With a provider, suite 0xC02F, an empty parameter descriptor and zero flags, it returned NTE_BAD_FLAGS and no key.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslKeyHandle`, `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Callers (4 across corpus):** `schannel!CSslContext::I_RsaGenerateClientExchangeValue`, `schannel!CSslContext::I_RsaGenerateEcdsaSignClientExchangeVal`, `schannel!MakeEccDhPskSessionKeysHelper`, `schannel!MakeRsaSessionKeysHelper`
-- **Signature:** `std::int32_t CBNT_WINAPI SslGenerateMasterKey(std::uintptr_t contextValue, std::uint32_t* outValue, std::uintptr_t contextValue2, void* context, std::uint8_t* outputBytes, std::int32_t value, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value2, std::uintptr_t contextValue5, std::int32_t value3)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslGenerateMasterKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, NCRYPT_KEY_HANDLE hPublicKey, NCRYPT_KEY_HANDLE* phMasterKey, DWORD dwProtocol, DWORD dwCipherSuite, PNCryptBufferDesc pParameterList, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 7 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 8 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
-| 9 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 10 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hPrivateKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Private-key handle associated with the selected provider. |
+| 2 | `hPublicKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Public-key handle associated with the selected provider. |
+| 3 | `phMasterKey` | `NCRYPT_KEY_HANDLE*` | `out` | `8/4B` | Receives the master-key handle on success. |
+| 4 | `dwProtocol` | `DWORD` | `in` | `4/4B` | Protocol version identifier understood by the provider. |
+| 5 | `dwCipherSuite` | `DWORD` | `in` | `4/4B` | Numeric cipher suite identifier for the selected protocol. |
+| 6 | `pParameterList` | `PNCryptBufferDesc` | `in` | `8/4B` | Descriptor for the provider's protocol parameter buffers. |
+| 7 | `pbOutput` | `PBYTE` | `out` | `8/4B` | Receives the result in caller-provided storage of cbOutput bytes. |
+| 8 | `cbOutput` | `DWORD` | `in` | `4/4B` | Capacity of the output buffer in bytes. |
+| 9 | `pcbResult` | `DWORD*` | `out` | `8/4B` | Receives the size in bytes of the result. |
+| 10 | `dwFlags` | `DWORD` | `in` | `4/4B` | Selects the role of this endpoint in the protocol exchange. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`
 ```cpp
-std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslGenerateMasterKey(0ULL, &outValueVal, 0ULL, nullptr, nullptr, 0, 0ULL, 0ULL, 0, 0ULL, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, NCRYPT_KEY_HANDLE, NCRYPT_KEY_HANDLE*, DWORD, DWORD, PNCryptBufferDesc, PBYTE, DWORD, DWORD*, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslGenerateMasterKey, ProviderFunction>);
 ```
 
 ### `ncrypt!SslGeneratePreMasterKey`
@@ -3914,114 +3886,108 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `146` | **RVA:** `0x4430` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslgeneratesessionkeys)
 
-Generates a set of Secure Sockets Layer protocol (SSL) session keys.
+Creates the pair of session handles associated with a master key and protocol parameters. The read and write handles have distinct roles and both require cleanup.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** An absent master key prevented either a read handle or a write handle from being transferred.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Callers (2 across corpus):** `schannel!MakeEccDhPskSessionKeysHelper`, `schannel!CSslContext::MakeSessionKeys`
-- **Signature:** `std::int32_t CBNT_WINAPI SslGenerateSessionKeys(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, void* context2, std::uintptr_t contextValue2, std::int32_t value)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslGenerateSessionKeys(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, NCRYPT_KEY_HANDLE* phReadKey, NCRYPT_KEY_HANDLE* phWriteKey, PNCryptBufferDesc pParameterList, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 3 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
-| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hMasterKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Open master-key handle for the current session. |
+| 2 | `phReadKey` | `NCRYPT_KEY_HANDLE*` | `out` | `8/4B` | Receives the key for processing incoming records. |
+| 3 | `phWriteKey` | `NCRYPT_KEY_HANDLE*` | `out` | `8/4B` | Receives the key for producing outgoing records. |
+| 4 | `pParameterList` | `PNCryptBufferDesc` | `in` | `8/4B` | Descriptor for the provider's protocol parameter buffers. |
+| 5 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`
 ```cpp
-std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslGenerateSessionKeys(&outValueVal, 0ULL, nullptr, nullptr, 0ULL, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, NCRYPT_KEY_HANDLE*, NCRYPT_KEY_HANDLE*, PNCryptBufferDesc, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslGenerateSessionKeys, ProviderFunction>);
 ```
 
 ### `ncrypt!SslGetCipherSuitePRFHashAlgorithm`
 
 **Kind:** `Function` | **Ordinal:** `147` | **RVA:** `0x4690` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslgetciphersuiteprfhashalgorithm)
 
-Returns the Cryptography API: Next Generation (CNG) Algorithm Identifier of the hashing algorithm that is used for the Transport Layer Security protocol (TLS) pseudo-random function (PRF) for the input protocol, cipher suite, and key type.
+Returns the Unicode algorithm identifier used by the cipher suite's pseudorandom function. The protocol and key type participate in the lookup.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** TLS 1.2 suite 0xC02F selected SHA256. Suite 0xC030 selected SHA384.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`
 - **Callers (3 across corpus):** `schannel!CTls13Context::GenerateClientHelloHash`, `schannel!CSsl3TlsContext::InitHandshakeHash`, `schannel!CTls13Context::PopulateSecTrafficSecret`
-- **Signature:** `std::int32_t CBNT_WINAPI SslGetCipherSuitePRFHashAlgorithm(std::uintptr_t sslProvider, std::uint32_t protocol, std::uint32_t cipherSuite, std::uint32_t keyType, wchar_t* prfHashName, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslGetCipherSuitePRFHashAlgorithm(NCRYPT_PROV_HANDLE hSslProvider, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, WCHAR* szPRFHash, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `protocol` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying protocol. |
-| 2 | `cipherSuite` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying cipher suite. |
-| 3 | `keyType` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying key type. |
-| 4 | `prfHashName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for prf hash name. |
-| 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `dwProtocol` | `DWORD` | `in` | `4/4B` | Protocol version identifier understood by the provider. |
+| 2 | `dwCipherSuite` | `DWORD` | `in` | `4/4B` | Numeric cipher suite identifier for the selected protocol. |
+| 3 | `dwKeyType` | `DWORD` | `in` | `4/4B` | Key type to use when interpreting the cipher suite. |
+| 4 | `szPRFHash` | `WCHAR*` | `out` | `8/4B` | Receives the null-terminated Unicode hash algorithm name. |
+| 5 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_NOT_SUPPORTED`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`
 ```cpp
-wchar_t prfHashNameBuf[64]{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslGetCipherSuitePRFHashAlgorithm(0ULL, 0U, 0U, 0U, prfHashNameBuf, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, DWORD, DWORD, DWORD, WCHAR*, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslGetCipherSuitePRFHashAlgorithm, ProviderFunction>);
 ```
 
 ### `ncrypt!SslGetKeyProperty`
 
 **Kind:** `Function` | **Ordinal:** `148` | **RVA:** `0x12230` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslgetkeyproperty)
 
-Retrieves the value of a named property for a Secure Sockets Layer protocol (SSL) provider key object.
+Reads a named property of a protocol key. The property name selects the result format and the size output reports its length in bytes.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A missing key was rejected for an empty query and an Algorithm Name query with output storage.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`
 - **Callers (3 across corpus):** `schannel!CTls13Context::GetKeyLength`, `schannel!GetRsaKeyModulus`, `schannel!CSslContext::I_RsaGenerateServerMasterKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslGetKeyProperty(std::uintptr_t key, const wchar_t* propertyName, std::uint8_t** outProperty, std::uint32_t* outPropertyBytes, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslGetKeyProperty(NCRYPT_KEY_HANDLE hKey, LPCWSTR pszProperty, PBYTE ppbOutput, DWORD* pcbOutput, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `key` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying key. |
-| 1 | `propertyName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying property name. |
-| 2 | `outProperty` | `std::uint8_t**` | `out` | `8/4B` | Address of a pointer variable (`std::uint8_t**`) that receives the returned out property. |
-| 3 | `outPropertyBytes` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out property bytes on output. |
-| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Protocol key handle for this operation. |
+| 1 | `pszProperty` | `LPCWSTR` | `in` | `8/4B` | Null-terminated Unicode property name. |
+| 2 | `ppbOutput` | `PBYTE` | `out` | `8/4B` | Receives the requested property value. |
+| 3 | `pcbOutput` | `DWORD*` | `out` | `8/4B` | Receives the byte length of the property value. |
+| 4 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`
 ```cpp
-std::uint8_t* outPropertyOut = nullptr;
-std::uint32_t outPropertyBytesVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslGetKeyProperty(0ULL, L"", &outPropertyOut, &outPropertyBytesVal, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_KEY_HANDLE, LPCWSTR, PBYTE, DWORD*, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslGetKeyProperty, ProviderFunction>);
 ```
 
 ### `ncrypt!SslGetProviderProperty`
 
 **Kind:** `Function` | **Ordinal:** `149` | **RVA:** `0x1A1C0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslgetproviderproperty)
 
-Retrieves the value of a specified provider property. In `ncrypt.dll`, it accepts 6 parameter(s) (`outValue`, `contextValue`, `contextValue2`, `contextValue3` (+2 more)); delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`; returns `std::int32_t`.
+Looks up a property on a provider handle. Properties that return a sequence use the enumeration state to continue from the previous result.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** An Algorithm Name request without a provider left the enumeration state empty.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
-- **Signature:** `std::int32_t CBNT_WINAPI SslGetProviderProperty(std::uint32_t* outValue, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int64_t* outInt64, std::int32_t value)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslGetProviderProperty(NCRYPT_PROV_HANDLE hSslProvider, LPCWSTR pszProperty, PBYTE ppbOutput, DWORD* pcbOutput, PVOID* ppEnumState, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
-| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `pszProperty` | `LPCWSTR` | `in` | `8/4B` | Null-terminated Unicode property name. |
+| 2 | `ppbOutput` | `PBYTE` | `out` | `8/4B` | Receives the requested property value. |
+| 3 | `pcbOutput` | `DWORD*` | `out` | `8/4B` | Receives the byte length of the property value. |
+| 4 | `ppEnumState` | `PVOID*` | `inout` | `8/4B` | Address of the enumeration state. Initialize it to null before the first call. |
+| 5 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_FAIL`, `NTE_INVALID_PARAMETER`, `STATUS_LONGJUMP`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`
 ```cpp
-std::uint32_t outValueVal{};
-std::int64_t outInt64Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslGetProviderProperty(&outValueVal, 0ULL, 0ULL, 0ULL, &outInt64Val, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, LPCWSTR, PBYTE, DWORD*, PVOID*, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslGetProviderProperty, ProviderFunction>);
 ```
 
 ### `ncrypt!SslGetSessionTicketProtectionHeaderSize`
@@ -4053,220 +4019,215 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `151` | **RVA:** `0x7270` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslhashhandshake)
 
-Returns a handle to the handshake hash. In `ncrypt.dll`, it accepts 5 parameter(s) (`sslProvider`, `handshakeHash`, `input`, `inputBytes` (+1 more)); delegates to `ncrypt!DebugTraceError`; returns `std::int32_t`.
+Adds the specified number of message bytes to a handshake hash. Repeated successful calls extend the same transcript in call order.
 
-- **Internal Behavior / Modes:** Dispatches `switch (hr)` across 14 case(s) (incl. `2`, `3`, `5`, `8`, `14`, `87`); Checks flag/bitmask branch(es): `hr & 0x1FFF0000`.
+- **Internal Behavior / Modes:** Two four-byte updates succeeded on the same TLS 1.2 transcript. An open provider without a hash failed.
 - **Direct Callees:** `ncrypt!DebugTraceError`
 - **Callers (6 across corpus):** `schannel!CTls13ClientHandshake::GenerateBinderEntry`, `schannel!CTls13Context::HashPostHandshakeMessage`, `schannel!CSsl3TlsContext::UpdateHandshakeHash`, `schannel!CTls13ClientContext::UpdateHandshakeHash`, `schannel!CTls13ServerContext::UpdateHandshakeHash`, `schannel!CTls13ServerContext::VerifyBinder`
-- **Signature:** `std::int32_t CBNT_WINAPI SslHashHandshake(std::uintptr_t sslProvider, std::uintptr_t handshakeHash, const std::uint8_t* input, std::uint32_t inputBytes, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslHashHandshake(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_HASH_HANDLE hHandshakeHash, PBYTE pbInput, DWORD cbInput, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `handshakeHash` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying handshake hash. |
-| 2 | `input` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying input input data. |
-| 3 | `inputBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of input bytes. |
-| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hHandshakeHash` | `NCRYPT_HASH_HANDLE` | `inout` | `8/4B` | Open transcript hash associated with this provider. |
+| 2 | `pbInput` | `PBYTE` | `out` | `8/4B` | Record or handshake data to process, limited by cbInput. |
+| 3 | `cbInput` | `DWORD` | `in` | `4/4B` | Number of input bytes to consume. |
+| 4 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `NTE_NOT_FOUND`, `NTE_PERM`, `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `ERROR_DISK_FULL`, `NTE_BUFFER_TOO_SMALL`, `NTE_EXISTS`, `NTE_NOT_SUPPORTED`, `NTE_INTERNAL_ERROR`, `NTE_PROV_DLL_NOT_FOUND`, `NTE_BAD_SIGNATURE`, `NTE_PROVIDER_DLL_FAIL`, `RO_E_CANNOT_ACTIVATE_UNIVERSAL_APPLICATION_SERVER`, `ERROR_INVALID_PASSWORDNAME`, `ERROR_CANCELLED`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_DLL_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeSslHashHandshake(0ULL, 0ULL, nullptr, 0U, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_HASH_HANDLE, PBYTE, DWORD, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslHashHandshake, ProviderFunction>);
 ```
 
 ### `ncrypt!SslImportKey`
 
 **Kind:** `Function` | **Ordinal:** `152` | **RVA:** `0x12030` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslimportkey)
 
-Imports a key into the Secure Sockets Layer protocol (SSL) protocol provider.
+Creates a provider key object from an input blob in a named format. The caller keeps ownership of the input bytes and releases the returned handle with SslFreeObject.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
+- **Internal Behavior / Modes:** A missing provider failed before the opaque blob could result in a key handle.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (11 across corpus):** `schannel!EccKeyFactory::ConstructPeerPublicKey`, `schannel!HybridKeyFactory::ConstructPeerPublicKey`, `schannel!KemKeyFactory::ConstructPeerPublicKey`, `schannel!CSessionCacheServerItem::Deserialize`, `schannel!CSslSerializeHelper::DeserializeContextWorker`, `schannel!CSsl3TlsContext::DhImportPeerPublicKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslImportKey(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint8_t* outputBytes, std::int32_t value)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslImportKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE* phKey, LPCWSTR pszBlobType, PBYTE pbKeyBlob, DWORD cbKeyBlob, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
-| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `phKey` | `NCRYPT_KEY_HANDLE*` | `out` | `8/4B` | Receives an imported key handle on success. |
+| 2 | `pszBlobType` | `LPCWSTR` | `in` | `8/4B` | Null-terminated Unicode identifier of the blob format. |
+| 3 | `pbKeyBlob` | `PBYTE` | `in` | `8/4B` | Input bytes in the format selected by pszBlobType. |
+| 4 | `cbKeyBlob` | `DWORD` | `in` | `4/4B` | Size of the key blob in bytes. |
+| 5 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`
 ```cpp
-std::uint64_t outQwordVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslImportKey(0ULL, &outQwordVal, 0ULL, 0ULL, nullptr, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE*, LPCWSTR, PBYTE, DWORD, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslImportKey, ProviderFunction>);
 ```
 
 ### `ncrypt!SslImportMasterKey`
 
 **Kind:** `Function` | **Ordinal:** `153` | **RVA:** `0x14F60` | **CC:** `stdcall` | **x86 stack:** `36B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslimportmasterkey)
 
-Performs a server-side Secure Sockets Layer protocol (SSL) key exchange operation.
+Imports a protocol master key using the provider, private key, selected suite and encrypted input. A successful call returns a separate master-key handle.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** With an open provider and absent private key the TLS 1.2 request returned no master key.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Callers (2 across corpus):** `schannel!CSslContext::I_RsaGenerateEcdsaSignServerMasterKey`, `schannel!CSslContext::I_RsaGenerateServerMasterKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslImportMasterKey(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::int32_t value2)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslImportMasterKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, NCRYPT_KEY_HANDLE* phMasterKey, DWORD dwProtocol, DWORD dwCipherSuite, PNCryptBufferDesc pParameterList, PBYTE pbEncryptedKey, DWORD cbEncryptedKey, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
-| 5 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 7 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 8 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hPrivateKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Private-key handle associated with the selected provider. |
+| 2 | `phMasterKey` | `NCRYPT_KEY_HANDLE*` | `out` | `8/4B` | Receives the master-key handle on success. |
+| 3 | `dwProtocol` | `DWORD` | `in` | `4/4B` | Protocol version identifier understood by the provider. |
+| 4 | `dwCipherSuite` | `DWORD` | `in` | `4/4B` | Numeric cipher suite identifier for the selected protocol. |
+| 5 | `pParameterList` | `PNCryptBufferDesc` | `in` | `8/4B` | Descriptor for the provider's protocol parameter buffers. |
+| 6 | `pbEncryptedKey` | `PBYTE` | `in` | `8/4B` | Encrypted protocol input to import. |
+| 7 | `cbEncryptedKey` | `DWORD` | `in` | `4/4B` | Length of the encrypted input in bytes. |
+| 8 | `dwFlags` | `DWORD` | `in` | `4/4B` | Selects the server side when importing the encrypted key. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`
 ```cpp
-std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslImportMasterKey(&outValueVal, 0ULL, nullptr, 0U, nullptr, 0ULL, 0ULL, 0, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, NCRYPT_KEY_HANDLE*, DWORD, DWORD, PNCryptBufferDesc, PBYTE, DWORD, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslImportMasterKey, ProviderFunction>);
 ```
 
 ### `ncrypt!SslIncrementProviderReferenceCount`
 
 **Kind:** `Function` | **Ordinal:** `154` | **RVA:** `0x47F0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslincrementproviderreferencecount)
 
-Increments the reference count to a Secure Sockets Layer protocol (SSL) provider instance.
+Retains an open provider across another use. Match a successful call with SslDecrementProviderReferenceCount before releasing the original handle.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Default and named providers both accepted an extra reference. A zero handle returned STATUS_INVALID_HANDLE.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`
 - **Callers (4 across corpus):** `schannel!CCipherSuiteInfo::CCipherSuiteInfo`, `schannel!CSslSerializeHelper::DeserializeContextWorker`, `schannel!CCipherMill::GetAProvider`, `schannel!CCipherMill::ReferenceProvider`
-- **Signature:** `std::int32_t CBNT_WINAPI SslIncrementProviderReferenceCount(std::uint32_t* outValue)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslIncrementProviderReferenceCount(NCRYPT_PROV_HANDLE hSslProvider)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`, `NTE_INVALID_HANDLE`
 ```cpp
-std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslIncrementProviderReferenceCount(&outValueVal);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslIncrementProviderReferenceCount, ProviderFunction>);
 ```
 
 ### `ncrypt!SslLookupCipherLengths`
 
 **Kind:** `Function` | **Ordinal:** `155` | **RVA:** `0x67B0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/ssllookupcipherlengths)
 
-Returns an NCRYPT\_SSL\_CIPHER\_LENGTHS structure that contains the header and trailer lengths of the input protocol, cipher suite, and key type.
+Looks up the record sizes associated with a protocol, cipher suite and key type. The caller supplies storage and its byte length for the result structure.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Both an empty selector and TLS 1.2 suite 0xC02F failed with a missing provider and no destination.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`
 - **Callers (6 across corpus):** `schannel!CCipherMill::ChooseServerCipher`, `schannel!CSsl3TlsClientContext::DigestServerHello`, `schannel!QueryStreamSizes`, `schannel!CSslContext::SetCipherState`, `schannel!CCipherMill::SetServerHelloCipher`, `schannel!SpQueryStreamSizes`
-- **Signature:** `std::int32_t CBNT_WINAPI SslLookupCipherLengths(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uint32_t flags, std::int32_t value)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslLookupCipherLengths(NCRYPT_PROV_HANDLE hSslProvider, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, NCRYPT_SSL_CIPHER_LENGTHS* pCipherLengths, DWORD cbCipherLengths, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 4 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `dwProtocol` | `DWORD` | `in` | `4/4B` | Protocol version identifier understood by the provider. |
+| 2 | `dwCipherSuite` | `DWORD` | `in` | `4/4B` | Numeric cipher suite identifier for the selected protocol. |
+| 3 | `dwKeyType` | `DWORD` | `in` | `4/4B` | Key type to use when interpreting the cipher suite. |
+| 4 | `pCipherLengths` | `NCRYPT_SSL_CIPHER_LENGTHS*` | `out` | `8/4B` | Receives size information for records using the selected cipher. |
+| 5 | `cbCipherLengths` | `DWORD` | `in` | `4/4B` | Size of the caller's cipher-length structure in bytes. |
+| 6 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_NOT_SUPPORTED`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_BAD_FLAGS`, `NTE_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeSslLookupCipherLengths(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0U, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, DWORD, DWORD, DWORD, CbNt::Layers::NCrypt::NCRYPT_SSL_CIPHER_LENGTHS*, DWORD, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslLookupCipherLengths, ProviderFunction>);
 ```
 
 ### `ncrypt!SslLookupCipherSuiteInfo`
 
 **Kind:** `Function` | **Ordinal:** `156` | **RVA:** `0x99A0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/ssllookupciphersuiteinfo)
 
-Retrieves the cipher suite information for a specified protocol, cipher suite, and key type set.
+Writes the provider's description of the selected protocol, cipher suite and key type into caller-owned storage. This lookup does not advance an enumeration.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Without a provider both the TLS 1.2 suite lookup and the empty selector with flag 1 failed.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`
 - **Callers (5 across corpus):** `schannel!QueryStreamSizes`, `schannel!SpQueryConnectionInfoEx`, `schannel!SpQueryKeyInfo`, `schannel!SpQueryStreamSizes`, `schannel!SpUserQueryContextAttributes`
-- **Signature:** `std::int32_t CBNT_WINAPI SslLookupCipherSuiteInfo(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::int32_t value)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslLookupCipherSuiteInfo(NCRYPT_PROV_HANDLE hSslProvider, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, NCRYPT_SSL_CIPHER_SUITE* pCipherSuite, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
-| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
-| 4 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
-| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `dwProtocol` | `DWORD` | `in` | `4/4B` | Protocol version identifier understood by the provider. |
+| 2 | `dwCipherSuite` | `DWORD` | `in` | `4/4B` | Numeric cipher suite identifier for the selected protocol. |
+| 3 | `dwKeyType` | `DWORD` | `in` | `4/4B` | Key type to use when interpreting the cipher suite. |
+| 4 | `pCipherSuite` | `NCRYPT_SSL_CIPHER_SUITE*` | `out` | `8/4B` | Receives provider information for the selected suite. |
+| 5 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeSslLookupCipherSuiteInfo(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, DWORD, DWORD, DWORD, CbNt::Layers::NCrypt::NCRYPT_SSL_CIPHER_SUITE*, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslLookupCipherSuiteInfo, ProviderFunction>);
 ```
 
 ### `ncrypt!SslOpenPrivateKey`
 
 **Kind:** `Function` | **Ordinal:** `157` | **RVA:** `0x15BD0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslopenprivatekey)
 
-Opens a handle to a private key. In `ncrypt.dll`, it accepts 4 parameter(s) (`outValue`, `context`, `contextValue`, `flags`); delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`; returns `std::int32_t`.
+Opens the private key associated with a supplied certificate context through the selected provider. The certificate is borrowed and the resulting handle belongs to the caller.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Without a provider or certificate the request failed with and without a key output location.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!CCipherMill::GetPrivateKeyFromProvider`
-- **Signature:** `std::int32_t CBNT_WINAPI SslOpenPrivateKey(std::uint32_t* outValue, void* context, std::uintptr_t contextValue, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslOpenPrivateKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE* phPrivateKey, PCCERT_CONTEXT pCertContext, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
-| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
-| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `phPrivateKey` | `NCRYPT_KEY_HANDLE*` | `out` | `8/4B` | Receives the opened private-key handle on success. |
+| 2 | `pCertContext` | `PCCERT_CONTEXT` | `in` | `8/4B` | Certificate context identifying the associated private key. |
+| 3 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`
 ```cpp
-std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslOpenPrivateKey(&outValueVal, nullptr, 0ULL, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE*, PCCERT_CONTEXT, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslOpenPrivateKey, ProviderFunction>);
 ```
 
 ### `ncrypt!SslOpenProvider`
 
 **Kind:** `Function` | **Ordinal:** `158` | **RVA:** `0x2320` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslopenprovider)
 
-Opens a handle to the specified Secure Sockets Layer protocol (SSL) protocol provider.
+Opens the named protocol provider. On success, the output holds a reference to the provider and must eventually be released with SslFreeObject. The reserved flags must be zero.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Both a null name and the Microsoft SSL Protocol Provider name opened a provider. Missing output storage or flag 1 was rejected.
 - **Direct Callees:** `bcrypt!BCryptResolveProviders`, `ncrypt!SafeAllocaAllocateFromHeap`, `ntdll!memset`, `ncrypt!LoadProviderEx`, `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`, `ncrypt!UnloadProvider`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `schannel!CreateCachedSslProv`, `schannel!CCipherMill::LoadProviderList`
-- **Signature:** `std::int32_t CBNT_WINAPI SslOpenProvider(void** outPointer, const wchar_t* pszProvider, std::uintptr_t contextValue)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslOpenProvider(NCRYPT_PROV_HANDLE* phSslProvider, LPCWSTR pszProviderName, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
-| 1 | `pszProvider` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying provider. |
-| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 0 | `phSslProvider` | `NCRYPT_PROV_HANDLE*` | `out` | `8/4B` | Receives the open provider handle on success. |
+| 1 | `pszProviderName` | `LPCWSTR` | `in` | `8/4B` | Null-terminated Unicode name of the protocol provider. |
+| 2 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_NO_MEMORY`
 ```cpp
-void* outPointerOut = nullptr;
-const auto res = CbNt::Layers::NCrypt::InvokeSslOpenProvider(&outPointerOut, L"", 0ULL);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE*, LPCWSTR, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslOpenProvider, ProviderFunction>);
 ```
 
 ### `ncrypt!SslProtectSessionTicket`
@@ -4302,30 +4263,29 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `160` | **RVA:** `0x12C10` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslsignhash)
 
-Signs a hash by using the specified private key. In `ncrypt.dll`, it accepts 8 parameter(s) (`sslProvider`, `privateKey`, `hashValue`, `hashValueBytes` (+4 more)); delegates to `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`; returns `std::int32_t`.
+Asks the provider to sign an existing hash value. The input length describes the digest and the separate result length describes the signature.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A 32-byte digest and valid provider still required a signing key. The output buffer was unchanged.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`
 - **Callers (7 across corpus):** `schannel!ComputeSignatureLength`, `schannel!CTls13Handshake<...>::GenerateCertVerifySignature`, `schannel!CSsl3TlsServerContext::RsaGenerateServerExchangeValu`, `schannel!SignDssParams`, `schannel!SignEcdsaParams`
-- **Signature:** `std::int32_t CBNT_WINAPI SslSignHash(std::uintptr_t sslProvider, std::uintptr_t privateKey, const std::uint8_t* hashValue, std::uint32_t hashValueBytes, std::uint8_t* signature, std::uint32_t signatureBytes, std::uint32_t* resultBytes, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslSignHash(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, PBYTE pbHashValue, DWORD cbHashValue, PBYTE pbSignature, DWORD cbSignature, DWORD* pcbResult, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `privateKey` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying private key. |
-| 2 | `hashValue` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying hash value input data. |
-| 3 | `hashValueBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of hash value bytes. |
-| 4 | `signature` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing signature storage. |
-| 5 | `signatureBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of signature bytes. |
-| 6 | `resultBytes` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving result bytes on output. |
-| 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hPrivateKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Private-key handle associated with the selected provider. |
+| 2 | `pbHashValue` | `PBYTE` | `in` | `8/4B` | Digest bytes supplied to the signature operation. |
+| 3 | `cbHashValue` | `DWORD` | `in` | `4/4B` | Size of the hash value in bytes. |
+| 4 | `pbSignature` | `PBYTE` | `out` | `8/4B` | Receives the signature. |
+| 5 | `cbSignature` | `DWORD` | `in` | `4/4B` | Size of the signature buffer in bytes. |
+| 6 | `pcbResult` | `DWORD*` | `out` | `8/4B` | Receives the size in bytes of the result. |
+| 7 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-std::uint32_t resultBytesVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslSignHash(0ULL, 0ULL, nullptr, 0U, nullptr, 0U, &resultBytesVal, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, PBYTE, DWORD, PBYTE, DWORD, DWORD*, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslSignHash, ProviderFunction>);
 ```
 
 ### `ncrypt!SslUnprotectSessionTicket`
@@ -4361,25 +4321,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `162` | **RVA:** `0x1A590` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslverifysignature)
 
-Verifies the specified signature by using the supplied hash and the public key.
+Checks the supplied signature over an existing digest with the supplied public key. Success is reported by the returned status and no output buffer is needed.
 
-- **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
+- **Internal Behavior / Modes:** An absent key failed before any comparison between the supplied digest and signature could establish validity.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!NormalizeNteStatus`
-- **Signature:** `std::int32_t CBNT_WINAPI SslVerifySignature(std::uintptr_t sslProvider, std::uintptr_t publicKey, const std::uint8_t* hashValue, std::uint32_t hashValueBytes, const std::uint8_t* signature, std::uint32_t signatureBytes, std::uint32_t flags)`
+- **Signature:** `SECURITY_STATUS CBNT_WINAPI SslVerifySignature(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPublicKey, PBYTE pbHashValue, DWORD cbHashValue, PBYTE pbSignature, DWORD cbSignature, DWORD dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `publicKey` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying public key. |
-| 2 | `hashValue` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying hash value input data. |
-| 3 | `hashValueBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of hash value bytes. |
-| 4 | `signature` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying signature input data. |
-| 5 | `signatureBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of signature bytes. |
-| 6 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `hSslProvider` | `NCRYPT_PROV_HANDLE` | `in` | `8/4B` | Provider handle obtained from SslOpenProvider. |
+| 1 | `hPublicKey` | `NCRYPT_KEY_HANDLE` | `in` | `8/4B` | Public-key handle associated with the selected provider. |
+| 2 | `pbHashValue` | `PBYTE` | `in` | `8/4B` | Digest bytes supplied to the signature operation. |
+| 3 | `cbHashValue` | `DWORD` | `in` | `4/4B` | Size of the hash value in bytes. |
+| 4 | `pbSignature` | `PBYTE` | `in` | `8/4B` | Signature bytes to compare with the digest. |
+| 5 | `cbSignature` | `DWORD` | `in` | `4/4B` | Size of the signature buffer in bytes. |
+| 6 | `dwFlags` | `DWORD` | `in` | `4/4B` | Reserved for this operation. Pass zero. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `STATUS_LONGJUMP`
+- **Returns:** Returns zero on success. A nonzero SECURITY_STATUS identifies the failure.
+- **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::NCrypt::InvokeSslVerifySignature(0ULL, 0ULL, nullptr, 0U, nullptr, 0U, 0U);
-if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+using ProviderFunction = SECURITY_STATUS(WINAPI*)(NCRYPT_PROV_HANDLE, NCRYPT_KEY_HANDLE, PBYTE, DWORD, PBYTE, DWORD, DWORD);
+static_assert(std::is_same_v<CbNt::Layers::NCrypt::TFnSslVerifySignature, ProviderFunction>);
 ```

@@ -231,7 +231,7 @@ public:
     {
         if (m_fp != nullptr)
         {
-            static_cast<void>(UCRT::Invoke_o_fclose(m_fp));
+            ::CbNt::Testing::ExpectValEq(UCRT::Invoke_o_fclose(m_fp), 0U, "_o_fclose");
         }
         m_fp = next;
     }
@@ -260,7 +260,7 @@ public:
     {
         if (m_fd >= 0)
         {
-            static_cast<void>(UCRT::Invoke_o_close(m_fd));
+            ::CbNt::Testing::ExpectValEq(UCRT::Invoke_o_close(m_fd), 0U, "_o_close");
         }
         m_fd = next;
     }
@@ -289,7 +289,7 @@ public:
     {
         if (m_handle != -1)
         {
-            static_cast<void>(UCRT::Invoke_findclose(m_handle));
+            ::CbNt::Testing::ExpectValEq(UCRT::Invoke_findclose(m_handle), 0U, "_findclose");
         }
         m_handle = next;
     }
@@ -438,11 +438,20 @@ auto WithVaList(Fn fn, ...)
 // 1. Terminating --child-exec workers (9 isolated workers, zero parent impact)
 // ============================================================================
 
-void SuppressChildCrashDialogs() noexcept
+bool SuppressChildCrashDialogs() noexcept
 {
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
-    static_cast<void>(UCRT::Invoke_set_abort_behavior(0U, 3U));
-    static_cast<void>(UCRT::Invoke_set_error_mode(_OUT_TO_STDERR));
+    const auto before = UCRT::Invoke_set_abort_behavior(0U, 0U);
+    const auto previous = UCRT::Invoke_set_abort_behavior(0U, 3U);
+    const auto current = UCRT::Invoke_set_abort_behavior(0U, 0U);
+    if (!before || !previous || !current || *previous != *before || *current != (*before & ~3U))
+    {
+        return false;
+    }
+    const auto mode = UCRT::Invoke_set_error_mode(_REPORT_ERRMODE);
+    const auto prior = UCRT::Invoke_set_error_mode(_OUT_TO_STDERR);
+    const auto check = UCRT::Invoke_set_error_mode(_REPORT_ERRMODE);
+    return mode && prior && check && *mode != -1 && *prior == *mode && *check == _OUT_TO_STDERR;
 }
 
 int ChildWave4Exit()
@@ -477,28 +486,40 @@ int ChildWave4OExit()
 
 int ChildWave4Assert()
 {
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_assert("wave4_assert_cond", "wave4_ucrt.cpp", 101U));
     return 0;
 }
 
 int ChildWave4WAssert()
 {
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_wassert(L"wave4_wassert_cond", L"wave4_ucrt.cpp", 102U));
     return 0;
 }
 
 int ChildWave4InvokeWatson1()
 {
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_invoke_watson(L"w4_expr", L"w4_fn", L"wave4_ucrt.cpp", 201U, 0U));
     return 0;
 }
 
 int ChildWave4InvokeWatson2()
 {
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_invoke_watson(nullptr, nullptr, nullptr, 0U, 0U));
     return 0;
 }
@@ -510,7 +531,10 @@ int ChildWave4InvokeWatson2()
 int ChildWave4CrtStateFpLocale()
 {
     ChildOutcomeTracker v;
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
 
     // A. Floating-point control word & <cfenv> (13 symbols)
     {
@@ -611,36 +635,36 @@ int ChildWave4CrtStateFpLocale()
         const auto prevNh1 = UCRT::Invoke_set_new_handler(std::bit_cast<void*>(&Wave4NewHandlerCallback));
         v.VerifyCond(prevNh1.has_value(), "_set_new_handler[install]");
         v.VerifyValIn(UCRT::Invoke_set_new_mode(0), { 0ULL, 1ULL }, "_set_new_mode[0]");
-        static_cast<void>(UCRT::Invoke_set_new_handler(prevNh1.value_or(nullptr)));
+        ::CbNt::Testing::ExpectValEq(UCRT::Invoke_set_new_handler(prevNh1.value_or(nullptr)), std::bit_cast<void*>(&Wave4NewHandlerCallback), "_set_new_handler");
 
         const auto prevNhO = UCRT::Invoke_o_set_new_handler(std::bit_cast<void*>(&Wave4NewHandlerCallback));
         v.VerifyCond(prevNhO.has_value(), "_o__set_new_handler[install]");
         v.VerifyValIn(UCRT::Invoke_o_set_new_mode(0), { 0ULL, 1ULL }, "_o__set_new_mode[0]");
         v.VerifyEq(UCRT::Invoke_o_callnewh(64U), 0ULL, "_o__callnewh[invokes_handler]");
         v.VerifyCond(g_wave4NewHandlerCount.load(std::memory_order_relaxed) == 1, "_o__callnewh[callback_ran]");
-        static_cast<void>(UCRT::Invoke_o_set_new_handler(prevNhO.value_or(nullptr)));
+        ::CbNt::Testing::ExpectValEq(UCRT::Invoke_o_set_new_handler(prevNhO.value_or(nullptr)), std::bit_cast<void*>(&Wave4NewHandlerCallback), "_o_set_new_handler");
 
         // Invalid parameter handlers (global & thread-local) + _o_set_terminate
         const auto prevTlIph = UCRT::Invoke_set_thread_local_invalid_parameter_handler(
-            std::bit_cast<void*>(&Wave4InvalidParamNoop));
+            &Wave4InvalidParamNoop);
         v.VerifyCond(prevTlIph.has_value(), "_set_thread_local_invalid_parameter_handler[set]");
-        static_cast<void>(UCRT::Invoke_set_thread_local_invalid_parameter_handler(prevTlIph.value_or(nullptr)));
+        ::CbNt::Testing::ExpectValEq(UCRT::Invoke_set_thread_local_invalid_parameter_handler(prevTlIph.value_or(nullptr)), &Wave4InvalidParamNoop, "_set_thread_local_invalid_parameter_handler");
 
         const auto prevOTlIph = UCRT::Invoke_o_set_thread_local_invalid_parameter_handler(
-            std::bit_cast<void*>(&Wave4InvalidParamNoop));
+            &Wave4InvalidParamNoop);
         v.VerifyCond(prevOTlIph.has_value(), "_o__set_thread_local_invalid_parameter_handler[set]");
-        static_cast<void>(UCRT::Invoke_o_set_thread_local_invalid_parameter_handler(prevOTlIph.value_or(nullptr)));
+        ::CbNt::Testing::ExpectValEq(UCRT::Invoke_o_set_thread_local_invalid_parameter_handler(prevOTlIph.value_or(nullptr)), &Wave4InvalidParamNoop, "_o_set_thread_local_invalid_parameter_handler");
 
         const auto prevOIph = UCRT::Invoke_o_set_invalid_parameter_handler(
-            std::bit_cast<void*>(&Wave4InvalidParamNoop));
+            &Wave4InvalidParamNoop);
         v.VerifyCond(prevOIph.has_value(), "_o__set_invalid_parameter_handler[set]");
-        static_cast<void>(UCRT::Invoke_o_set_invalid_parameter_handler(prevOIph.value_or(nullptr)));
+        ::CbNt::Testing::ExpectValEq(UCRT::Invoke_o_set_invalid_parameter_handler(prevOIph.value_or(nullptr)), &Wave4InvalidParamNoop, "_o_set_invalid_parameter_handler");
 
         const auto prevTerm = UCRT::Invoke_o_set_terminate(std::bit_cast<void*>(&Wave4TerminateNoop));
         v.VerifyNonNull(prevTerm, "_o_set_terminate[install]");
         if (prevTerm.has_value())
         {
-            static_cast<void>(UCRT::Invoke_o_set_terminate(*prevTerm));
+            ::CbNt::Testing::ExpectValEq(UCRT::Invoke_o_set_terminate(*prevTerm), std::bit_cast<void*>(&Wave4TerminateNoop), "_o_set_terminate");
         }
 
         // SEH filters with non-matching custom exception code -> EXCEPTION_CONTINUE_SEARCH (0)
@@ -717,7 +741,7 @@ int ChildWave4CrtStateFpLocale()
 
         // _o_raise runs in OS CRT state slot (SIG_DFL for SIGTERM): verify invalid-signal boundary here (-1 sign-extended)
         v.VerifyEq(UCRT::Invoke_o_raise(9999), static_cast<std::uint64_t>(static_cast<std::int64_t>(-1)), "_o_raise[invalid_sig]");
-        static_cast<void>(UCRT::Invokesignal(SIGTERM, nullptr));
+        ::CbNt::Testing::ExpectPtrNull(UCRT::Invokesignal(SIGTERM, nullptr), "signal");
 
         v.VerifyVoid(UCRT::Invokesrand(1337U), "srand[1337]");
         v.VerifyVoid(UCRT::Invoke_o_srand(4242U), "_o_srand[4242]");
@@ -766,7 +790,10 @@ int ChildWave4CrtStateFpLocale()
 int ChildWave4EnvCwdUmaskTmp()
 {
     ChildOutcomeTracker v;
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
 
     Fix::ScopedTempDir tmpDir(L"w4_envcwd");
     v.VerifyCond(tmpDir.Valid(), "tmpDir.Valid");
@@ -958,7 +985,10 @@ int ChildWave4EnvCwdUmaskTmp()
 int ChildWave4StdStreamsRedirected()
 {
     ChildOutcomeTracker v;
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
 
     Fix::ScopedTempDir dir(L"w4_stdio");
     v.VerifyCond(dir.Valid(), "dir.Valid");
@@ -1031,16 +1061,16 @@ int ChildWave4StdStreamsRedirected()
 
     // Redirect stderr to errFile and exercise perror / _wperror / _o__wperror
     v.VerifyNonNull(UCRT::Invokefreopen(errAnsi.c_str(), "w", pStderr), "freopen[stderr]");
-    static_cast<void>(UCRT::Invoke_o_set_errno(ENOENT));
+    ::CbNt::Testing::ExpectValEq(UCRT::Invoke_o_set_errno(ENOENT), 0U, "_o_set_errno");
     v.VerifyVoid(UCRT::Invokeperror("errA"), "perror");
     v.VerifyVoid(UCRT::Invoke_wperror(L"errW"), "_wperror");
     v.VerifyVoid(UCRT::Invoke_o_wperror(L"errOW"), "_o__wperror");
     v.VerifyEq(UCRT::Invoke_o_fflush(pStderr), 0ULL, "flush_stderr");
 
     // Redirect std streams back to NUL before reading/deleting temp files
-    static_cast<void>(UCRT::Invokefreopen("NUL", "r", pStdin));
-    static_cast<void>(UCRT::Invokefreopen("NUL", "w", pStdout));
-    static_cast<void>(UCRT::Invokefreopen("NUL", "w", pStderr));
+    ::CbNt::Testing::ExpectValEq(UCRT::Invokefreopen("NUL", "r", pStdin), pStdin, "freopen");
+    ::CbNt::Testing::ExpectValEq(UCRT::Invokefreopen("NUL", "w", pStdout), pStdout, "freopen");
+    ::CbNt::Testing::ExpectValEq(UCRT::Invokefreopen("NUL", "w", pStderr), pStderr, "freopen");
 
     const auto outBytesA = outFileA.ReadAllBytes();
     const std::string outTextA(outBytesA.begin(), outBytesA.end());
@@ -1064,17 +1094,20 @@ int ChildWave4StdStreamsRedirected()
 int ChildWave4ConioDetached()
 {
     ChildOutcomeTracker v;
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
 
     // Detach any inherited console BEFORE the first conio call so CONIN$/CONOUT$
     // fail immediately with zero interactive console hang in Session 0 or Session 1.
     ::FreeConsole();
 
     const auto prevIph = UCRT::Invoke_set_thread_local_invalid_parameter_handler(
-        std::bit_cast<void*>(&Wave4InvalidParamNoop));
+        &Wave4InvalidParamNoop);
     v.VerifyCond(prevIph.has_value(), "conio_install_tl_iph");
     const auto prevOIph = UCRT::Invoke_o_set_thread_local_invalid_parameter_handler(
-        std::bit_cast<void*>(&Wave4InvalidParamNoop));
+        &Wave4InvalidParamNoop);
     v.VerifyCond(prevOIph.has_value(), "conio_install_o_tl_iph");
 
     // A. Pushback buffer APIs (_ungetch_nolock, _o__ungetch_nolock, _o__ungetwch_nolock)
@@ -1208,8 +1241,8 @@ int ChildWave4ConioDetached()
         v.VerifyEq(rOCws, static_cast<std::uint64_t>(static_cast<std::int64_t>(EOF)), "_o___conio_common_vcwscanf[eof]");
     }
 
-    static_cast<void>(UCRT::Invoke_set_thread_local_invalid_parameter_handler(prevIph.value_or(nullptr)));
-    static_cast<void>(UCRT::Invoke_o_set_thread_local_invalid_parameter_handler(prevOIph.value_or(nullptr)));
+    ::CbNt::Testing::ExpectValEq(UCRT::Invoke_set_thread_local_invalid_parameter_handler(prevIph.value_or(nullptr)), &Wave4InvalidParamNoop, "_set_thread_local_invalid_parameter_handler");
+    ::CbNt::Testing::ExpectValEq(UCRT::Invoke_o_set_thread_local_invalid_parameter_handler(prevOIph.value_or(nullptr)), &Wave4InvalidParamNoop, "_o_set_thread_local_invalid_parameter_handler");
     return v.ExitCode();
 }
 
@@ -1220,7 +1253,10 @@ int ChildWave4ConioDetached()
 int ChildWave4ThreadsSpawnExec()
 {
     ChildOutcomeTracker v;
-    SuppressChildCrashDialogs();
+    if (!SuppressChildCrashDialogs())
+    {
+        return 121;
+    }
 
     // A. _beginthread & _o__beginthread (synchronised via manual-reset Event; handle auto-closed by UCRT)
     {
@@ -2513,6 +2549,7 @@ TEST(FuncMulti_Wave4_UcrtBase_OneCoreAndChild, ChildIsolatedTerminatingExports)
         const auto res = Fix::RunSelfChildProbe(spec, 15000U);
         ASSERT_TRUE(res.launched) << spec << ": " << res.output;
         EXPECT_FALSE(res.timedOut) << spec << ": " << res.output;
+        EXPECT_NE(res.exitCode, 121U) << "CRT setup failed";
         EXPECT_NE(res.exitCode, 0U) << spec << ": " << res.output;
     }
 }

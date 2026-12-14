@@ -21,7 +21,7 @@ Retrieves clipboard broker within the OLE compound/automation (exported by ordin
 | 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOrdinal_800(&outPointerOut);
@@ -39,7 +39,7 @@ Executes OLE compound/automation `rundown clipboard broker` operation in `ole32.
 - **Signature:** `std::int32_t CBNT_WINAPI Ordinal_801()`
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOrdinal_801();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -56,7 +56,7 @@ Initializes clipboard broker within the OLE compound/automation (exported by ord
 - **Signature:** `std::int32_t CBNT_WINAPI Ordinal_803()`
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOrdinal_803();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -77,7 +77,7 @@ Retrieves session clipboard broker within the OLE compound/automation (exported 
 | 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOrdinal_804(&outPointerOut);
@@ -144,7 +144,7 @@ Creates drag operation internal within the OLE compound/automation (exported by 
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOrdinal_822(nullptr, 0U, &outPointerOut);
@@ -628,7 +628,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer2_Disconnect(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -648,7 +648,7 @@ if (auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer2_Disconnect(nullpt
 | 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
 
 - **Returns:** Returns an integer from 1 to n , indicating the value of the new reference count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer2_Release(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -669,7 +669,7 @@ if (res.has_value()) { /* consume *res */ }
 | 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
 
 - **Returns:** Returns an integer from 1 to n , indicating the value of the new reference count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_AddRef(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -712,7 +712,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_Disconnect(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -779,7 +779,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
 
 - **Returns:** Returns an integer from 1 to n , indicating the value of the new reference count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_Release(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -822,7 +822,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 | 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
 
 - **Returns:** Returns the number of server objects connected to the stub.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCStdStubBuffer2_CountRefs(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -843,7 +843,7 @@ if (res.has_value()) { /* consume *res */ }
 | 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCStdStubBuffer2_Disconnect(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -906,7 +906,7 @@ Cleans rot for apartment within the OLE/COM runtime; delegates to `ole32!GetCurr
 - **Signature:** `void CBNT_WINAPI CleanROTForApartment()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCleanROTForApartment(); !res.has_value()) { /* handle load error */ }
 ```
@@ -940,7 +940,7 @@ Increments a global per-process reference count. (Forwarded directly from `ole32
 - **Signature:** `std::uint32_t CBNT_WINAPI CoAddRefServerProcess()`
 
 - **Returns:** The current reference count.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoAddRefServerProcess();
 if (res.has_value()) { /* consume *res */ }
@@ -973,7 +973,7 @@ Executes COM runtime `aic get token for com` operation in `ole32.dll`; delegates
 | 11 | `phNewToken` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ph new token. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* phNewTokenOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeCoAicGetTokenForCOM(nullptr, L"", nullptr, L"", L"", L"", L"", 0U, 0U, 0, nullptr, &phNewTokenOut);
@@ -1034,7 +1034,7 @@ Constructs version within the COM runtime; operates directly in `ole32.dll` with
 - **Signature:** `std::uint32_t CBNT_WINAPI CoBuildVersion()`
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoBuildVersion();
 if (res.has_value()) { /* consume *res */ }
@@ -1486,7 +1486,7 @@ Frees all the DLLs that have been loaded with the CoLoadLibrary function (called
 - **Signature:** `void CBNT_WINAPI CoFreeAllLibraries()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCoFreeAllLibraries(); !res.has_value()) { /* handle load error */ }
 ```
@@ -1507,7 +1507,7 @@ Frees a library that, when loaded, was specified to be freed explicitly. Note Th
 | 0 | `hInst` | `HINSTANCE` | `in` | `8/4B` | A handle to the library module to be freed, as returned by the CoLoadLibrary function. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCoFreeLibrary(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1839,7 +1839,7 @@ Returns a value that is unique to the current thread. CoGetCurrentProcess can be
 - **Signature:** `std::uint32_t CBNT_WINAPI CoGetCurrentProcess()`
 
 - **Returns:** The function returns the unique identifier of the current thread.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoGetCurrentProcess();
 if (res.has_value()) { /* consume *res */ }
@@ -2534,7 +2534,7 @@ Determines whether a remote object is connected to the corresponding in-process 
 | 0 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the controlling IUnknown interface on the remote object. |
 
 - **Returns:** If the object is not remote or if it is remote and still connected, the return value is TRUE ; otherwise, it is FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoIsHandlerConnected(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2555,7 +2555,7 @@ Determines whether the specified CLSID represents an OLE 1 object. (Forwarded di
 | 0 | `rclsid` | `const GUID*` | `in` | `8/4B` | The CLSID to be checked. |
 
 - **Returns:** If the CLSID refers to an OLE 1 object, the return value is TRUE ; otherwise, it is FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoIsOle1Class(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2578,7 +2578,7 @@ Loads a specific DLL into the caller's process. CoLoadLibrary is equivalent to L
 | 1 | `bAutoFree` | `std::int32_t` | `in` | `4/4B` | This parameter is maintained for compatibility with 16-bit applications, but is ignored. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the loaded library; otherwise, it is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t libNameBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeCoLoadLibrary(libNameBuf, 0);
@@ -2763,7 +2763,7 @@ Called by the server to find out about the client that invoked the method execut
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pAuthnSvc` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authentication service. This will be a single value taken from the authentication service constants . If the caller specifies NULL , the current authentication service is not retrieved. |
 | 1 | `pAuthzSvc` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authorization service. This will be a single value taken from the authorization constants . If the caller specifies NULL , the current authorization service is not retrieved. |
-| 2 | `pServerPrincName` | `void*` | `out, opt` | `8/4B` | The current principal name. The string will be allocated by the callee using CoTaskMemAlloc , and must be freed by the caller using CoTaskMemFree . |
+| 2 | `pServerPrincName` | `wchar_t**` | `out, opt` | `8/4B` | The current principal name. The string will be allocated by the callee using CoTaskMemAlloc , and must be freed by the caller using CoTaskMemFree . |
 | 3 | `pAuthnLevel` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authentication level. This will be a single value taken from the authentication level constants . If the caller specifies NULL , the current authentication level is not retrieved. |
 | 4 | `pImpLevel` | `std::uint32_t*` | `out, opt` | `8/4B` | This parameter must be NULL . |
 | 5 | `pPrivs` | `void*` | `out, opt` | `8/4B` | A pointer to a handle that receives the privilege information for the client application. |
@@ -2777,7 +2777,7 @@ std::uint32_t pAuthzSvcVal{};
 std::uint32_t pAuthnLevelVal{};
 std::uint32_t pImpLevelVal{};
 std::uint32_t pCapabilitiesVal{};
-const auto res = CbNt::Layers::Ole32::InvokeCoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities);
+const auto res = CbNt::Layers::Ole32::InvokeCoQueryClientBlanket(&pAuthnSvcVal, &pAuthzSvcVal, nullptr, &pAuthnLevelVal, &pImpLevelVal, nullptr, &pCapabilitiesVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -2796,7 +2796,7 @@ Retrieves the authentication information the client uses to make calls on the sp
 | 0 | `pProxy` | `void*` | `in` | `8/4B` | A pointer indicating the proxy to query. This parameter cannot be NULL . For more information, see the Remarks section. |
 | 1 | `pwAuthnSvc` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authentication service. This will be a single value taken from the authentication service constants . This parameter cannot be NULL . |
 | 2 | `pAuthzSvc` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authorization service. This will be a single value taken from the authorization constants . If the caller specifies NULL , the current authorization service is not retrieved. |
-| 3 | `pServerPrincName` | `void*` | `out, opt` | `8/4B` | The current principal name. The string will be allocated by the callee using CoTaskMemAlloc , and must be freed by the caller using CoTaskMemFree . |
+| 3 | `pServerPrincName` | `wchar_t**` | `out, opt` | `8/4B` | The current principal name. The string will be allocated by the callee using CoTaskMemAlloc , and must be freed by the caller using CoTaskMemFree . |
 | 4 | `pAuthnLevel` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authentication level. This will be a single value taken from the authentication level constants . If the caller specifies NULL , the current authentication level is not retrieved. |
 | 5 | `pImpLevel` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current impersonation level. This will be a single value taken from the impersonation level constants . If the caller specifies NULL , the current impersonation level is not retrieved. |
 | 6 | `pAuthInfo` | `void*` | `out, opt` | `8/4B` | A pointer to a handle that receives the identity of the client that was passed to the last IClientSecurity::SetBlanket call (or the default value). |
@@ -2810,7 +2810,7 @@ std::uint32_t pAuthzSvcVal{};
 std::uint32_t pAuthnLevelVal{};
 std::uint32_t pImpLevelVal{};
 std::uint32_t pCapabilitesVal{};
-const auto res = CbNt::Layers::Ole32::InvokeCoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites);
+const auto res = CbNt::Layers::Ole32::InvokeCoQueryProxyBlanket(nullptr, &pwAuthnSvcVal, &pAuthzSvcVal, nullptr, &pAuthnLevelVal, &pImpLevelVal, nullptr, &pCapabilitesVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -2829,7 +2829,7 @@ Build 26340 `COM runtime` constant-return stub for `query release object` in `ol
 | 0 | `targetObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing target object storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoQueryReleaseObject(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3092,7 +3092,7 @@ Decrements the global per-process reference count. (Forwarded directly from `ole
 - **Signature:** `std::uint32_t CBNT_WINAPI CoReleaseServerProcess()`
 
 - **Returns:** If the server application should initiate its cleanup, the function returns 0; otherwise, the function returns a nonzero value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoReleaseServerProcess();
 if (res.has_value()) { /* consume *res */ }
@@ -3403,7 +3403,7 @@ Changes the size of a previously allocated block of task memory. (Forwarded dire
 | 1 | `cb` | `std::size_t` | `in` | `8/4B` | The size of the memory block to be reallocated, in bytes. This parameter can be 0, as discussed in Remarks. |
 
 - **Returns:** If the function succeeds, it returns the reallocated memory block. Otherwise, it returns NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoTaskMemRealloc(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3506,7 +3506,7 @@ Executes COM runtime `unloading wow` operation in `ole32.dll`; delegates to `com
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeCoUnloadingWOW(0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -3619,7 +3619,7 @@ Executes COM runtime `vrf release thread state` operation in `combase.dll`; dele
 | 0 | `block` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing block storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeCoVrfReleaseThreadState(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3693,7 +3693,7 @@ Build 26340 `COM runtime` constant-return stub for `m ps ndr dll can unload now`
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeComPs_NdrDllCanUnloadNow(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3748,7 +3748,7 @@ Executes COM runtime `m ps ndr dll register proxy` operation in `ole32.dll`; del
 | 4 | `rgiidNoMarshal` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned rgiid no marshal. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* pProxyFileListOut = nullptr;
 void* rgiidNoCallFrameOut = nullptr;
@@ -3776,7 +3776,7 @@ Executes COM runtime `m ps ndr dll unregister proxy` operation in `ole32.dll`; d
 | 4 | `rgiidNoMarshal` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned rgiid no marshal. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* pProxyFileListOut = nullptr;
 void* rgiidNoCallFrameOut = nullptr;
@@ -4212,7 +4212,7 @@ Deletes pattern and extension tables within the OLE/COM runtime; delegates to `o
 - **Signature:** `void CBNT_WINAPI DeletePatternAndExtensionTables()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeDeletePatternAndExtensionTables(); !res.has_value()) { /* handle load error */ }
 ```
@@ -4251,7 +4251,7 @@ Executes Modern COM/WinRT runtime `dll debug object rpc hook` operation in `comb
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeDllDebugObjectRPCHook(0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4300,7 +4300,7 @@ Executes OLE/COM runtime `dll get class object wow` operation in `ole32.dll`; de
 | 2 | `ppv` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppv storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeDllGetClassObjectWOW(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4364,7 +4364,7 @@ Executes OLE/COM runtime `drag drop set fdt` operation in `ole32.dll`; invoked b
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeDragDropSetFDT(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4523,7 +4523,7 @@ The GetConvertStg function returns the current value of the convert bit for the 
 | 0 | `pStg` | `void*` | `in` | `8/4B` | IStorage pointer to the storage object from which the convert bit is to be retrieved. |
 
 - **Returns:** IStorage::OpenStream , IStorage::OpenStorage , and ISequentialStream::Read storage and stream access errors.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeGetConvertStg(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4544,7 +4544,7 @@ Retrieves document bit stg within the OLE/COM runtime; delegates to `coml2!GetDo
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeGetDocumentBitStg(0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4590,7 +4590,7 @@ The GetHGlobalFromILockBytes function retrieves a global memory handle to a byte
 | 1 | `phglobal` | `HGLOBAL*` | `out` | `8/4B` | Pointer to the current memory handle used by the specified byte-array object. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeGetHGlobalFromILockBytes(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -4702,7 +4702,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -4724,7 +4724,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HACCEL*` | `in` | `8/4B` | Pointer (`HACCEL*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -5082,7 +5082,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
     void* hBRUSHOut = nullptr;
@@ -5105,7 +5105,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
     void* hBRUSHOut = nullptr;
@@ -5297,7 +5297,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HDC*` | `in` | `8/4B` | Pointer (`HDC*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHDC_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -5463,7 +5463,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
     void* hENHMETAFILEOut = nullptr;
@@ -5486,7 +5486,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
     void* hENHMETAFILEOut = nullptr;
@@ -5510,7 +5510,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hENHMETAFILEOut = nullptr;
@@ -5535,7 +5535,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hENHMETAFILEOut = nullptr;
@@ -5560,7 +5560,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hENHMETAFILEOut = nullptr;
@@ -5585,7 +5585,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hENHMETAFILEOut = nullptr;
@@ -5610,7 +5610,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hENHMETAFILEOut = nullptr;
@@ -5635,7 +5635,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hENHMETAFILEOut = nullptr;
@@ -5853,7 +5853,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHICON_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -5875,7 +5875,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HICON*` | `in` | `8/4B` | Pointer (`HICON*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHICON_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -6041,7 +6041,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHMENU_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -6063,7 +6063,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HMENU*` | `in` | `8/4B` | Pointer (`HMENU*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHMENU_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -6229,7 +6229,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
     void* userObjectOut = nullptr;
@@ -6252,7 +6252,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
     void* userObjectOut = nullptr;
@@ -6276,7 +6276,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* userObjectOut = nullptr;
@@ -6301,7 +6301,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* userObjectOut = nullptr;
@@ -6326,7 +6326,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* userObjectOut = nullptr;
@@ -6351,7 +6351,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* userObjectOut = nullptr;
@@ -6376,7 +6376,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* userObjectOut = nullptr;
@@ -6401,7 +6401,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `userObject` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned user object. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* userObjectOut = nullptr;
@@ -6425,7 +6425,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
     void* hMETAFILEOut = nullptr;
@@ -6448,7 +6448,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
     void* hMETAFILEOut = nullptr;
@@ -6472,7 +6472,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hMETAFILEOut = nullptr;
@@ -6497,7 +6497,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hMETAFILEOut = nullptr;
@@ -6522,7 +6522,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hMETAFILEOut = nullptr;
@@ -6547,7 +6547,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hMETAFILEOut = nullptr;
@@ -6572,7 +6572,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hMETAFILEOut = nullptr;
@@ -6597,7 +6597,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 void* hMETAFILEOut = nullptr;
@@ -6621,7 +6621,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -6643,7 +6643,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HMONITOR*` | `in` | `8/4B` | Pointer (`HMONITOR*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7195,7 +7195,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHWND_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7217,7 +7217,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 1 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHWND_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7239,7 +7239,7 @@ Executes OLE/COM runtime `hwnd user free64 ext` operation in `ole32.dll`; delega
 | 1 | `hWND` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned wnd. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
     void* hWNDOut = nullptr;
@@ -7263,7 +7263,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `userObject` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeHWND_UserFreeExt(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -7650,7 +7650,7 @@ Determines whether two GUIDs are equal. In `ole32.dll`, it accepts 2 parameter(s
 | 1 | `rguid2` | `std::uint64_t*` | `in` | `8/4B` | The second GUID. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::uint64_t rguid1Val{};
 std::uint64_t rguid2Val{};
@@ -7697,7 +7697,7 @@ Build 26340 `OLE/COM runtime` constant-return stub for `is valid iid` in `ole32.
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeIsValidIid(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7718,7 +7718,7 @@ Tests whether valid interface within the OLE/COM runtime; invoked by `ole32!CDAH
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeIsValidInterface(0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7740,7 +7740,7 @@ Build 26340 `OLE/COM runtime` constant-return stub for `is valid ptr in` in `ole
 | 1 | `cb` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of cb. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeIsValidPtrIn(nullptr, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7762,7 +7762,7 @@ Build 26340 `OLE/COM runtime` constant-return stub for `is valid ptr out` in `ol
 | 1 | `cb` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of cb. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeIsValidPtrOut(nullptr, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -7885,7 +7885,7 @@ Executes RPC/NDR marshaling `ole initialize extension` operation in `combase.dll
 | 1 | `outPointer2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer2. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* outPointerOut = nullptr;
 void* outPointer2Out = nullptr;
@@ -7904,7 +7904,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction10()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction10(); !res.has_value()) { /* handle load error */ }
 ```
@@ -7920,7 +7920,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction11()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction11(); !res.has_value()) { /* handle load error */ }
 ```
@@ -7936,7 +7936,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction12()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction12(); !res.has_value()) { /* handle load error */ }
 ```
@@ -7952,7 +7952,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction13()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction13(); !res.has_value()) { /* handle load error */ }
 ```
@@ -7968,7 +7968,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction14()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction14(); !res.has_value()) { /* handle load error */ }
 ```
@@ -7984,7 +7984,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction15()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction15(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8000,7 +8000,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction16()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction16(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8016,7 +8016,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction17()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction17(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8032,7 +8032,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction18()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction18(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8048,7 +8048,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction19()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction19(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8064,7 +8064,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction20()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction20(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8080,7 +8080,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction21()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction21(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8096,7 +8096,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction22()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction22(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8112,7 +8112,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction23()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction23(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8128,7 +8128,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction24()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction24(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8144,7 +8144,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction25()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction25(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8160,7 +8160,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction26()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction26(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8176,7 +8176,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction27()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction27(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8192,7 +8192,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction28()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction28(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8208,7 +8208,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction29()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction29(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8224,7 +8224,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction3()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction3(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8240,7 +8240,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction30()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction30(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8256,7 +8256,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction31()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction31(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8272,7 +8272,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction32()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction32(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8288,7 +8288,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction4()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction4(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8304,7 +8304,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction5()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction5(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8320,7 +8320,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction6()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction6(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8336,7 +8336,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction7()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction7(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8352,7 +8352,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction8()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction8(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8368,7 +8368,7 @@ COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface meth
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction9()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction9(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8384,7 +8384,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient10()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient10(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8400,7 +8400,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient11()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient11(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8416,7 +8416,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient12()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient12(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8432,7 +8432,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient13()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient13(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8448,7 +8448,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient14()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient14(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8464,7 +8464,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient15()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient15(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8480,7 +8480,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient16()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient16(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8496,7 +8496,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient17()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient17(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8512,7 +8512,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient18()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient18(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8528,7 +8528,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient19()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient19(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8544,7 +8544,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient20()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient20(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8560,7 +8560,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient21()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient21(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8576,7 +8576,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient22()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient22(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8592,7 +8592,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient23()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient23(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8608,7 +8608,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient24()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient24(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8624,7 +8624,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient25()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient25(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8640,7 +8640,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient26()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient26(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8656,7 +8656,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient27()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient27(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8672,7 +8672,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient28()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient28(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8688,7 +8688,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient29()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient29(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8704,7 +8704,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient3()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient3(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8720,7 +8720,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient30()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient30(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8736,7 +8736,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient31()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient31(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8752,7 +8752,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient32()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient32(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8768,7 +8768,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient4()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient4(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8784,7 +8784,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient5()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient5(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8800,7 +8800,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient6()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient6(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8816,7 +8816,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient7()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient7(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8832,7 +8832,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient8()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient8(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8848,7 +8848,7 @@ COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual meth
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient9()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient9(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8871,7 +8871,7 @@ Executes OLE compound/automation `32 dll get class object` operation in `ole32.d
 | 2 | `ppv` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppv storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOle32DllGetClassObject(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -8887,7 +8887,7 @@ This function is obsolete. In `ole32.dll`, it takes no parameters; returns `std:
 - **Signature:** `std::uint32_t CBNT_WINAPI OleBuildVersion()`
 
 - **Returns:** Obsolete.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleBuildVersion();
 if (res.has_value()) { /* consume *res */ }
@@ -9818,16 +9818,16 @@ Enables Windows Information Protection enlightened applications to retrieve an I
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `dataObject` | `void**` | `out` | `8/4B` | Address of IDataObject pointer variable that receives the interface pointer to the clipboard data object. |
-| 1 | `dataEnterpriseId` | `void*` | `out` | `8/4B` | The enterprise id of the application that set the clipboard data. If the data is personal, this will be an empty string. |
-| 2 | `sourceDescription` | `void*` | `out` | `8/4B` | The description of the application that set the clipboard. |
-| 3 | `targetDescription` | `void*` | `out` | `8/4B` | The description of the caller's application to be used in auditing. |
-| 4 | `dataDescription` | `void*` | `out` | `8/4B` | The description of the data object to be used in auditing. |
+| 1 | `dataEnterpriseId` | `wchar_t**` | `out` | `8/4B` | The enterprise id of the application that set the clipboard data. If the data is personal, this will be an empty string. |
+| 2 | `sourceDescription` | `wchar_t**` | `out` | `8/4B` | The description of the application that set the clipboard. |
+| 3 | `targetDescription` | `wchar_t**` | `out` | `8/4B` | The description of the caller's application to be used in auditing. |
+| 4 | `dataDescription` | `wchar_t**` | `out` | `8/4B` | The description of the data object to be used in auditing. |
 
 - **Returns:** This function returns S_OK on success. Other possible values include the following.
 - **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* dataObjectOut = nullptr;
-const auto res = CbNt::Layers::Ole32::InvokeOleGetClipboardWithEnterpriseInfo(void** dataObject, wchar_t** dataEnterpriseId, wchar_t** sourceDescription, wchar_t** targetDescription, wchar_t** dataDescription);
+const auto res = CbNt::Layers::Ole32::InvokeOleGetClipboardWithEnterpriseInfo(&dataObjectOut, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -9897,7 +9897,7 @@ Retrieves package clipboard owner within the OLE compound/automation; delegates 
 | 0 | `ppszPackageFullName` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned ppsz package full name. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t* ppszPackageFullNameOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeOleGetPackageClipboardOwner(&ppszPackageFullNameOut);
@@ -9967,7 +9967,7 @@ Initializes wow within the OLE compound/automation; delegates to `ole32!UploadSQ
 | 1 | `wowThunk` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing wow thunk storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleInitializeWOW(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10011,7 +10011,7 @@ Determines whether a compound document object is currently in the running state.
 | 0 | `pObject` | `void*` | `in` | `8/4B` | Pointer to the IOleObject interface on the object of interest. |
 
 - **Returns:** The return value is TRUE if the object is running; otherwise, it is FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleIsRunning(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10364,12 +10364,12 @@ Gets the user type of the specified class from the registry. Developers of custo
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `clsid` | `const GUID*` | `in` | `8/4B` | The CLSID of the class for which the user type is to be requested. |
 | 1 | `dwFormOfType` | `std::uint32_t` | `in` | `4/4B` | The form of the user-presentable string. Possible values are taken from the enumeration USERCLASSTYPE . |
-| 2 | `pszUserType` | `void*` | `out` | `8/4B` | A pointer to a string that receives the user type. |
+| 2 | `pszUserType` | `wchar_t**` | `out` | `8/4B` | A pointer to a string that receives the user type. |
 
 - **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`, `REGDB_E_INVALIDVALUE`, `E_UNEXPECTED`, `ERROR_ACCESS_DENIED`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::Ole32::InvokeOleRegGetUserType(const GUID* clsid, std::uint32_t dwFormOfType, wchar_t** pszUserType);
+const auto res = CbNt::Layers::Ole32::InvokeOleRegGetUserType(nullptr, 0U, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -10385,7 +10385,7 @@ Releases enum verb cache within the OLE compound/automation; invoked by `combase
 - **Signature:** `std::int32_t CBNT_WINAPI OleReleaseEnumVerbCache()`
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeOleReleaseEnumVerbCache();
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10734,7 +10734,7 @@ Executes COM property variant/storage `sys alloc string` operation in `ole32.dll
 | 0 | `str` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str. |
 
 - **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokePropSysAllocString(L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10755,7 +10755,7 @@ Executes COM property variant/storage `sys free string` operation in `ole32.dll`
 | 0 | `bstr` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for bstr. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     wchar_t bstrBuf[64]{};
 if (auto res = CbNt::Layers::Ole32::InvokePropSysFreeString(bstrBuf); !res.has_value()) { /* handle load error */ }
@@ -10870,7 +10870,7 @@ The ReadClassStm function reads the CLSID previously written to a stream object 
 | 1 | `pclsid` | `GUID*` | `out` | `8/4B` | A pointer to where the CLSID is to be written. |
 
 - **Returns:** This function also returns any of the error values returned by the ISequentialStream::Read method.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeReadClassStm(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -10891,12 +10891,12 @@ The ReadFmtUserTypeStg function returns the clipboard format and user type previ
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pstg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the storage object from which the information is to be read. |
 | 1 | `pcf` | `std::uint16_t*` | `out` | `8/4B` | Pointer to where the clipboard format is to be written on return. It can be NULL , indicating the format is of no interest to the caller. |
-| 2 | `userType` | `void*` | `out` | `8/4B` | Address of LPWSTR pointer variable that receives a pointer to the null-terminated Unicode user-type string. |
+| 2 | `userType` | `wchar_t**` | `out` | `8/4B` | Address of LPWSTR pointer variable that receives a pointer to the null-terminated Unicode user-type string. |
 
 - **Returns:** This function supports the standard return values E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY, in addition to the following: This function also returns any of the error values returned by the ISequentialStream::Read method.
 - **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`
 ```cpp
-const auto res = CbNt::Layers::Ole32::InvokeReadFmtUserTypeStg(void* pstg, std::uint16_t* pcf, wchar_t** userType);
+const auto res = CbNt::Layers::Ole32::InvokeReadFmtUserTypeStg(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -10949,7 +10949,7 @@ Reads storage properties within the OLE/COM runtime; delegates to `coml2!ReadCla
 | 1 | `pclsid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pclsid storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeReadStorageProperties(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -11136,7 +11136,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeSNB_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -11158,7 +11158,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeSNB_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -11181,7 +11181,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSNB_UserMarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -11205,7 +11205,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSNB_UserMarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -11229,7 +11229,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSNB_UserSize(&rpcFlagsVal, 0U, nullptr);
@@ -11253,7 +11253,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSNB_UserSize64(&rpcFlagsVal, 0U, nullptr);
@@ -11277,7 +11277,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSNB_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -11301,7 +11301,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSNB_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -11325,7 +11325,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserFree(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -11348,7 +11348,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t rpcFlagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserFree64(&rpcFlagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -11371,7 +11371,7 @@ MIDL user-marshal helper in `ole32.dll` that releases unmarshaled resources owne
 | 1 | `object` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
     std::uint32_t flagsVal{};
 if (auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserFreeExt(&flagsVal, nullptr); !res.has_value()) { /* handle load error */ }
@@ -11395,7 +11395,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserMarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -11420,7 +11420,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserMarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -11445,7 +11445,7 @@ MIDL user-marshal helper in `ole32.dll` that serializes into an NDR wire buffer 
 | 2 | `object` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t flagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserMarshalExt(&flagsVal, nullptr, nullptr);
@@ -11470,7 +11470,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserSize(&rpcFlagsVal, 0U, nullptr);
@@ -11495,7 +11495,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserSize64(&rpcFlagsVal, 0U, nullptr);
@@ -11520,7 +11520,7 @@ MIDL user-marshal helper in `ole32.dll` that computes the NDR wire buffer size r
 | 2 | `object` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t flagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserSizeExt(&flagsVal, 0U, nullptr);
@@ -11545,7 +11545,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserUnmarshal(&rpcFlagsVal, nullptr, nullptr);
@@ -11570,7 +11570,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `userObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing user object storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t rpcFlagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserUnmarshal64(&rpcFlagsVal, nullptr, nullptr);
@@ -11595,7 +11595,7 @@ MIDL user-marshal helper in `ole32.dll` that deserializes from an NDR wire buffe
 | 2 | `object` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t flagsVal{};
 const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserUnmarshalExt(&flagsVal, nullptr, nullptr);
@@ -11685,7 +11685,7 @@ Executes Security Reference Monitor `t oleaut module` operation in `ole32.dll`; 
 | 0 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeSetOleautModule(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -11705,7 +11705,7 @@ Executes Security Reference Monitor `t wow thunk global ptr` operation in `ole32
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeSetWOWThunkGlobalPtr(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -11825,7 +11825,7 @@ The StgCreateDocfile function creates a new compound file storage object using t
 | 3 | `ppstgOpen` | `void**` | `out` | `8/4B` | A pointer to the location of the IStorage pointer to the new storage object. |
 
 - **Returns:** StgCreateDocfile can also return any file system errors or system errors wrapped in an HRESULT . For more information, see Error Handling Strategies and Handling Unknown Errors .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppstgOpenOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeStgCreateDocfile(L"", 0U, 0U, &ppstgOpenOut);
@@ -11851,7 +11851,7 @@ The StgCreateDocfileOnILockBytes function creates and opens a new compound file 
 | 3 | `ppstgOpen` | `void**` | `out` | `8/4B` | A pointer to the location of the IStorage pointer on the new storage object. |
 
 - **Returns:** The StgCreateDocfileOnILockBytes function can also return any file system errors, or system errors wrapped in an HRESULT , or ILockBytes interface error return values. For more information, see Error Handling Strategies and Handling Unknown Errors .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppstgOpenOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeStgCreateDocfileOnILockBytes(nullptr, 0U, 0U, &ppstgOpenOut);
@@ -11933,7 +11933,7 @@ The StgCreateStorageEx function creates a new storage object using a provided im
 | 7 | `ppObjectOpen` | `void**` | `out` | `8/4B` | A pointer to an interface pointer variable that receives a pointer for an interface on the new storage object; contains NULL if operation failed. |
 
 - **Returns:** This function can also return any file system errors or system errors wrapped in an HRESULT . For more information, see Error Handling Strategies and Handling Unknown Errors .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppObjectOpenOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeStgCreateStorageEx(L"", 0U, 0U, 0U, nullptr, nullptr, nullptr, &ppObjectOpenOut);
@@ -12024,7 +12024,7 @@ The StgIsStorageILockBytes function indicates whether the specified byte array c
 | 0 | `plkbyt` | `void*` | `in` | `8/4B` | ILockBytes pointer to the byte array to be examined. |
 
 - **Returns:** This function can also return any file system errors, or system errors wrapped in an HRESULT , or ILockBytes interface error return values. See Error Handling Strategies and Handling Unknown Errors
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeStgIsStorageILockBytes(nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12103,7 +12103,7 @@ The StgOpenStorage function opens an existing root storage object in the file sy
 | 5 | `ppstgOpen` | `void**` | `out` | `8/4B` | A pointer to a IStorage * pointer variable that receives the interface pointer to the opened storage. |
 
 - **Returns:** The StgOpenStorage function can also return any file system errors or system errors wrapped in an HRESULT . For more information, see Error Handling Strategies and Handling Unknown Errors .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppstgOpenOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeStgOpenStorage(L"", nullptr, 0U, nullptr, 0U, &ppstgOpenOut);
@@ -12133,7 +12133,7 @@ The StgOpenStorageEx function opens an existing root storage object in the file 
 | 7 | `ppObjectOpen` | `void**` | `out` | `8/4B` | The address of an interface pointer variable that receives a pointer for an interface on the storage object opened; contains NULL if operation failed. |
 
 - **Returns:** This function can also return any file system errors or system errors wrapped in an HRESULT . For more information, see Error Handling Strategies and Handling Unknown Errors .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppObjectOpenOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeStgOpenStorageEx(L"", 0U, 0U, 0U, nullptr, nullptr, nullptr, &ppObjectOpenOut);
@@ -12160,7 +12160,7 @@ Opens a handle or reference to storage on handle within the COM structured stora
 | 5 | `ppObjectOpen` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned object open. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppObjectOpenOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeStgOpenStorageOnHandle(0ULL, 0ULL, 0ULL, 0ULL, nullptr, &ppObjectOpenOut);
@@ -12188,7 +12188,7 @@ The StgOpenStorageOnILockBytes function opens an existing storage object that do
 | 5 | `ppstgOpen` | `void**` | `out` | `8/4B` | Points to the location of an IStorage pointer to the opened storage on successful return. |
 
 - **Returns:** The StgOpenStorageOnILockBytes function can also return any file system errors, or system errors wrapped in an HRESULT , or ILockBytes interface error return values. See Error Handling Strategies and Handling Unknown Errors .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppstgOpenOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeStgOpenStorageOnILockBytes(nullptr, nullptr, 0U, nullptr, 0U, &ppstgOpenOut);
@@ -12213,7 +12213,7 @@ The StgPropertyLengthAsVariant function examines a SERIALIZEDPROPERTYVALUE and r
 | 3 | `bReserved` | `std::uint8_t` | `in` | `1/1B` | Reserved. Must be 0. |
 
 - **Returns:** Returns the amount of memory the property would occupy as a PROPVARIANT .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeStgPropertyLengthAsVariant(nullptr, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12237,7 +12237,7 @@ The StgSetTimes function sets the creation, access, and modification times of th
 | 3 | `pmtime` | `const FILETIME*` | `in` | `8/4B` | Pointer to the new value for the modification time. |
 
 - **Returns:** The StgSetTimes function can also return any file system errors or system errors wrapped in an HRESULT . See Error Handling Strategies and Handling Unknown Errors .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeStgSetTimes(L"", nullptr, nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12283,7 +12283,7 @@ Converts a globally unique identifier (GUID) into a string of printable characte
 | 2 | `cchMax` | `std::int32_t` | `in` | `4/4B` | The number of characters available in the lpsz buffer. |
 
 - **Returns:** If the function succeeds, the return value is the number of characters in the returned string, including the null terminator. If the buffer is too small to contain the string, the return value is 0.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t strBuf[64]{};
 const auto res = CbNt::Layers::Ole32::InvokeStringFromGUID2(nullptr, strBuf, 0);
@@ -12303,12 +12303,12 @@ Converts an interface identifier into a string of printable characters. (Forward
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `rclsid` | `const GUID*` | `in` | `8/4B` | The interface identifier to be converted. |
-| 1 | `outStr` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives a pointer to the resulting string. The string that represents rclsid includes enclosing braces. |
+| 1 | `outStr` | `wchar_t**` | `out` | `8/4B` | The address of a pointer variable that receives a pointer to the resulting string. The string that represents rclsid includes enclosing braces. |
 
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`
 ```cpp
-const auto res = CbNt::Layers::Ole32::InvokeStringFromIID(const GUID* rclsid, wchar_t** outStr);
+const auto res = CbNt::Layers::Ole32::InvokeStringFromIID(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12344,7 +12344,7 @@ Updates process tracing within the Modern COM/WinRT runtime; delegates to `comba
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeUpdateProcessTracing(0U, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12466,7 +12466,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 0 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserFree(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -12486,7 +12486,7 @@ MIDL user-marshal helper in `combase.dll` that releases unmarshaled resources ow
 | 0 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserFree64(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -12561,7 +12561,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | 4 | `riid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing riid storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserSize(0ULL, 0U, 0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12586,7 +12586,7 @@ MIDL user-marshal helper in `combase.dll` that computes the NDR wire buffer size
 | 4 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserSize64(nullptr, 0U, 0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12610,7 +12610,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 3 | `IId` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing i id storage. |
 
 - **Returns:** `const std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* ppIfOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserUnmarshal(nullptr, nullptr, &ppIfOut, nullptr);
@@ -12635,7 +12635,7 @@ MIDL user-marshal helper in `combase.dll` that deserializes from an NDR wire buf
 | 3 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
 
 - **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 void* iUnknownOut = nullptr;
 const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserUnmarshal64(nullptr, nullptr, &iUnknownOut, nullptr);
@@ -12659,7 +12659,7 @@ The WriteClassStg function stores the specified class identifier (CLSID) in a st
 | 1 | `rclsid` | `const GUID*` | `in` | `8/4B` | Pointer to the CLSID to be stored with the object. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeWriteClassStg(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -12682,7 +12682,7 @@ The WriteClassStm function stores the specified CLSID in the stream.
 | 1 | `rclsid` | `const GUID*` | `in` | `8/4B` | Specifies the CLSID to write to the stream. |
 
 - **Returns:** This function returns HRESULT.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Ole32::InvokeWriteClassStm(nullptr, nullptr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }

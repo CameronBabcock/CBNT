@@ -117,7 +117,7 @@ Releases completion list message within the ALPC inter-process messaging; invoke
 | 1 | `PortMessage` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying port message. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeAlpcFreeCompletionListMessage(0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -139,7 +139,7 @@ Retrieves completion list last message information within the ALPC inter-process
 | 2 | `LastCallbackId` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying last callback id. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeAlpcGetCompletionListLastMessageInformation(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -160,7 +160,7 @@ Retrieves completion list message attributes within the ALPC inter-process messa
 | 1 | `Message` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying message. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeAlpcGetCompletionListMessageAttributes(0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -250,7 +250,7 @@ Retrieves outstanding completion list message count within the ALPC inter-proces
 | 0 | `CompletionList` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying completion list. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeAlpcGetOutstandingCompletionListMessageCount(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -292,7 +292,7 @@ Build 26340 `ALPC inter-process messaging` constant-return stub for `max allowed
 - **Signature:** `ULONG AlpcMaxAllowedMessageLength()`
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeAlpcMaxAllowedMessageLength();
 if (res.has_value()) { /* consume *res */ }
@@ -341,7 +341,7 @@ Registers completion list worker thread within the ALPC inter-process messaging;
 | 0 | `CompletionListWorkerThreadHandle` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying completion list worker thread handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeAlpcRegisterCompletionListWorkerThread(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -409,7 +409,7 @@ Unregisters completion list worker thread within the ALPC inter-process messagin
 | 0 | `CompletionListWorkerThreadHandle` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying completion list worker thread handle. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeAlpcUnregisterCompletionListWorkerThread(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -433,7 +433,7 @@ Executes NtWnf `api set get implementation host` operation in `ntdll.dll`; deleg
 | 2 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeApiSetGetImplementationHost(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -457,7 +457,7 @@ Executes NtWnf `api set query api set presence` operation in `ntdll.dll`; delega
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeApiSetQueryApiSetPresence({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -480,7 +480,7 @@ Executes NtWnf `api set query api set presence ex` operation in `ntdll.dll`; del
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeApiSetQueryApiSetPresenceEx({}, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -502,7 +502,7 @@ Executes NtWnf `api set query schema` operation in `ntdll.dll`; delegates to `nt
 | 1 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeApiSetQuerySchema(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -526,7 +526,7 @@ Allocates capture buffer within the CSRSS subsystem client; delegates to `ntdll!
 | 1 | `Size2` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of size2. |
 
 - **Returns:** Returns `PVOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeCsrAllocateCaptureBuffer(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -549,7 +549,7 @@ Allocates message pointer within the CSRSS subsystem client; invoked by `kernel3
 | 2 | `CapturedData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying captured data. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeCsrAllocateMessagePointer(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -574,7 +574,7 @@ Captures message buffer within the CSRSS subsystem client; delegates to `ntdll!C
 | 3 | `CapturedBuffer` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying captured buffer. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeCsrCaptureMessageBuffer(0ULL, nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -625,7 +625,7 @@ Captures message string within the CSRSS subsystem client; delegates to `ntdll!m
 | 4 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeCsrCaptureMessageString({}, nullptr, 0ULL, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -646,7 +646,7 @@ Captures timeout within the CSRSS subsystem client. In `ntdll.dll`, it accepts 2
 | 1 | `Timeout` | `ULONG_PTR` | `in, opt` | `8/4B` | Optional pointer/value specifying the timeout interval (NT relative timeouts use negative 100-nanosecond units; null waits indefinitely). |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeCsrCaptureTimeout(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -722,7 +722,7 @@ Releases capture buffer within the CSRSS subsystem client; delegates to `ntdll!R
 | 0 | `BaseAddress` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying base address. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeCsrFreeCaptureBuffer({});
 if (res.has_value()) { /* consume *res */ }
@@ -739,7 +739,7 @@ Retrieves process id within the CSRSS subsystem client; invoked by `kernelbase!P
 - **Signature:** `NTSTATUS CsrGetProcessId()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeCsrGetProcessId();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -756,7 +756,7 @@ Build 26340 `CSRSS subsystem client` constant-return stub for `identify alertabl
 - **Signature:** `VOID CsrIdentifyAlertableThread()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeCsrIdentifyAlertableThread();
 if (res.has_value()) { /* consume *res */ }
@@ -799,7 +799,7 @@ Build 26340 `CSRSS subsystem client` constant-return stub for `verify region` in
 | 1 | `Length` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of length. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeCsrVerifyRegion({}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -816,7 +816,7 @@ The DbgBreakPoint routine breaks into the kernel debugger. In `ntdll.dll`, it ta
 - **Signature:** `VOID DbgBreakPoint()`
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeDbgBreakPoint();
 if (res.has_value()) { /* consume *res */ }
@@ -826,75 +826,73 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `45` | **RVA:** `0xA0E0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-dbgprint)
 
-The DbgPrint routine sends a message to the kernel debugger when the conditions that you specify apply (see the Remarks section below).
+Formats a debug message from the supplied format string and trailing arguments. The observed implementation uses the default component and information level.
 
-- **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~26 decompiled lines.
+- **Internal Behavior / Modes:** A literal string takes no additional arguments; A numeric conversion consumes the corresponding integer argument.
 - **Direct Callees:** `ntdll!vDbgPrintExWithPrefixInternalHelper`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryDebugFilterState`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtQueryVirtualMemory`
 - **Callers (483 across corpus):** `acgenral!NS_PrivacyCamera::IsCameraEnabled`, `acgenral!NS_PrivacyMicrophone::IsMicrophoneEnabled`, `acwinrt!NS_DisableKeyboardAutoInvocation::DisableAutoInvocat`, `acwinrt!NS_Arm64PreloadLibrary::LoadModules`, `advapi32!LoadAndInitFeClient`, `basesrv!BaseSrvUpdateVDMSequenceNumber`
-- **Signature:** `ULONG DbgPrint(PCSTR String, VOID ExceptionPointers)`
+- **Signature:** `ULONG DbgPrint(PCSTR Format, ...)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `String` | `PCSTR` | `in` | `8/4B` | Specifies a pointer to the format string to print. The *Format* string supports most of the printf-style format specification fields. |
-| 1 | `ExceptionPointers` | `VOID` | `in` | `4/4B` | Specifies arguments for the format string, as in printf. |
+| 0 | `Format` | `PCSTR` | `in` | `8/4B` | Nul-terminated, trusted narrow format string. Each conversion must match its promoted argument. |
 
-- **Returns:** If successful, DbgPrint returns the NTSTATUS code STATUS_SUCCESS; otherwise it returns the appropriate error code.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+- **Returns:** Returns a 32-bit status. STATUS_SUCCESS does not guarantee the text was displayed because the message can be filtered.
+- **Status and boundary behavior** A short, well-formed format returns STATUS_SUCCESS on this build.
 ```cpp
-const auto res = CbNt::Native::InvokeDbgPrint(nullptr, {});
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnDbgPrint;
+auto routine = CbNt::Native::ResolveDbgPrint();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!DbgPrintEx`
 
 **Kind:** `NtdllExport` | **Ordinal:** `46` | **RVA:** `0x43D50` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-dbgprintex)
 
-The DbgPrintEx routine sends a string to the kernel debugger if the conditions you specify are met.
+Submits a formatted diagnostic to the selected component and importance filter. The format determines the number and types of trailing arguments.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A literal can be submitted with an empty argument list; A format with conversions takes matching trailing values.
 - **Direct Callees:** `ntdll!vDbgPrintExWithPrefixInternal`
 - **Syscall Reach:** `ntdll!NtContinue`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryDebugFilterState`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtRaiseException`, `ntdll!NtTraceEvent`
 - **Callers (406 across corpus):** `cabapi!RtlReportErrorOrigination`, `capauthz!sub_18003E2B0`, `chakrathunk!JsThunk_ProcessAttach`, `cmifw!RtlReportErrorOrigination`, `cofiredm!sub_180005594`, `d2d1!DImageVTraceMessage`
-- **Signature:** `ULONG_PTR DbgPrintEx(PCSTR String, VOID ExceptionPointers, PSTR Charconst2, ...)`
+- **Signature:** `ULONG DbgPrintEx(ULONG ComponentId, ULONG Level, PCSTR Format, ...)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `String` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
-| 1 | `ExceptionPointers` | `VOID` | `in` | `4/4B` | Value parameter (`VOID`) specifying exception pointers. |
-| 2 | `Charconst2` | `PSTR` | `in` | `8/4B` | Pointer to a writable narrow character buffer for charconst2. |
+| 0 | `ComponentId` | `ULONG` | `in` | `4/4B` | Debug component identifier used to select the component's output filter. |
+| 1 | `Level` | `ULONG` | `in` | `4/4B` | Message importance. A value below 32 selects a bit position. Larger values supply the filter mask. |
+| 2 | `Format` | `PCSTR` | `in` | `8/4B` | Nul-terminated, trusted narrow format string. Each conversion must match its promoted argument. |
 
-- **Returns:** If successful, DbgPrintEx returns the NTSTATUS code STATUS_SUCCESS; otherwise, it returns the appropriate error code.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`
+- **Returns:** Returns a 32-bit status. STATUS_SUCCESS does not guarantee the text was displayed because the message can be filtered.
+- **Status and boundary behavior** A short, well-formed format returns STATUS_SUCCESS on this build.
 ```cpp
-if (auto fn = CbNt::Native::ResolveDbgPrintEx(); fn.has_value())
-{
-    (*fn)(nullptr, {}, nullptr);
-}
+using ExpectedRoutine = CbNt::Native::TFnDbgPrintEx;
+auto routine = CbNt::Native::ResolveDbgPrintEx();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!DbgPrintReturnControlC`
 
 **Kind:** `NtdllExport` | **Ordinal:** `47` | **RVA:** `0x13BC30`
 
-Formats or outputs return control c within the Debug Support; delegates to `ntdll!vDbgPrintExWithPrefixInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Passes a narrow format string and trailing arguments to the internal debug output routine using component 101 and level zero on this build. Its control flag differs from DbgPrintEx.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Plain text and formatted integers are accepted.
 - **Direct Callees:** `ntdll!vDbgPrintExWithPrefixInternal`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryDebugFilterState`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtQueryVirtualMemory`
-- **Signature:** `ULONG_PTR DbgPrintReturnControlC(PSTR Charconst2, ...)`
+- **Signature:** `ULONG DbgPrintReturnControlC(PCSTR Format, ...)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Charconst2` | `PSTR` | `in` | `8/4B` | Pointer to a writable narrow character buffer for charconst2. |
+| 0 | `Format` | `PCSTR` | `in` | `8/4B` | Nul-terminated, trusted narrow format string. Each conversion must match its promoted argument. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns the 32-bit status from the shared output routine. The formatting tests observed STATUS_SUCCESS.
+- **Status and boundary behavior** A short, well-formed format returns STATUS_SUCCESS on this build.
 ```cpp
-if (auto fn = CbNt::Native::ResolveDbgPrintReturnControlC(); fn.has_value())
-{
-    (*fn)(nullptr);
-}
+using ExpectedRoutine = CbNt::Native::TFnDbgPrintReturnControlC;
+auto routine = CbNt::Native::ResolveDbgPrintReturnControlC();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!DbgPrompt`
@@ -915,7 +913,7 @@ The DbgPrompt routine displays a caller-specified user prompt string on the kern
 | 2 | `UnusedArg3` | `ULONG_PTR` | `inout` | `8/4B` | The size, in characters, of the buffer that receives the user's response. This size is the maximum number of characters that the routine will return. |
 
 - **Returns:** DbgPrompt returns the number of characters that the *Response* buffer received, including the terminating newline character. DbgPrompt returns zero if it receives no characters.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeDbgPrompt(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1093,7 +1091,7 @@ Executes Debug Support `ui get thread debug object` operation in `ntdll.dll`; in
 - **Signature:** `VOID DbgUiGetThreadDebugObject()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeDbgUiGetThreadDebugObject();
 if (res.has_value()) { /* consume *res */ }
@@ -1137,7 +1135,7 @@ Executes Debug Support `ui remote breakin` operation in `ntdll.dll`; delegates t
 | 0 | `RemoteBreakinContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying remote breakin context. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeDbgUiRemoteBreakin(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1157,7 +1155,7 @@ Executes Debug Support `ui set thread debug object` operation in `ntdll.dll`.
 | 0 | `ThreadDebugObject` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying thread debug object. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeDbgUiSetThreadDebugObject(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1221,7 +1219,7 @@ Executes Debug Support `user break point` operation in `ntdll.dll`; invoked by `
 - **Signature:** `VOID DbgUserBreakPoint()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeDbgUserBreakPoint();
 if (res.has_value()) { /* consume *res */ }
@@ -1243,7 +1241,7 @@ Checks coverage within the ETW event tracing; delegates to `ntdll!TelemetryCover
 | 0 | `ProcessInformationClass` | `PVOID` | `in` | `4/4B` | Enumeration selector (`PVOID`) specifying which information structure/mode to query or set. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeEtwCheckCoverage({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1314,7 +1312,7 @@ Enumerates process reg guids within the ETW event tracing; delegates to `ntdll!E
 | 2 | `TraceQueryInfoClass` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying trace query info class. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeEtwEnumerateProcessRegGuids({}, 0U, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -1360,7 +1358,7 @@ The EtwEventEnabled function verifies whether an event is enabled. In `ntdll.dll
 | 1 | `EventDescriptor` | `const void*` | `in` | `8/4B` | A pointer to a constant EVENT_DESCRIPTOR. |
 
 - **Returns:** The EtwEventEnabled function returns TRUE if the event is enabled and FALSE if the event is not enabled.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeEtwEventEnabled(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1384,7 +1382,7 @@ Executes ETW event tracing `event provider enabled` operation in `ntdll.dll`; de
 | 2 | `Keyword` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying keyword. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeEtwEventProviderEnabled({}, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1459,7 +1457,7 @@ Executes ETW event tracing `event unregister` operation in `ntdll.dll`; delegate
 | 0 | `RegHandle` | `REGHANDLE` | `in` | `4/4B` | Value parameter (`REGHANDLE`) specifying reg handle. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeEtwEventUnregister({});
 if (res.has_value()) { /* consume *res */ }
@@ -1542,7 +1540,7 @@ Executes ETW event tracing `event write ex` operation in `ntdll.dll`; delegates 
 | 7 | `UserData` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying user data. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeEtwEventWriteEx({}, nullptr, 0ULL, 0U, nullptr, nullptr, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -1571,7 +1569,7 @@ Executes ETW event tracing `event write full` operation in `ntdll.dll`; delegate
 | 6 | `UserData` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying user data. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeEtwEventWriteFull({}, nullptr, {}, nullptr, nullptr, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -1897,7 +1895,7 @@ Registers trace guids a within the ETW event tracing (ANSI narrow-character vari
 | 7 | `registrationHandle` | `PULONG64` | `inout` | `8/4B` | Pointer (`PULONG64`) referencing registration handle storage. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeEtwRegisterTraceGuidsA({}, {}, nullptr, 0U, {}, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2036,29 +2034,27 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `95` | **RVA:** `0x93790`
 
-Records trace telemetry for message within the ETW event tracing; delegates to `ntdll!EtwpTraceUmMessage`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryPerformanceCounter`, `NtSetEvent`.
+Submits an event tracing message for a session. The fixed header is followed by pairs of data pointers and byte counts, terminated by a null pointer.
 
-- **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A null terminator alone supplies no payload; A data pointer followed by its length supplies a message field.
 - **Direct Callees:** `ntdll!EtwpTraceUmMessage`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `ntdll!NtAllocateVirtualMemory`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtSetEvent`, `ntdll!NtTraceControl`, `ntdll!NtTraceEvent`, `ntdll!NtClose`, `ntdll!NtContinueEx`, `ntdll!NtSetInformationThread`
 - **Callers (21,317 across corpus):** `aadauthhelper!WPP_SF_s`, `aadcloudap!WPP_SF_s`, `aadtb!WPP_SF_s`, `aadwamextension!WPP_SF_s`, `accessibilitycpl!WPP_SF_`, `accessibilitycpl!WPP_SF_S`
-- **Signature:** `ULONG EtwTraceMessage(ULONGLONG sessionHandle, ULONG messageFlags, const GUID* messageGuid, USHORT messageNumber, ... varargs, ...)`
+- **Signature:** `ULONG EtwTraceMessage(ULONGLONG SessionHandle, ULONG MessageFlags, const GUID* MessageGuid, USHORT MessageNumber, ...)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `sessionHandle` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying session handle. |
-| 1 | `messageFlags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling message flags behavior. |
-| 2 | `messageGuid` | `const GUID*` | `in` | `8/4B` | Read-only pointer (`const GUID*`) supplying message guid input data. |
-| 3 | `messageNumber` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying message number. |
-| 4 | `varargs` | `...` | `in` | `4/4B` | Value parameter (`...`) specifying varargs. |
+| 0 | `SessionHandle` | `ULONGLONG` | `in` | `8/8B` | Trace session handle. The caller retains responsibility for the session. |
+| 1 | `MessageFlags` | `ULONG` | `in` | `4/4B` | Flags selecting which message metadata the trace records. |
+| 2 | `MessageGuid` | `const GUID*` | `in` | `8/4B` | Message identifier associated with this trace message. |
+| 3 | `MessageNumber` | `USHORT` | `in` | `2/2B` | Message number within the group identified by the GUID. |
 
-- **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_SUPPORTED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`
+- **Returns:** Returns a Win32 status. ERROR_SUCCESS indicates successful submission. On build 26340.10032 the zero and invalid session tests returned ERROR_INVALID_HANDLE.
+- **Status and boundary behavior** ERROR_INVALID_HANDLE for the two tested session boundaries, both with and without a payload.
 ```cpp
-if (auto fn = CbNt::Native::ResolveEtwTraceMessage(); fn.has_value())
-{
-    (*fn)(0ULL, 0U, nullptr, {}, {});
-}
+using ExpectedRoutine = CbNt::Native::TFnEtwTraceMessage;
+auto routine = CbNt::Native::ResolveEtwTraceMessage();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!EtwTraceMessageVa`
@@ -2178,7 +2174,7 @@ Retrieves cpu speed within the ETW event tracing; delegates to `ntdll!EtwpGetCpu
 | 0 | `CpuSpeedContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying cpu speed context. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeEtwpGetCpuSpeed(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2210,7 +2206,7 @@ Executes NtEtw `evt int report authz event and source async` operation in `ntdll
 | 9 | `Value64` | `ULONG64` | `in` | `8/8B` | Value parameter (`ULONG64`) specifying value64. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeEvtIntReportAuthzEventAndSourceAsync(nullptr, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2242,7 +2238,7 @@ Executes NtEtw `evt int report event and source async` operation in `ntdll.dll`;
 | 9 | `Guid` | `ULONG64` | `in` | `8/8B` | Value parameter (`ULONG64`) specifying guid. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeEvtIntReportEventAndSourceAsync(nullptr, 0ULL, 0ULL, 0ULL, 0U, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2258,7 +2254,7 @@ Executes Kernel Executive `interlocked pop entry s list end` operation in `ntdll
 - **Signature:** `ULONG_PTR ExpInterlockedPopEntrySListEnd()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeExpInterlockedPopEntrySListEnd();
 if (res.has_value()) { /* consume *res */ }
@@ -2274,7 +2270,7 @@ Executes Kernel Executive `interlocked pop entry s list fault` operation in `ntd
 - **Signature:** `ULONG_PTR ExpInterlockedPopEntrySListFault()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeExpInterlockedPopEntrySListFault();
 if (res.has_value()) { /* consume *res */ }
@@ -2290,7 +2286,7 @@ Executes Kernel Executive `interlocked pop entry s list resume` operation in `nt
 - **Signature:** `ULONG_PTR ExpInterlockedPopEntrySListResume()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeExpInterlockedPopEntrySListResume();
 if (res.has_value()) { /* consume *res */ }
@@ -2307,7 +2303,7 @@ Raises user exception dispatcher within the Kernel Dispatcher; delegates to `ntd
 - **Signature:** `VOID KiRaiseUserExceptionDispatcher()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeKiRaiseUserExceptionDispatcher();
 if (res.has_value()) { /* consume *res */ }
@@ -2389,14 +2385,14 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `110` | **RVA:** `0x1EC430`
 
-Exported `ntdll.dll` global variable `KiUserInvertedFunctionTable` in section `.mrdata`.
+Identifies the process table used to look up images for exception unwinding. Loader activity can change its contents.
 
-- **Internal Behavior / Modes:** Exported static data global in `ntdll.dll` section `.mrdata` (non-callable address)..
+- **Internal Behavior / Modes:** The first four bytes are read twice. The table stays under loader ownership..
 
-- **Returns:** Exported global symbol address (not callable).
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-// Resolve exported global data symbol ntdll!KiUserInvertedFunctionTable (also cataloged in NtDllGlobals.h).
+const auto address = CbNt::Native::ResolveKiUserInvertedFunctionTable().value();
 ```
 
 ### `ntdll!LdrAccessResource`
@@ -2419,7 +2415,7 @@ Checks access for resource within the PE image loader; delegates to `ntdll!LdrpA
 | 3 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrAccessResource({}, nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2545,7 +2541,7 @@ Calls enclave within the PE image loader; delegates to `ntdll!LdrpIssueEnclaveCa
 | 2 | `Parameter` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrCallEnclave({}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -2562,7 +2558,7 @@ Executes PE image loader `control flow guard enforced` operation in `ntdll.dll`;
 - **Signature:** `VOID LdrControlFlowGuardEnforced()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrControlFlowGuardEnforced();
 if (res.has_value()) { /* consume *res */ }
@@ -2707,7 +2703,7 @@ Executes PE image loader `fast fail in loader callout` operation in `ntdll.dll`.
 - **Signature:** `VOID LdrFastFailInLoaderCallout()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrFastFailInLoaderCallout();
 if (res.has_value()) { /* consume *res */ }
@@ -2756,7 +2752,7 @@ Searches for resource directory u within the PE image loader; delegates to `ntdl
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrFindResourceDirectory_U({}, {}, nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -3007,7 +3003,7 @@ Retrieves dll path within the PE image loader; delegates to `ntdll!LdrpGetDllPat
 | 3 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrGetDllPath({}, 0U, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3023,7 +3019,7 @@ Retrieves failure data within the PE image loader. In `ntdll.dll`, it takes no p
 - **Signature:** `VOID LdrGetFailureData()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrGetFailureData();
 if (res.has_value()) { /* consume *res */ }
@@ -3098,7 +3094,7 @@ Retrieves procedure address within the PE image loader; delegates to `ntdll!LdrG
 | 3 | `ProcedureAddress` | `PVOID*` | `out` | `8/4B` | Pointer (`PVOID*`) to caller-supplied storage receiving procedure address on output. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrGetProcedureAddress({}, nullptr, 0U, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -3125,7 +3121,7 @@ Retrieves procedure address ex within the PE image loader; delegates to `ntdll!L
 | 4 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrGetProcedureAddressEx({}, nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -3429,7 +3425,7 @@ Opens a handle or reference to image file options key within the PE image loader
 | 2 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrOpenImageFileOptionsKey(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3447,7 +3443,7 @@ Processes initialization complete within the PE image loader; delegates to `ntdl
 - **Signature:** `VOID LdrProcessInitializationComplete()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrProcessInitializationComplete();
 if (res.has_value()) { /* consume *res */ }
@@ -3471,7 +3467,7 @@ Processes relocation block within the PE image loader; delegates to `ntdll!LdrPr
 | 3 | `Diff` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying diff. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrProcessRelocationBlock(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3496,7 +3492,7 @@ Processes relocation block ex within the PE image loader; delegates to `ntdll!Ld
 | 4 | `Diff` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying diff. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrProcessRelocationBlockEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3658,7 +3654,7 @@ Queries process module information within the PE image loader; delegates to `ntd
 | 2 | `ReturnLength` | `PULONG` | `out, opt` | `8/4B` | Optional pointer receiving the number of bytes written (or required when `STATUS_BUFFER_TOO_SMALL` / `STATUS_INFO_LENGTH_MISMATCH` is returned). |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrQueryProcessModuleInformation({}, 0U, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -3980,7 +3976,7 @@ Build 26340 `PE image loader` constant-return stub for `set app compat dll redir
 | 2 | `context` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying context. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrSetAppCompatDllRedirectionCallback(0U, {}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -4048,7 +4044,7 @@ Updates or configures dll manifest prober within the PE image loader; invoked by
 | 2 | `releaseActCtxW` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying release act ctx w. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrSetDllManifestProber({}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4152,7 +4148,7 @@ Executes PE image loader `standardize system path` operation in `ntdll.dll`; inv
 | 0 | `StandardizeSystemPathContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying standardize system path context. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrStandardizeSystemPath(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4162,14 +4158,14 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `182` | **RVA:** `0x1EF450`
 
-Exported `ntdll.dll` global variable `LdrSystemDllInitBlock` in section `.mrdata`.
+Exposes the loader's initialization block for the system DLL. Its leading size field bounds the available version of the structure.
 
-- **Internal Behavior / Modes:** Exported static data global in `ntdll.dll` section `.mrdata` (non-callable address)..
+- **Internal Behavior / Modes:** The test compares the leading four bytes. A matching size alone does not establish the layout of later fields..
 
-- **Returns:** Exported global symbol address (not callable).
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-// Resolve exported global data symbol ntdll!LdrSystemDllInitBlock (also cataloged in NtDllGlobals.h).
+const auto address = CbNt::Native::ResolveLdrSystemDllInitBlock().value();
 ```
 
 ### `ntdll!LdrUnloadAlternateResourceModule`
@@ -4189,7 +4185,7 @@ Unloads alternate resource module within the PE image loader; delegates to `ntdl
 | 0 | `LibModule` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lib module. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrUnloadAlternateResourceModule({});
 if (res.has_value()) { /* consume *res */ }
@@ -4334,7 +4330,7 @@ Verifies image matches checksum within the PE image loader; delegates to `ntdll!
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeLdrVerifyImageMatchesChecksum(nullptr, nullptr, 0ULL, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -4453,7 +4449,7 @@ Executes NtCrt `md4 init` operation in `ntdll.dll`; delegates to `ntdll!SymCrypt
 | 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeMD4Init({});
 if (res.has_value()) { /* consume *res */ }
@@ -4522,7 +4518,7 @@ Executes NtCrt `md5 init` operation in `ntdll.dll`; delegates to `ntdll!SymCrypt
 | 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeMD5Init({});
 if (res.has_value()) { /* consume *res */ }
@@ -4569,7 +4565,7 @@ Executes Kernel Memory Manager `crosoft telemetry assert triggered um` operation
 | 0 | `assertArgs` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying assert args. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeMicrosoftTelemetryAssertTriggeredUM({});
 if (res.has_value()) { /* consume *res */ }
@@ -4579,42 +4575,42 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `200` | **RVA:** `0x1D2048`
 
-Exported `ntdll.dll` global variable `NlsAnsiCodePage` in section `.data`.
+Holds the process ANSI code page number used by the native text conversion routines.
 
-- **Internal Behavior / Modes:** Exported static data global in `ntdll.dll` section `.data` (non-callable address)..
+- **Internal Behavior / Modes:** The unsigned 16-bit value is compared with GetACP in the same process..
 
-- **Returns:** Exported global symbol address (not callable).
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-// Resolve exported global data symbol ntdll!NlsAnsiCodePage (also cataloged in NtDllGlobals.h).
+const auto address = CbNt::Native::ResolveNlsAnsiCodePage().value();
 ```
 
 ### `ntdll!NlsMbCodePageTag`
 
 **Kind:** `DataExport` | **Ordinal:** `201` | **RVA:** `0x1D3650`
 
-Exported `ntdll.dll` global variable `NlsMbCodePageTag` in section `.data`.
+Indicates whether multibyte processing is active for the ANSI code page. This byte is a flag and cannot identify the code page by itself.
 
-- **Internal Behavior / Modes:** Exported static data global in `ntdll.dll` section `.data` (non-callable address)..
+- **Internal Behavior / Modes:** The observed byte is zero or one. Read NlsAnsiCodePage for the encoding number..
 
-- **Returns:** Exported global symbol address (not callable).
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-// Resolve exported global data symbol ntdll!NlsMbCodePageTag (also cataloged in NtDllGlobals.h).
+const auto address = CbNt::Native::ResolveNlsMbCodePageTag().value();
 ```
 
 ### `ntdll!NlsMbOemCodePageTag`
 
 **Kind:** `DataExport` | **Ordinal:** `202` | **RVA:** `0x1D3448`
 
-Exported `ntdll.dll` global variable `NlsMbOemCodePageTag` in section `.data`.
+Indicates whether the OEM code page uses multibyte processing. Its value can differ from the ANSI flag.
 
-- **Internal Behavior / Modes:** Exported static data global in `ntdll.dll` section `.data` (non-callable address)..
+- **Internal Behavior / Modes:** The test checks that the OEM flag is a single byte with a value of zero or one..
 
-- **Returns:** Exported global symbol address (not callable).
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-// Resolve exported global data symbol ntdll!NlsMbOemCodePageTag (also cataloged in NtDllGlobals.h).
+const auto address = CbNt::Native::ResolveNlsMbOemCodePageTag().value();
 ```
 
 ### `ntdll!NtGetTickCount`
@@ -4628,7 +4624,7 @@ Retrieves tick count within the NT executive; delegates to `ntdll!RtlGetTickCoun
 - **Signature:** `ULONG NtGetTickCount()`
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeNtGetTickCount();
 if (res.has_value()) { /* consume *res */ }
@@ -4776,7 +4772,7 @@ Executes NtExportsMisc `pfx find prefix` operation in `ntdll.dll`; delegates to 
 | 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokePfxFindPrefix({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4796,7 +4792,7 @@ Executes NtExportsMisc `pfx initialize` operation in `ntdll.dll`. In `ntdll.dll`
 | 0 | `PfxInitializeData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying pfx initialize data. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokePfxInitialize(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -4819,7 +4815,7 @@ Executes NtExportsMisc `pfx insert prefix` operation in `ntdll.dll`; delegates t
 | 2 | `ObjectPointer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer3. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokePfxInsertPrefix({}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -4841,7 +4837,7 @@ Executes NtExportsMisc `pfx remove prefix` operation in `ntdll.dll`; delegates t
 | 1 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokePfxRemovePrefix(0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -5105,7 +5101,7 @@ Acquires peb lock within the NT runtime library; delegates to `ntdll!RtlEnterCri
 - **Signature:** `VOID RtlAcquirePebLock()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAcquirePebLock();
 if (res.has_value()) { /* consume *res */ }
@@ -5568,7 +5564,7 @@ Adds action to r xact within the NT runtime library; delegates to `ntdll!RtlAddA
 | 5 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAddActionToRXact({}, 0ULL, nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -5593,7 +5589,7 @@ Adds atom to atom table within the NT runtime library; delegates to `ntdll!RtlAd
 | 2 | `String` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAddAtomToAtomTable({}, {}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5812,7 +5808,7 @@ Adds integrity label to boundary descriptor within the NT runtime library; deleg
 | 1 | `IntegrityLabel` | `PSID` | `in` | `8/4B` | Pointer (`PSID`) referencing integrity label storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAddIntegrityLabelToBoundaryDescriptor({}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5939,7 +5935,7 @@ Adds ref activation context within the NT runtime library; invoked by `kernel32!
 | 0 | `OutputValue` | `PULONG` | `out` | `8/4B` | Pointer (`PULONG`) to caller-supplied storage receiving output value on output. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAddRefActivationContext(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5960,7 +5956,7 @@ Build 26340 `NT runtime library` constant-return stub for `add ref memory stream
 | 0 | `stream` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying stream. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAddRefMemoryStream({});
 if (res.has_value()) { /* consume *res */ }
@@ -6012,7 +6008,7 @@ Adds sid to boundary descriptor within the NT runtime library; delegates to `ntd
 | 1 | `RequiredSid` | `PSID` | `out` | `8/4B` | Pointer (`PSID`) to caller-supplied storage receiving required sid on output. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAddSIDToBoundaryDescriptor({}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6061,7 +6057,7 @@ Adds vectored continue handler within the NT runtime library; delegates to `ntdl
 | 1 | `Handler` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying handler. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAddVectoredContinueHandler(0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -6085,7 +6081,7 @@ Adds vectored exception handler within the NT runtime library; delegates to `ntd
 | 1 | `Handler` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying handler. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAddVectoredExceptionHandler(0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -6108,7 +6104,7 @@ Executes NT runtime library `address in section table` operation in `ntdll.dll`;
 | 2 | `ControlPc2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying control pc2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAddressInSectionTable({}, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6166,58 +6162,60 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `754` | **RVA:** `0xE0F40` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlallocateandinitializesid)
 
-The RtlAllocateAndInitializeSid routine is reserved for system use. See RtlCopySid and RtlInitializeSid.
+Allocates a revision-one SID and copies the identifier authority and up to 8 subauthorities from the eight fixed argument slots. The output pointer receives the new SID only on success.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (SubAuthorityCount)` across 7 case(s) (incl. `2`, `3`, `4`, `5`, `6`, `7`); Dynamically allocates temporary or output heap memory.
+- **Internal Behavior / Modes:** A successful allocation transfers ownership to the caller; Each supplied subauthority occupies four bytes.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryInformationToken`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtTraceEvent`
 - **Callers (205 across corpus):** `advapi32!CodeAuthzpExpandWildcardList`, `advapi32!CodeAuthzpInvertAndAddSids`, `advapi32!InitSecurityAcls`, `advapi32!SaferpEnforceDefaultLevelDefinitions`, `advapi32!__CodeAuthzpCompareCodeAuthzLevelWithToken`, `advapi32!__CodeAuthzpComputeAccessTokenFromCodeAuthzObject`
-- **Signature:** `PVOID RtlAllocateAndInitializeSid(PVOID IdentifierAuthority, UCHAR SubAuthorityCount, ULONG SubAuthority0, ULONG SubAuthority1, ULONG SubAuthority2, ULONG SubAuthority3, ULONG SubAuthority4, ULONG SubAuthority5, ULONG SubAuthority6, ULONG SubAuthority7, PVOID Sid)`
+- **Signature:** `NTSTATUS RtlAllocateAndInitializeSid(PSID_IDENTIFIER_AUTHORITY IdentifierAuthority, UCHAR SubAuthorityCount, ULONG SubAuthority0, ULONG SubAuthority1, ULONG SubAuthority2, ULONG SubAuthority3, ULONG SubAuthority4, ULONG SubAuthority5, ULONG SubAuthority6, ULONG SubAuthority7, PSID* Sid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `IdentifierAuthority` | `PVOID` | `in` | `4/4B` | Reserved. |
-| 1 | `SubAuthorityCount` | `UCHAR` | `in` | `1/1B` | Reserved. |
-| 2 | `SubAuthority0` | `ULONG` | `in` | `4/4B` | Reserved. |
-| 3 | `SubAuthority1` | `ULONG` | `in` | `4/4B` | Reserved. |
-| 4 | `SubAuthority2` | `ULONG` | `in` | `4/4B` | Reserved. |
-| 5 | `SubAuthority3` | `ULONG` | `in` | `4/4B` | Reserved. |
-| 6 | `SubAuthority4` | `ULONG` | `in` | `4/4B` | Reserved. |
-| 7 | `SubAuthority5` | `ULONG` | `in` | `4/4B` | Reserved. |
-| 8 | `SubAuthority6` | `ULONG` | `in` | `4/4B` | Reserved. |
-| 9 | `SubAuthority7` | `ULONG` | `in` | `4/4B` | Reserved. |
-| 10 | `Sid` | `PVOID` | `in` | `4/4B` | Reserved. |
+| 0 | `IdentifierAuthority` | `PSID_IDENTIFIER_AUTHORITY` | `in` | `8/4B` | Six authority bytes to copy into the SID. The caller retains ownership. |
+| 1 | `SubAuthorityCount` | `UCHAR` | `in` | `1/1B` | Number of subauthorities to copy, at most 8. |
+| 2 | `SubAuthority0` | `ULONG` | `in` | `4/4B` | Value at index 0. Used only when the count exceeds 0. |
+| 3 | `SubAuthority1` | `ULONG` | `in` | `4/4B` | Value at index 1. Used only when the count exceeds 1. |
+| 4 | `SubAuthority2` | `ULONG` | `in` | `4/4B` | Value at index 2. Used only when the count exceeds 2. |
+| 5 | `SubAuthority3` | `ULONG` | `in` | `4/4B` | Value at index 3. Used only when the count exceeds 3. |
+| 6 | `SubAuthority4` | `ULONG` | `in` | `4/4B` | Value at index 4. Used only when the count exceeds 4. |
+| 7 | `SubAuthority5` | `ULONG` | `in` | `4/4B` | Value at index 5. Used only when the count exceeds 5. |
+| 8 | `SubAuthority6` | `ULONG` | `in` | `4/4B` | Value at index 6. Used only when the count exceeds 6. |
+| 9 | `SubAuthority7` | `ULONG` | `in` | `4/4B` | Value at index 7. Used only when the count exceeds 7. |
+| 10 | `Sid` | `PSID*` | `out` | `8/4B` | Receives the allocated SID on success. Release it exactly once with RtlFreeSid. |
 
-- **Returns:** Reserved.
-- **Possible Error / Status Codes:** `STATUS_INVALID_SID`, `STATUS_NO_MEMORY`
+- **Returns:** Returns STATUS_SUCCESS when the new SID is ready. A count above 8 returns STATUS_INVALID_SID. Allocation can fail with STATUS_NO_MEMORY.
+- **Status and boundary behavior** STATUS_INVALID_SID for an excessive count. STATUS_NO_MEMORY on allocation failure.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlAllocateAndInitializeSid({}, {}, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, {});
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlAllocateAndInitializeSid;
+auto routine = CbNt::Native::ResolveRtlAllocateAndInitializeSid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlAllocateAndInitializeSidEx`
 
 **Kind:** `NtdllExport` | **Ordinal:** `755` | **RVA:** `0x13E1D0`
 
-Allocates and initialize sid ex within the NT runtime library; delegates to `ntdll!RtlLengthRequiredSid`, `ntdll!RtlAllocateHeap`.
+Allocates a revision-one SID and copies the identifier authority and up to 15 subauthorities from the supplied array. The output pointer receives the new SID only on success.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
+- **Internal Behavior / Modes:** A successful allocation transfers ownership to the caller; Each supplied subauthority occupies four bytes.
 - **Direct Callees:** `ntdll!RtlLengthRequiredSid`, `ntdll!RtlAllocateHeap`
 - **Callers (3 across corpus):** `authbroker!_InitializeAuthHostCapabilitySidAndAttributes`, `rpcss!CreateSids`, `rpcss!InitKernelRot`
-- **Signature:** `PVOID RtlAllocateAndInitializeSidEx(const ULONG* InputBuffer, ULONG_PTR InputBufferLength, ULONG_PTR AndInitializeSidData, PVOID OutputPointer)`
+- **Signature:** `NTSTATUS RtlAllocateAndInitializeSidEx(PSID_IDENTIFIER_AUTHORITY IdentifierAuthority, UCHAR SubAuthorityCount, PULONG SubAuthorities, PSID* Sid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `InputBuffer` | `const ULONG*` | `in` | `8/4B` | Read-only pointer (`const ULONG*`) supplying input buffer input data. |
-| 1 | `InputBufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of input buffer length. |
-| 2 | `AndInitializeSidData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying and initialize sid data. |
-| 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
+| 0 | `IdentifierAuthority` | `PSID_IDENTIFIER_AUTHORITY` | `in` | `8/4B` | Six authority bytes to copy into the SID. The caller retains ownership. |
+| 1 | `SubAuthorityCount` | `UCHAR` | `in` | `1/1B` | Number of subauthorities to copy, at most 15. |
+| 2 | `SubAuthorities` | `PULONG` | `in` | `8/4B` | Input array of SubAuthorityCount values, copied in order. |
+| 3 | `Sid` | `PSID*` | `out` | `8/4B` | Receives the allocated SID on success. Release it exactly once with RtlFreeSid. |
 
-- **Returns:** Returns `PVOID`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`
+- **Returns:** Returns STATUS_SUCCESS when the new SID is ready. A count above 15 returns STATUS_INVALID_PARAMETER. Allocation can fail with STATUS_NO_MEMORY.
+- **Status and boundary behavior** STATUS_INVALID_PARAMETER for an excessive count. STATUS_NO_MEMORY on allocation failure.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlAllocateAndInitializeSidEx(nullptr, 0ULL, 0ULL, {});
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlAllocateAndInitializeSidEx;
+auto routine = CbNt::Native::ResolveRtlAllocateAndInitializeSidEx();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlAllocateHandle`
@@ -6330,7 +6328,7 @@ Allocates wnf serialization group within the NT runtime library; invoked by `app
 - **Signature:** `PVOID RtlAllocateWnfSerializationGroup()`
 
 - **Returns:** Returns `PVOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAllocateWnfSerializationGroup();
 if (res.has_value()) { /* consume *res */ }
@@ -6636,7 +6634,7 @@ Executes NT runtime library `are all accesses granted` operation in `ntdll.dll`;
 | 1 | `DesiredAccess` | `ULONG` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAreAllAccessesGranted(0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6658,7 +6656,7 @@ Executes NT runtime library `are any accesses granted` operation in `ntdll.dll`;
 | 1 | `DesiredAccess` | `ULONG` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAreAnyAccessesGranted(0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6681,7 +6679,7 @@ The RtlAreBitsClear routine determines whether a given range of bits within a bi
 | 2 | `Mode` | `ULONG_PTR` | `in` | `8/4B` | Specifies how many bits to test. |
 
 - **Returns:** RtlAreBitsClear returns TRUE if Length consecutive bits beginning at StartingIndex are clear (that is, all the bits from StartingIndex to ( StartingIndex + Length ) -1).
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAreBitsClear({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -6703,7 +6701,7 @@ Executes NT runtime library `are bits clear ex` operation in `ntdll.dll`.
 | 2 | `Mode` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling mode behavior. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAreBitsClearEx({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -6726,7 +6724,7 @@ The RtlAreBitsSet routine determines whether a given range of bits within a bitm
 | 2 | `Mode` | `ULONG_PTR` | `in` | `8/4B` | Specifies how many bits to test. |
 
 - **Returns:** RtlAreBitsSet returns TRUE if Length consecutive bits beginning at StartingIndex are set (that is, all the bits from StartingIndex to ( StartingIndex + Length )).
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAreBitsSet({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -6743,7 +6741,7 @@ Executes NT runtime library `are long paths enabled` operation in `ntdll.dll`; i
 - **Signature:** `BOOLEAN RtlAreLongPathsEnabled()`
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAreLongPathsEnabled();
 if (res.has_value()) { /* consume *res */ }
@@ -6794,7 +6792,7 @@ Executes NT runtime library `avl insert node ex` operation in `ntdll.dll`; deleg
 | 3 | `RtlBalancedNode2` | `RTL_BALANCED_NODE*` | `in` | `8/4B` | Pointer (`RTL_BALANCED_NODE*`) referencing rtl balanced node2 storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAvlInsertNodeEx({}, nullptr, {}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6817,7 +6815,7 @@ Executes NT runtime library `avl remove node` operation in `ntdll.dll`; delegate
 | 1 | `ContextStruct` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying context struct. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlAvlRemoveNode({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6841,7 +6839,7 @@ Executes NT runtime library `barrier` operation in `ntdll.dll`; delegates to `nt
 | 1 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlBarrier({}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6864,7 +6862,7 @@ Executes NT runtime library `barrier for delete` operation in `ntdll.dll`; deleg
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlBarrierForDelete(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -6907,7 +6905,7 @@ Calls enclave return within the NT runtime library; reaches syscall(s) `NtCallEn
 - **Signature:** `NTSTATUS RtlCallEnclaveReturn()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCallEnclaveReturn();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -6930,7 +6928,7 @@ Cancels timer within the NT runtime library; delegates to `ntdll!RtlDeleteTimer`
 | 1 | `TokenHandle` | `PHANDLE` | `inout` | `8/4B` | Pointer (`PHANDLE`) referencing token handle storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCancelTimer(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7027,7 +7025,7 @@ The RtlCaptureContext function retrieves a context record in the context of the 
 | 0 | `ContextRecord` | `PCONTEXT` | `out` | `8/4B` | A pointer to a CONTEXT structure. |
 
 - **Returns:** This function does not return a value.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCaptureContext(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7075,7 +7073,7 @@ The RtlCaptureStackBackTrace routine captures a stack trace by walking the stack
 | 3 | `BackTraceHash` | `PULONG` | `out, opt` | `8/4B` | Optional value that can be used to organize hash tables. If this parameter is NULL, RtlCaptureStackBackTrace doesn't compute and return a hash value. |
 
 - **Returns:** The number of captured frames.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCaptureStackBackTrace(0U, 0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7144,7 +7142,7 @@ Checks for orphaned critical sections within the NT runtime library; delegates t
 | 0 | `CriticalSection` | `PRTL_CRITICAL_SECTION` | `in` | `8/4B` | Pointer (`PRTL_CRITICAL_SECTION`) referencing critical section storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCheckForOrphanedCriticalSections(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7288,7 +7286,7 @@ Checks token membership within the NT runtime library; delegates to `ntdll!RtlCh
 | 2 | `IsMember` | `PBOOLEAN` | `in` | `8/4B` | Pointer (`PBOOLEAN`) referencing is member storage. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCheckTokenMembership(nullptr, nullptr, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7355,7 +7353,7 @@ The RtlClearAllBits routine sets all bits in a given bitmap variable to zero.
 | 0 | `AllBits` | `ULONG_PTR` | `in` | `8/4B` | A pointer to the RTL_BITMAP structure that describes the bitmap. This structure must have been initialized by the RtlInitializeBitMap routine. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlClearAllBits(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7376,7 +7374,7 @@ Clears all bits ex within the NT runtime library. In `ntdll.dll`, it accepts 1 p
 | 0 | `AllBits` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying all bits. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlClearAllBitsEx(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7398,7 +7396,7 @@ The RtlClearBit routine sets the specified bit in a bitmap to zero. In `ntdll.dl
 | 1 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Specifies the zero-based index of the bit within the bitmap. The routine sets this bit to zero. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlClearBit({}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7419,7 +7417,7 @@ Clears bit ex within the NT runtime library. In `ntdll.dll`, it accepts 2 parame
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlClearBitEx({}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7443,7 +7441,7 @@ The RtlClearBits routine sets all bits in the specified range of bits in the bit
 | 2 | `NumberOfBits` | `ULONG` | `in` | `4/4B` | Specifies how many bits to clear. If the bitmap contains N bits, this parameter can be a value in the range 1 to (N - StartingIndex ). |
 
 - **Returns:** This routine does not return a value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlClearBits(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7467,7 +7465,7 @@ Clears bits ex within the NT runtime library; invoked by `ntdll!RtlFindSetBitsAn
 | 2 | `NumberOfBits` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying number of bits. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlClearBitsEx(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7557,7 +7555,7 @@ The RtlCmDecodeMemIoResource routine provides the starting address and length of
 | 1 | `OutputPointer` | `PVOID` | `out, opt` | `4/4B` | A pointer to a variable that receives the starting address of the range of memory or I/O port addresses. |
 
 - **Returns:** RtlCmDecodeMemIoResource returns the length of the address range, in bytes.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCmDecodeMemIoResource({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7671,7 +7669,7 @@ Compares altitudes within the NT runtime library. In `ntdll.dll`, it accepts 2 p
 | 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCompareAltitudes({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7746,7 +7744,7 @@ The RtlCompareMemory routine compares two blocks of memory and returns the numbe
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | The number of bytes to compare. |
 
 - **Returns:** RtlCompareMemory returns the number of bytes in the two blocks that match. If all bytes match up to the specified *Length* value, the *Length* value is returned.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCompareMemory(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7769,7 +7767,7 @@ The RtlCompareMemoryUlong routine returns how many bytes in a block of memory ma
 | 2 | `Unsignedlong` | `ULONG` | `in` | `4/4B` | Pattern to be compared byte by byte, repeatedly, through the specified memory range. |
 
 - **Returns:** RtlCompareMemoryUlong returns the number of bytes that were compared and found to be equal. If all bytes compare as equal, the input Length is returned. RtlCompareMemoryUlong returns zero if Source is not ULONG-aligned or if Length is not a multiple of sizeof( ULONG ) .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCompareMemoryUlong({}, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7793,7 +7791,7 @@ The RtlCompareString routine compares two counted strings. In `ntdll.dll`, it ac
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | If TRUE , case should be ignored when doing the comparison. |
 
 - **Returns:** RtlCompareString returns a signed value that gives the results of the comparison:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCompareString({}, {}, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7817,7 +7815,7 @@ The RtlCompareUnicodeString routine compares two Unicode strings. In `ntdll.dll`
 | 2 | `CaseInSensitive` | `BOOLEAN` | `in` | `1/1B` | If TRUE , case should be ignored when doing the comparison. |
 
 - **Returns:** RtlCompareUnicodeString returns a signed value that gives the results of the comparison:
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCompareUnicodeString(nullptr, nullptr, {});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7843,7 +7841,7 @@ Compares unicode strings within the NT runtime library; delegates to `ntdll!RtlC
 | 4 | `Allocate` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying allocate. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCompareUnicodeStrings(nullptr, 0ULL, nullptr, nullptr, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -7919,7 +7917,7 @@ Computes crc32 within the NT runtime library; delegates to `ntdll!crc32` (execut
 | 2 | `Length` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlComputeCrc32(0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -8044,7 +8042,7 @@ Constructs cross vm event path within the NT runtime library; delegates to `ntdl
 | 2 | `Guid2` | `const GUID*` | `in` | `8/4B` | Read-only pointer (`const GUID*`) supplying guid2 input data. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlConstructCrossVmEventPath(0ULL, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8068,7 +8066,7 @@ Constructs cross vm mutex path within the NT runtime library; delegates to `ntdl
 | 2 | `Guid2` | `const GUID*` | `in` | `8/4B` | Read-only pointer (`const GUID*`) supplying guid2 input data. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlConstructCrossVmMutexPath(0ULL, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8090,7 +8088,7 @@ Executes NT runtime library `contract hash table` operation in `ntdll.dll`; dele
 | 0 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlContractHashTable({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -8290,7 +8288,7 @@ Converts to auto inherit security object within the NT runtime library; delegate
 | 5 | `GenericMapping` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying generic mapping. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlConvertToAutoInheritSecurityObject(nullptr, nullptr, {}, nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -8314,7 +8312,7 @@ Copies bit map within the NT runtime library; delegates to `ntdll!RtlpCopyBitMap
 | 2 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCopyBitMap(nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -8383,7 +8381,7 @@ The RtlCopyLuid routine copies a locally unique identifier (LUID) to a buffer.
 | 1 | `UserSid` | `PSID` | `in` | `8/4B` | Pointer to the source LUID structure to be copied. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCopyLuid({}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8406,7 +8404,7 @@ Copies luid and attributes array within the NT runtime library; invoked by `auth
 | 2 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCopyLuidAndAttributesArray(0ULL, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -8430,7 +8428,7 @@ Copies mapped memory within the NT runtime library; delegates to `ntdll!RtlpCopy
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCopyMappedMemory({}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -8453,7 +8451,7 @@ The RtlCopyMemory routine copies the contents of a source memory block to a dest
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Datatype: size_t. The number of bytes to copy from the source to the destination. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Native::InvokeRtlCopyMemory({}, nullptr, 0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -8475,7 +8473,7 @@ This function copies from one buffer to another using non-temporal moves that do
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | The number of bytes to copy from the source to the destination. |
 
 - **Returns:** None.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCopyMemoryNonTemporal({}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -8557,24 +8555,25 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `855` | **RVA:** `0xAB880` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlcopysid)
 
-The RtlCopySid routine copies the value of a security identifier (SID) to a buffer.
+Copies the header and subauthorities from an existing SID into caller storage when the destination has sufficient capacity.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Internal Behavior / Modes:** An exact-size buffer suffices; A shorter buffer is rejected before copying.
 - **Direct Callees:** `ntdll!memmove`
 - **Callers (407 across corpus):** `aadcloudap!GetCallerPackageSid`, `acpbackgroundmanagerpolicy!Execution::BackgroundPolicies::PreInstallTaskPolicy:`, `acpbackgroundmanagerpolicy!DevPlat::Shared::QueryTokenInformation`, `acpbackgroundmanagerpolicy!Execution::BackgroundPolicies::ModernVoipApp::Runtim`, `acpbackgroundmanagerpolicy!Execution::BackgroundPolicies::Common::WorkItemEntry`, `acpbackgroundmanagerpolicy!CempHostInfoInitialize`
-- **Signature:** `NTSTATUS RtlCopySid(ULONG DestinationSidLength, PVOID EmSid, PSID SourceSid)`
+- **Signature:** `NTSTATUS RtlCopySid(ULONG DestinationSidLength, PSID DestinationSid, PSID SourceSid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `DestinationSidLength` | `ULONG` | `in` | `4/4B` | Length, in bytes, of the buffer to receive the copy of the SID. |
-| 1 | `EmSid` | `PVOID` | `in` | `4/4B` | Pointer to a caller-allocated buffer to receive a copy of the source SID structure. The buffer must be at least sizeof (SID), |
-| 2 | `SourceSid` | `PSID` | `in` | `8/4B` | Pointer to the source SID structure to be copied. |
+| 0 | `DestinationSidLength` | `ULONG` | `in` | `4/4B` | Capacity of the destination in bytes. |
+| 1 | `DestinationSid` | `PSID` | `out` | `8/4B` | Caller-owned destination for the SID bytes. |
+| 2 | `SourceSid` | `PSID` | `in` | `8/4B` | Valid input SID to copy. |
 
-- **Returns:** RtlCopySid returns STATUS_SUCCESS if the SID was successfully copied. Otherwise, it returns an NTSTATUS value such as one of the following:
-- **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** Returns STATUS_SUCCESS after copying the complete SID. An undersized destination returns STATUS_BUFFER_TOO_SMALL.
+- **Status and boundary behavior** STATUS_BUFFER_TOO_SMALL for insufficient capacity.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlCopySid(0U, {}, nullptr);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlCopySid;
+auto routine = CbNt::Native::ResolveRtlCopySid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlCopySidAndAttributesArray`
@@ -8622,7 +8621,7 @@ The RtlCopyString routine copies a source string to a destination string.
 | 1 | `ObjectPointer2` | `PVOID` | `in, opt` | `4/4B` | A pointer to the source string buffer. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCopyString({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -8645,7 +8644,7 @@ The RtlCopyUnicodeString routine copies a source string to a destination string.
 | 1 | `SourceString` | `PCUNICODE_STRING` | `in, opt` | `8/4B` | A pointer to the source string buffer. This parameter points to a UNICODE_STRING structure. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCopyUnicodeString(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8669,7 +8668,7 @@ Executes NT runtime library `crc32` operation in `ntdll.dll`; delegates to `ntdl
 | 2 | `InitialCrc` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying initial crc. |
 
 - **Returns:** Returns `DWORD`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCrc32(nullptr, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -8693,7 +8692,7 @@ Executes NT runtime library `crc64` operation in `ntdll.dll`; delegates to `ntdl
 | 2 | `InitialCrc` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying initial crc. |
 
 - **Returns:** Returns `ULONGLONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCrc64(nullptr, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -8795,7 +8794,7 @@ Creates atom table within the NT runtime library; delegates to `ntdll!RtlCreateA
 | 1 | `AtomTableHandle` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying atom table handle. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateAtomTable(0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -8841,7 +8840,7 @@ Creates boundary descriptor within the NT runtime library; delegates to `ntdll!R
 | 1 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `PVOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateBoundaryDescriptor(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -8865,7 +8864,7 @@ Creates environment within the NT runtime library; delegates to `ntdll!RtlCreate
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateEnvironment(nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -8916,7 +8915,7 @@ Creates hash table within the NT runtime library; delegates to `ntdll!RtlpCreate
 | 2 | `BaseAddress` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying base address. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateHashTable(0ULL, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -8942,7 +8941,7 @@ Creates hash table ex within the NT runtime library; delegates to `ntdll!RtlpCre
 | 3 | `BaseAddress2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying base address2. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateHashTableEx(0ULL, 0ULL, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -8970,7 +8969,7 @@ The RtlCreateHeap routine creates a heap object that can be used by the calling 
 | 5 | `Parameters` | `PVOID` | `in, opt` | `4/4B` | Pointer to a RTL_HEAP_PARAMETERS structure that contains parameters to be applied when creating the heap. This parameter is optional and can be NULL. |
 
 - **Returns:** On success, RtlCreateHeap returns a handle to be used in accessing the created heap.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateHeap(0U, {}, 0ULL, 0ULL, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -9053,7 +9052,7 @@ Creates process parameters within the NT runtime library; delegates to `ntdll!Rt
 | 9 | `RuntimeData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying runtime data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateProcessParameters({}, {}, {}, {}, 0ULL, nullptr, {}, {}, {}, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9086,7 +9085,7 @@ Creates process parameters ex within the NT runtime library; delegates to `ntdll
 | 10 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateProcessParametersEx({}, {}, {}, {}, 0ULL, nullptr, {}, {}, {}, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9111,7 +9110,7 @@ Creates process parameters with template within the NT runtime library; delegate
 | 2 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateProcessParametersWithTemplate(nullptr, {}, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9348,32 +9347,30 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `886` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `create ums completion list` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to create a scheduler completion list resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlCreateUmsCompletionList()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlCreateUmsCompletionList()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlCreateUmsCompletionList();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlCreateUmsCompletionList();
 ```
 
 ### `ntdll!RtlCreateUmsThreadContext`
 
 **Kind:** `NtdllExport` | **Ordinal:** `887` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `create ums thread context` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to allocate a scheduler thread context resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `NTSTATUS RtlCreateUmsThreadContext()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlCreateUmsThreadContext()`
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlCreateUmsThreadContext();
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlCreateUmsThreadContext();
 ```
 
 ### `ntdll!RtlCreateUnicodeString`
@@ -9393,7 +9390,7 @@ The RtlCreateUnicodeString routine creates a new counted Unicode string.
 | 1 | `SourceString` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated Unicode string with which to initialize the new string. |
 
 - **Returns:** RtlCreateUnicodeString returns TRUE if the Unicode string was successfully created, FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateUnicodeString(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9473,7 +9470,7 @@ Creates user process within the NT runtime library; delegates to `ntdll!RtlCreat
 | 9 | `OutputValue` | `PULONG` | `out` | `8/4B` | Pointer (`PULONG`) to caller-supplied storage receiving output value on output. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateUserProcess({}, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, nullptr, 0ULL, 0ULL, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9589,7 +9586,7 @@ Creates user thread within the NT runtime library; delegates to `ntdll!RtlpCreat
 | 9 | `InputBlock16` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input block16 input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateUserThread(nullptr, 0ULL, 0U, 0ULL, 0ULL, 0ULL, {}, {}, {}, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9691,7 +9688,7 @@ Executes NT runtime library `cutover time to system time` operation in `ntdll.dl
 | 3 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying enabled. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCutoverTimeToSystemTime({}, {}, nullptr, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9714,7 +9711,7 @@ Executes NT runtime library `de commit debug info` operation in `ntdll.dll`; del
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDeCommitDebugInfo(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -9735,7 +9732,7 @@ Executes NT runtime library `de normalize process params` operation in `ntdll.dl
 | 0 | `OutputBuffer` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDeNormalizeProcessParams(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -9799,7 +9796,7 @@ Executes NT runtime library `debug print times` operation in `ntdll.dll`; invoke
 - **Signature:** `VOID RtlDebugPrintTimes()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDebugPrintTimes();
 if (res.has_value()) { /* consume *res */ }
@@ -9867,7 +9864,7 @@ Decodes system pointer within the NT runtime library; invoked by `cpfilters!sub_
 | 0 | `Pointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pointer. |
 
 - **Returns:** Returns `PVOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDecodeSystemPointer({});
 if (res.has_value()) { /* consume *res */ }
@@ -10016,7 +10013,7 @@ The RtlDelete routine deletes the specified node from the splay link tree.
 | 0 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Pointer to the node to be deleted. The node must have been initialized by calling RtlInitializeSplayLinks . |
 
 - **Returns:** RtlDelete returns a pointer to the root of the splay link tree from which the given node was deleted, or it returns NULL if the tree is empty.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDelete({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -10111,7 +10108,7 @@ Deletes boundary descriptor within the NT runtime library; delegates to `ntdll!R
 | 0 | `BaseAddress` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying base address. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDeleteBoundaryDescriptor({});
 if (res.has_value()) { /* consume *res */ }
@@ -10145,69 +10142,72 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `919` | **RVA:** `0xC4600` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtldeleteelementgenerictable)
 
-The RtlDeleteElementGenericTable routine deletes an element from a generic table.
+Uses the comparison callback to find a record in the splay table. A match removes the node, updates the count and invokes the release callback.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A second deletion of the same key leaves the count unchanged.
 - **Direct Callees:** `ntdll!RtlDelete`
 - **Callers (81 across corpus):** `advapi32!CodeAuthzGuidIdentsEntireTableFree`, `advapi32!CodeAuthzLevelObjpEntireTableFree`, `advapi32!SaferpCreateNewSingleIdentification`, `advapi32!SaferpDeleteSingleIdentificationGuid`, `dcomp!Windows::UI::Composition::CompositionAnimation::~Com`, `dcomp!Windows::UI::Composition::CompositionAnimation::Clea`
-- **Signature:** `NTSTATUS RtlDeleteElementGenericTable(PULONG64 OutputValue64, ULONG_PTR Buffer)`
+- **Signature:** `BOOLEAN RtlDeleteElementGenericTable(PRTL_GENERIC_TABLE Table, PVOID Buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputValue64` | `PULONG64` | `in` | `8/4B` | A pointer to the generic table ( RTL_GENERIC_TABLE ). The table must have been initialized by calling RtlInitializeGenericTable . |
-| 1 | `Buffer` | `ULONG_PTR` | `in` | `8/4B` | A pointer to a caller-allocated buffer containing a value that uniquely identifies the element to be deleted. |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `inout` | `8/4B` | Initialized splay table. Serialize access while its contents or traversal state can change. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Address of a search key in the format expected by the comparison callback. |
 
-- **Returns:** RtlDeleteElementGenericTable returns TRUE if the element was successfully deleted, FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns TRUE when the record was removed and FALSE when the key was absent.
+- **Status and boundary behavior** FALSE for a missing key.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlDeleteElementGenericTable(nullptr, 0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlDeleteElementGenericTable;
+auto routine = CbNt::Native::ResolveRtlDeleteElementGenericTable();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlDeleteElementGenericTableAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `920` | **RVA:** `0x17DC0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtldeleteelementgenerictableavl)
 
-The RtlDeleteElementGenericTableAvl routine deletes an element from a generic table.
+Uses the comparison callback to find a record in the AVL table. A match removes the node, updates the count and invokes the release callback.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A second deletion of the same key leaves the count unchanged.
 - **Direct Callees:** `ntdll!RtlCompareUnicodeStrings`, `ntdll!RealPredecessor`, `ntdll!DeleteNodeFromTree`
 - **Callers (280 across corpus):** `advapi32!CleanupV2Resources`, `appventstreamingmanager!sub_180052100`, `appventsubsystems64!appv::shared::vfs::prefix_tree<...>::remove_director`, `appxalluserstore!Common::GenericMap<...>::RemoveAll`, `appxalluserstore!Common::GenericMap<...>::RemoveElement`, `appxdeploymentclient!Common::GenericMap<...>::~GenericMap<...>`
-- **Signature:** `NTSTATUS RtlDeleteElementGenericTableAvl(ULONG_PTR Table, PVOID ObjUuid)`
+- **Signature:** `BOOLEAN RtlDeleteElementGenericTableAvl(PRTL_AVL_TABLE Table, PVOID Buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | A pointer to the generic table ( RTL_AVL_TABLE ). The table must have been initialized by calling RtlInitializeGenericTableAvl . |
-| 1 | `ObjUuid` | `PVOID` | `in` | `4/4B` | A pointer to a caller-allocated buffer containing a value that uniquely identifies the element to be deleted. |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `inout` | `8/4B` | Initialized AVL table. Serialize access while its contents or traversal state can change. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Address of a search key in the format expected by the comparison callback. |
 
-- **Returns:** RtlDeleteElementGenericTableAvl returns TRUE if the element was successfully deleted, FALSE otherwise.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns TRUE when the record was removed and FALSE when the key was absent.
+- **Status and boundary behavior** FALSE for a missing key.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlDeleteElementGenericTableAvl(0ULL, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlDeleteElementGenericTableAvl;
+auto routine = CbNt::Native::ResolveRtlDeleteElementGenericTableAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlDeleteElementGenericTableAvlEx`
 
 **Kind:** `NtdllExport` | **Ordinal:** `921` | **RVA:** `0x18920`
 
-Deletes element generic table avl ex within the NT runtime library; delegates to `ntdll!RealPredecessor`, `ntdll!DeleteNodeFromTree`.
+Removes a known AVL node without a second key search. The routine adjusts the count and releases the node through the table's free callback.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
+- **Internal Behavior / Modes:** Only use a current, successfully matched node from this table.
 - **Direct Callees:** `ntdll!RealPredecessor`, `ntdll!DeleteNodeFromTree`
 - **Callers (8 across corpus):** `defragsvc!CTableManager::RemoveAll`, `ifsutil!NUMBER_SET::CheckAndRemove`, `ifsutil!NUMBER_SET::Remove`, `ifsutil!READ_WRITE_CACHE::Write`, `imapi2fs!NUMBER_SET::CheckAndRemove`
-- **Signature:** `VOID RtlDeleteElementGenericTableAvlEx(ULONG_PTR Table, PVOID ObjUuid)`
+- **Signature:** `VOID RtlDeleteElementGenericTableAvlEx(PRTL_AVL_TABLE Table, PVOID NodeOrParent)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying table. |
-| 1 | `ObjUuid` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying obj uuid. |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `inout` | `8/4B` | Initialized AVL table. Serialize access while its contents or traversal state can change. |
+| 1 | `NodeOrParent` | `PVOID` | `in` | `8/4B` | Matching node returned with FoundNode by a full lookup. Never pass an insertion parent or the record data. |
 
-- **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** No return value. Check the subsequent table count and look up the key to verify removal.
+- **Status and boundary behavior** The routine exposes no failure code.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlDeleteElementGenericTableAvlEx(0ULL, {});
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlDeleteElementGenericTableAvlEx;
+auto routine = CbNt::Native::ResolveRtlDeleteElementGenericTableAvlEx();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlDeleteFunctionTable`
@@ -10275,7 +10275,7 @@ Deletes hash table within the NT runtime library; delegates to `ntdll!RtlFreeHea
 | 0 | `BaseAddress` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying base address. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDeleteHashTable({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -10298,7 +10298,7 @@ The RtlDeleteNoSplay routine deletes the specified node from the splay link tree
 | 1 | `OutputPointer2` | `PVOID` | `inout` | `4/4B` | A pointer to the caller's pointer to the root node of the splay link tree. The caller's pointer is updated after the node is deleted. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDeleteNoSplay({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -10368,7 +10368,7 @@ Deletes security object within the NT runtime library; delegates to `ntdll!RtlFr
 | 0 | `ObjectDescriptor` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object descriptor. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDeleteSecurityObject({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -10417,7 +10417,7 @@ Deletes timer queue within the NT runtime library; delegates to `ntdll!RtlDelete
 | 0 | `Address` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying address. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDeleteTimerQueue({});
 if (res.has_value()) { /* consume *res */ }
@@ -10452,48 +10452,45 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `932` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `delete ums completion list` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to destroy a scheduler completion list resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlDeleteUmsCompletionList()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlDeleteUmsCompletionList()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlDeleteUmsCompletionList();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlDeleteUmsCompletionList();
 ```
 
 ### `ntdll!RtlDeleteUmsThreadContext`
 
 **Kind:** `NtdllExport` | **Ordinal:** `933` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `delete ums thread context` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to destroy a scheduler thread context resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlDeleteUmsThreadContext()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlDeleteUmsThreadContext()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlDeleteUmsThreadContext();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlDeleteUmsThreadContext();
 ```
 
 ### `ntdll!RtlDequeueUmsCompletionListItems`
 
 **Kind:** `NtdllExport` | **Ordinal:** `934` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `dequeue ums completion list items` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to dequeue runnable thread contexts from a completion list resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlDequeueUmsCompletionListItems()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlDequeueUmsCompletionListItems()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlDequeueUmsCompletionListItems();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlDequeueUmsCompletionListItems();
 ```
 
 ### `ntdll!RtlDeregisterSecureMemoryCacheCallback`
@@ -10537,7 +10534,7 @@ Executes NT runtime library `deregister wait` operation in `ntdll.dll`; delegate
 | 0 | `WaitHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target wait handle. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDeregisterWait(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10634,7 +10631,7 @@ Destroys environment within the NT runtime library; delegates to `ntdll!RtlpSysV
 | 0 | `BaseAddress` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying base address. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDestroyEnvironment({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -10751,7 +10748,7 @@ Destroys process parameters within the NT runtime library; delegates to `ntdll!R
 | 0 | `Token` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target token. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDestroyProcessParameters(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -10814,7 +10811,7 @@ Executes NT runtime library `determine dos path name type u` operation in `ntdll
 | 0 | `LpwLibFileName` | `PWSTR` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for lpw lib file name. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDetermineDosPathNameType_U(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -10858,7 +10855,7 @@ Build 26340 `NT runtime library` constant-return stub for `disown module heap al
 | 1 | `allocation` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying allocation. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDisownModuleHeapAllocation(nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -10875,7 +10872,7 @@ Executes NT runtime library `dll shutdown in progress` operation in `ntdll.dll`;
 - **Signature:** `UCHAR RtlDllShutdownInProgress()`
 
 - **Returns:** Returns `UCHAR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDllShutdownInProgress();
 if (res.has_value()) { /* consume *res */ }
@@ -10923,7 +10920,7 @@ Executes NT runtime library `does file exists u` operation in `ntdll.dll`; deleg
 | 0 | `String` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDoesFileExists_U(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10944,7 +10941,7 @@ Executes NT runtime library `does name contain wild cards` operation in `ntdll.d
 | 0 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDoesNameContainWildCards({});
 if (res.has_value()) { /* consume *res */ }
@@ -11001,7 +10998,7 @@ Executes NT runtime library `dos long path name to nt path name u with status` o
 | 3 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDosLongPathNameToNtPathName_U_WithStatus(nullptr, {}, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11026,7 +11023,7 @@ Executes NT runtime library `dos long path name to relative nt path name u with 
 | 3 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDosLongPathNameToRelativeNtPathName_U_WithStatus(nullptr, {}, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11052,7 +11049,7 @@ Executes NT runtime library `dos path name to nt path name u` operation in `ntdl
 | 3 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDosPathNameToNtPathName_U(nullptr, nullptr, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11104,7 +11101,7 @@ Executes NT runtime library `dos path name to relative nt path name u` operation
 | 3 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDosPathNameToRelativeNtPathName_U(nullptr, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11210,7 +11207,7 @@ The RtlDowncaseUnicodeChar routine converts the specified Unicode character to l
 | 0 | `SourceCharacter` | `ULONG_PTR` | `in` | `8/4B` | Specifies the character to convert. |
 
 - **Returns:** RtlDowncaseUnicodeChar returns the lowercase value of the Unicode character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlDowncaseUnicodeChar(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11342,7 +11339,7 @@ Enables early critical section event creation within the NT runtime library.
 - **Signature:** `NTSTATUS RtlEnableEarlyCriticalSectionEventCreation()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEnableEarlyCriticalSectionEventCreation();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -11410,7 +11407,7 @@ Executes NT runtime library `enclave call dispatch return` operation in `ntdll.d
 - **Signature:** `NTSTATUS RtlEnclaveCallDispatchReturn()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEnclaveCallDispatchReturn();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -11478,7 +11475,7 @@ Encodes system pointer within the NT runtime library; invoked by `cpfilters!sub_
 | 0 | `Pointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying pointer. |
 
 - **Returns:** Returns `PVOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEncodeSystemPointer({});
 if (res.has_value()) { /* consume *res */ }
@@ -11500,7 +11497,7 @@ Completes enumeration hash table within the NT runtime library; invoked by `bfe!
 | 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEndEnumerationHashTable({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11522,7 +11519,7 @@ Completes strong enumeration hash table within the NT runtime library; invoked b
 | 1 | `Reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying reserved2. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEndStrongEnumerationHashTable(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11544,7 +11541,7 @@ Completes weak enumeration hash table within the NT runtime library; delegates t
 | 1 | `Count` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of count. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEndWeakEnumerationHashTable(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11578,16 +11575,15 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `981` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `enter ums scheduling mode` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to transfer the caller to the user-mode scheduler resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlEnterUmsSchedulingMode()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlEnterUmsSchedulingMode()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlEnterUmsSchedulingMode();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlEnterUmsSchedulingMode();
 ```
 
 ### `ntdll!RtlEnumProcessHeaps`
@@ -11606,7 +11602,7 @@ Enumerates process heaps within the NT runtime library; delegates to `ntdll!Rtlp
 | 1 | `CallbackContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying callback context. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEnumProcessHeaps(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11628,7 +11624,7 @@ Enumerates entry hash table within the NT runtime library; invoked by `bfe!BfeNo
 | 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEnumerateEntryHashTable({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -11638,118 +11634,123 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `984` | **RVA:** `0xC44C0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlenumerategenerictable)
 
-The RtlEnumerateGenericTable routine is used to enumerate the elements in a generic table.
+Walks records of a splay table in key order using traversal state held by the table. Restart the traversal after changing its contents.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Restart selects the first record even if a previous traversal has reached the end.
 - **Direct Callees:** `ntdll!RtlSplay`, `ntdll!RtlRealSuccessor`
 - **Callers (22 across corpus):** `ipnathlp!DnsCleanupTables`, `ipnathlp!SaveHostsIcsFile`, `lsm!CListTree<CStoredItem>::RemoveAll`, `mstscax!CListTree<...>::~CListTree<...>`, `negoexts!WSTUnloadContextByTargetTable`, `negoexts!WSTUnloadContextTable`
-- **Signature:** `NTSTATUS RtlEnumerateGenericTable(const ULONG64* InputBuffer, ULONG_PTR Restart)`
+- **Signature:** `PVOID RtlEnumerateGenericTable(PRTL_GENERIC_TABLE Table, BOOLEAN Restart)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `InputBuffer` | `const ULONG64*` | `in` | `8/4B` | A pointer to the generic table (RTL_GENERIC_TABLE). The table must have been initialized by calling RtlInitializeGenericTable. |
-| 1 | `Restart` | `ULONG_PTR` | `in` | `8/4B` | Set to TRUE if the enumeration is to start at the first element in the table. Set to FALSE if resuming the enumeration from a previous call. To enumerate all elements in the table, use RtlEnumerateGenericTable as follows: |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `inout` | `8/4B` | Initialized splay table. Serialize access while its contents or traversal state can change. |
+| 1 | `Restart` | `BOOLEAN` | `in` | `1/1B` | TRUE starts a new traversal. FALSE continues the current traversal. |
 
-- **Returns:** RtlEnumerateGenericTable returns a pointer to the next element, if one exists. If there are no more elements in the table, RtlEnumerateGenericTable returns NULL.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns the next table-owned record. Null indicates an empty table or the end of this traversal.
+- **Status and boundary behavior** End of traversal returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlEnumerateGenericTable(nullptr, 0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlEnumerateGenericTable;
+auto routine = CbNt::Native::ResolveRtlEnumerateGenericTable();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlEnumerateGenericTableAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `985` | **RVA:** `0xF44D0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlenumerategenerictableavl)
 
-The RtlEnumerateGenericTableAvl routine is used to enumerate the elements in a generic table.
+Walks records of a AVL table in key order using traversal state held by the table. Restart the traversal after changing its contents.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Restart selects the first record even if a previous traversal has reached the end.
 - **Direct Callees:** `ntdll!RtlEnumerateGenericTableWithoutSplayingAvl`
 - **Callers (145 across corpus):** `advapi32!CleanupV2Resources`, `appventstreamingmanager!sub_180052100`, `appventsubsystems64!appv::shared::vfs::prefix_tree<...>::remove_director`, `appxdeploymentserver!sub_180410F70`, `azroles!sub_18004CA58`, `cldapi!TlmiHydrationPerformanceWorker`
-- **Signature:** `VOID RtlEnumerateGenericTableAvl(ULONG_PTR Table, ULONG_PTR Restart)`
+- **Signature:** `PVOID RtlEnumerateGenericTableAvl(PRTL_AVL_TABLE Table, BOOLEAN Restart)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | A pointer to the generic table (RTL_AVL_TABLE). The table must have been initialized by calling RtlInitializeGenericTableAvl. |
-| 1 | `Restart` | `ULONG_PTR` | `in` | `8/4B` | Set to TRUE if the enumeration is to start at the first element in the table. Set to FALSE if resuming the enumeration from a previous call. To enumerate all elements in the table, use RtlEnumerateGenericTableAvl as follows: |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `inout` | `8/4B` | Initialized AVL table. Serialize access while its contents or traversal state can change. |
+| 1 | `Restart` | `BOOLEAN` | `in` | `1/1B` | TRUE starts a new traversal. FALSE continues the current traversal. |
 
-- **Returns:** RtlEnumerateGenericTableAvl returns a pointer to the next element, if one exists. If there are no more elements in the table, RtlEnumerateGenericTableAvl returns NULL.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns the next table-owned record. Null indicates an empty table or the end of this traversal.
+- **Status and boundary behavior** End of traversal returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlEnumerateGenericTableAvl(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlEnumerateGenericTableAvl;
+auto routine = CbNt::Native::ResolveRtlEnumerateGenericTableAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlEnumerateGenericTableLikeADirectory`
 
 **Kind:** `NtdllExport` | **Ordinal:** `986` | **RVA:** `0x149BE0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlenumerategenerictablelikeadirectory)
 
-The RtlEnumerateGenericTableLikeADirectory routine returns the elements of a generic table, one-by-one, in collation order.
+Enumerates AVL records starting at a supplied key or cursor. The deletion count lets the routine detect when it must search again. A callback can restrict the returned records.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** An omitted match callback accepts every entry. A callback can reject a record and continue the traversal.
 - **Direct Callees:** `ntdll!FindNodeOrParent`, `ntdll!RealSuccessor`
-- **Signature:** `NTSTATUS RtlEnumerateGenericTableLikeADirectory(ULONG_PTR Table, ULONG_PTR Count, ULONG_PTR Parameter, ULONG_PTR Enabled, PVOID OutputPointer, PVOID OutputPointer2, PVOID InputBuffer)`
+- **Signature:** `PVOID RtlEnumerateGenericTableLikeADirectory(PRTL_AVL_TABLE Table, PRTL_AVL_MATCH_FUNCTION MatchFunction, PVOID MatchData, ULONG NextFlag, PVOID* RestartKey, PULONG DeleteCount, PVOID Buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | A pointer to the Adelson-Velsky/Landis (AVL) table (RTL_AVL_TABLE) that will be enumerated. |
-| 1 | `Count` | `ULONG_PTR` | `in, opt` | `8/4B` | A match function that determines which entries to return. If not specified, all nodes are returned. |
-| 2 | `Parameter` | `ULONG_PTR` | `in, opt` | `8/4B` | The data to pass to the match function. |
-| 3 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | If *\*RestartKey* is not NULL, a value of TRUE indicates that the enumeration will skip an element. |
-| 4 | `OutputPointer` | `PVOID` | `inout` | `4/4B` | A value that determines where to begin or resume the enumeration of generic table elements. |
-| 5 | `OutputPointer2` | `PVOID` | `inout` | `4/4B` | On output, a value that indicates the current count of entries deleted from the table. |
-| 6 | `InputBuffer` | `PVOID` | `in` | `4/4B` | A key expression that determines where to begin the enumeration, when *\*RestartKey* is NULL. |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `in` | `8/4B` | Initialized AVL table to inspect. |
+| 1 | `MatchFunction` | `PRTL_AVL_MATCH_FUNCTION` | `in, opt` | `8/4B` | Optional callback to filter records during the walk. Null accepts all candidates. |
+| 2 | `MatchData` | `PVOID` | `in, opt` | `8/4B` | Caller-defined argument passed to the match callback. |
+| 3 | `NextFlag` | `ULONG` | `in` | `4/4B` | Zero includes the current matching key. A nonzero value advances beyond it. |
+| 4 | `RestartKey` | `PVOID*` | `inout` | `8/4B` | Caller-owned cursor. Initialize it to null and preserve the value between calls. |
+| 5 | `DeleteCount` | `PULONG` | `inout` | `8/4B` | Preserve this counter across calls. It identifies intervening removals. |
+| 6 | `Buffer` | `PVOID` | `in` | `8/4B` | Address of a search key in the format expected by the comparison callback. |
 
-- **Returns:** The RtlEnumerateGenericTableLikeADirectory routine returns a pointer to a user-defined structure that is associated with the next table element in the enumeration. If there are no more new elements to return the return value is NULL.
-- **Possible Error / Status Codes:** `STATUS_NO_MATCH`
+- **Returns:** Returns a pointer to a matching record, or null if no qualifying record remains.
+- **Status and boundary behavior** No qualifying element returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlEnumerateGenericTableLikeADirectory(0ULL, 0ULL, 0ULL, 0ULL, {}, {}, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlEnumerateGenericTableLikeADirectory;
+auto routine = CbNt::Native::ResolveRtlEnumerateGenericTableLikeADirectory();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlEnumerateGenericTableWithoutSplaying`
 
 **Kind:** `NtdllExport` | **Ordinal:** `987` | **RVA:** `0xDA920` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlenumerategenerictablewithoutsplaying)
 
-The RtlEnumerateGenericTableWithoutSplaying routine is used to enumerate the elements in a generic table.
+Walks the splay table in key order using a cursor owned by the caller. Independent cursors can enumerate the same unchanged table.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A null cursor starts at the first record. Reusing the cursor advances to the successor.
 - **Callers (59 across corpus):** `advapi32!CodeAuthzGuidIdentsEntireTableFree`, `advapi32!CodeAuthzGuidIdentsLoadTableAll`, `advapi32!CodeAuthzLevelObjpEntireTableFree`, `advapi32!CodeAuthzPol_GetInfoCached_LevelListRaw`, `advapi32!SaferiCompareTokenLevels`, `advapi32!SaferiSearchMatchingHashRules`
-- **Signature:** `NTSTATUS RtlEnumerateGenericTableWithoutSplaying(PULONG64 OutputValue64, PVOID InfoBuffer)`
+- **Signature:** `PVOID RtlEnumerateGenericTableWithoutSplaying(PRTL_GENERIC_TABLE Table, PVOID* RestartKey)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputValue64` | `PULONG64` | `in` | `8/4B` | A pointer to the generic table (RTL_GENERIC_TABLE). The table must have been initialized by calling RtlInitializeGenericTable. |
-| 1 | `InfoBuffer` | `PVOID` | `inout` | `4/4B` | An address of the element returned by the previous call to RtlEnumerateGenericTableWithoutSplaying. |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `in` | `8/4B` | Initialized splay table to inspect. |
+| 1 | `RestartKey` | `PVOID*` | `inout` | `8/4B` | Caller-owned cursor. Initialize it to null and preserve the value between calls. |
 
-- **Returns:** RtlEnumerateGenericTableWithoutSplaying returns a pointer to the caller-defined structure associated with the element. It returns NULL if *RestartKey* is NULL and the table has no elements or if *RestartKey* is a returned pointer and there is no next element.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns a pointer to the current stored record or null at the end.
+- **Status and boundary behavior** An empty table returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlEnumerateGenericTableWithoutSplaying(nullptr, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlEnumerateGenericTableWithoutSplaying;
+auto routine = CbNt::Native::ResolveRtlEnumerateGenericTableWithoutSplaying();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlEnumerateGenericTableWithoutSplayingAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `988` | **RVA:** `0xE6BE0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlenumerategenerictablewithoutsplayingavl)
 
-The RtlEnumerateGenericTableWithoutSplayingAvl routine is used to enumerate the elements in a generic table.
+Walks the AVL table in key order using a cursor owned by the caller. Independent cursors can enumerate the same unchanged table.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A null cursor starts at the first record. Reusing the cursor advances to the successor.
 - **Direct Callees:** `ntdll!RealSuccessor`
 - **Callers (171 across corpus):** `appventstreamingmanager!sub_1800502B0`, `appventstreamingmanager!sub_18005233C`, `appventstreamingmanager!sub_18005242C`, `appventsubsystems64!appv::shared::vfs::prefix_tree<...>::enumerate`, `appxalluserstore!Common::GenericMap<...>::RemoveAll`
-- **Signature:** `NTSTATUS RtlEnumerateGenericTableWithoutSplayingAvl(ULONG_PTR Table, PVOID OutputPointer)`
+- **Signature:** `PVOID RtlEnumerateGenericTableWithoutSplayingAvl(PRTL_AVL_TABLE Table, PVOID* RestartKey)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | A pointer to the generic table (RTL_AVL_TABLE). The table must have been initialized by calling RtlInitializeGenericTableAvl. |
-| 1 | `OutputPointer` | `PVOID` | `inout` | `4/4B` | An address of the element returned by the previous call to RtlEnumerateGenericTableWithoutSplayingAvl. |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `in` | `8/4B` | Initialized AVL table to inspect. |
+| 1 | `RestartKey` | `PVOID*` | `inout` | `8/4B` | Caller-owned cursor. Initialize it to null and preserve the value between calls. |
 
-- **Returns:** RtlEnumerateGenericTableWithoutSplayingAvl returns a pointer to the caller-defined structure associated with the element. It returns NULL if *RestartKey* is NULL and the table has no elements or if *RestartKey* is a returned pointer and there is no next element.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns a pointer to the current stored record or null at the end.
+- **Status and boundary behavior** An empty table returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlEnumerateGenericTableWithoutSplayingAvl(0ULL, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlEnumerateGenericTableWithoutSplayingAvl;
+auto routine = CbNt::Native::ResolveRtlEnumerateGenericTableWithoutSplayingAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlEqualComputerName`
@@ -11769,7 +11770,7 @@ Compares computer name within the NT runtime library; delegates to `ntdll!RtlEqu
 | 1 | `Length2` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length2. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEqualComputerName(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11792,7 +11793,7 @@ Compares domain name within the NT runtime library; delegates to `ntdll!RtlCanon
 | 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEqualDomainName({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11813,7 +11814,7 @@ Compares luid within the NT runtime library. In `ntdll.dll`, it accepts 2 parame
 | 1 | `EqualLuidData2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying equal luid data2. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEqualLuid(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11823,45 +11824,47 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `992` | **RVA:** `0xB02B0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlequalprefixsid)
 
-The RtlEqualPrefixSid routine determines whether two security-identifier (SID) prefixes are equal. An SID prefix is the entire SID except for the last subauthority value.
+Compares SID prefixes, including revision, authority and count. For matching nonzero counts it ignores the final subauthority.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Changing only the last subauthority preserves prefix equality; Changing an earlier subauthority breaks prefix equality.
 - **Callers (10 across corpus):** `kernelbase!EqualPrefixSid`, `localkdcsvc!PAC_ConvertInfo3ToDeviceInfo`, `lsasrv!LsapAuUserLogonPolicyFilter`, `lsasrv!LsapCheckLapsManagedAccount`, `lsasrv!LsapIsDomainUser`, `lsasrv!LsapIsDomainUserDPAPI`
 - **Signature:** `BOOLEAN RtlEqualPrefixSid(PSID Sid1, PSID Sid2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Sid1` | `PSID` | `in` | `8/4B` | Pointer to the first SID structure to compare. Must point to a valid SID. |
-| 1 | `Sid2` | `PSID` | `in` | `8/4B` | Pointer to the second SID structure to compare. Must point to a valid SID. |
+| 0 | `Sid1` | `PSID` | `in` | `8/4B` | First security identifier to compare. |
+| 1 | `Sid2` | `PSID` | `in` | `8/4B` | Second security identifier to compare. |
 
-- **Returns:** RtlEqualPrefixSid returns TRUE if the SID prefixes are equal, FALSE otherwise. If either SID structure is invalid, the return value is undefined.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns TRUE when the prefixes match and FALSE when a compared field differs. Both SIDs must be valid.
+- **Status and boundary behavior** A prefix mismatch returns FALSE.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlEqualPrefixSid(nullptr, nullptr);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlEqualPrefixSid;
+auto routine = CbNt::Native::ResolveRtlEqualPrefixSid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlEqualSid`
 
 **Kind:** `NtdllExport` | **Ordinal:** `993` | **RVA:** `0xA9120` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlequalsid)
 
-The RtlEqualSid routine determines whether two security identifier (SID) values are equal. Two SIDs must match exactly to be considered equal.
+Compares the two SIDs including their identifier authorities and all subauthorities. Two addresses may identify equal SIDs.
 
-- **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** A copied SID compares equal; A change to the final subauthority makes two SIDs unequal.
 - **Direct Callees:** `ntdll!memcmp`
 - **Callers (540 across corpus):** `aadcloudap!CheckPackageSidForDeviceSSOCookie`, `aadcloudap!CheckPackageSidForSSOCookie`, `aadcloudap!CheckPackageSidIsWam`, `aadcloudap!SecurityGroupsHelper::CheckUserIsLocalSystem`, `aadcloudap!SecurityGroupsHelper::CheckUserIsSystemOrNetworkServ`, `aadcloudap!DoGetToken`
 - **Signature:** `BOOLEAN RtlEqualSid(PSID Sid1, PSID Sid2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Sid1` | `PSID` | `in` | `8/4B` | Pointer to the first SID structure to compare. Must point to a valid SID. |
-| 1 | `Sid2` | `PSID` | `in` | `8/4B` | Pointer to the second SID structure to compare. Must point to a valid SID. |
+| 0 | `Sid1` | `PSID` | `in` | `8/4B` | First security identifier to compare. |
+| 1 | `Sid2` | `PSID` | `in` | `8/4B` | Second security identifier to compare. |
 
-- **Returns:** RtlEqualSid returns TRUE if the SID structures are equal, FALSE otherwise. If either SID structure is invalid, the return value is undefined.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns TRUE for equal SIDs and FALSE for differing SIDs. Both inputs must be valid.
+- **Status and boundary behavior** A mismatch returns FALSE.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlEqualSid(nullptr, nullptr);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlEqualSid;
+auto routine = CbNt::Native::ResolveRtlEqualSid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlEqualString`
@@ -11882,7 +11885,7 @@ The RtlEqualString routine compares two counted strings to determine whether the
 | 2 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | If TRUE , case should be ignored when doing the comparison. |
 
 - **Returns:** RtlEqualString returns TRUE if the two strings are equal, otherwise it returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEqualString({}, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11906,7 +11909,7 @@ The RtlEqualUnicodeString routine compares two Unicode strings to determine whet
 | 2 | `CaseInSensitive` | `BOOLEAN` | `in` | `1/1B` | If TRUE , case should be ignored when doing the comparison. |
 
 - **Returns:** RtlEqualUnicodeString returns TRUE if the two Unicode strings are equal; otherwise, it returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEqualUnicodeString(nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -11928,7 +11931,7 @@ Compares wnf change stamps within the NT runtime library; invoked by `audioses!W
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEqualWnfChangeStamps(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11950,7 +11953,7 @@ Executes NT runtime library `erase unicode string` operation in `ntdll.dll`; inv
 | 0 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEraseUnicodeString({});
 if (res.has_value()) { /* consume *res */ }
@@ -11973,7 +11976,7 @@ The RtlEthernetAddressToString function converts a binary Ethernet address to a 
 | 1 | `S` | `PSTR` | `out` | `8/4B` | A pointer to a buffer in which to store the NULL -terminated string representation of the Ethernet address. This buffer should be large enough to hold at least 18 characters. |
 
 - **Returns:** A pointer to the NULL character inserted at the end of the string representation of the Ethernet MAC address. This can be used by the caller to easily append more information to the string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEthernetAddressToStringA(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11996,7 +11999,7 @@ The RtlEthernetAddressToString function converts a binary Ethernet address to a 
 | 1 | `S` | `PWSTR` | `out` | `8/4B` | A pointer to a buffer in which to store the NULL -terminated string representation of the Ethernet address. This buffer should be large enough to hold at least 18 characters. |
 
 - **Returns:** A pointer to the NULL character inserted at the end of the string representation of the Ethernet MAC address. This can be used by the caller to easily append more information to the string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlEthernetAddressToStringW(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12053,16 +12056,15 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1002` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `execute ums thread` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to resume execution of a scheduled thread resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlExecuteUmsThread()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlExecuteUmsThread()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlExecuteUmsThread();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlExecuteUmsThread();
 ```
 
 ### `ntdll!RtlExitUserProcess`
@@ -12279,7 +12281,7 @@ Executes NT runtime library `extract bit map` operation in `ntdll.dll`; delegate
 | 3 | `Destination2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination2. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlExtractBitMap(nullptr, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -12302,7 +12304,7 @@ The RtlFillMemory routine fills a block of memory with the specified fill value.
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | The value to fill the destination memory block with. This value is copied to every byte in the memory block that is defined by *Destination* and *Length*. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFillMemory(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12325,7 +12327,7 @@ This function fills a block of memory with the specified fill value using non-te
 | 2 | `Value` | `ULONG_PTR` | `in` | `8/4B` | The value to fill the destination memory block with. This value is copied to every byte in the memory block that is defined by *Destination* and *Length*. |
 
 - **Returns:** This function returns NTSYSAPI VOID.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFillMemoryNonTemporal({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12371,7 +12373,7 @@ Executes NT runtime library `final release out of process memory stream` operati
 | 0 | `stream` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying stream. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFinalReleaseOutOfProcessMemoryStream({});
 if (res.has_value()) { /* consume *res */ }
@@ -12394,7 +12396,7 @@ Searches for ace by type within the NT runtime library; invoked by `appinfo!sub_
 | 2 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindAceByType({}, 0ULL, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -12496,7 +12498,7 @@ The RtlFindClearBits routine searches for a range of clear bits of a requested s
 | 2 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Specifies a zero-based bit position from which to start looking for a clear bit range of the given size. |
 
 - **Returns:** RtlFindClearBits either returns the zero-based starting bit index for a clear bit range of at least the requested size, or it returns 0xFFFFFFFF if it cannot find such a range within the given bitmap.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindClearBits({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12520,7 +12522,7 @@ The RtlFindClearBitsAndSet routine searches for a range of clear bits of a reque
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Specifies a zero-based bit position from which to start looking for a clear bit range of the given size. |
 
 - **Returns:** RtlFindClearBitsAndSet either returns the zero-based starting bit index for a clear bit range of the requested size that it set, or it returns 0xFFFFFFFF if it cannot find such a range within the given bitmap variable.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindClearBitsAndSet({}, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12543,7 +12545,7 @@ Searches for clear bits and set ex within the NT runtime library; delegates to `
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindClearBitsAndSetEx({}, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12565,7 +12567,7 @@ Searches for clear bits ex within the NT runtime library. In `ntdll.dll`, it acc
 | 2 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindClearBitsEx({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12589,7 +12591,7 @@ The RtlFindClearRuns routine finds the specified number of runs of clear bits wi
 | 3 | `Enabled` | `ULONG_PTR` | `in` | `8/4B` | If TRUE , specifies that the routine is to search the entire bitmap for the longest clear runs it can find. Otherwise, the routine stops searching when it has found the number of clear runs specified by SizeOfRunArray . |
 
 - **Returns:** RtlFindClearRuns returns the number of clear runs found.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindClearRuns({}, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -12656,7 +12658,7 @@ The RtlFindLastBackwardRunClear routine searches a given bitmap for the precedin
 | 2 | `OutputPointer` | `PVOID` | `out` | `4/4B` | Pointer to a variable in which the starting index of the clear run found in the bitmap is returned. |
 
 - **Returns:** RtlFindLastBackwardRunClear returns the number of bits in the run beginning at StartingRunIndex , or zero if it cannot find a run of clear bits preceding FromIndex in the bitmap.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindLastBackwardRunClear({}, 0ULL, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -12677,7 +12679,7 @@ The RtlFindLeastSignificantBit routine returns the zero-based position of the le
 | 0 | `Set` | `ULONGLONG` | `in` | `8/8B` | The 64-bit value to be searched for its least significant nonzero bit. |
 
 - **Returns:** The zero-based bit position of the least significant nonzero bit, or -1 if every bit is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindLeastSignificantBit(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12700,7 +12702,7 @@ The RtlFindLongestRunClear routine searches for the largest contiguous range of 
 | 1 | `OutputPointer` | `PVOID` | `out` | `4/4B` | Pointer to a variable in which the starting index of the longest clear run in the bitmap is returned. This is a zero-based value indicating the bit position of the first clear bit in the returned range. |
 
 - **Returns:** RtlFindLongestRunClear returns either the number of bits in the run beginning at StartingIndex , or zero if it cannot find a run of clear bits within the bitmap.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindLongestRunClear({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -12748,7 +12750,7 @@ The RtlFindMostSignificantBit routine returns the zero-based position of the mos
 | 0 | `Set` | `ULONGLONG` | `in` | `8/8B` | The 64-bit value to be searched for its most significant nonzero bit. |
 
 - **Returns:** The zero-based bit position of the most significant nonzero bit, or -1 if every bit is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindMostSignificantBit(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12771,7 +12773,7 @@ The RtlFindNextForwardRunClear routine searches a given bitmap variable for the 
 | 2 | `OutputPointer` | `PVOID` | `out` | `4/4B` | Pointer to a variable in which the starting index of the clear run found in the bitmap is returned. |
 
 - **Returns:** RtlFindNextForwardRunClear returns either the number of bits in the run beginning at StartingRunIndex , or zero if it cannot find a run of clear bits following FromIndex in the bitmap.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindNextForwardRunClear({}, 0ULL, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -12794,7 +12796,7 @@ The RtlFindSetBits routine searches for a range of set bits of a requested size 
 | 2 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Specifies a zero-based bit position around which to start looking for a set bit range of the given size. |
 
 - **Returns:** RtlFindSetBits either returns the zero-based starting bit index for a set bit range of the requested size, or it returns 0xFFFFFFFF if it cannot find such a range within the given bitmap variable.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindSetBits({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12817,7 +12819,7 @@ The RtlFindSetBitsAndClear routine searches for a range of set bits of a request
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Specifies a zero-based bit position around which to start looking for a set bit range of the given size. |
 
 - **Returns:** RtlFindSetBitsAndClear either returns the zero-based starting bit index for a set bit range of the requested size that it cleared, or it returns 0xFFFFFFFF if it cannot find such a range within the given bitmap variable.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindSetBitsAndClear({}, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12840,7 +12842,7 @@ Searches for set bits and clear ex within the NT runtime library; delegates to `
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindSetBitsAndClearEx(nullptr, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12862,7 +12864,7 @@ Searches for set bits ex within the NT runtime library. In `ntdll.dll`, it accep
 | 2 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindSetBitsEx(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -12886,7 +12888,7 @@ Searches for unicode substring within the NT runtime library; delegates to `ntdl
 | 2 | `Allocate` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying allocate. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFindUnicodeSubstring({}, {}, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -12907,7 +12909,7 @@ Retrieves the first entry in a singly linked list. Access to the list is synchro
 | 0 | `ListHead` | `const SLIST_HEADER*` | `in` | `8/4B` | A pointer to an SLIST_HEADER structure that represents the head of a singly linked list. This structure is for system use only. The list must be previously initialized with the InitializeSListHead function. |
 
 - **Returns:** The return value is a pointer to the first entry in the list. If the list is empty, the return value is NULL .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFirstEntrySList(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12929,7 +12931,7 @@ Executes NT runtime library `first free ace` operation in `ntdll.dll`; invoked b
 | 1 | `Ace` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying ace. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFirstFreeAce(nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -12953,7 +12955,7 @@ Executes NT runtime library `fls alloc` operation in `ntdll.dll`; delegates to `
 | 1 | `CallbackContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying callback context. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFlsAlloc({}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -13000,7 +13002,7 @@ Executes NT runtime library `fls free` operation in `ntdll.dll`; delegates to `n
 | 0 | `FlsIndex` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying fls index. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFlsFree(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13042,7 +13044,7 @@ Executes NT runtime library `fls get value2` operation in `ntdll.dll`.
 | 0 | `TlsIndex` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying tls index. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFlsGetValue2(0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -13085,7 +13087,7 @@ Flushes heaps within the NT runtime library; delegates to `ntdll!RtlpEnumProcess
 - **Signature:** `VOID RtlFlushHeaps()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFlushHeaps();
 if (res.has_value()) { /* consume *res */ }
@@ -13210,7 +13212,7 @@ Formats message within the NT runtime library; delegates to `ntdll!RtlFormatMess
 | 8 | `OutputPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer2. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFormatMessage({}, nullptr, nullptr, 0ULL, nullptr, {}, nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13287,7 +13289,7 @@ The RtlFreeAnsiString routine releases storage that was allocated by RtlUnicodeS
 | 0 | `AnsiString` | `PANSI_STRING` | `inout` | `8/4B` | Pointer to the ANSI string buffer previously allocated by RtlUnicodeStringToAnsiString . |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFreeAnsiString(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13310,7 +13312,7 @@ Releases handle within the NT runtime library; invoked by `advapi32!CodeAuthzClo
 | 1 | `Bytes` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of bytes. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFreeHandle(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -13359,7 +13361,7 @@ Releases memory block lookaside within the NT runtime library; delegates to `ntd
 | 1 | `MemoryBlockLookasideData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying memory block lookaside data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFreeMemoryBlockLookaside(0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -13401,7 +13403,7 @@ The RtlFreeOemString routine releases storage that was allocated by any of the R
 | 0 | `OemString` | `PVOID` | `inout` | `4/4B` | Pointer to the OEM string buffer that was allocated by a preceding call to RtlUnicodeStringToCountedOemString , RtlUnicodeStringToOemString , RtlUpcaseUnicodeStringToCountedOemString , or RtlUpcaseUnicodeStringToOemString . |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFreeOemString({});
 if (res.has_value()) { /* consume *res */ }
@@ -13411,23 +13413,24 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1060` | **RVA:** `0xE76A0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlfreesid)
 
-The RtlFreeSid routine is reserved for system use. In `ntdll.dll`, it accepts 1 parameter(s) (`Sid`); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAllocateVirtualMemory`; returns `NTSTATUS`.
+Releases the heap storage owned by an allocated SID. The successful call invalidates the SID and all field addresses obtained from it.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
+- **Internal Behavior / Modes:** Each allocation must be released only once.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`
 - **Callers (248 across corpus):** `advapi32!CodeAuthzpExpandWildcardList`, `advapi32!CodeAuthzpInvertAndAddSids`, `advapi32!InitSecurityAcls`, `advapi32!__CodeAuthzpCompareCodeAuthzLevelWithToken`, `advapi32!__CodeAuthzpComputeAccessTokenFromCodeAuthzObject`, `aeinv!UtcThrottle::InitializeSecurityDesc`
-- **Signature:** `NTSTATUS RtlFreeSid(SID* Sid)`
+- **Signature:** `PVOID RtlFreeSid(PSID Sid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Sid` | `SID*` | `in` | `8/4B` | Reserved. |
+| 0 | `Sid` | `PSID` | `in` | `8/4B` | A live allocation returned by an RTL SID allocator. Release all borrowed field pointers before freeing it. |
 
-- **Returns:** Reserved.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns null after a successful release. The observed implementation returns the original pointer if the heap operation reports failure.
+- **Status and boundary behavior** A failed release can return the input address.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlFreeSid(nullptr);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlFreeSid;
+auto routine = CbNt::Native::ResolveRtlFreeSid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlFreeThreadActivationContextStack`
@@ -13442,7 +13445,7 @@ Releases thread activation context stack within the NT runtime library; delegate
 - **Signature:** `VOID RtlFreeThreadActivationContextStack()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFreeThreadActivationContextStack();
 if (res.has_value()) { /* consume *res */ }
@@ -13464,7 +13467,7 @@ The RtlFreeUTF8String function releases storage that was allocated by RtlUnicode
 | 0 | `AnsiString` | `PANSI_STRING` | `in` | `8/4B` | Pointer to the UTF8 string buffer previously allocated by RtlUnicodeStringToUTF8String. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFreeUTF8String(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13486,7 +13489,7 @@ The RtlFreeUnicodeString routine releases storage that was allocated by RtlAnsiS
 | 0 | `UnicodeString` | `PUNICODE_STRING` | `inout` | `8/4B` | Pointer to the Unicode string buffer previously allocated by RtlAnsiStringToUnicodeString or RtlUpcaseUnicodeString . |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlFreeUnicodeString(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13665,7 +13668,7 @@ Retrieves active console id within the NT runtime library; delegates to `ntdll!R
 - **Signature:** `VOID RtlGetActiveConsoleId()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetActiveConsoleId();
 if (res.has_value()) { /* consume *res */ }
@@ -13760,7 +13763,7 @@ Retrieves callers address within the NT runtime library; delegates to `ntdll!Rtl
 | 1 | `OutputPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer2. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetCallersAddress({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -13800,7 +13803,7 @@ Retrieves console session foreground process id within the NT runtime library; d
 - **Signature:** `VOID RtlGetConsoleSessionForegroundProcessId()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetConsoleSessionForegroundProcessId();
 if (res.has_value()) { /* consume *res */ }
@@ -13844,7 +13847,7 @@ Retrieves critical section recursion count within the NT runtime library; invoke
 | 0 | `CriticalSection` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying critical section. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetCriticalSectionRecursionCount(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -13886,7 +13889,7 @@ Retrieves current peb within the NT runtime library; invoked by `windows.applica
 - **Signature:** `PVOID RtlGetCurrentPeb()`
 
 - **Returns:** Returns `PVOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetCurrentPeb();
 if (res.has_value()) { /* consume *res */ }
@@ -13945,7 +13948,7 @@ Retrieves current service session id within the NT runtime library; invoked by `
 - **Signature:** `NTSTATUS RtlGetCurrentServiceSessionId()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetCurrentServiceSessionId();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -13962,7 +13965,7 @@ Retrieves current thread primary group within the NT runtime library; invoked by
 - **Signature:** `VOID RtlGetCurrentThreadPrimaryGroup()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetCurrentThreadPrimaryGroup();
 if (res.has_value()) { /* consume *res */ }
@@ -13979,7 +13982,7 @@ Retrieves current transaction within the NT runtime library; invoked by `advapi3
 - **Signature:** `HANDLE RtlGetCurrentTransaction()`
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetCurrentTransaction();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13989,20 +13992,19 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1087` | **RVA:** `0x149B90`
 
-Build 26340 `NT runtime library` constant-return stub for `get current ums thread` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+Clears the caller's thread-context pointer before reporting that user-mode scheduling is unavailable. The output address must remain writable even on this failure path.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `NTSTATUS RtlGetCurrentUmsThread(ULONG_PTR CurrentUmsThread)`
+- **Internal Behavior / Modes:** An initially null pointer stays null; A non-null initial pointer is cleared.
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlGetCurrentUmsThread(PUMS_CONTEXT* CurrentUmsThread)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `CurrentUmsThread` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying current ums thread. |
+| 0 | `CurrentUmsThread` | `PUMS_CONTEXT*` | `out` | `8/4B` | Receives a null context pointer. Supply writable pointer-sized storage. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB) after writing null.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlGetCurrentUmsThread(0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlGetCurrentUmsThread();
 ```
 
 ### `ntdll!RtlGetDaclSecurityDescriptor`
@@ -14048,7 +14050,7 @@ Retrieves device family info enum within the NT runtime library; delegates to `n
 | 2 | `DeviceForm` | `DWORD*` | `in` | `8/4B` | Pointer (`DWORD*`) referencing device form storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 DWORD DeviceFamilyVal{};
 DWORD DeviceFormVal{};
@@ -14060,45 +14062,50 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1090` | **RVA:** `0xF3220` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlgetelementgenerictable)
 
-The RtlGetElementGenericTable routine returns a pointer to the caller-supplied data for a particular generic table element.
+Retrieves a record by its zero-based position in the splay table. On this build the index follows insertion order. Deletions can shift the positions of other records.
 
-- **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 4 loop(s) across ~63 decompiled lines.
+- **Observed behavior:** After inserting 40, 10, 30 and 20 on build 26340.10032, indices 0 through 3 returned that sequence with both ascending and descending comparators.
+- **Internal Behavior / Modes:** The current count is one past the last index. The largest unsigned index also fails.
 - **Callers (13 across corpus):** `dcomp!Windows::UI::Composition::CompositionAnimation::Clea`, `dcomp!Windows::UI::Composition::ProxyObject::ConnectAnimat`, `dcomp!Windows::UI::Composition::CompositionAnimation::TryP`, `ipnathlp!DnsEmptyTables`, `kerberos!CAuthenticatorList::Age`, `kerberos!CAuthenticatorList::Check`
-- **Signature:** `NTSTATUS RtlGetElementGenericTable(ULONG_PTR Table, ULONG_PTR Index)`
+- **Signature:** `PVOID RtlGetElementGenericTable(PRTL_GENERIC_TABLE Table, ULONG Index)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | Pointer to the generic table ( RTL_GENERIC_TABLE ) from which the I th element is to be retrieved. The table must have been initialized by calling RtlInitializeGenericTable . |
-| 1 | `Index` | `ULONG_PTR` | `in` | `8/4B` | Index of the element selected. This value is zero-based, so the index of the last-inserted element currently in Table is always one less than the value returned by RtlNumberGenericTableElements . |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `inout` | `8/4B` | Initialized splay table. Serialize access while its contents or traversal state can change. |
+| 1 | `Index` | `ULONG` | `in` | `4/4B` | Zero-based element position. The first element has index zero. |
 
-- **Returns:** RtlGetElementGenericTable returns a pointer to the caller-supplied data for the I th element in the generic table. It returns NULL if the given I is too large or if the generic table currently has no elements.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns a borrowed address of the indexed record or null for an out-of-range position.
+- **Status and boundary behavior** An invalid index returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlGetElementGenericTable(0ULL, 0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlGetElementGenericTable;
+auto routine = CbNt::Native::ResolveRtlGetElementGenericTable();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlGetElementGenericTableAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1091` | **RVA:** `0x149CF0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlgetelementgenerictableavl)
 
-The RtlGetElementGenericTableAvl routine returns a pointer to the caller-supplied data for a particular generic Adelson-Velsky/Landis (AVL) table element.
+Retrieves a record by its zero-based position in the AVL table. On this build the index follows the comparison callback's order. Deletions can shift the positions of other records.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** After inserting 40, 10, 30 and 20 on build 26340.10032, indices 0 through 3 returned 10, 20, 30 and 40 with an ascending comparator and 40, 30, 20 and 10 with a descending comparator.
+- **Documentation difference** Microsoft Learn describes the index in terms of insertion order. In the user-mode ntdll implementation on build 26340.10032 the index followed the comparison callback. The corresponding splay table retained insertion order. This observation does not establish a kernel-mode or cross-version contract.
+- **Internal Behavior / Modes:** The current count is one past the last index. The largest unsigned index also fails.
 - **Direct Callees:** `ntdll!RealPredecessor`, `ntdll!RealSuccessor`
 - **Callers (5 across corpus):** `netlogon!DnsNetbiosNamePairTable::Get`, `netlogon!DnsNetbiosNamePairTable::Marshal`, `netlogon!DnsNetbiosNamePairTable::MarshalSize`, `netlogon!DnsNetbiosNamePairTable::TraceState`, `sspicli!ProcDetach`
-- **Signature:** `NTSTATUS RtlGetElementGenericTableAvl(PVOID InputBuffer, ULONG_PTR Index)`
+- **Signature:** `PVOID RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG Index)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Pointer to the generic AVL table ( RTL_AVL_TABLE ) from which the I th element is to be retrieved. The table must have been initialized by calling RtlInitializeGenericTableAvl . |
-| 1 | `Index` | `ULONG_PTR` | `in` | `8/4B` | Index of the element selected. This value is zero-based, so the index of the last-inserted element currently in Table is always one less than the value returned by RtlNumberGenericTableElementsAvl . |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `inout` | `8/4B` | Initialized AVL table. Serialize access while its contents or traversal state can change. |
+| 1 | `Index` | `ULONG` | `in` | `4/4B` | Zero-based element position. The first element has index zero. |
 
-- **Returns:** RtlGetElementGenericTableAvl returns a pointer to the caller-supplied data for the I th element in the generic AVL table. It returns NULL if the given I is too large or if the generic AVL table currently has no elements.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns a borrowed address of the indexed record or null for an out-of-range position.
+- **Status and boundary behavior** An invalid index returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlGetElementGenericTableAvl({}, 0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlGetElementGenericTableAvl;
+auto routine = CbNt::Native::ResolveRtlGetElementGenericTableAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlGetEnabledExtendedFeatures`
@@ -14117,7 +14124,7 @@ The RtlGetEnabledExtendedFeatures routine returns a mask of extended processor f
 | 0 | `FeatureMask` | `ULONG64` | `in` | `8/8B` | A 64-bit feature mask. This parameter indicates a set of extended processor features for which the caller requests information about whether the features are enabled. |
 
 - **Returns:** RtlGetEnabledExtendedFeatures returns a 64-bitmask of enabled extended processor features.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetEnabledExtendedFeatures(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14210,7 +14217,7 @@ Retrieves extended features mask within the NT runtime library; delegates to `nt
 | 0 | `ContextEx` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying context ex. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetExtendedFeaturesMask({});
 if (res.has_value()) { /* consume *res */ }
@@ -14251,7 +14258,7 @@ Retrieves feature toggles change token within the NT runtime library.
 - **Signature:** `VOID RtlGetFeatureTogglesChangeToken()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetFeatureTogglesChangeToken();
 if (res.has_value()) { /* consume *res */ }
@@ -14297,7 +14304,7 @@ Retrieves frame within the NT runtime library; invoked by `sxs!CFnTracerRelease<
 - **Signature:** `VOID RtlGetFrame()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetFrame();
 if (res.has_value()) { /* consume *res */ }
@@ -14323,7 +14330,7 @@ Retrieves full path name u within the NT runtime library; delegates to `ntdll!wc
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetFullPathName_U(nullptr, 0U, {}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -14396,7 +14403,7 @@ Retrieves function table list head within the NT runtime library. In `ntdll.dll`
 - **Signature:** `VOID RtlGetFunctionTableListHead()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetFunctionTableListHead();
 if (res.has_value()) { /* consume *res */ }
@@ -14506,7 +14513,7 @@ Retrieves last nt status within the NT runtime library; invoked by `aclayers!NS_
 - **Signature:** `VOID RtlGetLastNtStatus()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetLastNtStatus();
 if (res.has_value()) { /* consume *res */ }
@@ -14523,7 +14530,7 @@ Retrieves last win32 error within the NT runtime library; invoked by `bisrv!Exec
 - **Signature:** `ULONG RtlGetLastWin32Error()`
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetLastWin32Error();
 if (res.has_value()) { /* consume *res */ }
@@ -14612,7 +14619,7 @@ Retrieves longest nt path length within the NT runtime library; invoked by `kern
 - **Signature:** `VOID RtlGetLongestNtPathLength()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetLongestNtPathLength();
 if (res.has_value()) { /* consume *res */ }
@@ -14684,7 +14691,7 @@ Retrieves next entry hash table within the NT runtime library; invoked by `bfe!B
 | 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetNextEntryHashTable({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -14694,16 +14701,15 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1118` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `get next ums list item` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to follow the link to the next runnable thread context resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlGetNextUmsListItem()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlGetNextUmsListItem()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlGetNextUmsListItem();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlGetNextUmsListItem();
 ```
 
 ### `ntdll!RtlGetNonVolatileToken`
@@ -14740,7 +14746,7 @@ Retrieves nt global flags within the NT runtime library. In `ntdll.dll`, it take
 - **Signature:** `ULONG RtlGetNtGlobalFlags()`
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetNtGlobalFlags();
 if (res.has_value()) { /* consume *res */ }
@@ -14763,7 +14769,7 @@ Retrieves nt product type within the NT runtime library; delegates to `ntdll!Rtl
 | 0 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetNtProductType({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -14780,7 +14786,7 @@ Retrieves nt system root within the NT runtime library; invoked by `acgenral!Shi
 - **Signature:** `NTSTATUS RtlGetNtSystemRoot()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetNtSystemRoot();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -14802,7 +14808,7 @@ Retrieves nt version numbers within the NT runtime library. In `ntdll.dll`, it a
 | 2 | `BuildNumber` | `PULONG` | `in` | `8/4B` | Pointer (`PULONG`) referencing build number storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetNtVersionNumbers(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14903,7 +14909,7 @@ Retrieves process heaps within the NT runtime library; delegates to `ntdll!RtlpE
 | 1 | `ProcessHeaps` | `PHANDLE` | `in` | `8/4B` | Pointer (`PHANDLE`) referencing process heaps storage. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetProcessHeaps(0U, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -14973,7 +14979,7 @@ Retrieves return address hijack target within the NT runtime library.
 - **Signature:** `ULONG_PTR RtlGetReturnAddressHijackTarget()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetReturnAddressHijackTarget();
 if (res.has_value()) { /* consume *res */ }
@@ -15041,7 +15047,7 @@ Retrieves security descriptor rm control within the NT runtime library; invoked 
 | 1 | `RMControl` | `PUCHAR` | `out` | `8/4B` | Pointer (`PUCHAR`) to caller-supplied storage receiving rm control on output. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetSecurityDescriptorRMControl(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15110,7 +15116,7 @@ Retrieves suite mask within the NT runtime library; invoked by `csrsrv!CsrSbCrea
 - **Signature:** `NTSTATUS RtlGetSuiteMask()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetSuiteMask();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -15234,7 +15240,7 @@ Retrieves system time and bias within the NT runtime library; invoked by `kernel
 | 2 | `OutputPointer3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer3. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetSystemTimeAndBias({}, {}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -15270,7 +15276,7 @@ Retrieves thread error mode within the NT runtime library; invoked by `discan!Di
 - **Signature:** `NTSTATUS RtlGetThreadErrorMode()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetThreadErrorMode();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -15371,7 +15377,7 @@ Retrieves token named object path within the NT runtime library; delegates to `n
 | 2 | `DestinationString2` | `PUNICODE_STRING` | `inout` | `8/4B` | Pointer (`PUNICODE_STRING`) referencing destination string2 storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetTokenNamedObjectPath(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15408,16 +15414,15 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1149` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `get ums completion list event` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to obtain the event for a scheduler completion list resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlGetUmsCompletionListEvent()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlGetUmsCompletionListEvent()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlGetUmsCompletionListEvent();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlGetUmsCompletionListEvent();
 ```
 
 ### `ntdll!RtlGetUnloadEventTrace`
@@ -15430,7 +15435,7 @@ Retrieves unload event trace within the NT runtime library. In `ntdll.dll`, it t
 - **Signature:** `VOID RtlGetUnloadEventTrace()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetUnloadEventTrace();
 if (res.has_value()) { /* consume *res */ }
@@ -15453,7 +15458,7 @@ Retrieves unload event trace ex within the NT runtime library; invoked by `fault
 | 2 | `EventTrace` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying event trace. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlGetUnloadEventTraceEx({}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -15637,21 +15642,22 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1159` | **RVA:** `0xF1010` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlidentifierauthoritysid)
 
-The RtlIdentifierAuthoritySid routine is reserved for system use. See RtlSubAuthoritySid and SID.
+Returns a borrowed address inside the supplied SID for the six-byte identifier authority. The referenced bytes belong to the SID and must never be freed separately.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** The field address and value are checked with different authorities.
 - **Callers (38 across corpus):** `adsldpc!IsCallerVirtualAccount`, `azroles!sub_180031D40`, `kernelbase!BasepIsLogonSid`, `kernelbase!EqualDomainSid`, `kernelbase!GetSidIdentifierAuthority`, `kernelbase!GetWindowsAccountDomainSid`
-- **Signature:** `VOID RtlIdentifierAuthoritySid(PSID Sid1)`
+- **Signature:** `PSID_IDENTIFIER_AUTHORITY RtlIdentifierAuthoritySid(PSID Sid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Sid1` | `PSID` | `in` | `8/4B` | Reserved. |
+| 0 | `Sid` | `PSID` | `in` | `8/4B` | Address of a valid security identifier. The caller must keep its storage alive. |
 
-- **Returns:** Reserved.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns a pointer into the source SID. The address ceases to be usable when the SID storage is released.
+- **Status and boundary behavior** There is no independent status return or bounds error.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlIdentifierAuthoritySid(nullptr);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlIdentifierAuthoritySid;
+auto routine = CbNt::Native::ResolveRtlIdentifierAuthoritySid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlIdnToAscii`
@@ -15702,7 +15708,7 @@ Executes NT runtime library `idn to nameprep unicode` operation in `ntdll.dll`; 
 | 4 | `NameprepChar` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying nameprep char. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIdnToNameprepUnicode(0U, nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -15823,7 +15829,7 @@ Executes NT runtime library `image rva to section` operation in `ntdll.dll`; inv
 | 2 | `Rva` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying rva. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlImageRvaToSection({}, 0ULL, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -15848,7 +15854,7 @@ Executes NT runtime library `image rva to va` operation in `ntdll.dll`; delegate
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlImageRvaToVa({}, {}, 0U, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -15871,7 +15877,7 @@ Impersonates self within the NT runtime library; delegates to `ntdll!RtlImperson
 | 0 | `ImpersonationLevel` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying impersonation level. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlImpersonateSelf(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -15942,7 +15948,7 @@ The RtlInitAnsiString routine initializes a counted string of ANSI characters.
 | 1 | `SourceString` | `PCSZ` | `in, opt` | `8/4B` | A pointer to a null-terminated character string. This string is used to initialize the counted string pointed to by *DestinationString*. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitAnsiString(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16010,7 +16016,7 @@ The RtlInitCodePageTable routine is reserved for system use. In `ntdll.dll`, it 
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Reserved. |
 
 - **Returns:** Reserved.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitCodePageTable({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -16033,7 +16039,7 @@ Initializes enumeration hash table within the NT runtime library; delegates to `
 | 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitEnumerationHashTable({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -16054,7 +16060,7 @@ Initializes memory stream within the NT runtime library; invoked by `accessibili
 | 0 | `stream` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying stream. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitMemoryStream({});
 if (res.has_value()) { /* consume *res */ }
@@ -16078,7 +16084,7 @@ Initializes nls tables within the NT runtime library; invoked by `accessibilityc
 | 3 | `TableInfo` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying table info. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitNlsTables(nullptr, nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -16099,7 +16105,7 @@ Initializes out of process memory stream within the NT runtime library; invoked 
 | 0 | `stream` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying stream. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitOutOfProcessMemoryStream({});
 if (res.has_value()) { /* consume *res */ }
@@ -16122,7 +16128,7 @@ The RtlInitString routine initializes a counted string of 8-bit characters.
 | 1 | `SourceString` | `PCSZ` | `in, opt` | `8/4B` | A pointer to a null-terminated character string. This string is used to initialize the counted string pointed to by *DestinationString*. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitString(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16167,7 +16173,7 @@ Initializes strong enumeration hash table within the NT runtime library; delegat
 | 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitStrongEnumerationHashTable({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -16190,7 +16196,7 @@ The RtlInitUTF8String function initializes a counted string of UTF-8 characters.
 | 1 | `SourceString` | `PCSTR` | `in, opt` | `8/4B` | Optional pointer to a null-terminated character string. This string is used to initialize the counted string pointed to by *DestinationString*. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitUTF8String(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16235,7 +16241,7 @@ For more information, see the WdmlibRtlInitUnicodeStringEx function.
 | 1 | `SourceString` | `PCWSTR` | `in, opt` | `8/4B` | For more information, see the WdmlibRtlInitUnicodeStringEx function. |
 
 - **Returns:** For more information, see the WdmlibRtlInitUnicodeStringEx function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitUnicodeString(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16280,7 +16286,7 @@ Initializes weak enumeration hash table within the NT runtime library; delegates
 | 1 | `Count` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of count. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitWeakEnumerationHashTable(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16301,7 +16307,7 @@ Build 26340 `NT runtime library` constant-return stub for `initialize atom packa
 | 0 | `allocationTag` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying allocation tag. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitializeAtomPackage(0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -16324,7 +16330,7 @@ The RtlInitializeBitMap routine initializes the header of a bitmap variable.
 | 2 | `SizeOfBitMap` | `ULONG` | `in` | `4/4B` | Specifies the number of bits in the bitmap. This value can be any number of bits that will fit in the buffer allocated for the bitmap. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitializeBitMap(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16347,7 +16353,7 @@ Initializes bit map ex within the NT runtime library; invoked by `wow64!CfgAddre
 | 2 | `SizeOfBitMap` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of size of bit map. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitializeBitMapEx(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16368,7 +16374,7 @@ Initializes condition variable within the NT runtime library; invoked by `aarsvc
 | 0 | `ConditionVariable` | `PRTL_CONDITION_VARIABLE` | `in` | `8/4B` | Pointer (`PRTL_CONDITION_VARIABLE`) referencing condition variable storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitializeConditionVariable(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16548,51 +16554,53 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1198` | **RVA:** `0xF4ED0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlinitializegenerictable)
 
-The RtlInitializeGenericTable routine initializes a generic table. In `ntdll.dll`, it accepts 5 parameter(s) (`Table`, `CompareRoutine`, `AllocateRoutine`, `FreeRoutine` (+1 more)); returns `VOID`.
+Initializes an empty splay table with comparison, allocation and release callbacks. The caller owns the table and must remove its entries before discarding it.
 
-- **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** A supplied context is available to callbacks. The table can also be initialized without one.
 - **Callers (45 across corpus):** `advapi32!CodeAuthzInitializeGlobals`, `dcomp!Windows::UI::Composition::AnimationBindingManager::A`, `dcomp!Windows::UI::Composition::CompositionAnimation::Comp`, `dcomp!Windows::UI::Composition::CompositorCommon::Composit`, `dwmapi!GetProxyRedirectionSurface`, `dwmapi!`dynamic initializer for 'CDwmHwndData::s_dwmHwndDat`
-- **Signature:** `VOID RtlInitializeGenericTable(ULONG_PTR Table, ULONG_PTR CompareRoutine, ULONG_PTR AllocateRoutine, ULONG_PTR FreeRoutine, ULONG_PTR TableContext)`
+- **Signature:** `VOID RtlInitializeGenericTable(PRTL_GENERIC_TABLE Table, PRTL_GENERIC_COMPARE_ROUTINE CompareRoutine, PRTL_GENERIC_ALLOCATE_ROUTINE AllocateRoutine, PRTL_GENERIC_FREE_ROUTINE FreeRoutine, PVOID TableContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `out` | `8/4B` | A pointer to a caller-allocated buffer, which must be at least sizeof(RTL_GENERIC_TABLE) bytes in size, to contain the initialized generic table structure. |
-| 1 | `CompareRoutine` | `ULONG_PTR` | `in` | `8/4B` | An entry point of a comparison callback routine, declared as follows: The *CompareRoutine* parameters are as follows: Table (CompareRoutine) A pointer to the generic table. |
-| 2 | `AllocateRoutine` | `ULONG_PTR` | `in` | `8/4B` | An entry point of an allocation callback routine, declared as follows: The *AllocateRoutine* parameters are as follows: Table (AllocateRoutine) A pointer to the generic table. |
-| 3 | `FreeRoutine` | `ULONG_PTR` | `in` | `8/4B` | An entry point of a deallocation callback routine, declared as follows: The *FreeRoutine* parameters are as follows: Table (FreeRoutine) A pointer to the generic table. |
-| 4 | `TableContext` | `ULONG_PTR` | `in, opt` | `8/4B` | An optional pointer to a caller-supplied context for the generic table. This parameter can be NULL. |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `out` | `8/4B` | Receives the initialized splay table in caller-owned storage. |
+| 1 | `CompareRoutine` | `PRTL_GENERIC_COMPARE_ROUTINE` | `in` | `8/4B` | Orders two records by key and identifies equal keys. |
+| 2 | `AllocateRoutine` | `PRTL_GENERIC_ALLOCATE_ROUTINE` | `in` | `8/4B` | Allocates the requested bytes for a node and its record. Return null on allocation failure. |
+| 3 | `FreeRoutine` | `PRTL_GENERIC_FREE_ROUTINE` | `in` | `8/4B` | Releases a node allocated by the corresponding allocation callback. |
+| 4 | `TableContext` | `PVOID` | `in, opt` | `8/4B` | Optional caller state available through the table passed to each callback. |
 
-- **Returns:** None
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** There is no return value. The new table reports zero elements.
+- **Status and boundary behavior** Initialization does not return a status code.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlInitializeGenericTable(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlInitializeGenericTable;
+auto routine = CbNt::Native::ResolveRtlInitializeGenericTable();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlInitializeGenericTableAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1199` | **RVA:** `0xF7950` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlinitializegenerictableavl)
 
-The RtlInitializeGenericTableAvl routine initializes a generic table using Adelson-Velsky/Landis (AVL) trees.
+Initializes an empty AVL table with comparison, allocation and release callbacks. The caller owns the table and must remove its entries before discarding it.
 
-- **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** A supplied context is available to callbacks. The table can also be initialized without one.
 - **Direct Callees:** `ntdll!memset`
 - **Callers (206 across corpus):** `advapi32!PerflibciInitialize`, `appextension!Common::CreateCacheMapIfNeeded`, `appreadiness!Common::StateSeparation::GetPersistedRegKeyPath`, `appventstreamingmanager!sub_1800506C0`, `appventstreamingmanager!sub_180051968`, `appventstreamingmanager!sub_1800536E4`
-- **Signature:** `VOID RtlInitializeGenericTableAvl(ULONG_PTR Table, ULONG_PTR CompareRoutine, ULONG_PTR AllocateRoutine, ULONG_PTR FreeRoutine, HANDLE ProviderHandle)`
+- **Signature:** `VOID RtlInitializeGenericTableAvl(PRTL_AVL_TABLE Table, PRTL_AVL_COMPARE_ROUTINE CompareRoutine, PRTL_AVL_ALLOCATE_ROUTINE AllocateRoutine, PRTL_AVL_FREE_ROUTINE FreeRoutine, PVOID TableContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `out` | `8/4B` | A pointer to a caller-allocated buffer, which must be at least sizeof(RTL_AVL_TABLE) bytes in size, to contain the initialized generic table structure. |
-| 1 | `CompareRoutine` | `ULONG_PTR` | `in` | `8/4B` | An entry point of a comparison callback routine, declared as follows: The *CompareRoutine* parameters are as follows: Table (CompareRoutine) A pointer to the generic table. |
-| 2 | `AllocateRoutine` | `ULONG_PTR` | `in` | `8/4B` | An entry point of an allocation callback routine, declared as follows: The *AllocateRoutine* parameters are as follows: Table (AllocateRoutine) A pointer to the generic table. |
-| 3 | `FreeRoutine` | `ULONG_PTR` | `in` | `8/4B` | An entry point of a deallocation callback routine, declared as follows: The *FreeRoutine* parameters are as follows: Table (FreeRoutine) A pointer to the generic table. |
-| 4 | `ProviderHandle` | `HANDLE` | `in, opt` | `8/4B` | An optional pointer to a caller-supplied context for the generic table. This parameter can be NULL. |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `out` | `8/4B` | Receives the initialized AVL table in caller-owned storage. |
+| 1 | `CompareRoutine` | `PRTL_AVL_COMPARE_ROUTINE` | `in` | `8/4B` | Orders two records by key and identifies equal keys. |
+| 2 | `AllocateRoutine` | `PRTL_AVL_ALLOCATE_ROUTINE` | `in` | `8/4B` | Allocates the requested bytes for a node and its record. Return null on allocation failure. |
+| 3 | `FreeRoutine` | `PRTL_AVL_FREE_ROUTINE` | `in` | `8/4B` | Releases a node allocated by the corresponding allocation callback. |
+| 4 | `TableContext` | `PVOID` | `in, opt` | `8/4B` | Optional caller state available through the table passed to each callback. |
 
-- **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** There is no return value. The new table reports zero elements.
+- **Status and boundary behavior** Initialization does not return a status code.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlInitializeGenericTableAvl(0ULL, 0ULL, 0ULL, 0ULL, nullptr);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlInitializeGenericTableAvl;
+auto routine = CbNt::Native::ResolveRtlInitializeGenericTableAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlInitializeHandleTable`
@@ -16612,7 +16620,7 @@ Initializes handle table within the NT runtime library; invoked by `advapi32!Cod
 | 2 | `OutputValue` | `PULONG` | `out` | `8/4B` | Pointer (`PULONG`) to caller-supplied storage receiving output value on output. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitializeHandleTable(0ULL, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16732,7 +16740,7 @@ Initializes srw lock within the NT runtime library; invoked by `aarsvc!Windows::
 | 0 | `SrwLock` | `PRTL_SRWLOCK` | `in` | `8/4B` | Pointer (`PRTL_SRWLOCK`) referencing srw lock storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInitializeSRWLock(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16742,155 +16750,159 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1206` | **RVA:** `0xCC9E0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlinitializesid)
 
-The RtlInitializeSid routine initializes a security identifier (SID) structure.
+Writes the revision, subauthority count and identifier authority of a SID in caller-owned storage. The caller must supply the subauthority values separately.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
+- **Internal Behavior / Modes:** A zero count writes an eight-byte SID; A nonzero count reserves space for additional values.
 - **Callers (122 across corpus):** `aadcloudap!PluginInitialize`, `acgenral!NS_VirtualizeHKCRLite::UseHKLM`, `aclayers!NS_WRPMitigation::NotifyFn`, `aclayers!NS_WRPRegDeleteKey::NotifyFn`, `aclayers!NS_VirtualRegistry::UseHKLM`, `advapi32!InitializeSidLookupTable`
-- **Signature:** `NTSTATUS RtlInitializeSid(ULONG_PTR Sid, PVOID IdentifierAuthority, UCHAR SubAuthorityCount)`
+- **Signature:** `NTSTATUS RtlInitializeSid(PSID Sid, PSID_IDENTIFIER_AUTHORITY IdentifierAuthority, UCHAR SubAuthorityCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Sid` | `ULONG_PTR` | `out` | `8/4B` | Pointer to a caller-allocated SID structure to be initialized. |
-| 1 | `IdentifierAuthority` | `PVOID` | `in` | `4/4B` | Pointer to an SID_IDENTIFIER_AUTHORITY structure to set in the SID structure. |
-| 2 | `SubAuthorityCount` | `UCHAR` | `in` | `1/1B` | Number of subauthorities to set in the SID. Subauthority values must be set separately, as described in the following Remarks section. |
+| 0 | `Sid` | `PSID` | `out` | `8/4B` | Writable caller storage with room for the SID header and every subauthority. |
+| 1 | `IdentifierAuthority` | `PSID_IDENTIFIER_AUTHORITY` | `in` | `8/4B` | Six authority bytes to copy into the SID. The caller retains ownership. |
+| 2 | `SubAuthorityCount` | `UCHAR` | `in` | `1/1B` | Number of 32-bit subauthorities in the new SID. Values through fifteen are supported. |
 
-- **Returns:** RtlInitializeSid returns one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** Returns STATUS_SUCCESS for an accepted count and STATUS_INVALID_PARAMETER when the count exceeds fifteen.
+- **Status and boundary behavior** STATUS_INVALID_PARAMETER for a count greater than fifteen.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlInitializeSid(0ULL, {}, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlInitializeSid;
+auto routine = CbNt::Native::ResolveRtlInitializeSid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlInitializeSidEx`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1207` | **RVA:** `0x89F90` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlinitializesidex)
 
-The RtlInitializeSidEx routine initializes a pre-allocated security identifier (SID) structure.
+Initializes a revision-one SID in caller storage. It copies the six authority bytes and fills each subauthority from the trailing arguments.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Zero subauthorities initializes only the SID header; Each additional subauthority consumes four bytes.
 - **Callers (10 across corpus):** `basesrv!IsCallerAdminsOrSystem`, `brokerlib!Broker::CreateStateSecurityDescriptor`, `combase!CWorldSecurityDescriptor::CWorldSecurityDescriptor`, `combase!_CoInitializeEx`, `ntdll!RtlCheckTokenMembershipEx`, `wintrust!SIPolicyInitializeWellKnownSidBuffer`
-- **Signature:** `NTSTATUS RtlInitializeSidEx(PSID Sid, PVOID IdentifierAuthority, UCHAR SubAuthorityCount, ...)`
+- **Signature:** `NTSTATUS RtlInitializeSidEx(SID_BUFFER* Sid, PSID_IDENTIFIER_AUTHORITY IdentifierAuthority, UCHAR SubAuthorityCount, ...)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Sid` | `PSID` | `out` | `8/4B` | Pointer to a caller-allocated SID structure to be initialized. |
-| 1 | `IdentifierAuthority` | `PVOID` | `in` | `4/4B` | Pointer to an SID_IDENTIFIER_AUTHORITY structure to set in the SID structure. |
-| 2 | `SubAuthorityCount` | `UCHAR` | `in` | `1/1B` | Number of sub-authorities to set in the SID. |
+| 0 | `Sid` | `SID_BUFFER*` | `out` | `8/4B` | Caller-owned SID storage. The wrapper uses a buffer large enough for the maximum fifteen subauthorities. |
+| 1 | `IdentifierAuthority` | `PSID_IDENTIFIER_AUTHORITY` | `in` | `8/4B` | Six-byte authority copied into the SID. The caller retains ownership. |
+| 2 | `SubAuthorityCount` | `UCHAR` | `in` | `1/1B` | Number of 32-bit subauthority values that follow, in order. The maximum is fifteen. |
 
-- **Returns:** RtlInitializeSid returns one of the following:
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
+- **Returns:** Returns STATUS_SUCCESS after initialization. A count above fifteen returns STATUS_INVALID_PARAMETER before writing the SID.
+- **Status and boundary behavior** STATUS_INVALID_PARAMETER for a count greater than fifteen.
 ```cpp
-if (auto fn = CbNt::Native::ResolveRtlInitializeSidEx(); fn.has_value())
-{
-    (*fn)(nullptr, {}, {});
-}
+using ExpectedRoutine = CbNt::Native::TFnRtlInitializeSidEx;
+auto routine = CbNt::Native::ResolveRtlInitializeSidEx();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlInsertElementGenericTable`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1208` | **RVA:** `0xC4930` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlinsertelementgenerictable)
 
-The RtlInsertElementGenericTable routine adds a new element to a generic table.
+Searches for the key and inserts a copy of the record into the splay table when the key is absent. An equal key preserves the existing record.
 
-- **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The caller can distinguish creation from a duplicate with the optional Boolean output.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RtlSplay`, `ntdll!memmove`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryInformationToken`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtTraceEvent`
 - **Callers (56 across corpus):** `advapi32!CodeAuthzLevelObjpLoadTable`, `advapi32!SaferpCreateNewSingleIdentification`, `advapi32!SaferpGuidIdentsLoadTable`, `dcomp!Windows::UI::Composition::ExpressionAnimation::Gener`, `dcomp!Windows::UI::Composition::CompositionAnimation::GetE`, `dcomp!Windows::UI::Composition::CompositorCommon::GetWeakR`
-- **Signature:** `NTSTATUS RtlInsertElementGenericTable(PVOID HeapHandle, const void* Source, SIZE_T Length, PVOID OutputPointer)`
+- **Signature:** `PVOID RtlInsertElementGenericTable(PRTL_GENERIC_TABLE Table, PVOID Buffer, CLONG BufferSize, PBOOLEAN NewElement)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `HeapHandle` | `PVOID` | `in` | `4/4B` | Pointer to the generic table ( RTL_GENERIC_TABLE ). The table must have been initialized by calling RtlInitializeGenericTable . |
-| 1 | `Source` | `const void*` | `in` | `8/4B` | Pointer to a caller-allocated buffer containing data to be copied into the new element. For more information, see the description of RtlInitializeGenericTable . |
-| 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Number of bytes to be allocated for caller-supplied data when the new element is inserted. |
-| 3 | `OutputPointer` | `PVOID` | `out, opt` | `4/4B` | Pointer to a variable that receives TRUE if a new element with the data at Buffer was inserted in the generic table; or FALSE if the new element was not inserted. |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `inout` | `8/4B` | Initialized splay table. Serialize access while its contents or traversal state can change. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Record to compare and copy if the key is absent. |
+| 2 | `BufferSize` | `CLONG` | `in` | `4/4B` | Length of the record in bytes, excluding bookkeeping owned by the table. |
+| 3 | `NewElement` | `PBOOLEAN` | `out, opt` | `8/4B` | Receives TRUE for an insertion or FALSE for an existing key. May be omitted. |
 
-- **Returns:** RtlInsertElementGenericTable returns a pointer to the newly inserted element's associated data, or it returns a pointer to the existing element's data if a matching element already exists in the generic table.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns the address of the table-owned record, or null when the allocator fails. The address becomes invalid when the entry is deleted.
+- **Status and boundary behavior** Allocation failure returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlInsertElementGenericTable({}, nullptr, 0ULL, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlInsertElementGenericTable;
+auto routine = CbNt::Native::ResolveRtlInsertElementGenericTable();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlInsertElementGenericTableAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1209` | **RVA:** `0x17EB0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlinsertelementgenerictableavl)
 
-The RtlInsertElementGenericTableAvl routine adds a new entry to a generic table.
+Searches for the key and inserts a copy of the record into the AVL table when the key is absent. An equal key preserves the existing record.
 
-- **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The caller can distinguish creation from a duplicate with the optional Boolean output.
 - **Direct Callees:** `ntdll!RtlCompareUnicodeStrings`, `ntdll!RtlAllocateHeap`, `ntdll!RebalanceNode`, `ntdll!memmove`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryInformationToken`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtTraceEvent`, `ntdll!NtWaitForAlertByThreadId`
 - **Callers (178 across corpus):** `advapi32!PerflibciLocalQueryCounterSetRegInfoEx`, `appextension!Common::GenericMap<...>::Insert`, `appreadiness!Common::StateSeparation::GetPersistedRegKeyPath`, `appventstreamingmanager!sub_180051968`, `appventsubsystems64!appv::shared::vfs::prefix_tree<...>::insert_avl`, `appxalluserstore!Common::Deployment::VolumeManager::FindByKey`
-- **Signature:** `NTSTATUS RtlInsertElementGenericTableAvl(PVOID HeapHandle, const void* Source, SIZE_T Length, PVOID OutputPointer)`
+- **Signature:** `PVOID RtlInsertElementGenericTableAvl(PRTL_AVL_TABLE Table, PVOID Buffer, CLONG BufferSize, PBOOLEAN NewElement)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `HeapHandle` | `PVOID` | `in` | `4/4B` | Pointer to a generic Adelson-Velsky/Landis (AVL) table ( RTL_AVL_TABLE ) that was initialized by a call to RtlInitializeGenericTableAvl . |
-| 1 | `Source` | `const void*` | `in` | `8/4B` | A caller-allocated buffer that contains the user data to copy into the new element. For more information, see RtlInitializeGenericTableAvl . |
-| 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Size in bytes of data in Buffer. |
-| 3 | `OutputPointer` | `PVOID` | `out, opt` | `4/4B` | On output, a value of TRUE means the insertion of the new element in the generic table was successful. A value of FALSE means the insertion failed. |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `inout` | `8/4B` | Initialized AVL table. Serialize access while its contents or traversal state can change. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Record to compare and copy if the key is absent. |
+| 2 | `BufferSize` | `CLONG` | `in` | `4/4B` | Length of the record in bytes, excluding bookkeeping owned by the table. |
+| 3 | `NewElement` | `PBOOLEAN` | `out, opt` | `8/4B` | Receives TRUE for an insertion or FALSE for an existing key. May be omitted. |
 
-- **Returns:** RtlInsertElementGenericTableAvl returns a pointer to the user data for the newly inserted entry, or the user data for a matching entry that is already in the generic table.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns the address of the table-owned record, or null when the allocator fails. The address becomes invalid when the entry is deleted.
+- **Status and boundary behavior** Allocation failure returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlInsertElementGenericTableAvl({}, nullptr, 0ULL, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlInsertElementGenericTableAvl;
+auto routine = CbNt::Native::ResolveRtlInsertElementGenericTableAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlInsertElementGenericTableFull`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1210` | **RVA:** `0xC4AB0`
 
-Inserts element generic table full within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!RtlSplay`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Uses a previous full lookup to insert a copy of the record into the splay table when the key is absent. An equal key preserves the existing record.
 
-- **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Supply the position returned by the matching full lookup. The found case reuses its node.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!RtlSplay`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryInformationToken`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtTraceEvent`
-- **Signature:** `NTSTATUS RtlInsertElementGenericTableFull(PVOID HeapHandle, const void* Source, SIZE_T Length, PVOID OutputPointer, PULONG64 OutputValue64, ULONG_PTR Parameter)`
+- **Signature:** `PVOID RtlInsertElementGenericTableFull(PRTL_GENERIC_TABLE Table, PVOID Buffer, CLONG BufferSize, PBOOLEAN NewElement, PVOID NodeOrParent, TABLE_SEARCH_RESULT SearchResult)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `HeapHandle` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying heap handle. |
-| 1 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
-| 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
-| 4 | `OutputValue64` | `PULONG64` | `out` | `8/4B` | Pointer (`PULONG64`) to caller-supplied storage receiving output value64 on output. |
-| 5 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `inout` | `8/4B` | Initialized splay table. Serialize access while its contents or traversal state can change. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Record to compare and copy if the key is absent. |
+| 2 | `BufferSize` | `CLONG` | `in` | `4/4B` | Length of the record in bytes, excluding bookkeeping owned by the table. |
+| 3 | `NewElement` | `PBOOLEAN` | `out, opt` | `8/4B` | Receives TRUE for an insertion or FALSE for an existing key. May be omitted. |
+| 4 | `NodeOrParent` | `PVOID` | `inout, opt` | `8/4B` | Node or parent from the preceding full lookup. May be null for EmptyTree. Inserting a child updates the parent links in place. |
+| 5 | `SearchResult` | `TABLE_SEARCH_RESULT` | `in` | `4/4B` | Classification returned with the lookup position. Use the pair before modifying the table. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns the address of the table-owned record, or null when the allocator fails. The address becomes invalid when the entry is deleted.
+- **Status and boundary behavior** Allocation failure returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlInsertElementGenericTableFull({}, nullptr, 0ULL, {}, nullptr, 0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlInsertElementGenericTableFull;
+auto routine = CbNt::Native::ResolveRtlInsertElementGenericTableFull();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlInsertElementGenericTableFullAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1211` | **RVA:** `0x17760` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlinsertelementgenerictablefullavl)
 
-The RtlInsertElementGenericTableFullAvl routine adds a new entry to a generic table.
+Uses a previous full lookup to insert a copy of the record into the AVL table when the key is absent. An equal key preserves the existing record.
 
-- **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Supply the position returned by the matching full lookup. The found case reuses its node.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RebalanceNode`, `ntdll!memmove`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryInformationToken`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtTraceEvent`, `ntdll!NtWaitForAlertByThreadId`
 - **Callers (8 across corpus):** `ifsutil!NUMBER_SET::Add`, `ifsutil!NUMBER_SET::CheckAndAdd`, `ifsutil!READ_WRITE_CACHE::Write`, `imapi2fs!NUMBER_SET::Add`, `imapi2fs!NUMBER_SET::CheckAndAdd`
-- **Signature:** `NTSTATUS RtlInsertElementGenericTableFullAvl(PVOID HeapHandle, const void* Source, SIZE_T Length, PVOID OutputPointer, PULONG64 OutputValue64, ULONG_PTR Parameter)`
+- **Signature:** `PVOID RtlInsertElementGenericTableFullAvl(PRTL_AVL_TABLE Table, PVOID Buffer, CLONG BufferSize, PBOOLEAN NewElement, PVOID NodeOrParent, TABLE_SEARCH_RESULT SearchResult)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `HeapHandle` | `PVOID` | `in` | `4/4B` | Pointer to a generic Adelson-Velsky/Landis (AVL) table ( RTL_AVL_TABLE ) that was initialized by a call to RtlInitializeGenericTableAvl . |
-| 1 | `Source` | `const void*` | `in` | `8/4B` | A caller-allocated buffer that contains the user data to copy into the new element. For more information, see RtlInitializeGenericTableAvl . |
-| 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Size in bytes of data in Buffer. |
-| 3 | `OutputPointer` | `PVOID` | `out, opt` | `4/4B` | On output, a value of TRUE means the insertion of the new element in the generic table was successful. A value of FALSE means the insertion failed. |
-| 4 | `OutputValue64` | `PULONG64` | `in` | `8/4B` | The search result of a previous call to RtlLookupElementGenericTableFullAvl . This value indicates to the RtlInsertElementGenericTableFullAvl routine whether the tree is currently empty, or if not empty, whether to insert the new entry to the left or the... |
-| 5 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | A pointer to a table entry. If the RtlInsertElementGenericTableFullAvl routine matches an entry, NodeOrParent points to the matched entry. |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `inout` | `8/4B` | Initialized AVL table. Serialize access while its contents or traversal state can change. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Record to compare and copy if the key is absent. |
+| 2 | `BufferSize` | `CLONG` | `in` | `4/4B` | Length of the record in bytes, excluding bookkeeping owned by the table. |
+| 3 | `NewElement` | `PBOOLEAN` | `out, opt` | `8/4B` | Receives TRUE for an insertion or FALSE for an existing key. May be omitted. |
+| 4 | `NodeOrParent` | `PVOID` | `inout, opt` | `8/4B` | Node or parent from the preceding full lookup. May be null for EmptyTree. Inserting a child updates the parent links in place. |
+| 5 | `SearchResult` | `TABLE_SEARCH_RESULT` | `in` | `4/4B` | Classification returned with the lookup position. Use the pair before modifying the table. |
 
-- **Returns:** RtlInsertElementGenericTableFullAvl returns a pointer to the user data for the newly inserted entry, or the user data for a matching entry that is already in the generic table.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns the address of the table-owned record, or null when the allocator fails. The address becomes invalid when the entry is deleted.
+- **Status and boundary behavior** Allocation failure returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlInsertElementGenericTableFullAvl({}, nullptr, 0ULL, {}, nullptr, 0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlInsertElementGenericTableFullAvl;
+auto routine = CbNt::Native::ResolveRtlInsertElementGenericTableFullAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlInsertEntryHashTable`
@@ -16912,7 +16924,7 @@ Inserts entry hash table within the NT runtime library; delegates to `ntdll!Rtlp
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInsertEntryHashTable({}, {}, nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17037,7 +17049,7 @@ Executes NT runtime library `interlocked clear bit run` operation in `ntdll.dll`
 | 2 | `BufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of buffer length. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInterlockedClearBitRun({}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17059,7 +17071,7 @@ Executes NT runtime library `interlocked clear bit run ex` operation in `ntdll.d
 | 2 | `NumberToClear` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying number to clear. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInterlockedClearBitRunEx({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17081,7 +17093,7 @@ Removes all items from a singly linked list. Access to the list is synchronized 
 | 0 | `ListHead` | `PVOID` | `in` | `4/4B` | A pointer to an SLIST_HEADER structure that represents the head of the singly linked list. This structure is for system use only. |
 
 - **Returns:** The return value is a pointer to the items removed from the list. If the list is empty, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInterlockedFlushSList({});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17103,7 +17115,7 @@ Removes an item from the front of a singly linked list. Access to the list is sy
 | 0 | `ListHead` | `PSLIST_HEADER` | `in` | `8/4B` | A pointer to an SLIST_HEADER structure that represents the head of a singly linked list. |
 
 - **Returns:** The return value is a pointer to the item removed from the list. If the list is empty, the return value is NULL .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInterlockedPopEntrySList(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17126,7 +17138,7 @@ Inserts an item at the front of a singly linked list. Access to the list is sync
 | 1 | `ListEntry` | `__drv_aliasesMem PSLIST_ENTRY` | `in` | `4/4B` | A pointer to an SLIST_ENTRY structure that represents an item in a singly linked list. |
 
 - **Returns:** The return value is the previous first item in the list. If the list was previously empty, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInterlockedPushEntrySList(nullptr, {});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17151,7 +17163,7 @@ Executes NT runtime library `interlocked push list s list` operation in `ntdll.d
 | 3 | `count` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of count. |
 
 - **Returns:** Returns `PVOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInterlockedPushListSList({}, {}, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -17176,7 +17188,7 @@ Executes NT runtime library `interlocked push list s list ex` operation in `ntdl
 | 3 | `Count` | `DWORD` | `in` | `4/4B` | Count or size value (`DWORD`) specifying the extent of count. |
 
 - **Returns:** Returns `PSLIST_ENTRY`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInterlockedPushListSListEx(nullptr, {}, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17199,7 +17211,7 @@ Executes NT runtime library `interlocked set bit run` operation in `ntdll.dll`; 
 | 2 | `Mode` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling mode behavior. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlInterlockedSetBitRun({}, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17223,7 +17235,7 @@ The RtlIoDecodeMemIoResource routine provides the address information that is co
 | 3 | `OutputPointer3` | `PVOID` | `out, opt` | `4/4B` | A pointer to a variable that receives the maximum address of the address range. This parameter can be NULL . |
 
 - **Returns:** RtlIoDecodeMemIoResource returns the length of the address range, in bytes.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIoDecodeMemIoResource({}, {}, {}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -17276,7 +17288,7 @@ The RtlIpv4AddressToString function converts an IPv4 address to a string in Inte
 | 1 | `S` | `PSTR` | `out` | `8/4B` | A pointer to a buffer in which to store the NULL -terminated string representation of the IPv4 address. This buffer should be large enough to hold at least 16 characters. |
 
 - **Returns:** A pointer to the NULL character inserted at the end of the string representation of the IPv4 address. This can be used by the caller to easily append more information to the string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIpv4AddressToStringA(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17351,7 +17363,7 @@ The RtlIpv4AddressToString function converts an IPv4 address to a string in Inte
 | 1 | `S` | `PWSTR` | `out` | `8/4B` | A pointer to a buffer in which to store the NULL -terminated string representation of the IPv4 address. This buffer should be large enough to hold at least 16 characters. |
 
 - **Returns:** A pointer to the NULL character inserted at the end of the string representation of the IPv4 address. This can be used by the caller to easily append more information to the string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIpv4AddressToStringW(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17474,7 +17486,7 @@ The RtlIpv6AddressToString function converts an IPv6 address to a string in Inte
 | 1 | `S` | `PSTR` | `out` | `8/4B` | A pointer to a buffer in which to store the NULL -terminated string representation of the IPv6 address. This buffer should be large enough to hold at least 46 characters. |
 
 - **Returns:** A pointer to the NULL character inserted at the end of the string representation of the IPv6 address. This can be used by the caller to easily append more information to the string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIpv6AddressToStringA(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17551,7 +17563,7 @@ The RtlIpv6AddressToString function converts an IPv6 address to a string in Inte
 | 1 | `S` | `PWSTR` | `out` | `8/4B` | A pointer to a buffer in which to store the NULL -terminated string representation of the IPv6 address. This buffer should be large enough to hold at least 46 characters. |
 
 - **Returns:** A pointer to the NULL character inserted at the end of the string representation of the IPv6 address. This can be used by the caller to easily append more information to the string.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIpv6AddressToStringW(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17669,7 +17681,7 @@ Tests whether activation context active within the NT runtime library.
 | 0 | `ActivationContextActive` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying activation context active. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsActivationContextActive(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17713,7 +17725,7 @@ Tests whether capability sid within the NT runtime library; delegates to `ntdll!
 | 0 | `Sid` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying sid. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsCapabilitySid(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17735,7 +17747,7 @@ The RtlIsCloudFilesPlaceholder routine determines if a file or a directory is a 
 | 1 | `ReparseTag` | `ULONG_PTR` | `in` | `8/4B` | The ReparseTag or EaSize of a file or directory. |
 
 - **Returns:** This function returns TRUE if the file or directory is a CloudFiles partial or full placeholder. It returns FALSE if either the file or directory is not a CloudFiles placeholder.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsCloudFilesPlaceholder(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17756,7 +17768,7 @@ Tests whether critical section locked within the NT runtime library; invoked by 
 | 0 | `CriticalSection` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying critical section. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsCriticalSectionLocked(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17777,7 +17789,7 @@ Tests whether critical section locked by thread within the NT runtime library; i
 | 0 | `CriticalSection` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying critical section. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsCriticalSectionLockedByThread(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17839,7 +17851,7 @@ Tests whether current thread attach exempt within the NT runtime library.
 - **Signature:** `BOOLEAN RtlIsCurrentThreadAttachExempt()`
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsCurrentThreadAttachExempt();
 if (res.has_value()) { /* consume *res */ }
@@ -17861,7 +17873,7 @@ Tests whether dos device name u within the NT runtime library; delegates to `ntd
 | 0 | `DosFileName` | `PCWSTR` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying dos file name. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsDosDeviceName_U(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17882,7 +17894,7 @@ Build 26340 `NT runtime library` constant-return stub for `is ec code` in `ntdll
 | 0 | `CodePointer` | `DWORD64` | `in` | `8/8B` | Value parameter (`DWORD64`) specifying code pointer. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsEcCode({});
 if (res.has_value()) { /* consume *res */ }
@@ -17903,7 +17915,7 @@ Tests whether elevated rid within the NT runtime library; invoked by `lsasrv!Lsa
 | 0 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsElevatedRid({});
 if (res.has_value()) { /* consume *res */ }
@@ -17924,7 +17936,7 @@ Tests whether enclave feature present within the NT runtime library; invoked by 
 | 0 | `EnclaveType` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying enclave type. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsEnclaveFeaturePresent(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -17957,42 +17969,44 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1257` | **RVA:** `0xE1640` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlisgenerictableempty)
 
-The RtlIsGenericTableEmpty routine determines if a generic table is empty.
+Checks whether the splay table contains any records. Inserting the first record clears the empty condition and deleting the last restores it.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** Works before the first insertion and after cleanup.
 - **Callers (16 across corpus):** `advapi32!CodeAuthzPol_GetInfoCached_LevelListRaw`, `advapi32!CodeAuthzPol_SetInfoDual_DefaultLevel`, `advapi32!CodeAuthzPol_SetInfoDual_DefaultLevelFlags`, `advapi32!SaferIdentifyLevel`, `advapi32!SaferiCompareTokenLevels`, `advapi32!SaferpPol_GetInfoCommon_DefaultLevel`
-- **Signature:** `BOOLEAN RtlIsGenericTableEmpty(ULONG_PTR Table)`
+- **Signature:** `BOOLEAN RtlIsGenericTableEmpty(PRTL_GENERIC_TABLE Table)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | Pointer to the generic table ( RTL_GENERIC_TABLE ). The table must have been initialized by calling RtlInitializeGenericTable . |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `in` | `8/4B` | Initialized splay table to inspect. |
 
-- **Returns:** RtlIsGenericTableEmpty returns FALSE if the table contains one or more elements, TRUE otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns TRUE for an empty table and FALSE if there is at least one record.
+- **Status and boundary behavior** FALSE indicates a populated table.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlIsGenericTableEmpty(0ULL);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlIsGenericTableEmpty;
+auto routine = CbNt::Native::ResolveRtlIsGenericTableEmpty();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlIsGenericTableEmptyAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1258` | **RVA:** `0x103F50` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlisgenerictableemptyavl)
 
-The RtlIsGenericTableEmptyAvl routine determines if a generic table is empty.
+Checks whether the AVL table contains any records. Inserting the first record clears the empty condition and deleting the last restores it.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** Works before the first insertion and after cleanup.
 - **Callers (11 across corpus):** `appventstreamingmanager!sub_18004ED78`, `appventstreamingmanager!sub_180052100`, `appventsubsystems64!appv::shared::vfs::prefix_tree<...>::~prefix_tree<..`, `appventsubsystems64!appv::shared::vfs::prefix_tree<...>::remove_director`, `appxalluserstore!Common::Deployment::EndOfLifeSet::IsPackageEndOfLife`, `appxdeploymentclient!Common::Deployment::EndOfLifeSet::IsPackageEndOfLife`
-- **Signature:** `BOOLEAN RtlIsGenericTableEmptyAvl(ULONG_PTR Table)`
+- **Signature:** `BOOLEAN RtlIsGenericTableEmptyAvl(PRTL_AVL_TABLE Table)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | Pointer to the generic table ( RTL_GENERIC_TABLE ). The table must have been initialized by calling RtlInitializeGenericTableAvl . |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `in` | `8/4B` | Initialized AVL table to inspect. |
 
-- **Returns:** RtlIsGenericTableEmptyAvl returns FALSE if the table contains one or more elements, TRUE otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns TRUE for an empty table and FALSE if there is at least one record.
+- **Status and boundary behavior** FALSE indicates a populated table.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlIsGenericTableEmptyAvl(0ULL);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlIsGenericTableEmptyAvl;
+auto routine = CbNt::Native::ResolveRtlIsGenericTableEmptyAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlIsMultiSessionSku`
@@ -18007,7 +18021,7 @@ Tests whether multi session sku within the NT runtime library; delegates to `ntd
 - **Signature:** `BOOLEAN RtlIsMultiSessionSku()`
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsMultiSessionSku();
 if (res.has_value()) { /* consume *res */ }
@@ -18024,7 +18038,7 @@ Tests whether multi users in session sku within the NT runtime library; invoked 
 - **Signature:** `BOOLEAN RtlIsMultiUsersInSessionSku()`
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsMultiUsersInSessionSku();
 if (res.has_value()) { /* consume *res */ }
@@ -18170,7 +18184,7 @@ Tests whether package sid within the NT runtime library; delegates to `ntdll!Rtl
 | 0 | `AppContainerSid` | `PSID` | `in` | `8/4B` | Pointer (`PSID`) referencing app container sid storage. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsPackageSid(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18215,7 +18229,7 @@ The RtlIsPartialPlaceholder routine determines if a file or a directory is a Clo
 | 1 | `Value` | `ULONG` | `in` | `4/4B` | The ReparseTag or EaSize of a file or directory. |
 
 - **Returns:** This function returns TRUE if the file or directory is a partial placeholder. It returns FALSE if either the file or directory is not a placeholder or is a full placeholder.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsPartialPlaceholder(0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -18281,7 +18295,7 @@ Tests whether processor feature present within the NT runtime library; invoked b
 | 0 | `ProcessorFeature` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying processor feature. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsProcessorFeaturePresent(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -18298,7 +18312,7 @@ Checks if the SKU for the current context supports multiple sessions.
 - **Signature:** `BOOLEAN RtlIsStateSeparationEnabled()`
 
 - **Returns:** TRUE indicates state separation enabled and FALSE otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsStateSeparationEnabled();
 if (res.has_value()) { /* consume *res */ }
@@ -18321,7 +18335,7 @@ Tests whether text unicode within the NT runtime library; invoked by `advapi32!I
 | 2 | `LpiResult` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lpi result. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsTextUnicode({}, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -18338,7 +18352,7 @@ Tests whether thread within loader callout within the NT runtime library; invoke
 - **Signature:** `BOOLEAN RtlIsThreadWithinLoaderCallout()`
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsThreadWithinLoaderCallout();
 if (res.has_value()) { /* consume *res */ }
@@ -18384,7 +18398,7 @@ Tests whether valid handle within the NT runtime library; invoked by `kernelbase
 | 1 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsValidHandle(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -18407,7 +18421,7 @@ Tests whether valid index handle within the NT runtime library; invoked by `adva
 | 2 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsValidIndexHandle(0ULL, 0ULL, {});
 if (res.has_value()) { /* consume *res */ }
@@ -18452,7 +18466,7 @@ Tests whether valid process trust label sid within the NT runtime library; invok
 | 0 | `InputBytes` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying input bytes input data. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsValidProcessTrustLabelSid(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18474,7 +18488,7 @@ This routine checks if a block of unaligned memory is all zero. In `ntdll.dll`, 
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | Length, in bytes, of the memory buffer. |
 
 - **Returns:** This function returns TRUE if the memory is all zero and FALSE otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlIsZeroMemory({}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18617,7 +18631,7 @@ Executes NT runtime library `length current clear run backward ex` operation in 
 | 2 | `MaxLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of max length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlLengthCurrentClearRunBackwardEx({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18640,7 +18654,7 @@ Executes NT runtime library `length current clear run forward ex` operation in `
 | 2 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlLengthCurrentClearRunForwardEx({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18650,21 +18664,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1288` | **RVA:** `0xCC7D0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtllengthrequiredsid)
 
-The RtlLengthRequiredSid routine returns the length, in bytes, of the buffer required to store a security identifier (SID) with a specified number of subauthorities.
+Calculates the byte count for a SID with the requested number of subauthorities. A SID header occupies eight bytes and each subauthority adds four.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
+- **Internal Behavior / Modes:** The result is eight for zero and sixty-eight for fifteen.
 - **Callers (103 across corpus):** `aadcloudap!DoRefreshToken`, `acgenral!ShimLib::GetTrustedInstallSid`, `acgenral!NS_VirtualizeHKCRLite::UseHKLM`, `aclayers!NS_WRPMitigation::NotifyFn`, `aclayers!NS_WRPRegDeleteKey::NotifyFn`, `aclayers!NS_VirtualRegistry::UseHKLM`
-- **Signature:** `ULONG RtlLengthRequiredSid(UCHAR SubAuthorityCount)`
+- **Signature:** `ULONG RtlLengthRequiredSid(ULONG SubAuthorityCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `SubAuthorityCount` | `UCHAR` | `in` | `1/1B` | The number of subauthorities to be stored in the SID. |
+| 0 | `SubAuthorityCount` | `ULONG` | `in` | `4/4B` | Number of 32-bit subauthorities for which to reserve space. |
 
-- **Returns:** RtlLengthRequiredSid returns the length, in bytes, of the buffer required to store the SID structure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns the calculated length in bytes. The observed implementation returns the maximum unsigned 32-bit value when the count exceeds its arithmetic limit.
+- **Status and boundary behavior** An all-ones count returns ULONG_MAX on this build.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlLengthRequiredSid({});
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlLengthRequiredSid;
+auto routine = CbNt::Native::ResolveRtlLengthRequiredSid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlLengthSecurityDescriptor`
@@ -18682,7 +18697,7 @@ The RtlLengthSecurityDescriptor routine returns the size of a given security des
 | 0 | `Sd` | `PSECURITY_DESCRIPTOR` | `in` | `8/4B` | Pointer to a SECURITY_DESCRIPTOR . |
 
 - **Returns:** RtlLengthSecurityDescriptor returns the size in bytes of the descriptor.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlLengthSecurityDescriptor(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18692,21 +18707,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1290` | **RVA:** `0xE3750` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtllengthsid)
 
-The RtlLengthSid routine returns the length, in bytes, of a valid security identifier (SID).
+Reads the count in an existing SID and calculates the length of its header and subauthorities. The length excludes trailing caller storage.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** The byte count increases by four for each subauthority.
 - **Callers (895 across corpus):** `aadcloudap!DuplicateSID`, `aadcloudap!GetCallerPackageSid`, `aadcloudap!PluginInitialize`, `aclui!CSidCache::BuildUserList`, `aclui!ConvertAttributeSdToObjectAttributes`, `aclui!GetAuthzClaimsFromSelection`
 - **Signature:** `ULONG RtlLengthSid(PSID Sid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Sid` | `PSID` | `in` | `8/4B` | Pointer to the SID structure. Must point to a valid SID. |
+| 0 | `Sid` | `PSID` | `in` | `8/4B` | Address of a valid security identifier. The caller must keep its storage alive. |
 
-- **Returns:** If the SID structure is valid, RtlLengthSid returns the length, in bytes, of the SID structure. If the SID structure is not valid, the return value is undefined. Before calling RtlLengthSid , pass the SID to RtlValidSid to verify that it is valid.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns the SID size in bytes. The routine assumes a valid input SID and has no error-status return.
+- **Status and boundary behavior** The return is a length, not NTSTATUS.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlLengthSid(nullptr);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlLengthSid;
+auto routine = CbNt::Native::ResolveRtlLengthSid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlLengthSidAsUnicodeString`
@@ -18829,7 +18845,7 @@ Locates extended feature within the NT runtime library; delegates to `ntdll!RtlL
 | 2 | `Length` | `PULONG` | `in` | `8/4B` | Pointer (`PULONG`) referencing length storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlLocateExtendedFeature({}, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18853,7 +18869,7 @@ Locates extended feature2 within the NT runtime library; invoked by `ntdll!RtlLo
 | 3 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlLocateExtendedFeature2({}, 0U, {}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18875,7 +18891,7 @@ Locates legacy context within the NT runtime library; invoked by `kernelbase!Ini
 | 1 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlLocateLegacyContext({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -18906,18 +18922,17 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1299` | **RVA:** `0xF9A40`
 
-Locks current thread within the NT runtime library; delegates to `ntdll!NtLockVirtualMemory`, `ntdll!RtlpLockStack`, `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnlockStack`; reaches syscall(s) `NtLockVirtualMemory`, `NtUnlockVirtualMemory`.
+Locks the current thread's environment block and stack in the process working set. A second call on the same thread increments a nesting count.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The first lock establishes residency; A nested lock requires another release.
 - **Direct Callees:** `ntdll!NtLockVirtualMemory`, `ntdll!RtlpLockStack`, `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnlockStack`
 - **Syscall Reach:** `ntdll!NtLockVirtualMemory`, `ntdll!NtUnlockVirtualMemory`
-- **Signature:** `NTSTATUS RtlLockCurrentThread()`
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlLockCurrentThread()`
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_ACCESS_VIOLATION`, `STATUS_INCOMPATIBLE_FILE_MAP`, `STATUS_WORKING_SET_QUOTA`, `STATUS_COMMITMENT_LIMIT`, `STATUS_WAS_LOCKED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_LOCKED`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Returns:** Returns STATUS_SUCCESS after acquiring a level. Locking a stack that exceeds the working set quota returned STATUS_WORKING_SET_QUOTA (0xC00000A1).
+- **Possible Error / Status Codes:** `STATUS_WORKING_SET_QUOTA`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlLockCurrentThread();
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlLockCurrentThread();
 ```
 
 ### `ntdll!RtlLockHeap`
@@ -19074,7 +19089,7 @@ Logs unexpected codepath within the NT runtime library; delegates to `ntdll!UcOn
 | 0 | `DcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlLogUnexpectedCodepath(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19110,95 +19125,99 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1308` | **RVA:** `0xC4CA0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtllookupelementgenerictable)
 
-The RtlLookupElementGenericTable routine searches a generic table for an element that matches the specified data.
+Searches the splay table for a record equal to the supplied key using the comparison callback. The result remains owned by the table and must not be freed by the caller.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A lookup does not add an absent key or replace the payload of a matching key.
 - **Direct Callees:** `ntdll!RtlSplay`
 - **Callers (144 across corpus):** `advapi32!CodeAuthzIdentsLookupByGuid`, `advapi32!CodeAuthzLevelObjpLoadTable`, `advapi32!CodeAuthzLevelObjpLookupByLevelId`, `advapi32!SaferpGuidIdentsLoadTable`, `dcomp!Windows::UI::Composition::CompositionPropertySet::In`, `dcomp!Windows::UI::Composition::ProxyObject::SetAnimatable`
-- **Signature:** `NTSTATUS RtlLookupElementGenericTable(PULONG64 OutputValue64, PVOID CodeProperties)`
+- **Signature:** `PVOID RtlLookupElementGenericTable(PRTL_GENERIC_TABLE Table, PVOID Buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputValue64` | `PULONG64` | `in` | `8/4B` | Pointer to the generic table (RTL_GENERIC_TABLE). The table must have been initialized by calling RtlInitializeGenericTable. |
-| 1 | `CodeProperties` | `PVOID` | `in` | `4/4B` | A buffer of search data to pass to the *CompareRoutine* that was registered when RtlInitializeGenericTable initialized the generic table. For more information, see the description of RtlInitializeGenericTable. |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `inout` | `8/4B` | Initialized splay table. Serialize access while its contents or traversal state can change. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Address of a search key in the format expected by the comparison callback. |
 
-- **Returns:** RtlLookupElementGenericTable returns a pointer to the caller-supplied data for the desired element in the generic table. It returns NULL if the generic table currently has no elements or if no matching element is found.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns a pointer to the stored record on a match or null when the key is absent.
+- **Status and boundary behavior** A miss returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlLookupElementGenericTable(nullptr, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlLookupElementGenericTable;
+auto routine = CbNt::Native::ResolveRtlLookupElementGenericTable();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlLookupElementGenericTableAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1309` | **RVA:** `0x182C0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtllookupelementgenerictableavl)
 
-The RtlLookupElementGenericTableAvl routine searches a generic table for an element that matches the specified data.
+Searches the AVL table for a record equal to the supplied key using the comparison callback. The result remains owned by the table and must not be freed by the caller.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A lookup does not add an absent key or replace the payload of a matching key.
 - **Direct Callees:** `ntdll!RtlCompareUnicodeStrings`
 - **Callers (252 across corpus):** `advapi32!PerflibciLocalQueryCounterSetRegInfoEx`, `appextension!Common::GenericMap<...>::Find`, `appreadiness!Common::GenericMap<...>::Find`, `appventstreamingmanager!sub_1800501EC`, `appventstreamingmanager!sub_180052100`, `appventsubsystems64!appv::shared::vfs::prefix_tree<...>::find_avl`
-- **Signature:** `NTSTATUS RtlLookupElementGenericTableAvl(ULONG_PTR Table, PVOID Buff)`
+- **Signature:** `PVOID RtlLookupElementGenericTableAvl(PRTL_AVL_TABLE Table, PVOID Buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | Pointer to the generic Adelson-Velsky/Landis (AVL) table (RTL_AVL_TABLE). The table must have been initialized by calling RtlInitializeGenericTableAvl. |
-| 1 | `Buff` | `PVOID` | `in` | `4/4B` | A buffer of search data to pass to the *CompareRoutine* that was registered when RtlInitializeGenericTableAvl initialized the generic table. For more information, see the description of RtlInitializeGenericTableAvl. |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `inout` | `8/4B` | Initialized AVL table. Serialize access while its contents or traversal state can change. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Address of a search key in the format expected by the comparison callback. |
 
-- **Returns:** RtlLookupElementGenericTableAvl returns a pointer to the user data that is associated with the matching element in the generic table, or NULL if the generic table currently has no elements or if no matching element is found.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns a pointer to the stored record on a match or null when the key is absent.
+- **Status and boundary behavior** A miss returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlLookupElementGenericTableAvl(0ULL, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlLookupElementGenericTableAvl;
+auto routine = CbNt::Native::ResolveRtlLookupElementGenericTableAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlLookupElementGenericTableFull`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1310` | **RVA:** `0xC4BD0`
 
-Looks up element generic table full within the NT runtime library; delegates to `ntdll!RtlSplay` (the RtlSplay routine rebalances, or "splays," a splay link tree around the specified splay link, making that link the new root of the tree).
+Searches the splay table for a record equal to the supplied key using the comparison callback. It also describes the node or insertion position for a subsequent operation on the unchanged table.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A miss distinguishes an empty tree from a left or right insertion position.
 - **Direct Callees:** `ntdll!RtlSplay`
-- **Signature:** `NTSTATUS RtlLookupElementGenericTableFull(PULONG64 OutputValue64, ULONG_PTR Parameter, PVOID OutputPointer, PVOID OutputPointer2)`
+- **Signature:** `PVOID RtlLookupElementGenericTableFull(PRTL_GENERIC_TABLE Table, PVOID Buffer, PVOID* NodeOrParent, TABLE_SEARCH_RESULT* SearchResult)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputValue64` | `PULONG64` | `out` | `8/4B` | Pointer (`PULONG64`) to caller-supplied storage receiving output value64 on output. |
-| 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
-| 2 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
-| 3 | `OutputPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer2. |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `inout` | `8/4B` | Initialized splay table. Serialize access while its contents or traversal state can change. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Address of a search key in the format expected by the comparison callback. |
+| 2 | `NodeOrParent` | `PVOID*` | `out` | `8/4B` | Receives the matching node or the insertion parent. Only use the pointer with its associated search result. |
+| 3 | `SearchResult` | `TABLE_SEARCH_RESULT*` | `out` | `8/4B` | Receives EmptyTree, FoundNode, InsertAsLeft or InsertAsRight. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns a pointer to the stored record on a match or null when the key is absent.
+- **Status and boundary behavior** A miss returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlLookupElementGenericTableFull(nullptr, 0ULL, {}, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlLookupElementGenericTableFull;
+auto routine = CbNt::Native::ResolveRtlLookupElementGenericTableFull();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlLookupElementGenericTableFullAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1311` | **RVA:** `0x181C0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtllookupelementgenerictablefullavl)
 
-The RtlLookupElementGenericTableFullAvl routine searches a generic table for an element that matches the specified data.
+Searches the AVL table for a record equal to the supplied key using the comparison callback. It also describes the node or insertion position for a subsequent operation on the unchanged table.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A miss distinguishes an empty tree from a left or right insertion position.
 - **Direct Callees:** `ntdll!RtlCompareUnicodeStrings`
 - **Callers (14 across corpus):** `ifsutil!NUMBER_SET::Add`, `ifsutil!NUMBER_SET::CheckAndAdd`, `ifsutil!NUMBER_SET::CheckAndRemove`, `ifsutil!NUMBER_SET::Remove`
-- **Signature:** `NTSTATUS RtlLookupElementGenericTableFullAvl(ULONG_PTR Table, ULONG_PTR InputData, PVOID OutputPointer, PVOID OutputPointer2)`
+- **Signature:** `PVOID RtlLookupElementGenericTableFullAvl(PRTL_AVL_TABLE Table, PVOID Buffer, PVOID* NodeOrParent, TABLE_SEARCH_RESULT* SearchResult)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | Pointer to the generic Adelson-Velsky/Landis (AVL) table ( RTL_AVL_TABLE ). The table must have been initialized by calling RtlInitializeGenericTableAvl . |
-| 1 | `InputData` | `ULONG_PTR` | `in` | `8/4B` | A buffer of search data to pass to the CompareRoutine that was registered when RtlInitializeGenericTableAvl initialized the generic table. For more information, see the description of RtlInitializeGenericTableAvl . |
-| 2 | `OutputPointer` | `PVOID` | `out` | `4/4B` | On output, a value that describes the relationship of the NodeOrParent with the table entry (node) that RtlLookupElementGenericTableFullAvl is searching for. |
-| 3 | `OutputPointer2` | `PVOID` | `out` | `4/4B` | A pointer to a table entry. If the RtlLookupElementGenericTableFullAvl routine matches an entry, NodeOrParent points to the matched entry. |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `inout` | `8/4B` | Initialized AVL table. Serialize access while its contents or traversal state can change. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Address of a search key in the format expected by the comparison callback. |
+| 2 | `NodeOrParent` | `PVOID*` | `out` | `8/4B` | Receives the matching node or the insertion parent. Only use the pointer with its associated search result. |
+| 3 | `SearchResult` | `TABLE_SEARCH_RESULT*` | `out` | `8/4B` | Receives EmptyTree, FoundNode, InsertAsLeft or InsertAsRight. |
 
-- **Returns:** RtlLookupElementGenericTableFullAvl returns a pointer to the user data that is associated with the matching element in the generic table, or NULL if the generic table currently has no elements or if no matching element is found.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns a pointer to the stored record on a match or null when the key is absent.
+- **Status and boundary behavior** A miss returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlLookupElementGenericTableFullAvl(0ULL, 0ULL, {}, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlLookupElementGenericTableFullAvl;
+auto routine = CbNt::Native::ResolveRtlLookupElementGenericTableFullAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlLookupEntryHashTable`
@@ -19218,7 +19237,7 @@ Looks up entry hash table within the NT runtime library; invoked by `bfe!BfeBoot
 | 2 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlLookupEntryHashTable({}, nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19228,24 +19247,25 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1313` | **RVA:** `0xF4630` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtllookupfirstmatchingelementgenerictableavl)
 
-The RtlLookupFirstMatchingElementGenericTableAvl routine finds the left-most element in the tree that matches the indicated data.
+Finds the first AVL record matching a key and initializes the caller's cursor so enumeration can continue from the match.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~28 decompiled lines.
+- **Internal Behavior / Modes:** An unsuccessful search clears the restart key.
 - **Direct Callees:** `ntdll!FindNodeOrParent`, `ntdll!RealPredecessor`
 - **Callers (6 across corpus):** `ifsutil!NUMBER_SET::Add`, `ifsutil!NUMBER_SET::CheckAndAdd`, `ifsutil!READ_WRITE_CACHE::Write`, `imapi2fs!NUMBER_SET::Add`, `imapi2fs!NUMBER_SET::CheckAndAdd`
-- **Signature:** `NTSTATUS RtlLookupFirstMatchingElementGenericTableAvl(ULONG_PTR Table, PVOID InputBuffer, PVOID OutputPointer)`
+- **Signature:** `PVOID RtlLookupFirstMatchingElementGenericTableAvl(PRTL_AVL_TABLE Table, PVOID Buffer, PVOID* RestartKey)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | A pointer to the generic Adelson-Velsky/Landis (AVL) table ( RTL_AVL_TABLE ). |
-| 1 | `InputBuffer` | `PVOID` | `in` | `4/4B` | A buffer that contains the search data. |
-| 2 | `OutputPointer` | `PVOID` | `out` | `4/4B` | On output, contains a search context to use with an enumeration routine, such as RtlEnumerateGenericTableWithoutSplayingAvl . |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `in` | `8/4B` | Initialized AVL table to inspect. |
+| 1 | `Buffer` | `PVOID` | `in` | `8/4B` | Address of a search key in the format expected by the comparison callback. |
+| 2 | `RestartKey` | `PVOID*` | `out` | `8/4B` | Receives the cursor for the matched entry. The implementation clears it on a miss. |
 
-- **Returns:** The RtlLookupFirstMatchingElementGenericTableAvl routine returns a pointer to the matched data, or NULL if no match was found.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns a borrowed record pointer on a match, or null if the search failed.
+- **Status and boundary behavior** A miss returns nullptr.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlLookupFirstMatchingElementGenericTableAvl(0ULL, {}, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlLookupFirstMatchingElementGenericTableAvl;
+auto routine = CbNt::Native::ResolveRtlLookupFirstMatchingElementGenericTableAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlLookupFunctionEntry`
@@ -19291,7 +19311,7 @@ Looks up function table within the NT runtime library; delegates to `ntdll!Rtlpx
 | 2 | `OutputPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlLookupFunctionTable(nullptr, {}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19381,7 +19401,7 @@ The RtlMoveMemory routine copies the contents of a source memory block to a dest
 | 2 | `length` | `SIZE_T` | `in` | `8/4B` | The number of bytes to copy from the source to the destination. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlMoveMemory({}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19481,7 +19501,7 @@ Executes NT runtime library `multiple allocate heap` operation in `ntdll.dll`; d
 | 4 | `OutputBuffer` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlMultipleAllocateHeap({}, 0U, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19506,7 +19526,7 @@ Executes NT runtime library `multiple free heap` operation in `ntdll.dll`; deleg
 | 3 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlMultipleFreeHeap({}, 0U, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19592,7 +19612,7 @@ Executes NT runtime library `new security object` operation in `ntdll.dll`; dele
 | 5 | `GenericMapping` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying generic mapping. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNewSecurityObject(nullptr, nullptr, {}, {}, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -19622,7 +19642,7 @@ Executes NT runtime library `new security object ex` operation in `ntdll.dll`; d
 | 7 | `GenericMapping` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying generic mapping. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNewSecurityObjectEx(nullptr, nullptr, {}, nullptr, {}, 0U, nullptr, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19653,7 +19673,7 @@ Executes NT runtime library `new security object with multiple inheritance` oper
 | 8 | `GenericMapping` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying generic mapping. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNewSecurityObjectWithMultipleInheritance(nullptr, nullptr, {}, {}, 0U, {}, 0U, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -19674,7 +19694,7 @@ Normalizes process params within the NT runtime library; invoked by `ntdll!LdrpI
 | 0 | `OutputBuffer` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying output buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNormalizeProcessParams(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -19855,56 +19875,58 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `1338` | **RVA:** `0x179E30`
 
-Exported `ntdll.dll` global variable `RtlNtdllName` in section `.rdata`.
+Points to the UTF-16 module name ntdll.dll. On x64 builds 26100 and 26340 the export occupies a single pointer slot. The counted path string immediately following it is a separate object.
 
-- **Internal Behavior / Modes:** Exported static data global in `ntdll.dll` section `.rdata` (non-callable address)..
+- **Internal Behavior / Modes:** Dereferencing the slot gives the address of a null-terminated string. Comparing the text avoids interpreting the low bits of an address as a string length..
 
-- **Returns:** Exported global symbol address (not callable).
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-// Resolve exported global data symbol ntdll!RtlNtdllName (also cataloged in NtDllGlobals.h).
+const auto address = CbNt::Native::ResolveRtlNtdllName().value();
 ```
 
 ### `ntdll!RtlNumberGenericTableElements`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1339` | **RVA:** `0xFA4D0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlnumbergenerictableelements)
 
-The RtlNumberGenericTableElements routine returns the number of elements in a generic table.
+Reads the number of records currently stored in the splay table. An insertion with an existing key leaves this count unchanged.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** Inserting a distinct key increments the count and a successful removal decrements it.
 - **Callers (19 across corpus):** `advapi32!CodeAuthzGuidIdentsEntireTableFree`, `advapi32!CodeAuthzLevelObjpEntireTableFree`, `dcomp!Windows::UI::Composition::CompositionAnimation::Clea`, `dcomp!Windows::UI::Composition::ProxyObject::ConnectAnimat`, `dcomp!Windows::UI::Composition::CompositionAnimation::TryP`, `dwmapi!CDwmHwndData::RemoveElement`
-- **Signature:** `VOID RtlNumberGenericTableElements(ULONG_PTR Table)`
+- **Signature:** `ULONG RtlNumberGenericTableElements(PRTL_GENERIC_TABLE Table)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | Pointer to the generic table ( RTL_GENERIC_TABLE ). The table must have been initialized by calling RtlInitializeGenericTable . |
+| 0 | `Table` | `PRTL_GENERIC_TABLE` | `in` | `8/4B` | Initialized splay table to inspect. |
 
-- **Returns:** RtlNumberGenericTableElements returns the number of elements that are currently stored in the table.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns the unsigned record count. Zero is the normal result for an empty table.
+- **Status and boundary behavior** No separate error status is returned.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlNumberGenericTableElements(0ULL);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlNumberGenericTableElements;
+auto routine = CbNt::Native::ResolveRtlNumberGenericTableElements();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlNumberGenericTableElementsAvl`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1340` | **RVA:** `0xF9630` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlnumbergenerictableelementsavl)
 
-The RtlNumberGenericTableElementsAvl routine returns the number of elements in a generic table.
+Reads the number of records currently stored in the AVL table. An insertion with an existing key leaves this count unchanged.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** Inserting a distinct key increments the count and a successful removal decrements it.
 - **Callers (78 across corpus):** `appxdeploymentclient!OutdatedPackagesFinder::GetOutdatedPackages`, `appxdeploymentclient!AutoRpcExpectedDigestsMap::Initialize`, `appxdeploymentserver!sub_1800AE538`, `appxdeploymentserver!sub_180191B10`, `appxdeploymentserver!sub_1801C0AA4`, `appxdeploymentserver!sub_18025FE30`
-- **Signature:** `VOID RtlNumberGenericTableElementsAvl(ULONG_PTR Table)`
+- **Signature:** `ULONG RtlNumberGenericTableElementsAvl(PRTL_AVL_TABLE Table)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Table` | `ULONG_PTR` | `in` | `8/4B` | Pointer to the generic table ( RTL_AVL_TABLE ). The table must have been initialized by calling RtlInitializeGenericTableAvl . |
+| 0 | `Table` | `PRTL_AVL_TABLE` | `in` | `8/4B` | Initialized AVL table to inspect. |
 
-- **Returns:** RtlNumberGenericTableElementsAvl returns the number of elements that are currently stored in the table.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns the unsigned record count. Zero is the normal result for an empty table.
+- **Status and boundary behavior** No separate error status is returned.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlNumberGenericTableElementsAvl(0ULL);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlNumberGenericTableElementsAvl;
+auto routine = CbNt::Native::ResolveRtlNumberGenericTableElementsAvl();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlNumberOfClearBits`
@@ -19923,7 +19945,7 @@ The RtlNumberOfClearBits routine returns a count of the clear bits in a given bi
 | 0 | `BitMapHeader` | `PRTL_BITMAP` | `in` | `8/4B` | A pointer to the RTL_BITMAP structure that describes the bitmap. This structure must have been initialized by the RtlInitializeBitMap routine. |
 
 - **Returns:** RtlNumberOfClearBits returns the number of bits that are currently clear.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNumberOfClearBits(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19944,7 +19966,7 @@ Executes NT runtime library `number of clear bits ex` operation in `ntdll.dll`; 
 | 0 | `BitMapHeader` | `PRTL_BITMAP` | `in` | `8/4B` | Pointer (`PRTL_BITMAP`) referencing bit map header storage. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNumberOfClearBitsEx(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19968,7 +19990,7 @@ Executes NT runtime library `number of clear bits in range` operation in `ntdll.
 | 2 | `Enabled2` | `BOOLEAN` | `in` | `1/1B` | Value parameter (`BOOLEAN`) specifying enabled2. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNumberOfClearBitsInRange({}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -19989,7 +20011,7 @@ The RtlNumberOfSetBits routine returns a count of the set bits in a given bitmap
 | 0 | `BitMapHeader` | `PRTL_BITMAP` | `in` | `8/4B` | A pointer to the RTL_BITMAP structure that describes the bitmap. This structure must have been initialized by the RtlInitializeBitMap routine. |
 
 - **Returns:** RtlNumberOfSetBits returns a count of the bits that are currently set.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNumberOfSetBits(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20010,7 +20032,7 @@ Executes NT runtime library `number of set bits ex` operation in `ntdll.dll`; in
 | 0 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNumberOfSetBitsEx({});
 if (res.has_value()) { /* consume *res */ }
@@ -20033,7 +20055,7 @@ Executes NT runtime library `number of set bits in range` operation in `ntdll.dl
 | 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNumberOfSetBitsInRange({}, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20054,7 +20076,7 @@ The RtlNumberOfSetBitsUlongPtr routine returns the number of bits in the specifi
 | 0 | `Length` | `SIZE_T` | `in` | `8/4B` | A ULONG_PTR integer value. |
 
 - **Returns:** RtlNumberOfSetBitsUlongPtr returns a count of the bits in the Target parameter that are set to one.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlNumberOfSetBitsUlongPtr(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20245,7 +20267,7 @@ Executes NT runtime library `owner aces present` operation in `ntdll.dll`; deleg
 | 0 | `OwnerAcesPresentContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying owner aces present context. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlOwnerAcesPresent(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20269,7 +20291,7 @@ Retrieves the base address of the image that contains the specified PC value.
 | 1 | `BaseOfImage` | `PVOID*` | `out` | `8/4B` | The base address of the image containing the PC value. This value must be added to any relative addresses in the headers to locate the image. |
 
 - **Returns:** If the PC value is found, the function returns the base address of the image that contains the PC value. If no image contains the PC value, the function returns NULL.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlPcToFileHeader({}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20314,7 +20336,7 @@ Pops frame within the NT runtime library; invoked by `sxs!CDeque<CHashTable<...>
 | 0 | `PopFrameData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying pop frame data. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlPopFrame(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20338,7 +20360,7 @@ Executes NT runtime library `prefix string` operation in `ntdll.dll`; delegates 
 | 2 | `UnicodeStringLength` | `ULONG_PTR` | `in` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string length. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlPrefixString({}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20362,7 +20384,7 @@ The RtlPrefixUnicodeString routine compares two Unicode strings to determine whe
 | 2 | `CaseInSensitive` | `BOOLEAN` | `in` | `1/1B` | If TRUE , case should be ignored when doing the comparison. |
 
 - **Returns:** RtlPrefixUnicodeString returns TRUE if String1 is a prefix of String2 .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlPrefixUnicodeString(nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -20406,7 +20428,7 @@ Processes fls data within the NT runtime library; delegates to `ntdll!RtlpFlsDat
 | 1 | `SrwLock` | `PRTL_SRWLOCK` | `in` | `8/4B` | Pointer (`PRTL_SRWLOCK`) referencing srw lock storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlProcessFlsData({}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20479,7 +20501,7 @@ Pushes frame within the NT runtime library; invoked by `sxs!CSSGenCtx::Add`, `sx
 | 0 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlPushFrame({});
 if (res.has_value()) { /* consume *res */ }
@@ -20661,7 +20683,7 @@ Retrieves the number of entries in the specified singly linked list.
 | 0 | `ListHead` | `PSLIST_HEADER` | `in` | `8/4B` | A pointer to an SLIST_HEADER structure that represents the head of a singly linked list. This structure is for system use only. The list must be previously initialized with the InitializeSListHead function. |
 
 - **Returns:** The function returns the number of entries in the list.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryDepthSList(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20683,7 +20705,7 @@ Queries dynamic time zone information within the NT runtime library; delegates t
 | 0 | `Data` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying data. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryDynamicTimeZoneInformation({});
 if (res.has_value()) { /* consume *res */ }
@@ -20704,7 +20726,7 @@ Queries elevation flags within the NT runtime library; invoked by `appinfo!sub_1
 | 0 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryElevationFlags({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -20801,7 +20823,7 @@ Queries feature configuration change stamp within the NT runtime library; invoke
 - **Signature:** `ULONG64 RtlQueryFeatureConfigurationChangeStamp()`
 
 - **Returns:** Returns `ULONG64`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryFeatureConfigurationChangeStamp();
 if (res.has_value()) { /* consume *res */ }
@@ -20959,7 +20981,7 @@ Queries information active activation context within the NT runtime library; del
 | 3 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryInformationActiveActivationContext({}, {}, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -21162,7 +21184,7 @@ Build 26340 `NT runtime library` constant-return stub for `query performance fre
 | 0 | `frequency` | `PLARGE_INTEGER` | `in` | `8/4B` | Pointer (`PLARGE_INTEGER`) referencing frequency storage. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryPerformanceFrequency(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21322,7 +21344,7 @@ RtlQueryProcessPlaceholderCompatibilityMode returns the placeholder compatibilit
 - **Signature:** `NTSTATUS RtlQueryProcessPlaceholderCompatibilityMode()`
 
 - **Returns:** This function returns the process's placeholder compatibility mode (PHCM_xxx), or a negative value on error (PCHM_ERROR_xxx). Contains one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryProcessPlaceholderCompatibilityMode();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -21478,7 +21500,7 @@ Queries registry values ex within the NT runtime library; delegates to `ntdll!Rt
 | 4 | `Destination` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying destination. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryRegistryValuesEx(nullptr, nullptr, {}, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -21575,7 +21597,7 @@ RtlQueryThreadPlaceholderCompatibilityMode returns the placeholder compatibility
 - **Signature:** `NTSTATUS RtlQueryThreadPlaceholderCompatibilityMode()`
 
 - **Returns:** Returns the thread's placeholder compatibility mode. If there was an error it returns a negative value. It can be one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryThreadPlaceholderCompatibilityMode();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -21622,7 +21644,7 @@ Queries time zone information within the NT runtime library; delegates to `ntdll
 | 0 | `Data` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying data. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryTimeZoneInformation({});
 if (res.has_value()) { /* consume *res */ }
@@ -21656,16 +21678,15 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1413` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `query ums thread information` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to retrieve a scheduled thread's information resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlQueryUmsThreadInformation()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlQueryUmsThreadInformation()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlQueryUmsThreadInformation();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlQueryUmsThreadInformation();
 ```
 
 ### `ntdll!RtlQueryUnbiasedInterruptTime`
@@ -21760,7 +21781,7 @@ Queries wnf state data within the NT runtime library; delegates to `ntdll!RtlQue
 | 4 | `TypeIdValue` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying type id value input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlQueryWnfStateData(nullptr, {}, {}, {}, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -22023,7 +22044,7 @@ Executes NT runtime library `rb insert node ex` operation in `ntdll.dll`; invoke
 | 3 | `RtlBalancedNode2` | `RTL_BALANCED_NODE*` | `in` | `8/4B` | Pointer (`RTL_BALANCED_NODE*`) referencing rtl balanced node2 storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlRbInsertNodeEx(nullptr, nullptr, {}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22045,7 +22066,7 @@ Executes NT runtime library `rb remove node` operation in `ntdll.dll`; invoked b
 | 1 | `Node` | `PRTL_BALANCED_NODE` | `in` | `8/4B` | Pointer (`PRTL_BALANCED_NODE`) referencing node storage. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlRbRemoveNode(nullptr, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -22279,7 +22300,7 @@ The RtlRealPredecessor routine returns a pointer to the predecessor of the speci
 | 0 | `OutputBuffer` | `ULONG_PTR` | `in` | `8/4B` | Pointer to the node. The node must have been initialized by calling RtlInitializeSplayLinks . |
 
 - **Returns:** RtlRealPredecessor returns a pointer to the predecessor of the node at Links , or NULL if the node has no predecessor.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlRealPredecessor(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -22300,7 +22321,7 @@ The RtlRealSuccessor routine returns a pointer to the successor of the specified
 | 0 | `RealSuccessorData` | `ULONG_PTR` | `in` | `8/4B` | Pointer to the node. The node must have been initialized by calling RtlInitializeSplayLinks . |
 
 - **Returns:** RtlRealSuccessor returns a pointer to the successor of the node at Links , or NULL if the node has no successor.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlRealSuccessor(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -22336,26 +22357,25 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1442` | **RVA:** `0x104220`
 
-Registers for wnf meta notification within the NT runtime library; delegates to `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Registers for events concerning a state subscription. The entry clears the output handle before validating the event mask.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** The output is set to null before mask validation.
 - **Direct Callees:** `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtSubscribeWnfStateChange`
-- **Signature:** `NTSTATUS RtlRegisterForWnfMetaNotification(PVOID* Subscription, WNF_STATE_NAME StateName, ULONG EventMask, PVOID Callback, PVOID CallbackContext)`
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlRegisterForWnfMetaNotification(PWNF_USER_SUBSCRIPTION* Subscription, WNF_STATE_NAME StateName, ULONG EventMask, PWNF_USER_CALLBACK Callback, PVOID CallbackContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Subscription` | `PVOID*` | `in` | `8/4B` | Pointer (`PVOID*`) referencing subscription storage. |
-| 1 | `StateName` | `WNF_STATE_NAME` | `in` | `4/4B` | Value parameter (`WNF_STATE_NAME`) specifying state name. |
-| 2 | `EventMask` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying event mask. |
-| 3 | `Callback` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying callback. |
-| 4 | `CallbackContext` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying callback context. |
+| 0 | `Subscription` | `PWNF_USER_SUBSCRIPTION*` | `out` | `8/4B` | Receives the registration to release with a matching unsubscribe operation. |
+| 1 | `StateName` | `WNF_STATE_NAME` | `in` | `8/8B` | 64-bit identity of the notification state to observe. |
+| 2 | `EventMask` | `ULONG` | `in` | `4/4B` | Set of subscription events. Zero and masks containing bit 0 or bit 4 are rejected. |
+| 3 | `Callback` | `PWNF_USER_CALLBACK` | `in` | `8/4B` | Notification routine. It receives the state name, stamp, optional type, context and payload. |
+| 4 | `CallbackContext` | `PVOID` | `in, opt` | `8/4B` | Optional caller state delivered to the callback. Keep it alive through the final callback. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
+- **Returns:** Returns STATUS_INVALID_PARAMETER for a zero or reserved-bit mask. An accepted request returns the internal registration status.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlRegisterForWnfMetaNotification(nullptr, {}, 0U, {}, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlRegisterForWnfMetaNotification();
 ```
 
 ### `ntdll!RtlRegisterSecureMemoryCacheCallback`
@@ -22468,7 +22488,7 @@ Build 26340 `NT runtime library` constant-return stub for `release memory stream
 | 0 | `stream` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying stream. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlReleaseMemoryStream({});
 if (res.has_value()) { /* consume *res */ }
@@ -22683,7 +22703,7 @@ Removes entry hash table within the NT runtime library; delegates to `ntdll!Rtlp
 | 2 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlRemoveEntryHashTable({}, {}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -22777,7 +22797,7 @@ Removes vectored continue handler within the NT runtime library; delegates to `n
 | 0 | `Handle` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying handle. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlRemoveVectoredContinueHandler({});
 if (res.has_value()) { /* consume *res */ }
@@ -22799,7 +22819,7 @@ Removes vectored exception handler within the NT runtime library; delegates to `
 | 0 | `Handle` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying handle. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlRemoveVectoredExceptionHandler({});
 if (res.has_value()) { /* consume *res */ }
@@ -22951,7 +22971,7 @@ Build 26340 `NT runtime library` constant-return stub for `report sqm escalation
 | 5 | `Parameter5` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter5. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlReportSqmEscalation(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -23038,7 +23058,7 @@ Resets rtl translations within the NT runtime library; invoked by `accessibility
 | 0 | `RtlTranslations` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying rtl translations. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlResetRtlTranslations(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -23216,7 +23236,7 @@ Runs decode unicode string within the NT runtime library; invoked by `adsnt!sub_
 | 1 | `InputBytes` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying input bytes input data. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlRunDecodeUnicodeString(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -23340,7 +23360,7 @@ The RtlRunOnceInitialize routine initializes a RTL_RUN_ONCE structure.
 | 0 | `OutputBuffer` | `ULONG_PTR` | `out` | `8/4B` | Pointer to the RTL_RUN_ONCE one-time initialization structure. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlRunOnceInitialize(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -23350,43 +23370,43 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1485` | **RVA:** `0x1080D0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlsecondssince1970totime)
 
-The RtlSecondsSince1970ToTime routine converts the elapsed time, in seconds, since the beginning of 1970 to an absolute system time value.
+Converts a whole-second offset from January 1, 1970 to an NT timestamp. Zero seconds yields 116,444,736,000,000,000 ticks. Each additional second adds 10,000,000 ticks.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** A count of 86400 represents January 2, 1970 at midnight UTC.
 - **Callers (23 across corpus):** `adsnt!sub_1800422A0`, `adsnt!sub_180042820`, `adsnt!sub_1800470DC`, `aeinv!AslFileAttributeToString`, `aemarebackup!AslFileAttributeToString`, `aepic!AslFileAttributeToString`
 - **Signature:** `VOID RtlSecondsSince1970ToTime(ULONG ElapsedSeconds, PLARGE_INTEGER Time)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ElapsedSeconds` | `ULONG` | `in` | `4/4B` | Number of seconds from midnight, December 31, 1969, to the current date and time. |
-| 1 | `Time` | `PLARGE_INTEGER` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives the corresponding current system time. |
+| 0 | `ElapsedSeconds` | `ULONG` | `in` | `4/4B` | Unsigned count of whole seconds after 1970-01-01 UTC. |
+| 1 | `Time` | `PLARGE_INTEGER` | `out` | `8/4B` | Receives the absolute timestamp in 100-nanosecond ticks since 1601-01-01 UTC. |
 
-- **Returns:** None
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** The native routine returns no value. Read the caller-owned output after a successful wrapper call.
+- **Status and boundary behavior** The routine writes a timestamp without a return code.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlSecondsSince1970ToTime(0U, nullptr);
-if (res.has_value()) { /* consume *res */ }
+LARGE_INTEGER ticks{};
+const auto result = CbNt::Native::InvokeRtlSecondsSince1970ToTime(86400U, &ticks);
 ```
 
 ### `ntdll!RtlSecondsSince1980ToTime`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1486` | **RVA:** `0x149300` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlsecondssince1980totime)
 
-The RtlSecondsSince1980ToTime routine converts the elapsed time, in seconds, since the beginning of 1980 to an absolute system time value.
+Converts a whole-second offset from January 1, 1980 to an NT timestamp. Zero seconds yields 119,600,064,000,000,000 ticks. Each additional second adds 10,000,000 ticks.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
-- **Signature:** `BOOLEAN RtlSecondsSince1980ToTime(ULONG_PTR SecondsSince1980ToTimeContext, ULONG_PTR SecondsSince1980ToTimeData)`
+- **Internal Behavior / Modes:** A count of 86400 represents January 2, 1980 at midnight UTC.
+- **Signature:** `VOID RtlSecondsSince1980ToTime(ULONG ElapsedSeconds, PLARGE_INTEGER Time)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `SecondsSince1980ToTimeContext` | `ULONG_PTR` | `in` | `8/4B` | Number of seconds from midnight, December 31, 1979, to the current date and time. |
-| 1 | `SecondsSince1980ToTimeData` | `ULONG_PTR` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives the corresponding current system time. |
+| 0 | `ElapsedSeconds` | `ULONG` | `in` | `4/4B` | Unsigned count of whole seconds after 1980-01-01 UTC. |
+| 1 | `Time` | `PLARGE_INTEGER` | `out` | `8/4B` | Receives the absolute timestamp in 100-nanosecond ticks since 1601-01-01 UTC. |
 
-- **Returns:** None
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** The native routine returns no value. Read the caller-owned output after a successful wrapper call.
+- **Status and boundary behavior** The routine writes a timestamp without a return code.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlSecondsSince1980ToTime(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+LARGE_INTEGER ticks{};
+const auto result = CbNt::Native::InvokeRtlSecondsSince1980ToTime(86400U, &ticks);
 ```
 
 ### `ntdll!RtlSeekMemoryStream`
@@ -23506,7 +23526,7 @@ The RtlSetAllBits routine sets all bits in a given bitmap variable. In `ntdll.dl
 | 0 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | A pointer to the RTL_BITMAP structure that describes the bitmap. This structure must have been initialized by the RtlInitializeBitMap routine. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetAllBits({});
 if (res.has_value()) { /* consume *res */ }
@@ -23526,7 +23546,7 @@ Updates or configures all bits ex within the NT runtime library. In `ntdll.dll`,
 | 0 | `InputBuffer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying input buffer. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetAllBitsEx({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -23571,7 +23591,7 @@ The RtlSetBit routine sets the specified bit in a bitmap to one. In `ntdll.dll`,
 | 1 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Specifies the zero-based index of the bit within the bitmap. The routine sets this bit to one. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetBit({}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -23592,7 +23612,7 @@ Updates or configures bit ex within the NT runtime library. In `ntdll.dll`, it a
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetBitEx({}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -23616,7 +23636,7 @@ The RtlSetBits routine sets all bits in a given range of a given bitmap variable
 | 2 | `NumberOfBits` | `ULONG` | `in` | `4/4B` | Specifies how many bits to set. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetBits(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23640,7 +23660,7 @@ Updates or configures bits ex within the NT runtime library; invoked by `ntdll!R
 | 2 | `NumberOfBits` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying number of bits. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetBitsEx({}, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23685,7 +23705,7 @@ Updates or configures critical section spin count within the NT runtime library;
 | 1 | `SpinCount` | `ULONG` | `in` | `4/4B` | Count or size value (`ULONG`) specifying the extent of spin count. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetCriticalSectionSpinCount(nullptr, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -23755,7 +23775,7 @@ Updates or configures current transaction within the NT runtime library; invoked
 | 0 | `Transaction` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target transaction. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetCurrentTransaction(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -23801,7 +23821,7 @@ Updates or configures dynamic time zone information within the NT runtime librar
 | 0 | `Data` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying data. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetDynamicTimeZoneInformation({});
 if (res.has_value()) { /* consume *res */ }
@@ -23879,7 +23899,7 @@ Updates or configures environment variable within the NT runtime library; delega
 | 2 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetEnvironmentVariable({}, {}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -23902,7 +23922,7 @@ Updates or configures extended features mask within the NT runtime library; dele
 | 1 | `FeatureMask` | `ULONG64` | `in` | `8/8B` | Value parameter (`ULONG64`) specifying feature mask. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetExtendedFeaturesMask({}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24165,7 +24185,7 @@ Updates or configures portable operating system within the NT runtime library; d
 | 0 | `Data` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetPortableOperatingSystem({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -24236,7 +24256,7 @@ RtlSetProcessPlaceholderCompatibilityMode sets the placeholder compatibility mod
 | 0 | `Mode` | `ULONG_PTR` | `in` | `8/4B` | The placeholder compatibility mode to set. |
 
 - **Returns:** This function returns the process's previous placeholder compatibility mode (PHCM_xxx), or a negative value on error (PCHM_ERROR_xxx). It can be one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetProcessPlaceholderCompatibilityMode(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -24309,7 +24329,7 @@ Updates or configures proxied process id within the NT runtime library; invoked 
 | 0 | `ProxiedProcessId` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying proxied process id. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetProxiedProcessId(0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -24379,7 +24399,7 @@ Updates or configures security descriptor rm control within the NT runtime libra
 | 1 | `RMControl` | `PUCHAR` | `in, opt` | `8/4B` | Pointer (`PUCHAR`) referencing rm control storage. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetSecurityDescriptorRMControl(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -24406,7 +24426,7 @@ Updates or configures security object within the NT runtime library; delegates t
 | 4 | `Token` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target token. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetSecurityObject(0ULL, nullptr, {}, {}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -24434,7 +24454,7 @@ Updates or configures security object ex within the NT runtime library; delegate
 | 5 | `Token` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target token. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetSecurityObjectEx(0ULL, nullptr, {}, 0U, {}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -24551,7 +24571,7 @@ RtlSetThreadPlaceholderCompatibilityMode sets the placeholder compatibility mode
 | 0 | `Mode` | `ULONG_PTR` | `in` | `8/4B` | Specifies the placeholder compatibility mode to set. |
 
 - **Returns:** Returns the thread's previous placeholder compatibility mode. If there was an error it returns a negative value. It can be one of the following values:
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetThreadPlaceholderCompatibilityMode(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -24573,7 +24593,7 @@ Build 26340 `NT runtime library` constant-return stub for `set thread pool start
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetThreadPoolStartFunc(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24693,7 +24713,7 @@ Updates or configures time zone information within the NT runtime library; deleg
 | 0 | `Data` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying data. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetTimeZoneInformation({});
 if (res.has_value()) { /* consume *res */ }
@@ -24721,7 +24741,7 @@ Updates or configures timer within the NT runtime library; delegates to `ntdll!R
 | 6 | `DesiredAccess` | `ULONG` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSetTimer(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -24731,16 +24751,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1543` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `set ums thread information` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to change a scheduled thread's information resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlSetUmsThreadInformation()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlSetUmsThreadInformation()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlSetUmsThreadInformation();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlSetUmsThreadInformation();
 ```
 
 ### `ntdll!RtlSetUnhandledExceptionFilter`
@@ -24934,7 +24953,7 @@ Executes NT runtime library `sid hash lookup` operation in `ntdll.dll`; delegate
 | 1 | `InputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSidHashLookup({}, nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -25057,7 +25076,7 @@ The RtlSplay routine rebalances, or "splays," a splay link tree around the speci
 | 0 | `OutputValue64` | `PULONG64` | `inout` | `8/4B` | A pointer to the node that is to become the root node of the rebalanced splay link tree. The node must have been initialized by calling RtlInitializeSplayLinks . |
 
 - **Returns:** RtlSplay returns the Links pointer when it has rebalanced the tree.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSplay(nullptr);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -25172,7 +25191,7 @@ Executes NT runtime library `strongly enumerate entry hash table` operation in `
 | 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlStronglyEnumerateEntryHashTable({}, {});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -25182,43 +25201,45 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1562` | **RVA:** `0xEB5C0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlsubauthoritycountsid)
 
-The RtlSubAuthorityCountSid routine is reserved for system use. See RtlSubAuthoritySid and SID.
+Returns a borrowed address inside the supplied SID for the one-byte subauthority count. The referenced bytes belong to the SID and must never be freed separately.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** The field address and value are checked with different counts.
 - **Callers (176 across corpus):** `advapi32!InitializeSidLookupTable`, `advapi32!LookupSidInTable`, `advapi32!LsaICLookupNames_0`, `advapi32!LsaLookupNames`, `authz!AuthzpAddWellKnownSids`, `authz!AuthzpGetAccountDomainGroupsSam`
-- **Signature:** `VOID RtlSubAuthorityCountSid(PSID Sid)`
+- **Signature:** `PUCHAR RtlSubAuthorityCountSid(PSID Sid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Sid` | `PSID` | `in` | `8/4B` | Reserved. |
+| 0 | `Sid` | `PSID` | `in` | `8/4B` | Address of a valid security identifier. The caller must keep its storage alive. |
 
-- **Returns:** Reserved.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns a pointer into the source SID. The address ceases to be usable when the SID storage is released.
+- **Status and boundary behavior** There is no independent status return or bounds error.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlSubAuthorityCountSid(nullptr);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlSubAuthorityCountSid;
+auto routine = CbNt::Native::ResolveRtlSubAuthorityCountSid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlSubAuthoritySid`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1563` | **RVA:** `0xE80C0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlsubauthoritysid)
 
-The RtlSubAuthoritySid routine returns a pointer to a specified subauthority of a security identifier (SID).
+Returns a borrowed address inside the supplied SID for the indexed 32-bit subauthority. The referenced bytes belong to the SID and must never be freed separately.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** The field address and value are checked with two in-range indexes.
 - **Callers (239 across corpus):** `acgenral!NS_VirtualizeHKCRLite::UseHKLM`, `aclayers!NS_WRPMitigation::NotifyFn`, `aclayers!NS_WRPRegDeleteKey::NotifyFn`, `aclayers!NS_VirtualRegistry::UseHKLM`, `advapi32!InitializeSidLookupTable`, `advapi32!LookupSidInTable`
-- **Signature:** `VOID RtlSubAuthoritySid(PSID Sid, ULONG SubAuthority)`
+- **Signature:** `PULONG RtlSubAuthoritySid(PSID Sid, ULONG SubAuthority)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Sid` | `PSID` | `in` | `8/4B` | Pointer to the SID structure. The SID must have been initialized by calling RtlInitializeSid . |
-| 1 | `SubAuthority` | `ULONG` | `in` | `4/4B` | Zero-based index indicating which subauthority is being specified. This value is not validated against the number of subauthorities in the SID. |
+| 0 | `Sid` | `PSID` | `in` | `8/4B` | Address of a valid security identifier. The caller must keep its storage alive. |
+| 1 | `SubAuthority` | `ULONG` | `in` | `4/4B` | Zero-based index. Check it against the subauthority count before calling. |
 
-- **Returns:** If the call to RtlSubAuthoritySid succeeds, the return value is a pointer to the specified SID subauthority. The subauthority value is a relative identifier. (The relative identifier, or RID, is the portion of a SID that identifies a user or group in relation to the authority that issued the SID.)
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns a pointer into the source SID. The address ceases to be usable when the SID storage is released.
+- **Status and boundary behavior** There is no independent status return or bounds error.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlSubAuthoritySid(nullptr, 0U);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlSubAuthoritySid;
+auto routine = CbNt::Native::ResolveRtlSubAuthoritySid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlSubscribeForFeatureUsageNotification`
@@ -25239,7 +25260,7 @@ Subscribes to for feature usage notification within the NT runtime library; dele
 | 1 | `InformationClass` | `ULONG` | `in` | `4/4B` | Enumeration selector (`ULONG`) specifying which information structure/mode to query or set. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSubscribeForFeatureUsageNotification(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -25249,30 +25270,29 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1565` | **RVA:** `0x89650`
 
-Subscribes to wnf state change notification within the NT runtime library; delegates to `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Registers a callback for changes to a named notification state. The subscription retains the callback and its context until removal has completed.
 
-- **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** Temporary session and user names both delivered a four-byte payload and a nonzero change stamp; An idle subscription can be removed with or without a callback context.
 - **Direct Callees:** `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtSubscribeWnfStateChange`
 - **Callers (790 across corpus):** `aadcloudap!DeviceP2PCertificateUpdateThreadProc`, `acpbackgroundmanagerpolicy!Execution::BackgroundPolicies::ModernVoipPolicy::Ini`, `agentactivationruntimewindows!wil::details::make_wnf_subscription_state<...>`
-- **Signature:** `NTSTATUS RtlSubscribeWnfStateChangeNotification(PVOID* subscriptionHandle, ULONGLONG stateName, ULONG changeStamp, PVOID callback, PVOID callbackContext, const void* typeIdValue, ULONG serializationGroup, ULONG flags)`
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlSubscribeWnfStateChangeNotification(PWNF_USER_SUBSCRIPTION* Subscription, WNF_STATE_NAME StateName, WNF_CHANGE_STAMP ChangeStamp, PWNF_USER_CALLBACK Callback, PVOID CallbackContext, PCWNF_TYPE_ID TypeId, ULONG SerializationGroup, ULONG Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `subscriptionHandle` | `PVOID*` | `inout` | `8/4B` | Pointer (`PVOID*`) referencing subscription handle storage. |
-| 1 | `stateName` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying state name. |
-| 2 | `changeStamp` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying change stamp. |
-| 3 | `callback` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying callback. |
-| 4 | `callbackContext` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying callback context. |
-| 5 | `typeIdValue` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying type id value input data. |
-| 6 | `serializationGroup` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying serialization group. |
-| 7 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
+| 0 | `Subscription` | `PWNF_USER_SUBSCRIPTION*` | `out` | `8/4B` | Receives the registration to release with a matching unsubscribe operation. |
+| 1 | `StateName` | `WNF_STATE_NAME` | `in` | `8/8B` | 64-bit identity of the notification state to observe. |
+| 2 | `ChangeStamp` | `WNF_CHANGE_STAMP` | `in` | `4/4B` | Last change observed by the subscriber. Zero requests notifications from the initial state. |
+| 3 | `Callback` | `PWNF_USER_CALLBACK` | `in` | `8/4B` | Notification routine. It receives the state name, stamp, optional type, context and payload. |
+| 4 | `CallbackContext` | `PVOID` | `in, opt` | `8/4B` | Optional caller state delivered to the callback. Keep it alive through the final callback. |
+| 5 | `TypeId` | `PCWNF_TYPE_ID` | `in, opt` | `8/4B` | Optional identifier constraining the state data type. |
+| 6 | `SerializationGroup` | `ULONG` | `in` | `4/4B` | Identifier used to serialize related notifications. The isolated subscription uses zero. |
+| 7 | `Flags` | `ULONG` | `in` | `4/4B` | Final stack slot verified on x86. Use zero. The inspected x64 adapter supplies its own internal options. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** A successful registration returns STATUS_SUCCESS and writes a subscription handle. Failure returns an NT status.
+- **Status and boundary behavior** Creating a temporary name with process scope fails earlier in NtCreateWnfStateName with STATUS_INVALID_PARAMETER.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlSubscribeWnfStateChangeNotification(nullptr, 0ULL, 0U, {}, {}, nullptr, 0U, 0U);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlSubscribeWnfStateChangeNotification();
 ```
 
 ### `ntdll!RtlSubtreePredecessor`
@@ -25290,7 +25310,7 @@ The RtlSubtreePredecessor routine returns a pointer to the predecessor of the sp
 | 0 | `SubtreePredecessorData` | `ULONG_PTR` | `in` | `8/4B` | A pointer to the node. The node must have been initialized by calling RtlInitializeSplayLinks . |
 
 - **Returns:** RtlSubtreePredecessor returns a pointer to the subtree predecessor of the node at Links , or NULL if the node has no subtree predecessor.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSubtreePredecessor(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -25310,7 +25330,7 @@ The RtlSubtreeSuccessor routine returns a pointer to the successor of the specif
 | 0 | `SubtreeSuccessorData` | `ULONG_PTR` | `in` | `8/4B` | A pointer to the node. The node must have been initialized by calling RtlInitializeSplayLinks . |
 
 - **Returns:** RtlSubtreeSuccessor returns a pointer to the subtree successor of the node at Links , or NULL if the given node has no subtree successor.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlSubtreeSuccessor(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -25409,7 +25429,7 @@ The RtlTestBit routine returns the value of a bit in a bitmap. In `ntdll.dll`, i
 | 1 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Specifies the zero-based index of the bit within the bitmap. The routine returns the value of this bit. |
 
 - **Returns:** RtlTestBit returns the value of the bit that the BitNumber parameter points to.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlTestBit(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -25431,7 +25451,7 @@ Tests bit ex within the NT runtime library; invoked by `wow64!CfgAddressToBitSta
 | 1 | `Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of length. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlTestBitEx(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -25453,7 +25473,7 @@ Tests protected access within the NT runtime library; invoked by `lsasrv!SspiExC
 | 1 | `Flags2` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags2 behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlTestProtectedAccess(0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -25463,113 +25483,121 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1574` | **RVA:** `0xF2C90` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtltimefieldstotime)
 
-The RtlTimeFieldsToTime routine converts TIME_FIELDS information to a system time value.
+Converts calendar fields to an absolute NT timestamp. The routine rejects invalid dates, including February 29 in a non-leap year, and millisecond values above 999.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Valid leap days are accepted. Other dates must fit the month and year.
 - **Direct Callees:** `ntdll!RtlpTimeFieldsToTime`
 - **Callers (27 across corpus):** `kerbclientshared!KerbConvertGeneralizedTimeToLargeInt`, `kerberos!KerbCreateLogonSessionFromTicket`, `kerberos!KerbCreateTicketCacheEntry`, `kerberos!KerbVerifyApReply`, `kerberos!KerbConvertGeneralizedTimeToLargeInt`, `kerberos!KerbCreateAuthenticator`
-- **Signature:** `BOOLEAN RtlTimeFieldsToTime(PVOID TimeFields, PLARGE_INTEGER Time)`
+- **Signature:** `BOOLEAN RtlTimeFieldsToTime(PTIME_FIELDS TimeFields, PLARGE_INTEGER Time)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `TimeFields` | `PVOID` | `in` | `4/4B` | Pointer to a structure of type TIME_FIELDS that contains the time information to be converted. |
-| 1 | `Time` | `PLARGE_INTEGER` | `out` | `8/4B` | Pointer to a buffer, which is to contain the converted system time value as a large integer. |
+| 0 | `TimeFields` | `PTIME_FIELDS` | `in` | `8/4B` | Calendar year, month, day, hour, minute, second and milliseconds. The weekday is ignored. |
+| 1 | `Time` | `PLARGE_INTEGER` | `out` | `8/4B` | Receives the absolute timestamp in 100-nanosecond ticks since 1601-01-01 UTC. |
 
-- **Returns:** RtlTimeFieldsToTime returns TRUE if the input TimeFields data was successfully converted.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns TRUE for a valid timestamp or FALSE when the supplied fields are outside their allowed ranges.
+- **Status and boundary behavior** FALSE for invalid date or time fields.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlTimeFieldsToTime({}, nullptr);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Native::RtlTimeFields fields{2024, 2, 29, 12, 0, 0, 0, 0};
+LARGE_INTEGER ticks{};
+const auto valid = CbNt::Native::InvokeRtlTimeFieldsToTime(&fields, &ticks);
 ```
 
 ### `ntdll!RtlTimeToElapsedTimeFields`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1575` | **RVA:** `0xE7FB0`
 
-Executes NT runtime library `time to elapsed time fields` operation in `ntdll.dll`; invoked by `swprv!BuildSqmStreamFields_Stream_PreCow`, `swprv!GetHoursFromTime`.
+Splits a duration into days and sub-day fields. For example, 3,661 seconds produces one hour, one minute and one second. The input has no epoch or time-zone component.
 
-- **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~35 decompiled lines.
+- **Internal Behavior / Modes:** Whole days contribute to the day count. The remainder supplies time of day.
 - **Callers (2 across corpus):** `swprv!BuildSqmStreamFields_Stream_PreCow`, `swprv!GetHoursFromTime`
-- **Signature:** `BOOLEAN RtlTimeToElapsedTimeFields(PVOID ObjectPointer, PVOID ObjectPointer2)`
+- **Signature:** `VOID RtlTimeToElapsedTimeFields(PLARGE_INTEGER Time, PTIME_FIELDS TimeFields)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
-| 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer2. |
+| 0 | `Time` | `PLARGE_INTEGER` | `in` | `8/4B` | Duration in 100-nanosecond units. |
+| 1 | `TimeFields` | `PTIME_FIELDS` | `out` | `8/4B` | Day count and remaining hours, minutes, seconds and milliseconds. Do not interpret the result as a calendar date. |
 
-- **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** The native routine returns no value. Read the caller-owned output after a successful wrapper call.
+- **Status and boundary behavior** The routine writes a duration without a return code.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlTimeToElapsedTimeFields({}, {});
-if (res.has_value()) { /* consume *res */ }
+LARGE_INTEGER span{};
+span.QuadPart = 3661LL * 10000000;
+CbNt::Native::RtlTimeFields fields{};
+const auto result = CbNt::Native::InvokeRtlTimeToElapsedTimeFields(&span, &fields);
 ```
 
 ### `ntdll!RtlTimeToSecondsSince1970`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1576` | **RVA:** `0xE5EB0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtltimetosecondssince1970)
 
-The RtlTimeToSecondsSince1970 routine converts a given absolute system time value to the elapsed time, in seconds, since the beginning of 1970.
+Measures the interval from January 1, 1970 to an absolute NT timestamp in whole seconds. A timestamp before that epoch or an interval beyond the unsigned 32-bit range fails.
 
-- **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~23 decompiled lines.
+- **Internal Behavior / Modes:** Zero elapsed seconds at the start of 1970 is a successful conversion.
 - **Callers (16 across corpus):** `adsnt!sub_180036660`, `adsnt!sub_180045E3C`, `adsnt!sub_180046FE8`, `advapi32!ReportEventA_Client`, `advapi32!ReportEventW_Client`, `appraiser!Windows::Compat::Shared::IndicatorWriter::Write`
 - **Signature:** `BOOLEAN RtlTimeToSecondsSince1970(PLARGE_INTEGER Time, PULONG ElapsedSeconds)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Time` | `PLARGE_INTEGER` | `in` | `8/4B` | Pointer to a variable that specifies the system time value to be converted. The approximate valid range for this variable begins at 1970 and ends around 2105. |
-| 1 | `ElapsedSeconds` | `PULONG` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives the corresponding number of seconds since midnight, December 31, 1969. |
+| 0 | `Time` | `PLARGE_INTEGER` | `in` | `8/4B` | Absolute time in 100-nanosecond ticks since 1601-01-01 UTC. |
+| 1 | `ElapsedSeconds` | `PULONG` | `out` | `8/4B` | Receives the whole seconds on success. Use this output only if the routine returns TRUE. |
 
-- **Returns:** RtlTimeToSecondsSince1970 returns TRUE if the input Time falls within a range that it can accurately convert to ElapsedSeconds .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns TRUE when the count fits in an ULONG and FALSE otherwise.
+- **Status and boundary behavior** FALSE for an out-of-range interval.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlTimeToSecondsSince1970(nullptr, nullptr);
-if (res.has_value()) { /* consume *res */ }
+LARGE_INTEGER ticks{};
+ticks.QuadPart = 116444736000000000LL;
+std::uint32_t seconds{};
+const auto valid = CbNt::Native::InvokeRtlTimeToSecondsSince1970(&ticks, &seconds);
 ```
 
 ### `ntdll!RtlTimeToSecondsSince1980`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1577` | **RVA:** `0xD7BE0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtltimetosecondssince1980)
 
-The RtlTimeToSecondsSince1980 routine converts a given absolute system time value to the elapsed time, in seconds, since the beginning of 1980.
+Measures the interval from January 1, 1980 to an absolute NT timestamp in whole seconds. A timestamp before that epoch or an interval beyond the unsigned 32-bit range fails.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
+- **Internal Behavior / Modes:** Zero elapsed seconds at the start of 1980 is a successful conversion.
 - **Direct Callees:** `ntdll!RtlExtendedMagicDivide`
 - **Callers (6 across corpus):** `gpsvc!GetCurTime`, `netlogon!NetrLogonUasLogon`, `samcli!NetpGetElapsedSeconds`, `samcli!UserpGetInfo`, `scecli!ScepLogLastConfigTime`, `scesrv!ScepStopServerServices`
-- **Signature:** `BOOLEAN RtlTimeToSecondsSince1980(ULONG_PTR TimeToSecondsSince1980Data, ULONG_PTR UnusedArg2)`
+- **Signature:** `BOOLEAN RtlTimeToSecondsSince1980(PLARGE_INTEGER Time, PULONG ElapsedSeconds)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `TimeToSecondsSince1980Data` | `ULONG_PTR` | `in` | `8/4B` | Pointer to a variable that specifies the system time value to be converted. The approximate valid range for this variable begins at 1980 and ends around 2115. |
-| 1 | `UnusedArg2` | `ULONG_PTR` | `out` | `8/4B` | Pointer to a caller-allocated variable that receives the corresponding number of seconds since midnight, December 31, 1979. |
+| 0 | `Time` | `PLARGE_INTEGER` | `in` | `8/4B` | Absolute time in 100-nanosecond ticks since 1601-01-01 UTC. |
+| 1 | `ElapsedSeconds` | `PULONG` | `out` | `8/4B` | Receives the whole seconds on success. Use this output only if the routine returns TRUE. |
 
-- **Returns:** RtlTimeToSecondsSince1980 returns TRUE if the input Time falls within a range that it can accurately convert to ElapsedSeconds .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns TRUE when the count fits in an ULONG and FALSE otherwise.
+- **Status and boundary behavior** FALSE for an out-of-range interval.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlTimeToSecondsSince1980(0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+LARGE_INTEGER ticks{};
+ticks.QuadPart = 119600064000000000LL;
+std::uint32_t seconds{};
+const auto valid = CbNt::Native::InvokeRtlTimeToSecondsSince1980(&ticks, &seconds);
 ```
 
 ### `ntdll!RtlTimeToTimeFields`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1578` | **RVA:** `0xEC7B0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtltimetotimefields)
 
-The RtlTimeToTimeFields routine converts system time into a TIME_FIELDS structure.
+Splits a system timestamp into a Gregorian date, time of day and weekday. The output represents whole milliseconds. The conversion does not apply a local time-zone offset.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** A zero timestamp represents midnight on January 1, 1601. Fractions below a millisecond are discarded.
 - **Direct Callees:** `ntdll!RtlpTimeToTimeFields`
 - **Callers (67 across corpus):** `aeinv!AslFileAttributeToString`, `aemarebackup!AslFileAttributeToString`, `aepic!AslFileAttributeToString`, `apisampling!sul::file_time::to_time_fields`, `apphelp!SdbFormatAttribute`, `apphelp!SepDumpQueryResult`
-- **Signature:** `BOOLEAN RtlTimeToTimeFields(const void* LocalFileTime, PVOID TimeFields)`
+- **Signature:** `VOID RtlTimeToTimeFields(PLARGE_INTEGER Time, PTIME_FIELDS TimeFields)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `LocalFileTime` | `const void*` | `in` | `8/4B` | Pointer to a buffer containing the absolute system time as a large integer, accurate to 100-nanosecond resolution. |
-| 1 | `TimeFields` | `PVOID` | `out` | `4/4B` | Pointer to a structure of type TIME_FIELDS to contain the returned information. |
+| 0 | `Time` | `PLARGE_INTEGER` | `in` | `8/4B` | Absolute time in 100-nanosecond ticks since 1601-01-01 UTC. |
+| 1 | `TimeFields` | `PTIME_FIELDS` | `out` | `8/4B` | Receives the calendar date, time through milliseconds, and weekday numbered from Sunday (0). |
 
-- **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** The native routine returns no value. Read the caller-owned output after a successful wrapper call.
+- **Status and boundary behavior** The routine writes fields without a return code.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlTimeToTimeFields(nullptr, {});
-if (res.has_value()) { /* consume *res */ }
+LARGE_INTEGER ticks{};
+CbNt::Native::RtlTimeFields fields{};
+const auto result = CbNt::Native::InvokeRtlTimeToTimeFields(&ticks, &fields);
 ```
 
 ### `ntdll!RtlTlsAlloc`
@@ -26019,7 +26047,7 @@ Executes NT runtime library `udiv128` operation in `ntdll.dll`. In `ntdll.dll`, 
 | 3 | `Remainder` | `PULONG64` | `in` | `8/4B` | Pointer (`PULONG64`) referencing remainder storage. |
 
 - **Returns:** Returns `ULONG64`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlUdiv128(0ULL, 0ULL, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26029,16 +26057,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1598` | **RVA:** `0x149B80`
 
-Build 26340 `NT runtime library` constant-return stub for `ums thread yield` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
+The former request to yield execution to the scheduler resolves to a shared unavailable-service entry on both inspected x64 builds. It returns STATUS_NOT_SUPPORTED immediately without reading arguments or modifying caller storage.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
-- **Signature:** `VOID RtlUmsThreadYield()`
+- **Internal Behavior / Modes:** The x64 entry consumes no input. This declaration is limited to the inspected Windows 11 implementations..
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlUmsThreadYield()`
 
-- **Returns:** Returns `VOID`.
+- **Returns:** Returns STATUS_NOT_SUPPORTED (0xC00000BB). No scheduler operation takes place.
 - **Possible Error / Status Codes:** `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlUmsThreadYield();
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlUmsThreadYield();
 ```
 
 ### `ntdll!RtlUnhandledExceptionFilter`
@@ -26395,7 +26422,7 @@ Generates a uniform random number using D.H. Lehmer's 1948 algorithm.
 | 0 | `Seed` | `PULONG` | `inout` | `8/4B` | The seed value. |
 
 - **Returns:** The function returns a random number uniformly distributed over [0..MAXLONG].
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlUniform(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26428,18 +26455,17 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1615` | **RVA:** `0x105F00`
 
-Unlocks current thread within the NT runtime library; delegates to `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnlockStack`; reaches syscall(s) `NtUnlockVirtualMemory`.
+Releases one level of the calling thread's memory lock. The final release unlocks the memory held on that thread's behalf.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Two acquisitions require two releases; A subsequent unmatched release returns STATUS_NOT_LOCKED.
 - **Direct Callees:** `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnlockStack`
 - **Syscall Reach:** `ntdll!NtUnlockVirtualMemory`
-- **Signature:** `NTSTATUS RtlUnlockCurrentThread()`
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlUnlockCurrentThread()`
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`
+- **Returns:** Returns STATUS_SUCCESS for a matched release or STATUS_NOT_LOCKED (0xC000002A) when there is no lock.
+- **Possible Error / Status Codes:** `STATUS_NOT_LOCKED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlUnlockCurrentThread();
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlUnlockCurrentThread();
 ```
 
 ### `ntdll!RtlUnlockHeap`
@@ -26602,7 +26628,7 @@ Unsubscribes from from feature usage notifications within the NT runtime library
 | 1 | `InformationClass` | `ULONG` | `in` | `4/4B` | Enumeration selector (`ULONG`) specifying which information structure/mode to query or set. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlUnsubscribeFromFeatureUsageNotifications({}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26612,71 +26638,68 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1623` | **RVA:** `0x891B0`
 
-Unsubscribes from wnf notification wait for completion within the NT runtime library; delegates to `ntdll!RtlUnsubscribeWnfStateChangeNotification`, `ntdll!RtlpWaitOnAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Unlinks a subscription and waits for its notification callback to finish. The caller can release the callback context after synchronous removal.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** An idle subscription has no outstanding notification to drain.
 - **Direct Callees:** `ntdll!RtlUnsubscribeWnfStateChangeNotification`, `ntdll!RtlpWaitOnAddress`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtSubscribeWnfStateChange`, `ntdll!NtTraceEvent`, `ntdll!NtUnsubscribeWnfStateChange`
 - **Callers (386 across corpus):** `aadcloudap!DeviceP2PCertificateUpdateThreadProc`, `acpbackgroundmanagerpolicy!Execution::BackgroundPolicies::ModernVoipPolicy::Shu`, `agentactivationruntimewindows!Microsoft::VoiceAgentServices::Windows::HwVoiceEvent`, `aphostservice!JobDispatcherEvents::Uninitialize`, `aphostservice!JobDispatcherEvents::_SubscribeEvents`, `aphostservice!JobScheduler::_UpdateJobQueue`
-- **Signature:** `NTSTATUS RtlUnsubscribeWnfNotificationWaitForCompletion(PVOID WnfUserSubscription)`
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlUnsubscribeWnfNotificationWaitForCompletion(PWNF_USER_SUBSCRIPTION Subscription)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `WnfUserSubscription` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying wnf user subscription. |
+| 0 | `Subscription` | `PWNF_USER_SUBSCRIPTION` | `inout` | `8/4B` | A live subscription. Removal updates the registration state and consumes the caller's reference. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_TOO_LATE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`
+- **Returns:** A completed wait returns STATUS_SUCCESS. The subscription cannot be reused after removal.
+- **Status and boundary behavior** The input must identify an active subscription.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlUnsubscribeWnfNotificationWaitForCompletion({});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlUnsubscribeWnfNotificationWaitForCompletion();
 ```
 
 ### `ntdll!RtlUnsubscribeWnfNotificationWithCompletionCallback`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1624` | **RVA:** `0x109CE0`
 
-Unsubscribes from wnf notification with completion callback within the NT runtime library; delegates to `ntdll!RtlUnsubscribeWnfStateChangeNotification`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Attaches a completion routine to the subscription and requests removal. The final release supplies the caller's context to that routine.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~11 decompiled lines.
+- **Internal Behavior / Modes:** The callback can run before the removal routine has returned.
 - **Direct Callees:** `ntdll!RtlUnsubscribeWnfStateChangeNotification`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtSubscribeWnfStateChange`, `ntdll!NtTraceEvent`, `ntdll!NtUnsubscribeWnfStateChange`
 - **Callers (9 across corpus):** `microsoft.bluetooth.service!sub_180295430`, `microsoft.graphics.display.displayenhancementservice!wil::details::delegate_wnf_subscription_state_to_cal`, `ngcctnrsvc!InternalUninitializeService`, `powrprof!PowerSettingUnregisterNotification`, `proximityservicepal!Nfp::CForegroundNotifierWin::ShutdownNotifier`, `twinapi.appcore!PsmpRegisterApplicationNotification`
-- **Signature:** `NTSTATUS RtlUnsubscribeWnfNotificationWithCompletionCallback(PVOID WnfUserSubscription, ULONG_PTR Parameter, ULONG_PTR Parameter2)`
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlUnsubscribeWnfNotificationWithCompletionCallback(PWNF_USER_SUBSCRIPTION Subscription, PWNF_COMPLETION_CALLBACK CompletionCallback, PVOID CompletionContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `WnfUserSubscription` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying wnf user subscription. |
-| 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
-| 2 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter2. |
+| 0 | `Subscription` | `PWNF_USER_SUBSCRIPTION` | `inout` | `8/4B` | A live subscription. Removal updates the registration state and consumes the caller's reference. |
+| 1 | `CompletionCallback` | `PWNF_COMPLETION_CALLBACK` | `in, opt` | `8/4B` | Optional routine called with CompletionContext when the final reference is released. |
+| 2 | `CompletionContext` | `PVOID` | `in, opt` | `8/4B` | Optional callback argument. Its storage must outlive completion. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
+- **Returns:** Returns the removal status. An existing completion callback causes STATUS_ALREADY_REGISTERED.
 - **Possible Error / Status Codes:** `STATUS_ALREADY_REGISTERED`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlUnsubscribeWnfNotificationWithCompletionCallback({}, 0ULL, 0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlUnsubscribeWnfNotificationWithCompletionCallback();
 ```
 
 ### `ntdll!RtlUnsubscribeWnfStateChangeNotification`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1625` | **RVA:** `0x89230`
 
-Unsubscribes from wnf state change notification within the NT runtime library; delegates to `ntdll!RtlpRemoveUserSubFromNameSub`, `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Removes an active notification subscription. An ordinary external caller waits for outstanding work unless a separate completion mechanism is installed.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
+- **Internal Behavior / Modes:** The implementation avoids waiting on the currently executing callback thread.
 - **Direct Callees:** `ntdll!RtlpRemoveUserSubFromNameSub`, `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtSubscribeWnfStateChange`, `ntdll!NtTraceEvent`, `ntdll!NtUnsubscribeWnfStateChange`
 - **Callers (562 across corpus):** `aadcloudap!DeviceP2PCertificateUpdateThreadProc`, `agentactivationruntimewindows!wil::details::out_param_t<wil::unique_any_t<wil::det`, `agentactivationruntimewindows!wil::details::wnf_subscription_state<...>::~wnf_subs`
-- **Signature:** `NTSTATUS RtlUnsubscribeWnfStateChangeNotification(PVOID WnfUserSubscription)`
+- **Signature:** `NTSTATUS CBNT_NTAPI RtlUnsubscribeWnfStateChangeNotification(PWNF_USER_SUBSCRIPTION Subscription)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `WnfUserSubscription` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying wnf user subscription. |
+| 0 | `Subscription` | `PWNF_USER_SUBSCRIPTION` | `inout` | `8/4B` | A live subscription. Removal updates the registration state and consumes the caller's reference. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_TOO_LATE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`
+- **Returns:** Returns the status of the underlying removal or wait operation. A successful release consumes the subscription.
+- **Status and boundary behavior** The input must identify an active subscription.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlUnsubscribeWnfStateChangeNotification({});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveRtlUnsubscribeWnfStateChangeNotification();
 ```
 
 ### `ntdll!RtlUnwind`
@@ -26749,7 +26772,7 @@ The RtlUpcaseUnicodeChar routine converts the specified Unicode character to upp
 | 0 | `Character` | `WCHAR` | `in` | `2/2B` | Specifies the character to convert. |
 
 - **Returns:** RtlUpcaseUnicodeChar returns the uppercase version of the specified Unicode character.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlUpcaseUnicodeChar({});
 if (res.has_value()) { /* consume *res */ }
@@ -26947,7 +26970,7 @@ Updates cloned critical section within the NT runtime library. In `ntdll.dll`, i
 | 0 | `CriticalSection` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying critical section. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlUpdateClonedCriticalSection(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -26969,7 +26992,7 @@ Updates cloned srw lock within the NT runtime library; invoked by `wow64!Wow64Nt
 | 1 | `AcquireLock` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying acquire lock. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlUpdateClonedSRWLock(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27018,7 +27041,7 @@ The RtlUpperChar routine converts the specified character to uppercase.
 | 0 | `UnusedParam1` | `ULONG_PTR` | `in` | `8/4B` | Specifies the character to convert. |
 
 - **Returns:** RtlUpperChar returns the uppercase version of the specified character or returns the value specified by the caller for Character if the specified character cannot be converted.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlUpperChar(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -27040,7 +27063,7 @@ The RtlUpperString routine copies the given SourceString to the DestinationStrin
 | 1 | `ObjectPointer2` | `PVOID` | `in` | `4/4B` | Pointer to the source string to be converted to uppercase. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlUpperString({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -27123,7 +27146,7 @@ Executes NT runtime library `valid process protection` operation in `ntdll.dll`.
 | 0 | `Size` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of size. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlValidProcessProtection(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27179,21 +27202,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1647` | **RVA:** `0x2BAD0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlvalidsid)
 
-The RtlValidSid routine validates a security identifier (SID) by verifying that the revision number is within a known range and that the number of subauthorities is less than the maximum.
+Checks the revision and subauthority count of a candidate SID. It does not determine whether the SID denotes an existing account.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** Revision one is supported; The count cannot exceed fifteen.
 - **Callers (336 across corpus):** `acpbackgroundmanagerpolicy!DevPlat::Shared::QueryTokenInformation`, `acpbackgroundmanagerpolicy!Execution::BackgroundPolicies::ModernVoipApp::Runtim`, `acpbackgroundmanagerpolicy!Execution::BackgroundPolicies::Common::WorkItemEntry`, `advapi32!ConvertTrusteeWToTrusteeA`, `advapi32!AddConditionalAce`, `advapi32!ConvertStringSDToSDDomainA`
-- **Signature:** `BOOLEAN RtlValidSid(PVOID EmSid)`
+- **Signature:** `BOOLEAN RtlValidSid(PSID Sid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `EmSid` | `PVOID` | `in` | `4/4B` | Pointer to the SID structure to validate. |
+| 0 | `Sid` | `PSID` | `in` | `8/4B` | Readable SID candidate whose revision and count are to be checked. |
 
-- **Returns:** RtlValidSid returns TRUE if the security descriptor is valid, FALSE otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Returns TRUE when the header is accepted and FALSE for an invalid revision or excessive subauthority count.
+- **Status and boundary behavior** An invalid header returns FALSE.
 ```cpp
-const auto res = CbNt::Native::InvokeRtlValidSid({});
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnRtlValidSid;
+auto routine = CbNt::Native::ResolveRtlValidSid();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!RtlValidateCorrelationVector`
@@ -27301,7 +27325,7 @@ Validates user call target within the NT runtime library; delegates to `ntdll!Cf
 | 1 | `FlagsOut` | `PULONG` | `in` | `8/4B` | Bitmask or mode selector (`PULONG`) controlling flags out behavior. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlValidateUserCallTarget({}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -27655,7 +27679,7 @@ Executes NT runtime library `weakly enumerate entry hash table` operation in `nt
 | 1 | `Count` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of count. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlWeaklyEnumerateEntryHashTable(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27705,7 +27729,7 @@ Executes NT runtime library `wnf dll unload callback` operation in `ntdll.dll`; 
 | 0 | `WnfDllUnloadCallbackContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying wnf dll unload callback context. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlWnfDllUnloadCallback(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -27846,7 +27870,7 @@ Executes NT runtime library `wow64 get cpu area enabled features` operation in `
 | 0 | `Flags` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlWow64GetCpuAreaEnabledFeatures(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -27933,7 +27957,7 @@ Executes NT runtime library `wow64 get equivalent machine chpe` operation in `nt
 | 0 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlWow64GetEquivalentMachineCHPE(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -28081,7 +28105,7 @@ Executes NT runtime library `wow64 log message in event logger` operation in `nt
 | 2 | `Parameter3` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter3. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlWow64LogMessageInEventLogger(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -28203,7 +28227,7 @@ Executes NT runtime library `wow64 request cross process heavy flush` operation 
 | 0 | `InputData` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying input data. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlWow64RequestCrossProcessHeavyFlush(0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -28372,7 +28396,7 @@ Executes NT runtime library `x restore` operation in `ntdll.dll`; invoked by `wo
 | 1 | `FeatureMask` | `ULONG64` | `in` | `8/8B` | Value parameter (`ULONG64`) specifying feature mask. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlXRestore({}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -28393,7 +28417,7 @@ Executes NT runtime library `x save` operation in `ntdll.dll`. In `ntdll.dll`, i
 | 1 | `FeatureMask` | `ULONG64` | `in` | `8/8B` | Value parameter (`ULONG64`) specifying feature mask. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlXSave({}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -28440,7 +28464,7 @@ The RtlZeroMemory routine fills a block of memory with zeros, given a pointer to
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | The number of bytes to fill with zeros. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlZeroMemory({}, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -28684,14 +28708,14 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `1710` | **RVA:** `0x1D36B8`
 
-Exported `ntdll.dll` global variable `RtlpFreezeTimeBias` in section `.data`.
+Stores the process time adjustment associated with suspension. The signed count is expressed in 100-nanosecond units.
 
-- **Internal Behavior / Modes:** Exported static data global in `ntdll.dll` section `.data` (non-callable address)..
+- **Internal Behavior / Modes:** The test reads all eight bytes twice while the process is running. Zero is a valid bias..
 
-- **Returns:** Exported global symbol address (not callable).
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-// Resolve exported global data symbol ntdll!RtlpFreezeTimeBias (also cataloged in NtDllGlobals.h).
+const auto address = CbNt::Native::ResolveRtlpFreezeTimeBias().value();
 ```
 
 ### `ntdll!RtlpGetDeviceFamilyInfoEnum`
@@ -28975,7 +28999,7 @@ Executes NT runtime library `mui reg create registry info` operation in `ntdll.d
 - **Signature:** `NTSTATUS RtlpMuiRegCreateRegistryInfo()`
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlpMuiRegCreateRegistryInfo();
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -29304,14 +29328,14 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `1736` | **RVA:** `0x179700`
 
-Exported `ntdll.dll` global variable `RtlpScpCfgNtdllExports` in section `.rdata`.
+Exposes the native runtime's table of entry addresses for dispatch support. The addresses vary between loaded images.
 
-- **Internal Behavior / Modes:** Exported static data global in `ntdll.dll` section `.rdata` (non-callable address)..
+- **Internal Behavior / Modes:** One pointer-sized slot is read and compared. The test does not call any table entry..
 
-- **Returns:** Exported global symbol address (not callable).
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-// Resolve exported global data symbol ntdll!RtlpScpCfgNtdllExports (also cataloged in NtDllGlobals.h).
+const auto address = CbNt::Native::ResolveRtlpScpCfgNtdllExports().value();
 ```
 
 ### `ntdll!RtlpSetInstallLanguage`
@@ -29406,7 +29430,7 @@ Executes NT runtime library `time fields to time` operation in `ntdll.dll`; dele
 | 2 | `TimeZoneInformation2Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of time zone information2 length. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlpTimeFieldsToTime(nullptr, nullptr, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -29430,7 +29454,7 @@ Executes NT runtime library `time to time fields` operation in `ntdll.dll`; dele
 | 2 | `TimeZoneInformation2Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of time zone information2 length. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlpTimeToTimeFields(nullptr, {}, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -29496,7 +29520,7 @@ Waits on for critical section within the NT runtime library; invoked by `accessi
 | 0 | `criticalSection` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying critical section. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeRtlpWaitForCriticalSection({});
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -29668,7 +29692,7 @@ Executes NtWnf `sb execute procedure` operation in `ntdll.dll`; delegates to `nt
 | 4 | `EventDescriptorLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of event descriptor length. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeSbExecuteProcedure(0ULL, 0ULL, {}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -29741,7 +29765,7 @@ Executes NtWnf `ship assert get buffer info` operation in `ntdll.dll`.
 | 1 | `OutputPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeShipAssertGetBufferInfo({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -29801,54 +29825,52 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1758` | **RVA:** `0xC3C40`
 
-Allocates alpc completion within the NT thread pool; delegates to `ntdll!TppAllocAlpcCompletion`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlpcSetInformation`, `NtClose`.
+Binds an ALPC port to the thread pool and installs a three-argument callback. This form does not enable completion-list registration.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** A null environment selects the default pool; An initialized environment supplies callback settings.
 - **Direct Callees:** `ntdll!TppAllocAlpcCompletion`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAlpcSetInformation`, `ntdll!NtClose`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtSetInformationThread`, `ntdll!NtSetInformationWorkerFactory`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`
 - **Callers (16 across corpus):** `apmon!NThreadingLibrary::TWorkCrew::AddItem`, `dps!sub_1800188E8`, `fcon!AlpcConnectionServer::Run`, `localspl!NThreadingLibrary::TWorkCrew::AddLpcItem`, `lsm!CCsrMgr::CCsrMgr`, `lsm!CCsrMgr::CreateUtilityLpcPort`
-- **Signature:** `VOID TpAllocAlpcCompletion(ULONG_PTR AlpcReturn, HANDLE PortHandle, ULONG_PTR Callback, ULONG_PTR Context, PVOID CallbackEnvironV3)`
+- **Signature:** `NTSTATUS CBNT_NTAPI TpAllocAlpcCompletion(PTP_ALPC* AlpcReturn, HANDLE PortHandle, PTP_ALPC_CALLBACK Callback, PVOID Context, PTP_CALLBACK_ENVIRON CallbackEnviron)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `AlpcReturn` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying alpc return. |
-| 1 | `PortHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target port handle. |
-| 2 | `Callback` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying callback. |
-| 3 | `Context` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying context. |
-| 4 | `CallbackEnvironV3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying callback environ v3. |
+| 0 | `AlpcReturn` | `PTP_ALPC*` | `out` | `8/4B` | Receives a work item to pass to TpReleaseAlpcCompletion. |
+| 1 | `PortHandle` | `HANDLE` | `in` | `8/4B` | Open ALPC port associated with the work item. Retain it through the last callback. |
+| 2 | `Callback` | `PTP_ALPC_CALLBACK` | `in` | `8/4B` | Receives the callback instance, caller context and work item. |
+| 3 | `Context` | `PVOID` | `in, opt` | `8/4B` | Optional caller-owned pointer to pass to each invocation of the callback. |
+| 4 | `CallbackEnviron` | `PTP_CALLBACK_ENVIRON` | `in, opt` | `8/4B` | Optional initialized thread pool environment. Null selects the default environment. |
 
-- **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns STATUS_SUCCESS and a work item on success. A binding failure clears the output and propagates the port status.
+- **Status and boundary behavior** Missing output, callback or port raises STATUS_INVALID_PARAMETER. A non-port event handle returns STATUS_OBJECT_TYPE_MISMATCH.
 ```cpp
-const auto res = CbNt::Native::InvokeTpAllocAlpcCompletion(0ULL, nullptr, 0ULL, 0ULL, {});
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveTpAllocAlpcCompletion();
 ```
 
 ### `ntdll!TpAllocAlpcCompletionEx`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1759` | **RVA:** `0xC3D40`
 
-Allocates alpc completion ex within the NT thread pool; delegates to `ntdll!TppAllocAlpcCompletion`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlpcSetInformation`, `NtClose`.
+Creates an extended ALPC work item, binds the port to the pool and enables completion-list registration.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** A null environment selects the default pool; An initialized environment supplies callback settings.
 - **Direct Callees:** `ntdll!TppAllocAlpcCompletion`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAlpcSetInformation`, `ntdll!NtClose`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtSetInformationThread`, `ntdll!NtSetInformationWorkerFactory`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`
 - **Callers (1 across corpus):** `rpcrt4!RPC_THREAD_POOL::CreateAlpc`
-- **Signature:** `VOID TpAllocAlpcCompletionEx(ULONG_PTR AlpcReturn, HANDLE PortHandle, ULONG_PTR Callback, ULONG_PTR Context, ULONG_PTR CallbackEnviron)`
+- **Signature:** `NTSTATUS CBNT_NTAPI TpAllocAlpcCompletionEx(PTP_ALPC* AlpcReturn, HANDLE PortHandle, PTP_ALPC_CALLBACK_EX Callback, PVOID Context, PTP_CALLBACK_ENVIRON CallbackEnviron)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `AlpcReturn` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying alpc return. |
-| 1 | `PortHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target port handle. |
-| 2 | `Callback` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying callback. |
-| 3 | `Context` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying context. |
-| 4 | `CallbackEnviron` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying callback environ. |
+| 0 | `AlpcReturn` | `PTP_ALPC*` | `out` | `8/4B` | Receives a work item to pass to TpReleaseAlpcCompletion. |
+| 1 | `PortHandle` | `HANDLE` | `in` | `8/4B` | Open ALPC port associated with the work item. Retain it through the last callback. |
+| 2 | `Callback` | `PTP_ALPC_CALLBACK_EX` | `in` | `8/4B` | Receives the callback instance, caller context and work item plus a fourth per-completion argument. |
+| 3 | `Context` | `PVOID` | `in, opt` | `8/4B` | Optional caller-owned pointer to pass to each invocation of the callback. |
+| 4 | `CallbackEnviron` | `PTP_CALLBACK_ENVIRON` | `in, opt` | `8/4B` | Optional initialized thread pool environment. Null selects the default environment. |
 
-- **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Returns STATUS_SUCCESS and a work item on success. A binding failure clears the output and propagates the port status.
+- **Status and boundary behavior** Missing output, callback or port raises STATUS_INVALID_PARAMETER. A non-port event handle returns STATUS_OBJECT_TYPE_MISMATCH.
 ```cpp
-const auto res = CbNt::Native::InvokeTpAllocAlpcCompletionEx(0ULL, nullptr, 0ULL, 0ULL, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveTpAllocAlpcCompletionEx();
 ```
 
 ### `ntdll!TpAllocCleanupGroup`
@@ -30037,47 +30059,45 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1767` | **RVA:** `0xEDA90`
 
-Executes NT thread pool `alpc register completion list` operation in `ntdll.dll`; delegates to `ntdll!TppRaiseInvalidParameter`, `ntdll!TppFastAlpcAdjustConcurrencyCount`; reaches syscall(s) `NtAlpcSetInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Enables completion-list processing on an extended ALPC work item. The routine resets the concurrency estimate and recalculates the port limit.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** Registration leaves the extended bit set; The item can be registered after unregistration.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!TppRaiseInvalidParameter`, `ntdll!TppFastAlpcAdjustConcurrencyCount`
 - **Syscall Reach:** `ntdll!NtAlpcSetInformation`, `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`
 - **Callers (1 across corpus):** `rpcrt4!LRPC_ADDRESS::CompletionListNeedsActivating`
-- **Signature:** `VOID TpAlpcRegisterCompletionList(ULONG_PTR Alpc)`
+- **Signature:** `VOID CBNT_NTAPI TpAlpcRegisterCompletionList(PTP_ALPC Alpc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Alpc` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying alpc. |
+| 0 | `Alpc` | `PTP_ALPC` | `in` | `8/4B` | Live thread pool work item associated with the port. |
 
-- **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_INFO_LENGTH_MISMATCH`
+- **Returns:** No return value. The registered bit is set on the work item.
+- **Status and boundary behavior** A basic work item raises STATUS_INVALID_PARAMETER.
 ```cpp
-const auto res = CbNt::Native::InvokeTpAlpcRegisterCompletionList(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveTpAlpcRegisterCompletionList();
 ```
 
 ### `ntdll!TpAlpcUnregisterCompletionList`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1768` | **RVA:** `0xC2750`
 
-Executes NT thread pool `alpc unregister completion list` operation in `ntdll.dll`; delegates to `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Clears the completion-list registration on an extended ALPC item without releasing it or closing its port.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
+- **Internal Behavior / Modes:** Clearing the registration leaves the item reusable; A second clear preserves the unregistered state.
 - **Direct Callees:** `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppRaiseInvalidParameter`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
 - **Callers (2 across corpus):** `rpcrt4!LRPC_ADDRESS::CheckCompletionListUsage`, `rpcrt4!LRPC_ADDRESS::UnlockCompletionListZone`
-- **Signature:** `VOID TpAlpcUnregisterCompletionList(ULONG_PTR Alpc)`
+- **Signature:** `VOID CBNT_NTAPI TpAlpcUnregisterCompletionList(PTP_ALPC Alpc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Alpc` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying alpc. |
+| 0 | `Alpc` | `PTP_ALPC` | `in` | `8/4B` | Live thread pool work item associated with the port. |
 
-- **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No return value. The registration bit is cleared and the extended bit survives.
+- **Status and boundary behavior** A basic work item raises STATUS_INVALID_PARAMETER.
 ```cpp
-const auto res = CbNt::Native::InvokeTpAlpcUnregisterCompletionList(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveTpAlpcUnregisterCompletionList();
 ```
 
 ### `ntdll!TpCallbackDetectedUnrecoverableError`
@@ -30227,50 +30247,48 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1775` | **RVA:** `0x310D0`
 
-Executes NT thread pool `callback send alpc message on completion` operation in `ntdll.dll`; delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Copies a message for transmission when the current ALPC callback completes. The port must match the instance and only one send can be pending.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
+- **Internal Behavior / Modes:** The caller retains the original buffer; An ordinary work callback has no associated port.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!TppRaiseInvalidParameter`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
 - **Callers (1 across corpus):** `rpcrt4!LRPC_SCALL::QueueOrDispatchCall`
-- **Signature:** `NTSTATUS TpCallbackSendAlpcMessageOnCompletion(PVOID OutputStruct, ULONG_PTR Object, ULONG_PTR Parameter, const void* Source)`
+- **Signature:** `NTSTATUS CBNT_NTAPI TpCallbackSendAlpcMessageOnCompletion(PTP_CALLBACK_INSTANCE Instance, HANDLE PortHandle, ULONG Flags, PCPORT_MESSAGE Message)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
-| 1 | `Object` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying object. |
-| 2 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
-| 3 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
+| 0 | `Instance` | `PTP_CALLBACK_INSTANCE` | `inout` | `8/4B` | Active callback instance supplied by the thread pool. Do not retain it after the callback returns. |
+| 1 | `PortHandle` | `HANDLE` | `in` | `8/4B` | Open ALPC port associated with the work item. Retain it through the last callback. |
+| 2 | `Flags` | `ULONG` | `in` | `4/4B` | ALPC send flags saved with the deferred message. |
+| 3 | `Message` | `PCPORT_MESSAGE` | `in` | `8/4B` | Message header followed by the payload. The total length field specifies the number of bytes copied. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns STATUS_SUCCESS after saving a copy or STATUS_NO_MEMORY when the allocation fails.
+- **Status and boundary behavior** A missing instance, mismatched port or already pending send raises STATUS_INVALID_PARAMETER.
 ```cpp
-const auto res = CbNt::Native::InvokeTpCallbackSendAlpcMessageOnCompletion({}, 0ULL, 0ULL, nullptr);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveTpCallbackSendAlpcMessageOnCompletion();
 ```
 
 ### `ntdll!TpCallbackSendPendingAlpcMessage`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1776` | **RVA:** `0xE26A0`
 
-Executes NT thread pool `callback send pending alpc message` operation in `ntdll.dll`; delegates to `ntdll!TppCallbackSendAndDestroyAlpcMessage`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlpcSendWaitReceivePort`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Sends the copy queued on an ALPC callback by TpCallbackSendAlpcMessageOnCompletion and clears its pending bit.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A non-ALPC work callback has no pending message; The instance must remain valid until the send returns.
 - **Direct Callees:** `ntdll!TppCallbackSendAndDestroyAlpcMessage`, `ntdll!TppRaiseInvalidParameter`
 - **Syscall Reach:** `ntdll!NtAlpcSendWaitReceivePort`, `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`
 - **Callers (1 across corpus):** `rpcrt4!LRPC_ADDRESS::ProcessIO`
-- **Signature:** `NTSTATUS TpCallbackSendPendingAlpcMessage(PVOID ObjectPointer)`
+- **Signature:** `NTSTATUS CBNT_NTAPI TpCallbackSendPendingAlpcMessage(PTP_CALLBACK_INSTANCE Instance)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
+| 0 | `Instance` | `PTP_CALLBACK_INSTANCE` | `inout` | `8/4B` | Active callback instance supplied by the thread pool. Do not retain it after the callback returns. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Propagates the send status. Calling without a staged message raises STATUS_INVALID_PARAMETER.
+- **Status and boundary behavior** A null instance or an empty send slot raises STATUS_INVALID_PARAMETER and sets ERROR_INVALID_PARAMETER.
 ```cpp
-const auto res = CbNt::Native::InvokeTpCallbackSendPendingAlpcMessage({});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveTpCallbackSendPendingAlpcMessage();
 ```
 
 ### `ntdll!TpCallbackSetEventOnCompletion`
@@ -30361,7 +30379,7 @@ Captures caller within the NT thread pool; invoked by `kernel32!SetThreadAffinit
 | 0 | `CallerContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying caller context. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeTpCaptureCaller(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -30429,7 +30447,7 @@ Executes NT thread pool `dbg set log routine` operation in `ntdll.dll`; invoked 
 | 0 | `logRoutine` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying log routine. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeTpDbgSetLogRoutine({});
 if (res.has_value()) { /* consume *res */ }
@@ -30556,24 +30574,23 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1789` | **RVA:** `0xC2960`
 
-Releases alpc completion within the NT thread pool; delegates to `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppCleanupGroupMemberRelease`, `ntdll!TppSimplepFree`, `ntdll!TppFreeWait`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Releases the caller's reference to an ALPC work item. The final release disposes of the thread pool binding. Do not reuse the item afterwards.
 
-- **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~37 decompiled lines.
+- **Internal Behavior / Modes:** Release an idle basic item; Release a drained extended item.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppCleanupGroupMemberRelease`, `ntdll!TppSimplepFree`, `ntdll!TppFreeWait`, `ntdll!TppAlpcpFree`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
 - **Callers (17 across corpus):** `apmon!NThreadingLibrary::TWorkCrew::CancelWorkThread`, `dps!sub_1800130E0`, `fcon!AlpcConnectionServer::InitiateServerShutdown`, `findnetprinters!sub_18000AD80`, `localspl!NThreadingLibrary::TWorkCrew::CancelLpcItem`, `lsm!CCsrMgr::~CCsrMgr`
-- **Signature:** `VOID TpReleaseAlpcCompletion(ULONG_PTR Alpc)`
+- **Signature:** `VOID CBNT_NTAPI TpReleaseAlpcCompletion(PTP_ALPC Alpc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Alpc` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying alpc. |
+| 0 | `Alpc` | `PTP_ALPC` | `in` | `8/4B` | Live thread pool work item associated with the port. |
 
-- **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`
+- **Returns:** No return value. The caller remains responsible for closing the port.
+- **Status and boundary behavior** A null work item raises STATUS_INVALID_PARAMETER during normal operation.
 ```cpp
-const auto res = CbNt::Native::InvokeTpReleaseAlpcCompletion(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveTpReleaseAlpcCompletion();
 ```
 
 ### `ntdll!TpReleaseCleanupGroup`
@@ -31008,7 +31025,7 @@ Updates or configures timer within the NT thread pool; delegates to `ntdll!TpSet
 | 3 | `Unsignedlong2` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying unsignedlong2. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeTpSetTimer({}, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31060,7 +31077,7 @@ Updates or configures wait within the NT thread pool; delegates to `ntdll!TpSetW
 | 2 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::InvokeTpSetWait({}, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -31190,23 +31207,22 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1815` | **RVA:** `0xC2790`
 
-Waits on for alpc completion within the NT thread pool; delegates to `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppBarrierAdjust`, `ntdll!NtAlpcQueryInformation`; reaches syscall(s) `NtAlpcQueryInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Waits at the ALPC work item's callback barrier. When a deferred send is outstanding, the port is queried before the barrier is adjusted.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** An idle basic item returns immediately; The extended form can be drained after unregistration.
 - **Direct Callees:** `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppBarrierAdjust`, `ntdll!NtAlpcQueryInformation`
 - **Syscall Reach:** `ntdll!NtAlpcQueryInformation`, `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`
 - **Callers (15 across corpus):** `apmon!NThreadingLibrary::TWorkCrew::CancelWorkThread`, `dps!sub_180016688`, `fcon!AlpcConnectionServer::InitiateServerShutdown`, `findnetprinters!sub_18000AD80`, `localspl!NThreadingLibrary::TWorkCrew::CancelLpcItem`, `lsm!CCsrMgr::~CCsrMgr`
-- **Signature:** `VOID TpWaitForAlpcCompletion(ULONG_PTR Alpc)`
+- **Signature:** `VOID CBNT_NTAPI TpWaitForAlpcCompletion(PTP_ALPC Alpc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Alpc` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying alpc. |
+| 0 | `Alpc` | `PTP_ALPC` | `in` | `8/4B` | Live thread pool work item associated with the port. |
 
-- **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_CID`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** No return value. The caller still owns the item and the port after waiting.
+- **Status and boundary behavior** A null work item raises STATUS_INVALID_PARAMETER during normal operation.
 ```cpp
-const auto res = CbNt::Native::InvokeTpWaitForAlpcCompletion(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveTpWaitForAlpcCompletion();
 ```
 
 ### `ntdll!TpWaitForIoCompletion`
@@ -31335,47 +31351,45 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1821` | **RVA:** `0xE7E90`
 
-Executes NT thread pool `work on behalf clear ticket` operation in `ntdll.dll`; delegates to `ntdll!RtlClearThreadWorkOnBehalfTicket`; reaches syscall(s) `NtSetInformationThread`.
+Clears the callback's stored ticket before asking the current thread to clear its work-on-behalf state.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Clearing an empty ticket is idempotent; A subsequent zero ticket can be installed on the same callback.
 - **Direct Callees:** `ntdll!RtlClearThreadWorkOnBehalfTicket`
 - **Syscall Reach:** `ntdll!NtSetInformationThread`
 - **Callers (1 across corpus):** `rpcrt4!LRPC_SCALL::QueueOrDispatchCall`
-- **Signature:** `VOID TpWorkOnBehalfClearTicket(ULONG_PTR Parameter)`
+- **Signature:** `NTSTATUS CBNT_NTAPI TpWorkOnBehalfClearTicket(PTP_CALLBACK_INSTANCE Instance)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
+| 0 | `Instance` | `PTP_CALLBACK_INSTANCE` | `inout` | `8/4B` | Active callback instance supplied by the thread pool. Do not retain it after the callback returns. |
 
-- **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns STATUS_SUCCESS for an already empty ticket or the status returned by the thread update.
+- **Status and boundary behavior** A valid callback instance is required.
 ```cpp
-const auto res = CbNt::Native::InvokeTpWorkOnBehalfClearTicket(0ULL);
-if (res.has_value()) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveTpWorkOnBehalfClearTicket();
 ```
 
 ### `ntdll!TpWorkOnBehalfSetTicket`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1822` | **RVA:** `0xD5C20`
 
-Executes NT thread pool `work on behalf set ticket` operation in `ntdll.dll`; delegates to `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread); reaches syscall(s) `NtSetInformationThread`.
+Associates the supplied work ticket with an active callback. Matching the thread's current ticket avoids an extra thread information update.
 
-- **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
+- **Internal Behavior / Modes:** An empty ticket matches a fresh worker; A null ticket leaves the callback unchanged.
 - **Direct Callees:** `ntdll!NtSetInformationThread`
 - **Syscall Reach:** `ntdll!NtSetInformationThread`
 - **Callers (1 across corpus):** `rpcrt4!RpcpSetThreadWorkOnBehalfTicket`
-- **Signature:** `NTSTATUS TpWorkOnBehalfSetTicket(PVOID OutputStruct, PVOID ThreadInformation)`
+- **Signature:** `NTSTATUS CBNT_NTAPI TpWorkOnBehalfSetTicket(PTP_CALLBACK_INSTANCE Instance, PCULONGLONG Ticket)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
-| 1 | `ThreadInformation` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying thread information. |
+| 0 | `Instance` | `PTP_CALLBACK_INSTANCE` | `inout` | `8/4B` | Active callback instance supplied by the thread pool. Do not retain it after the callback returns. |
+| 1 | `Ticket` | `PCULONGLONG` | `in` | `8/4B` | Address of the eight-byte thread work ticket. A zero value represents an empty ticket. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** Returns STATUS_SUCCESS after recording the ticket, STATUS_INVALID_PARAMETER for a null ticket or the thread information failure.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Native::InvokeTpWorkOnBehalfSetTicket({}, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveTpWorkOnBehalfSetTicket();
 ```
 
 ### `ntdll!VerSetConditionMask`
@@ -31395,7 +31409,7 @@ Sets the bits of a 64-bit value to indicate the comparison operator to use for a
 | 2 | `Condition` | `BYTE` | `in` | `1/1B` | The operator to be used for the comparison. The VerifyVersionInfo function uses this operator to compare a specified attribute value to the corresponding value for the currently running system. |
 
 - **Returns:** The function returns the condition mask value.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeVerSetConditionMask(0ULL, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -31465,7 +31479,7 @@ Executes NtWnf `win sqm add to average dword` operation in `ntdll.dll`; invoked 
 | 2 | `value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmAddToAverageDWORD(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31489,7 +31503,7 @@ Executes NtWnf `win sqm add to stream` operation in `ntdll.dll`; invoked by `acc
 | 3 | `entries` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying entries. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmAddToStream(nullptr, 0U, 0U, {});
 if (res.has_value()) { /* consume *res */ }
@@ -31514,7 +31528,7 @@ Executes NtWnf `win sqm add to stream ex` operation in `ntdll.dll`; invoked by `
 | 4 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmAddToStreamEx(nullptr, 0U, 0U, {}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31539,7 +31553,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm check escalation add to st
 | 4 | `Reserved5` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying reserved5. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmCheckEscalationAddToStreamEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -31563,7 +31577,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm check escalation set dword
 | 3 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmCheckEscalationSetDWORD(0ULL, 0U, 0U, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -31587,7 +31601,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm check escalation set dword
 | 3 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmCheckEscalationSetDWORD64(0ULL, 0U, 0ULL, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -31611,7 +31625,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm check escalation set strin
 | 3 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmCheckEscalationSetString(0ULL, 0U, nullptr, 0U);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -31631,7 +31645,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm common datapoint delete` i
 | 0 | `datapointId` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying datapoint id. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmCommonDatapointDelete(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31653,7 +31667,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm common datapoint set dword
 | 2 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmCommonDatapointSetDWORD(0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31675,7 +31689,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm common datapoint set dword
 | 2 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmCommonDatapointSetDWORD64(0U, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31699,7 +31713,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm common datapoint set strea
 | 4 | `Reserved5` | `ULONG` | `in, opt` | `4/4B` | Value parameter (`ULONG`) specifying reserved5. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmCommonDatapointSetStreamEx(0U, 0U, {}, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31721,7 +31735,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm common datapoint set strin
 | 2 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmCommonDatapointSetString(0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31742,7 +31756,7 @@ Executes NtWnf `win sqm end session` operation in `ntdll.dll`; invoked by `acces
 | 0 | `Session` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target session. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmEndSession(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -31764,7 +31778,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm event enabled` in `ntdll.d
 | 1 | `Reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying reserved2. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmEventEnabled(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31787,7 +31801,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm event write` in `ntdll.dll
 | 2 | `Reserved3` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying reserved3. |
 
 - **Returns:** Returns `ULONG`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmEventWrite(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31809,7 +31823,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm get escalation rule status
 | 1 | `Reserved2` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying reserved2. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmGetEscalationRuleStatus(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31832,7 +31846,7 @@ Executes NtWnf `win sqm get instrumentation property` operation in `ntdll.dll`.
 | 3 | `OutputPointer2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer2. |
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmGetInstrumentationProperty(0ULL, 0ULL, {}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -31855,7 +31869,7 @@ Executes NtWnf `win sqm increment dword` operation in `ntdll.dll`; invoked by `a
 | 2 | `increment` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying increment. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmIncrementDWORD(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31872,7 +31886,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm is opted in` in `ntdll.dll
 - **Signature:** `VOID WinSqmIsOptedIn()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmIsOptedIn();
 if (res.has_value()) { /* consume *res */ }
@@ -31893,7 +31907,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm is opted in ex` in `ntdll.
 | 0 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmIsOptedInEx(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31913,7 +31927,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm is session disabled` in `n
 | 0 | `Session` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target session. |
 
 - **Returns:** Returns `BOOLEAN`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmIsSessionDisabled(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -31936,7 +31950,7 @@ Executes NtWnf `win sqm set dword` operation in `ntdll.dll`; invoked by `accessi
 | 2 | `value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmSetDWORD(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -31959,7 +31973,7 @@ Executes NtWnf `win sqm set dword64` operation in `ntdll.dll`; invoked by `acces
 | 2 | `value` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying value. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmSetDWORD64(nullptr, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -31982,7 +31996,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm set escalation info` in `n
 | 3 | `Reserved4` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying reserved4. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Status and boundary behavior** STATUS_SUCCESS. Propagates NTSTATUS from invoked lower-layer routine(s).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmSetEscalationInfo(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
@@ -32005,7 +32019,7 @@ Executes NtWnf `win sqm set if max dword` operation in `ntdll.dll`; invoked by `
 | 2 | `value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmSetIfMaxDWORD(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -32028,7 +32042,7 @@ Executes NtWnf `win sqm set if min dword` operation in `ntdll.dll`; invoked by `
 | 2 | `value` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying value. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmSetIfMinDWORD(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -32051,7 +32065,7 @@ Executes NtWnf `win sqm set string` operation in `ntdll.dll`; invoked by `access
 | 2 | `value` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying value. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmSetString(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -32074,7 +32088,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm start session` in `ntdll.d
 | 2 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmStartSession(nullptr, 0U, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -32098,7 +32112,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm start session for partner`
 | 3 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmStartSessionForPartner(nullptr, 0U, 0U, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -32115,7 +32129,7 @@ Build 26340 `NtWnf` constant-return stub for `win sqm start sqm optin listener` 
 - **Signature:** `VOID WinSqmStartSqmOptinListener()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::InvokeWinSqmStartSqmOptinListener();
 if (res.has_value()) { /* consume *res */ }
@@ -32158,7 +32172,7 @@ Executes NtCrt `chkstk` operation in `ntdll.dll`; invoked by `apphelp!AslLogDebu
 - **Signature:** `ULONG_PTR __chkstk()`
 
 - **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invoke_chkstk();
 if (res.has_value()) { /* consume *res */ }
@@ -32179,7 +32193,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invoke_isascii({});
 if (res.has_value()) { /* consume *res */ }
@@ -32200,7 +32214,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invoke_iscsym({});
 if (res.has_value()) { /* consume *res */ }
@@ -32221,7 +32235,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invoke_iscsymf({});
 if (res.has_value()) { /* consume *res */ }
@@ -32243,7 +32257,7 @@ Executes NtCrt `misaligned access` operation in `ntdll.dll`; invoked by `accessi
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invoke_misaligned_access(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -32263,7 +32277,7 @@ Converts a character or code unit's case or representation. In `ntdll.dll`, it a
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Converted character value.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invoke_toascii({});
 if (res.has_value()) { /* consume *res */ }
@@ -32313,216 +32327,242 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `2355` | **RVA:** `0x190C88`
 
-Exported `ntdll.dll` global variable `_fltused` in section `.rdata`.
+Supplies the floating-point support marker referenced by compiled code. The exported symbol satisfies a linker reference without executing a calculation.
 
-- **Internal Behavior / Modes:** Exported static data global in `ntdll.dll` section `.rdata` (non-callable address)..
+- **Internal Behavior / Modes:** On both inspected x64 images the four-byte marker contains zero..
 
-- **Returns:** Exported global symbol address (not callable).
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-// Resolve exported global data symbol ntdll!_fltused (also cataloged in NtDllGlobals.h).
+const auto address = CbNt::Native::Resolve_fltused().value();
 ```
 
 ### `ntdll!_i64toa`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2356` | **RVA:** `0x127BA0`
+**Kind:** `NtdllExport` | **Ordinal:** `2356` | **RVA:** `0x127BA0` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-itow?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Writes a signed 64-bit integer as a terminated sequence of bytes in the requested base. It returns the supplied buffer address. The caller must provide enough room because there is no length argument or supported short-buffer result.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 64-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters.
 - **Direct Callees:** `ntdll!x64toa`
-- **Signature:** `char* _i64toa(__int64 _Value, char* _Buffer, int _Radix)`
+- **Signature:** `char* __cdecl _i64toa(LONGLONG value, char* buffer, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `__int64` | `in` | `4/4B` | Value parameter (`__int64`) specifying value. |
-| 1 | `_Buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `LONGLONG` | `in` | `8/8B` | The signed 64-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the digits in order followed by a zero char. Allow 65 elements for a full-width binary representation. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** The address of the first character in the supplied buffer. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern.
+- **Status and boundary behavior** No error status is returned. The caller must supply sufficient storage and a base in the range 2 to 36.
 ```cpp
-char _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_i64toa({}, _BufferBuf, {});
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char digits[65]{};
+const auto result = CbNt::Native::Invoke_i64toa(35, digits, 36);
+const bool ok = result && *result == digits && digits[0] == 'z' && digits[1] == '\0';
 ```
 
 ### `ntdll!_i64toa_s`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2357` | **RVA:** `0x1325D0`
+**Kind:** `NtdllExport` | **Ordinal:** `2357` | **RVA:** `0x1325D0` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-s-itow-s?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings with Annex K runtime bounds validation (invokes invalid-parameter handler and returns `errno_t` on violation).
+Writes a signed 64-bit integer as a terminated sequence of bytes in the requested base. It checks capacity including the terminator and returns zero on success, EINVAL for an invalid argument or ERANGE for the one-element shortage tested on this build.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 64-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** With a three-element buffer for 123, the first element became zero and the guard just outside the declared capacity remained intact.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Documentation difference** Microsoft Learn lists EINVAL for insufficient storage in the checked CRT conversion table. For decimal 123 at capacity three, this implementation returned ERANGE on build 26340.10032.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ntdll!x64toa_s`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
-- **Signature:** `errno_t _i64toa_s(__int64 _Value, char* _Buffer, size_t _BufferCount, int _Radix)`
+- **Signature:** `errno_t __cdecl _i64toa_s(LONGLONG value, char* buffer, size_t bufferCount, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `__int64` | `in` | `4/4B` | Value parameter (`__int64`) specifying value. |
-| 1 | `_Buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `_BufferCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of buffer count. |
-| 3 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `LONGLONG` | `in` | `8/8B` | The signed 64-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the digits in order followed by a zero char. Capacity includes that last element. |
+| 2 | `bufferCount` | `size_t` | `in` | `8/4B` | Available char elements including the terminator. A zero count is invalid. |
+| 3 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
+- **Returns:** Zero after writing the complete string. With a returning validation handler, an invalid base, null buffer or zero capacity yields EINVAL (22). A three-element buffer for decimal 123 yields ERANGE (34).
+- **Status and boundary behavior** EINVAL (22). ERANGE (34).
 ```cpp
-char _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_i64toa_s({}, _BufferBuf, {}, {});
-if (res.has_value()) { /* consume *res */ }
+char digits[65]{};
+const auto result = CbNt::Native::Invoke_i64toa_s(35, digits, 2, 36);
+const bool ok = result && *result == 0 && digits[0] == 'z' && digits[1] == '\0';
 ```
 
 ### `ntdll!_i64tow`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2358` | **RVA:** `0x127D30`
+**Kind:** `NtdllExport` | **Ordinal:** `2358` | **RVA:** `0x127D30` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-itow?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Writes a signed 64-bit integer as a terminated sequence of wide characters in the requested base. It returns the supplied buffer address. The caller must provide enough room because there is no length argument or supported short-buffer result.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 64-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters.
 - **Direct Callees:** `ntdll!x64tow`
-- **Signature:** `wchar_t* _i64tow(__int64 _Value, wchar_t* _Buffer, int _Radix)`
+- **Signature:** `wchar_t* __cdecl _i64tow(LONGLONG value, wchar_t* buffer, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `__int64` | `in` | `4/4B` | Value parameter (`__int64`) specifying value. |
-| 1 | `_Buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 2 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `LONGLONG` | `in` | `8/8B` | The signed 64-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the digits in order followed by a zero wchar_t. Allow 65 elements for a full-width binary representation. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** The address of the first character in the supplied buffer. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern.
+- **Status and boundary behavior** No error status is returned. The caller must supply sufficient storage and a base in the range 2 to 36.
 ```cpp
-wchar_t _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_i64tow({}, _BufferBuf, {});
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t digits[65]{};
+const auto result = CbNt::Native::Invoke_i64tow(35, digits, 36);
+const bool ok = result && *result == digits && digits[0] == L'z' && digits[1] == L'\0';
 ```
 
 ### `ntdll!_i64tow_s`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2359` | **RVA:** `0x1328D0`
+**Kind:** `NtdllExport` | **Ordinal:** `2359` | **RVA:** `0x1328D0` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-s-itow-s?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings with Annex K runtime bounds validation (invokes invalid-parameter handler and returns `errno_t` on violation).
+Writes a signed 64-bit integer as a terminated sequence of wide characters in the requested base. It checks capacity including the terminator and returns zero on success, EINVAL for an invalid argument or ERANGE for the one-element shortage tested on this build.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 64-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** With a three-element buffer for 123, the first element became zero and the guard just outside the declared capacity remained intact.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Documentation difference** Microsoft Learn lists EINVAL for insufficient storage in the checked CRT conversion table. For decimal 123 at capacity three, this implementation returned ERANGE on build 26340.10032.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ntdll!x64tow_s`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
 - **Callers (1 across corpus):** `sechost!LocalGetStringForRelativeAttribute`
-- **Signature:** `errno_t _i64tow_s(__int64 _Value, wchar_t* _Buffer, size_t _BufferCount, int _Radix)`
+- **Signature:** `errno_t __cdecl _i64tow_s(LONGLONG value, wchar_t* buffer, size_t bufferCount, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `__int64` | `in` | `4/4B` | Value parameter (`__int64`) specifying value. |
-| 1 | `_Buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 2 | `_BufferCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of buffer count. |
-| 3 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `LONGLONG` | `in` | `8/8B` | The signed 64-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the digits in order followed by a zero wchar_t. Capacity includes that last element. |
+| 2 | `bufferCount` | `size_t` | `in` | `8/4B` | Available wchar_t elements including the terminator. A zero count is invalid. |
+| 3 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
+- **Returns:** Zero after writing the complete string. With a returning validation handler, an invalid base, null buffer or zero capacity yields EINVAL (22). A three-element buffer for decimal 123 yields ERANGE (34).
+- **Status and boundary behavior** EINVAL (22). ERANGE (34).
 ```cpp
-wchar_t _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_i64tow_s({}, _BufferBuf, {}, {});
-if (res.has_value()) { /* consume *res */ }
+wchar_t digits[65]{};
+const auto result = CbNt::Native::Invoke_i64tow_s(35, digits, 2, 36);
+const bool ok = result && *result == 0 && digits[0] == L'z' && digits[1] == L'\0';
 ```
 
 ### `ntdll!_itoa`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2360` | **RVA:** `0x127BD0`
+**Kind:** `NtdllExport` | **Ordinal:** `2360` | **RVA:** `0x127BD0` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-itow?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Writes a signed 32-bit integer as a terminated sequence of bytes in the requested base. It returns the supplied buffer address. The caller must provide enough room because there is no length argument or supported short-buffer result.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters.
 - **Direct Callees:** `ntdll!xtoa`
 - **Callers (4 across corpus):** `cryptnet!LdapConvertLdapResultMessage`, `rasapi32!AddLongToParamBuf`, `rasapi32!InsertLong`, `rasapi32!RegInsertLong`
-- **Signature:** `PSTR _itoa(LONG Value1, PSTR String, LONG Value3)`
+- **Signature:** `char* __cdecl _itoa(int value, char* buffer, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Value1` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value1. |
-| 1 | `String` | `PSTR` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string. |
-| 2 | `Value3` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value3. |
+| 0 | `value` | `int` | `in` | `4/4B` | The signed 32-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the digits in order followed by a zero char. Allow 33 elements for a full-width binary representation. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** The address of the first character in the supplied buffer. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern.
+- **Status and boundary behavior** No error status is returned. The caller must supply sufficient storage and a base in the range 2 to 36.
 ```cpp
-const auto res = CbNt::Native::Invoke_itoa(0, nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char digits[33]{};
+const auto result = CbNt::Native::Invoke_itoa(35, digits, 36);
+const bool ok = result && *result == digits && digits[0] == 'z' && digits[1] == '\0';
 ```
 
 ### `ntdll!_itoa_s`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2361` | **RVA:** `0x132600`
+**Kind:** `NtdllExport` | **Ordinal:** `2361` | **RVA:** `0x132600` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-s-itow-s?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings with Annex K runtime bounds validation (invokes invalid-parameter handler and returns `errno_t` on violation).
+Writes a signed 32-bit integer as a terminated sequence of bytes in the requested base. It checks capacity including the terminator and returns zero on success, EINVAL for an invalid argument or ERANGE for the one-element shortage tested on this build.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** With a three-element buffer for 123, the first element became zero and the guard just outside the declared capacity remained intact.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Documentation difference** Microsoft Learn lists EINVAL for insufficient storage in the checked CRT conversion table. For decimal 123 at capacity three, this implementation returned ERANGE on build 26340.10032.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ntdll!xtoa_s`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
 - **Callers (4 across corpus):** `rpchttp!I_RpcReplyToClientWithStatus`, `rpchttp!sub_18000DE30`, `rpcrt4!COMMON_TowerExplode`, `rpcrt4!RpcGetSecurityProviderInfo`
-- **Signature:** `errno_t _itoa_s(int _Value, char* _Buffer, size_t _BufferCount, int _Radix)`
+- **Signature:** `errno_t __cdecl _itoa_s(int value, char* buffer, size_t bufferCount, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
-| 1 | `_Buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `_BufferCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of buffer count. |
-| 3 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `int` | `in` | `4/4B` | The signed 32-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the digits in order followed by a zero char. Capacity includes that last element. |
+| 2 | `bufferCount` | `size_t` | `in` | `8/4B` | Available char elements including the terminator. A zero count is invalid. |
+| 3 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
+- **Returns:** Zero after writing the complete string. With a returning validation handler, an invalid base, null buffer or zero capacity yields EINVAL (22). A three-element buffer for decimal 123 yields ERANGE (34).
+- **Status and boundary behavior** EINVAL (22). ERANGE (34).
 ```cpp
-char _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_itoa_s({}, _BufferBuf, {}, {});
-if (res.has_value()) { /* consume *res */ }
+char digits[33]{};
+const auto result = CbNt::Native::Invoke_itoa_s(35, digits, 2, 36);
+const bool ok = result && *result == 0 && digits[0] == 'z' && digits[1] == '\0';
 ```
 
 ### `ntdll!_itow`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2362` | **RVA:** `0x127D60`
+**Kind:** `NtdllExport` | **Ordinal:** `2362` | **RVA:** `0x127D60` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-itow?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Writes a signed 32-bit integer as a terminated sequence of wide characters in the requested base. It returns the supplied buffer address. The caller must provide enough room because there is no length argument or supported short-buffer result.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters.
 - **Direct Callees:** `ntdll!xtow`
-- **Signature:** `PWSTR _itow(LONG Value1, PWSTR String, LONG Value3)`
+- **Signature:** `wchar_t* __cdecl _itow(int value, wchar_t* buffer, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Value1` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value1. |
-| 1 | `String` | `PWSTR` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string. |
-| 2 | `Value3` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value3. |
+| 0 | `value` | `int` | `in` | `4/4B` | The signed 32-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the digits in order followed by a zero wchar_t. Allow 33 elements for a full-width binary representation. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** The address of the first character in the supplied buffer. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern.
+- **Status and boundary behavior** No error status is returned. The caller must supply sufficient storage and a base in the range 2 to 36.
 ```cpp
-const auto res = CbNt::Native::Invoke_itow(0, nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t digits[33]{};
+const auto result = CbNt::Native::Invoke_itow(35, digits, 36);
+const bool ok = result && *result == digits && digits[0] == L'z' && digits[1] == L'\0';
 ```
 
 ### `ntdll!_itow_s`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2363` | **RVA:** `0x132900`
+**Kind:** `NtdllExport` | **Ordinal:** `2363` | **RVA:** `0x132900` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-s-itow-s?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings with Annex K runtime bounds validation (invokes invalid-parameter handler and returns `errno_t` on violation).
+Writes a signed 32-bit integer as a terminated sequence of wide characters in the requested base. It checks capacity including the terminator and returns zero on success, EINVAL for an invalid argument or ERANGE for the one-element shortage tested on this build.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** With a three-element buffer for 123, the first element became zero and the guard just outside the declared capacity remained intact.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Documentation difference** Microsoft Learn lists EINVAL for insufficient storage in the checked CRT conversion table. For decimal 123 at capacity three, this implementation returned ERANGE on build 26340.10032.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ntdll!xtow_s`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
 - **Callers (13 across corpus):** `fstx!PopulateHardLinks`, `fstx!QueueTxFileOrDirOperationNT`, `kernelbase!StateRepository::Cache::Entity::DependencyGraphIndex`, `kernelbase!Internal_EnumSystemLanguageGroups`, `kernelbase!SetUserInfoWord`, `netprovfw!NetpApplyPartsToRegistry`
-- **Signature:** `errno_t _itow_s(int _Value, wchar_t* _Buffer, size_t _BufferCount, int _Radix)`
+- **Signature:** `errno_t __cdecl _itow_s(int value, wchar_t* buffer, size_t bufferCount, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
-| 1 | `_Buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 2 | `_BufferCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of buffer count. |
-| 3 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `int` | `in` | `4/4B` | The signed 32-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the digits in order followed by a zero wchar_t. Capacity includes that last element. |
+| 2 | `bufferCount` | `size_t` | `in` | `8/4B` | Available wchar_t elements including the terminator. A zero count is invalid. |
+| 3 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
+- **Returns:** Zero after writing the complete string. With a returning validation handler, an invalid base, null buffer or zero capacity yields EINVAL (22). A three-element buffer for decimal 123 yields ERANGE (34).
+- **Status and boundary behavior** EINVAL (22). ERANGE (34).
 ```cpp
-wchar_t _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_itow_s({}, _BufferBuf, {}, {});
-if (res.has_value()) { /* consume *res */ }
+wchar_t digits[33]{};
+const auto result = CbNt::Native::Invoke_itow_s(35, digits, 2, 36);
+const bool ok = result && *result == 0 && digits[0] == L'z' && digits[1] == L'\0';
 ```
 
 ### `ntdll!_lfind`
@@ -32578,103 +32618,117 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `ntdll!_ltoa`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2366` | **RVA:** `0x127BD0`
+**Kind:** `NtdllExport` | **Ordinal:** `2366` | **RVA:** `0x127BD0` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-itow?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Writes a signed 32-bit integer as a terminated sequence of bytes in the requested base. It returns the supplied buffer address. The caller must provide enough room because there is no length argument or supported short-buffer result.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters.
 - **Direct Callees:** `ntdll!xtoa`
 - **Callers (4 across corpus):** `cryptnet!LdapConvertLdapResultMessage`, `rasapi32!AddLongToParamBuf`, `rasapi32!InsertLong`, `rasapi32!RegInsertLong`
-- **Signature:** `PSTR _ltoa(LONG Value1, PSTR String, LONG Value3)`
+- **Signature:** `char* __cdecl _ltoa(long value, char* buffer, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Value1` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value1. |
-| 1 | `String` | `PSTR` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string. |
-| 2 | `Value3` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value3. |
+| 0 | `value` | `long` | `in` | `4/4B` | The signed 32-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the digits in order followed by a zero char. Allow 33 elements for a full-width binary representation. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** The address of the first character in the supplied buffer. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern.
+- **Status and boundary behavior** No error status is returned. The caller must supply sufficient storage and a base in the range 2 to 36.
 ```cpp
-const auto res = CbNt::Native::Invoke_ltoa(0, nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char digits[33]{};
+const auto result = CbNt::Native::Invoke_ltoa(35, digits, 36);
+const bool ok = result && *result == digits && digits[0] == 'z' && digits[1] == '\0';
 ```
 
 ### `ntdll!_ltoa_s`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2367` | **RVA:** `0x132600`
+**Kind:** `NtdllExport` | **Ordinal:** `2367` | **RVA:** `0x132600` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-s-itow-s?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings with Annex K runtime bounds validation (invokes invalid-parameter handler and returns `errno_t` on violation).
+Writes a signed 32-bit integer as a terminated sequence of bytes in the requested base. It checks capacity including the terminator and returns zero on success, EINVAL for an invalid argument or ERANGE for the one-element shortage tested on this build.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** With a three-element buffer for 123, the first element became zero and the guard just outside the declared capacity remained intact.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Documentation difference** Microsoft Learn lists EINVAL for insufficient storage in the checked CRT conversion table. For decimal 123 at capacity three, this implementation returned ERANGE on build 26340.10032.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ntdll!xtoa_s`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
 - **Callers (4 across corpus):** `rpchttp!I_RpcReplyToClientWithStatus`, `rpchttp!sub_18000DE30`, `rpcrt4!COMMON_TowerExplode`, `rpcrt4!RpcGetSecurityProviderInfo`
-- **Signature:** `errno_t _ltoa_s(long _Value, char* _Buffer, size_t _BufferCount, int _Radix)`
+- **Signature:** `errno_t __cdecl _ltoa_s(long value, char* buffer, size_t bufferCount, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `long` | `in` | `4/4B` | Value parameter (`long`) specifying value. |
-| 1 | `_Buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `_BufferCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of buffer count. |
-| 3 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `long` | `in` | `4/4B` | The signed 32-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the digits in order followed by a zero char. Capacity includes that last element. |
+| 2 | `bufferCount` | `size_t` | `in` | `8/4B` | Available char elements including the terminator. A zero count is invalid. |
+| 3 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
+- **Returns:** Zero after writing the complete string. With a returning validation handler, an invalid base, null buffer or zero capacity yields EINVAL (22). A three-element buffer for decimal 123 yields ERANGE (34).
+- **Status and boundary behavior** EINVAL (22). ERANGE (34).
 ```cpp
-char _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_ltoa_s({}, _BufferBuf, {}, {});
-if (res.has_value()) { /* consume *res */ }
+char digits[33]{};
+const auto result = CbNt::Native::Invoke_ltoa_s(35, digits, 2, 36);
+const bool ok = result && *result == 0 && digits[0] == 'z' && digits[1] == '\0';
 ```
 
 ### `ntdll!_ltow`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2368` | **RVA:** `0x127D60`
+**Kind:** `NtdllExport` | **Ordinal:** `2368` | **RVA:** `0x127D60` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-itow?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Writes a signed 32-bit integer as a terminated sequence of wide characters in the requested base. It returns the supplied buffer address. The caller must provide enough room because there is no length argument or supported short-buffer result.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters.
 - **Direct Callees:** `ntdll!xtow`
-- **Signature:** `PWSTR _ltow(LONG Value1, PWSTR String, LONG Value3)`
+- **Signature:** `wchar_t* __cdecl _ltow(long value, wchar_t* buffer, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Value1` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value1. |
-| 1 | `String` | `PWSTR` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string. |
-| 2 | `Value3` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value3. |
+| 0 | `value` | `long` | `in` | `4/4B` | The signed 32-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the digits in order followed by a zero wchar_t. Allow 33 elements for a full-width binary representation. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** The address of the first character in the supplied buffer. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern.
+- **Status and boundary behavior** No error status is returned. The caller must supply sufficient storage and a base in the range 2 to 36.
 ```cpp
-const auto res = CbNt::Native::Invoke_ltow(0, nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t digits[33]{};
+const auto result = CbNt::Native::Invoke_ltow(35, digits, 36);
+const bool ok = result && *result == digits && digits[0] == L'z' && digits[1] == L'\0';
 ```
 
 ### `ntdll!_ltow_s`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2369` | **RVA:** `0x132900`
+**Kind:** `NtdllExport` | **Ordinal:** `2369` | **RVA:** `0x132900` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-s-itow-s?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings with Annex K runtime bounds validation (invokes invalid-parameter handler and returns `errno_t` on violation).
+Writes a signed 32-bit integer as a terminated sequence of wide characters in the requested base. It checks capacity including the terminator and returns zero on success, EINVAL for an invalid argument or ERANGE for the one-element shortage tested on this build.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit minimum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** With a three-element buffer for 123, the first element became zero and the guard just outside the declared capacity remained intact.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Documentation difference** Microsoft Learn lists EINVAL for insufficient storage in the checked CRT conversion table. For decimal 123 at capacity three, this implementation returned ERANGE on build 26340.10032.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ntdll!xtow_s`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
 - **Callers (13 across corpus):** `fstx!PopulateHardLinks`, `fstx!QueueTxFileOrDirOperationNT`, `kernelbase!StateRepository::Cache::Entity::DependencyGraphIndex`, `kernelbase!Internal_EnumSystemLanguageGroups`, `kernelbase!SetUserInfoWord`, `netprovfw!NetpApplyPartsToRegistry`
-- **Signature:** `errno_t _ltow_s(long _Value, wchar_t* _Buffer, size_t _BufferCount, int _Radix)`
+- **Signature:** `errno_t __cdecl _ltow_s(long value, wchar_t* buffer, size_t bufferCount, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `long` | `in` | `4/4B` | Value parameter (`long`) specifying value. |
-| 1 | `_Buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 2 | `_BufferCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of buffer count. |
-| 3 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `long` | `in` | `4/4B` | The signed 32-bit integer to represent. Negative decimal values start with a minus sign. Other bases use the unsigned bit pattern. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the digits in order followed by a zero wchar_t. Capacity includes that last element. |
+| 2 | `bufferCount` | `size_t` | `in` | `8/4B` | Available wchar_t elements including the terminator. A zero count is invalid. |
+| 3 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
+- **Returns:** Zero after writing the complete string. With a returning validation handler, an invalid base, null buffer or zero capacity yields EINVAL (22). A three-element buffer for decimal 123 yields ERANGE (34).
+- **Status and boundary behavior** EINVAL (22). ERANGE (34).
 ```cpp
-wchar_t _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_ltow_s({}, _BufferBuf, {}, {});
-if (res.has_value()) { /* consume *res */ }
+wchar_t digits[33]{};
+const auto result = CbNt::Native::Invoke_ltow_s(35, digits, 2, 36);
+const bool ok = result && *result == 0 && digits[0] == L'z' && digits[1] == L'\0';
 ```
 
 ### `ntdll!_makepath_s`
@@ -32724,7 +32778,7 @@ Executes NtCrt `memccpy` operation in `ntdll.dll`. In `ntdll.dll`, it accepts 4 
 | 3 | `_MaxCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of max count. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invoke_memccpy(nullptr, nullptr, {}, {});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -32748,7 +32802,7 @@ Executes NtCrt `memicmp` operation in `ntdll.dll`; delegates to `ntdll!__ascii_m
 | 2 | `_Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `int`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invoke_memicmp(nullptr, nullptr, {});
 if (res.has_value()) { /* consume *res */ }
@@ -33086,7 +33140,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll
 | 0 | `String` | `PSTR` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invoke_strlwr(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -33265,206 +33319,232 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 ### `ntdll!_ui64toa`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2393` | **RVA:** `0x127C00`
+**Kind:** `NtdllExport` | **Ordinal:** `2393` | **RVA:** `0x127C00` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-itow?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Writes an unsigned 64-bit integer as a terminated sequence of bytes in the requested base. It returns the supplied buffer address. The caller must provide enough room because there is no length argument or supported short-buffer result.
 
-- **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 64-bit maximum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters.
 - **Direct Callees:** `ntdll!x64toa`
 - **Callers (1 across corpus):** `msasn1!ASN1BEREoid2DotVal`
-- **Signature:** `char* _ui64toa(unsigned __int64 _Value, char* _Buffer, int _Radix)`
+- **Signature:** `char* __cdecl _ui64toa(ULONGLONG value, char* buffer, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `unsigned __int64` | `in` | `4/4B` | Value parameter (`unsigned __int64`) specifying value. |
-| 1 | `_Buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `ULONGLONG` | `in` | `8/8B` | The unsigned 64-bit integer to represent. The full unsigned range is available in every base, with no sign or base prefix. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the digits in order followed by a zero char. Allow 65 elements for a full-width binary representation. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** The address of the first character in the supplied buffer. The full unsigned range is available in every base, with no sign or base prefix.
+- **Status and boundary behavior** No error status is returned. The caller must supply sufficient storage and a base in the range 2 to 36.
 ```cpp
-char _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_ui64toa({}, _BufferBuf, {});
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char digits[65]{};
+const auto result = CbNt::Native::Invoke_ui64toa(35, digits, 36);
+const bool ok = result && *result == digits && digits[0] == 'z' && digits[1] == '\0';
 ```
 
 ### `ntdll!_ui64toa_s`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2394` | **RVA:** `0x132630`
+**Kind:** `NtdllExport` | **Ordinal:** `2394` | **RVA:** `0x132630` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-s-itow-s?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings with Annex K runtime bounds validation (invokes invalid-parameter handler and returns `errno_t` on violation).
+Writes an unsigned 64-bit integer as a terminated sequence of bytes in the requested base. It checks capacity including the terminator and returns zero on success, EINVAL for an invalid argument or ERANGE for the one-element shortage tested on this build.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 64-bit maximum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** With a three-element buffer for 123, the first element became zero and the guard just outside the declared capacity remained intact.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Documentation difference** Microsoft Learn lists EINVAL for insufficient storage in the checked CRT conversion table. For decimal 123 at capacity three, this implementation returned ERANGE on build 26340.10032.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ntdll!x64toa_s`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
-- **Signature:** `errno_t _ui64toa_s(unsigned __int64 _Value, char* _Buffer, size_t _BufferCount, int _Radix)`
+- **Signature:** `errno_t __cdecl _ui64toa_s(ULONGLONG value, char* buffer, size_t bufferCount, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `unsigned __int64` | `in` | `4/4B` | Value parameter (`unsigned __int64`) specifying value. |
-| 1 | `_Buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `_BufferCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of buffer count. |
-| 3 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `ULONGLONG` | `in` | `8/8B` | The unsigned 64-bit integer to represent. The full unsigned range is available in every base, with no sign or base prefix. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the digits in order followed by a zero char. Capacity includes that last element. |
+| 2 | `bufferCount` | `size_t` | `in` | `8/4B` | Available char elements including the terminator. A zero count is invalid. |
+| 3 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
+- **Returns:** Zero after writing the complete string. With a returning validation handler, an invalid base, null buffer or zero capacity yields EINVAL (22). A three-element buffer for decimal 123 yields ERANGE (34).
+- **Status and boundary behavior** EINVAL (22). ERANGE (34).
 ```cpp
-char _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_ui64toa_s({}, _BufferBuf, {}, {});
-if (res.has_value()) { /* consume *res */ }
+char digits[65]{};
+const auto result = CbNt::Native::Invoke_ui64toa_s(35, digits, 2, 36);
+const bool ok = result && *result == 0 && digits[0] == 'z' && digits[1] == '\0';
 ```
 
 ### `ntdll!_ui64tow`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2395` | **RVA:** `0x127D90`
+**Kind:** `NtdllExport` | **Ordinal:** `2395` | **RVA:** `0x127D90` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-itow?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Writes an unsigned 64-bit integer as a terminated sequence of wide characters in the requested base. It returns the supplied buffer address. The caller must provide enough room because there is no length argument or supported short-buffer result.
 
-- **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 64-bit maximum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters.
 - **Direct Callees:** `ntdll!x64tow`
-- **Signature:** `wchar_t* _ui64tow(unsigned __int64 _Value, wchar_t* _Buffer, int _Radix)`
+- **Signature:** `wchar_t* __cdecl _ui64tow(ULONGLONG value, wchar_t* buffer, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `unsigned __int64` | `in` | `4/4B` | Value parameter (`unsigned __int64`) specifying value. |
-| 1 | `_Buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 2 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `ULONGLONG` | `in` | `8/8B` | The unsigned 64-bit integer to represent. The full unsigned range is available in every base, with no sign or base prefix. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the digits in order followed by a zero wchar_t. Allow 65 elements for a full-width binary representation. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** The address of the first character in the supplied buffer. The full unsigned range is available in every base, with no sign or base prefix.
+- **Status and boundary behavior** No error status is returned. The caller must supply sufficient storage and a base in the range 2 to 36.
 ```cpp
-wchar_t _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_ui64tow({}, _BufferBuf, {});
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t digits[65]{};
+const auto result = CbNt::Native::Invoke_ui64tow(35, digits, 36);
+const bool ok = result && *result == digits && digits[0] == L'z' && digits[1] == L'\0';
 ```
 
 ### `ntdll!_ui64tow_s`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2396` | **RVA:** `0x132930`
+**Kind:** `NtdllExport` | **Ordinal:** `2396` | **RVA:** `0x132930` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-s-itow-s?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings with Annex K runtime bounds validation (invokes invalid-parameter handler and returns `errno_t` on violation).
+Writes an unsigned 64-bit integer as a terminated sequence of wide characters in the requested base. It checks capacity including the terminator and returns zero on success, EINVAL for an invalid argument or ERANGE for the one-element shortage tested on this build.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 64-bit maximum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** With a three-element buffer for 123, the first element became zero and the guard just outside the declared capacity remained intact.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Documentation difference** Microsoft Learn lists EINVAL for insufficient storage in the checked CRT conversion table. For decimal 123 at capacity three, this implementation returned ERANGE on build 26340.10032.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ntdll!x64tow_s`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
 - **Callers (15 across corpus):** `kernelbase!StateRepository::Cache::Key_NoThrow::Append`, `kernelbase!StateRepository::Cache::Entity::Package_NoThrow::Get`, `kernelbase!NlsPadInt64ToUnicodeStr`, `modernexecserver!StateRepository::Cache::Key_NoThrow::Append`, `modernexecserver!Execution::BackgroundAccessManagerService::DoesPacka`, `modernexecserver!StateRepository::Cache::Entity::PackageUser_NoThrow:`
-- **Signature:** `errno_t _ui64tow_s(unsigned __int64 _Value, wchar_t* _Buffer, size_t _BufferCount, int _Radix)`
+- **Signature:** `errno_t __cdecl _ui64tow_s(ULONGLONG value, wchar_t* buffer, size_t bufferCount, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `unsigned __int64` | `in` | `4/4B` | Value parameter (`unsigned __int64`) specifying value. |
-| 1 | `_Buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 2 | `_BufferCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of buffer count. |
-| 3 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `ULONGLONG` | `in` | `8/8B` | The unsigned 64-bit integer to represent. The full unsigned range is available in every base, with no sign or base prefix. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the digits in order followed by a zero wchar_t. Capacity includes that last element. |
+| 2 | `bufferCount` | `size_t` | `in` | `8/4B` | Available wchar_t elements including the terminator. A zero count is invalid. |
+| 3 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
+- **Returns:** Zero after writing the complete string. With a returning validation handler, an invalid base, null buffer or zero capacity yields EINVAL (22). A three-element buffer for decimal 123 yields ERANGE (34).
+- **Status and boundary behavior** EINVAL (22). ERANGE (34).
 ```cpp
-wchar_t _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_ui64tow_s({}, _BufferBuf, {}, {});
-if (res.has_value()) { /* consume *res */ }
+wchar_t digits[65]{};
+const auto result = CbNt::Native::Invoke_ui64tow_s(35, digits, 2, 36);
+const bool ok = result && *result == 0 && digits[0] == L'z' && digits[1] == L'\0';
 ```
 
 ### `ntdll!_ultoa`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2397` | **RVA:** `0x127C20`
+**Kind:** `NtdllExport` | **Ordinal:** `2397` | **RVA:** `0x127C20` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-itow?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Writes an unsigned 32-bit integer as a terminated sequence of bytes in the requested base. It returns the supplied buffer address. The caller must provide enough room because there is no length argument or supported short-buffer result.
 
-- **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit maximum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters.
 - **Direct Callees:** `ntdll!xtoa`
 - **Callers (1 across corpus):** `msasn1!ASN1BEREoid2DotVal`
-- **Signature:** `PSTR _ultoa(ULONG Unsignedlong, PSTR String, LONG Value3)`
+- **Signature:** `char* __cdecl _ultoa(unsigned long value, char* buffer, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Unsignedlong` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying unsignedlong. |
-| 1 | `String` | `PSTR` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string. |
-| 2 | `Value3` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value3. |
+| 0 | `value` | `unsigned long` | `in` | `4/4B` | The unsigned 32-bit integer to represent. The full unsigned range is available in every base, with no sign or base prefix. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the digits in order followed by a zero char. Allow 33 elements for a full-width binary representation. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** The address of the first character in the supplied buffer. The full unsigned range is available in every base, with no sign or base prefix.
+- **Status and boundary behavior** No error status is returned. The caller must supply sufficient storage and a base in the range 2 to 36.
 ```cpp
-const auto res = CbNt::Native::Invoke_ultoa(0U, nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+char digits[33]{};
+const auto result = CbNt::Native::Invoke_ultoa(35, digits, 36);
+const bool ok = result && *result == digits && digits[0] == 'z' && digits[1] == '\0';
 ```
 
 ### `ntdll!_ultoa_s`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2398` | **RVA:** `0x132650`
+**Kind:** `NtdllExport` | **Ordinal:** `2398` | **RVA:** `0x132650` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-s-itow-s?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings with Annex K runtime bounds validation (invokes invalid-parameter handler and returns `errno_t` on violation).
+Writes an unsigned 32-bit integer as a terminated sequence of bytes in the requested base. It checks capacity including the terminator and returns zero on success, EINVAL for an invalid argument or ERANGE for the one-element shortage tested on this build.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit maximum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** With a three-element buffer for 123, the first element became zero and the guard just outside the declared capacity remained intact.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Documentation difference** Microsoft Learn lists EINVAL for insufficient storage in the checked CRT conversion table. For decimal 123 at capacity three, this implementation returned ERANGE on build 26340.10032.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ntdll!xtoa_s`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
 - **Callers (2 across corpus):** `rasapi32!InsertULong`, `rasapi32!RegInsertULong`
-- **Signature:** `errno_t _ultoa_s(unsigned long _Value, char* _Buffer, size_t _BufferCount, int _Radix)`
+- **Signature:** `errno_t __cdecl _ultoa_s(unsigned long value, char* buffer, size_t bufferCount, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `unsigned long` | `in` | `4/4B` | Value parameter (`unsigned long`) specifying value. |
-| 1 | `_Buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
-| 2 | `_BufferCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of buffer count. |
-| 3 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `unsigned long` | `in` | `4/4B` | The unsigned 32-bit integer to represent. The full unsigned range is available in every base, with no sign or base prefix. |
+| 1 | `buffer` | `char*` | `out` | `8/4B` | Receives the digits in order followed by a zero char. Capacity includes that last element. |
+| 2 | `bufferCount` | `size_t` | `in` | `8/4B` | Available char elements including the terminator. A zero count is invalid. |
+| 3 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
+- **Returns:** Zero after writing the complete string. With a returning validation handler, an invalid base, null buffer or zero capacity yields EINVAL (22). A three-element buffer for decimal 123 yields ERANGE (34).
+- **Status and boundary behavior** EINVAL (22). ERANGE (34).
 ```cpp
-char _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_ultoa_s({}, _BufferBuf, {}, {});
-if (res.has_value()) { /* consume *res */ }
+char digits[33]{};
+const auto result = CbNt::Native::Invoke_ultoa_s(35, digits, 2, 36);
+const bool ok = result && *result == 0 && digits[0] == 'z' && digits[1] == '\0';
 ```
 
 ### `ntdll!_ultow`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2399` | **RVA:** `0x127DB0`
+**Kind:** `NtdllExport` | **Ordinal:** `2399` | **RVA:** `0x127DB0` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-itow?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings.
+Writes an unsigned 32-bit integer as a terminated sequence of wide characters in the requested base. It returns the supplied buffer address. The caller must provide enough room because there is no length argument or supported short-buffer result.
 
-- **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit maximum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters.
 - **Direct Callees:** `ntdll!xtow`
 - **Callers (3 across corpus):** `cryptnet!InetCreateRequestHeaders`, `mpr!DisplayFailureReason`, `sechost!LocalGetStringForRelativeAttribute`
-- **Signature:** `PWSTR _ultow(ULONG Unsignedlong, PWSTR String, LONG Value3)`
+- **Signature:** `wchar_t* __cdecl _ultow(unsigned long value, wchar_t* buffer, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Unsignedlong` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying unsignedlong. |
-| 1 | `String` | `PWSTR` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string. |
-| 2 | `Value3` | `LONG` | `in` | `4/4B` | Value parameter (`LONG`) specifying value3. |
+| 0 | `value` | `unsigned long` | `in` | `4/4B` | The unsigned 32-bit integer to represent. The full unsigned range is available in every base, with no sign or base prefix. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the digits in order followed by a zero wchar_t. Allow 33 elements for a full-width binary representation. |
+| 2 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
+- **Returns:** The address of the first character in the supplied buffer. The full unsigned range is available in every base, with no sign or base prefix.
+- **Status and boundary behavior** No error status is returned. The caller must supply sufficient storage and a base in the range 2 to 36.
 ```cpp
-const auto res = CbNt::Native::Invoke_ultow(0U, nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+wchar_t digits[33]{};
+const auto result = CbNt::Native::Invoke_ultow(35, digits, 36);
+const bool ok = result && *result == digits && digits[0] == L'z' && digits[1] == L'\0';
 ```
 
 ### `ntdll!_ultow_s`
 
-**Kind:** `NtdllExport` | **Ordinal:** `2400` | **RVA:** `0x132950`
+**Kind:** `NtdllExport` | **Ordinal:** `2400` | **RVA:** `0x132950` | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/itoa-s-itow-s?view=msvc-170)
 
-Converts between numeric values (integers or IEEE-754 floats) and text strings with Annex K runtime bounds validation (invokes invalid-parameter handler and returns `errno_t` on violation).
+Writes an unsigned 32-bit integer as a terminated sequence of wide characters in the requested base. It checks capacity including the terminator and returns zero on success, EINVAL for an invalid argument or ERANGE for the one-element shortage tested on this build.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** On build 26340.10032, the narrow and wide forms agreed for zero, the 32-bit maximum, and examples in bases 2, 10, 16 and 36.
+- **Observed behavior:** With a three-element buffer for 123, the first element became zero and the guard just outside the declared capacity remained intact.
+- **Observed behavior:** The linked CRT page describes the UCRT counterpart. The Ntdll entry was tested separately on x64.
+- **Documentation difference** Microsoft Learn lists EINVAL for insufficient storage in the checked CRT conversion table. For decimal 123 at capacity three, this implementation returned ERANGE on build 26340.10032.
+- **Internal Behavior / Modes:** Decimal conversion; unsigned binary and hexadecimal digits; base 36 with lowercase letters; exact capacity; one element short; no storage; zero count; base 1 or 37.
 - **Direct Callees:** `ntdll!xtow_s`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
 - **Callers (4 across corpus):** `bcd!BcdGetElementDataWithFlags`, `bcd!BcdSetElementDataWithFlags`, `bcd!BiDeleteElement`, `sechost!LocalConvertAclToString`
-- **Signature:** `errno_t _ultow_s(unsigned long _Value, wchar_t* _Buffer, size_t _BufferCount, int _Radix)`
+- **Signature:** `errno_t __cdecl _ultow_s(unsigned long value, wchar_t* buffer, size_t bufferCount, int radix)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `_Value` | `unsigned long` | `in` | `4/4B` | Value parameter (`unsigned long`) specifying value. |
-| 1 | `_Buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 2 | `_BufferCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of buffer count. |
-| 3 | `_Radix` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying radix. |
+| 0 | `value` | `unsigned long` | `in` | `4/4B` | The unsigned 32-bit integer to represent. The full unsigned range is available in every base, with no sign or base prefix. |
+| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | Receives the digits in order followed by a zero wchar_t. Capacity includes that last element. |
+| 2 | `bufferCount` | `size_t` | `in` | `8/4B` | Available wchar_t elements including the terminator. A zero count is invalid. |
+| 3 | `radix` | `int` | `in` | `4/4B` | Base from 2 through 36. Values above nine use lowercase letters a through z. |
 
-- **Returns:** Converted numeric value, buffer pointer, or `errno_t` for `*_s` variants.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
+- **Returns:** Zero after writing the complete string. With a returning validation handler, an invalid base, null buffer or zero capacity yields EINVAL (22). A three-element buffer for decimal 123 yields ERANGE (34).
+- **Status and boundary behavior** EINVAL (22). ERANGE (34).
 ```cpp
-wchar_t _BufferBuf[64]{};
-const auto res = CbNt::Native::Invoke_ultow_s({}, _BufferBuf, {}, {});
-if (res.has_value()) { /* consume *res */ }
+wchar_t digits[33]{};
+const auto result = CbNt::Native::Invoke_ultow_s(35, digits, 2, 36);
+const bool ok = result && *result == 0 && digits[0] == L'z' && digits[1] == L'\0';
 ```
 
 ### `ntdll!_vscprintf`
@@ -33861,7 +33941,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll
 | 0 | `String` | `PWSTR` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invoke_wcsupr(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -34039,7 +34119,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 0 | `_X` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying x. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeabs({});
 if (res.has_value()) { /* consume *res */ }
@@ -34295,7 +34375,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeisalnum({});
 if (res.has_value()) { /* consume *res */ }
@@ -34316,7 +34396,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeisalpha({});
 if (res.has_value()) { /* consume *res */ }
@@ -34336,7 +34416,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeiscntrl({});
 if (res.has_value()) { /* consume *res */ }
@@ -34357,7 +34437,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeisdigit({});
 if (res.has_value()) { /* consume *res */ }
@@ -34377,7 +34457,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeisgraph({});
 if (res.has_value()) { /* consume *res */ }
@@ -34398,7 +34478,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeislower({});
 if (res.has_value()) { /* consume *res */ }
@@ -34418,7 +34498,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeisprint({});
 if (res.has_value()) { /* consume *res */ }
@@ -34438,7 +34518,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeispunct({});
 if (res.has_value()) { /* consume *res */ }
@@ -34459,7 +34539,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeisspace({});
 if (res.has_value()) { /* consume *res */ }
@@ -34479,7 +34559,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeisupper({});
 if (res.has_value()) { /* consume *res */ }
@@ -34501,7 +34581,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokeiswalnum({});
 if (res.has_value()) { /* consume *res */ }
@@ -34523,7 +34603,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokeiswalpha({});
 if (res.has_value()) { /* consume *res */ }
@@ -34543,7 +34623,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeiswascii({});
 if (res.has_value()) { /* consume *res */ }
@@ -34565,7 +34645,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 1 | `_Type` | `wctype_t` | `in` | `4/4B` | Value parameter (`wctype_t`) specifying type. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeiswctype({}, {});
 if (res.has_value()) { /* consume *res */ }
@@ -34587,7 +34667,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokeiswdigit({});
 if (res.has_value()) { /* consume *res */ }
@@ -34608,7 +34688,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokeiswgraph({});
 if (res.has_value()) { /* consume *res */ }
@@ -34629,7 +34709,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokeiswlower({});
 if (res.has_value()) { /* consume *res */ }
@@ -34650,7 +34730,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokeiswprint({});
 if (res.has_value()) { /* consume *res */ }
@@ -34672,7 +34752,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokeiswspace({});
 if (res.has_value()) { /* consume *res */ }
@@ -34693,7 +34773,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokeiswxdigit({});
 if (res.has_value()) { /* consume *res */ }
@@ -34714,7 +34794,7 @@ Tests whether a character or wide/multibyte code unit belongs to a `<ctype.h>`/`
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Non-zero if the character matches the class; `0` otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokeisxdigit({});
 if (res.has_value()) { /* consume *res */ }
@@ -34734,7 +34814,7 @@ General-purpose C utility routine (sorting, searching, pseudo-random/CSPRNG gene
 | 0 | `_X` | `long` | `in` | `4/4B` | Value parameter (`long`) specifying x. |
 
 - **Returns:** Computed value, pointer to element, quotient/remainder struct, `errno_t`, or `void`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokelabs({});
 if (res.has_value()) { /* consume *res */ }
@@ -34826,7 +34906,7 @@ Scans the first `count` bytes of a memory block for the first occurrence of a by
 | 2 | `_MaxCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of max count. |
 
 - **Returns:** Pointer to matching byte, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokememchr(nullptr, {}, {});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -34849,7 +34929,7 @@ Compares the first `count` bytes of two memory buffers lexicographically as unsi
 | 2 | `Flags` | `ULONG64` | `in` | `8/8B` | Bitmask or mode selector (`ULONG64`) controlling flags behavior. |
 
 - **Returns:** `< 0`, `0`, or `> 0` indicating ordering.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokememcmp(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -34872,7 +34952,7 @@ Copies `size` bytes from non-overlapping source buffer to destination buffer.
 | 2 | `Flags` | `ULONG64` | `in` | `8/8B` | Bitmask or mode selector (`ULONG64`) controlling flags behavior. |
 
 - **Returns:** Returns the destination pointer.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokememcpy({}, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -34921,7 +35001,7 @@ Copies `size` bytes between potentially overlapping source and destination buffe
 | 2 | `_Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns the destination pointer.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokememmove(nullptr, nullptr, {});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -34971,7 +35051,7 @@ Fills the first `count` bytes of a memory block with a specified byte value.
 | 2 | `size` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of size. |
 
 - **Returns:** Returns the destination pointer.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokememset({}, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -35220,7 +35300,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll
 | 1 | `InputBufferLength` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of input buffer length. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokestrcat(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -35268,7 +35348,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `_Val` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying val. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokestrchr("", {});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -35290,7 +35370,7 @@ Compares two null-terminated narrow strings lexicographically as unsigned charac
 | 1 | `_Str2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying str2. |
 
 - **Returns:** `< 0`, `0`, or `> 0`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokestrcmp("", "");
 if (res.has_value()) { /* consume *res */ }
@@ -35311,7 +35391,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll
 | 1 | `String2` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string2. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokestrcpy(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -35380,7 +35460,7 @@ Computes the length of a null-terminated narrow string excluding the terminating
 | 0 | `_Str` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying str. |
 
 - **Returns:** Character count (`std::size_t`).
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokestrlen("");
 if (res.has_value()) { /* consume *res */ }
@@ -35403,7 +35483,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll
 | 2 | `InputBuffer2Length` | `ULONG_PTR` | `in` | `8/4B` | Count or size value (`ULONG_PTR`) specifying the extent of input buffer2 length. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokestrncat(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -35453,7 +35533,7 @@ Compares up to `count` characters of two narrow strings. In `ntdll.dll`, it acce
 | 2 | `_MaxCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokestrncmp("", "", {});
 if (res.has_value()) { /* consume *res */ }
@@ -35476,7 +35556,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll
 | 2 | `Mode` | `ULONG_PTR` | `in` | `8/4B` | Bitmask or mode selector (`ULONG_PTR`) controlling mode behavior. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokestrncpy(0ULL, {}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -35525,7 +35605,7 @@ Computes the length of a narrow string bounded by a maximum scan count.
 | 1 | `_MaxCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of max count. |
 
 - **Returns:** Character count up to `maxCount`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 char _StringBuf[64]{};
 const auto res = CbNt::Native::Invokestrnlen(_StringBuf, {});
@@ -35572,7 +35652,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `_Ch` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying ch. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokestrrchr("", {});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -35616,7 +35696,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `_SubStr` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for sub str. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 char _SubStrBuf[64]{};
 const auto res = CbNt::Native::Invokestrstr("", _SubStrBuf);
@@ -35815,7 +35895,7 @@ Converts a character or code unit's case or representation. In `ntdll.dll`, it a
 | 0 | `_C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Converted character value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invoketolower({});
 if (res.has_value()) { /* consume *res */ }
@@ -35860,7 +35940,7 @@ Converts a character or code unit's case or representation. In `ntdll.dll`, it a
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Converted character value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invoketowlower({});
 if (res.has_value()) { /* consume *res */ }
@@ -35882,7 +35962,7 @@ Converts a character or code unit's case or representation. In `ntdll.dll`, it a
 | 0 | `_C` | `wint_t` | `in` | `4/4B` | Value parameter (`wint_t`) specifying c. |
 
 - **Returns:** Converted character value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invoketowupper({});
 if (res.has_value()) { /* consume *res */ }
@@ -35892,52 +35972,54 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2504` | **RVA:** `0x13BCF0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-vdbgprintex)
 
-The vDbgPrintEx routine sends a string to the kernel debugger if certain conditions are met.
+Filters a debug message by component and importance and formats its text from an initialized variable argument list.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** A list with no conversions and one with a numeric conversion use the same calling convention.
 - **Direct Callees:** `ntdll!vDbgPrintExWithPrefixInternal`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryDebugFilterState`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtQueryVirtualMemory`
 - **Callers (4 across corpus):** `d2d1!DImageVTraceMessage`, `sxs!FusionpvDbgPrintEx`, `umpdc!PdcPrint`, `wudfplatform!UmdfDbgPrint`
-- **Signature:** `VOID vDbgPrintEx(ULONG_PTR vDbgPrintContext, ULONG_PTR Parameter, PCSTR String2, PSTR String3)`
+- **Signature:** `ULONG vDbgPrintEx(ULONG ComponentId, ULONG Level, PCSTR Format, va_list ArgList)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `vDbgPrintContext` | `ULONG_PTR` | `in` | `8/4B` | The component that is calling this routine. This parameter must be one of the component name filter IDs that are defined in Dpfilter.h. |
-| 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | The severity of the message that is being sent. This parameter can be any 32-bit integer. |
-| 2 | `String2` | `PCSTR` | `in` | `8/4B` | A pointer to the format string to print. The Format string supports most of the printf -style formatting codes. |
-| 3 | `String3` | `PSTR` | `in` | `8/4B` | An argument list for the format string. The vDbgPrintEx routine uses this list in the same way that vprintf does. |
+| 0 | `ComponentId` | `ULONG` | `in` | `4/4B` | Debug component identifier used to select the component's output filter. |
+| 1 | `Level` | `ULONG` | `in` | `4/4B` | Message importance. A value below 32 selects a bit position. Larger values supply the filter mask. |
+| 2 | `Format` | `PCSTR` | `in` | `8/4B` | Nul-terminated, trusted narrow format string. Each conversion must match its promoted argument. |
+| 3 | `ArgList` | `va_list` | `in` | `8/4B` | Argument list initialized by va_start. The caller ends the list after the call. |
 
-- **Returns:** vDbgPrintEx returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine returns the appropriate error code.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns a 32-bit status. STATUS_SUCCESS does not guarantee the text was displayed because the message can be filtered.
+- **Status and boundary behavior** A short, well-formed format returns STATUS_SUCCESS on this build.
 ```cpp
-const auto res = CbNt::Native::InvokevDbgPrintEx(0ULL, 0ULL, nullptr, nullptr);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnvDbgPrintEx;
+auto routine = CbNt::Native::ResolvevDbgPrintEx();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!vDbgPrintExWithPrefix`
 
 **Kind:** `NtdllExport` | **Ordinal:** `2505` | **RVA:** `0x13BD20` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-vdbgprintexwithprefix)
 
-The vDbgPrintExWithPrefix routine sends a string to the kernel debugger if certain conditions that you specify are met. This routine can append a prefix to debugger output to help organize debugging results.
+Combines a caller-provided prefix with a formatted debug message. The component and importance determine whether the output is enabled.
 
-- **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
+- **Internal Behavior / Modes:** An empty prefix is accepted; A nonempty prefix is independent of format conversions.
 - **Direct Callees:** `ntdll!vDbgPrintExWithPrefixInternal`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryDebugFilterState`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtQueryVirtualMemory`
-- **Signature:** `VOID vDbgPrintExWithPrefix(const void* Source, ULONG_PTR Parameter, ULONG_PTR Parameter2, PCSTR String2, PSTR String3)`
+- **Signature:** `ULONG vDbgPrintExWithPrefix(PCSTR Prefix, ULONG ComponentId, ULONG Level, PCSTR Format, va_list ArgList)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Source` | `const void*` | `in` | `8/4B` | A string that is appended at the start of debugger output. You can use this string to organize debugger output by adding a unique identifier. |
-| 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | The component that is calling this routine. This parameter must be one of the component name filter IDs that are defined in Dpfilter.h. |
-| 2 | `Parameter2` | `ULONG_PTR` | `in` | `8/4B` | The severity of the message that is being sent. This parameter can be any 32-bit integer. |
-| 3 | `String2` | `PCSTR` | `in` | `8/4B` | A pointer to the format string to print. The Format string supports most of the printf -style formatting codes. |
-| 4 | `String3` | `PSTR` | `in` | `8/4B` | An argument list for the format string. The vDbgPrintExWithPrefix routine uses this list in the same way that vprintf does. |
+| 0 | `Prefix` | `PCSTR` | `in` | `8/4B` | Nul-terminated text placed before the formatted message. |
+| 1 | `ComponentId` | `ULONG` | `in` | `4/4B` | Debug component identifier used to select the component's output filter. |
+| 2 | `Level` | `ULONG` | `in` | `4/4B` | Message importance. A value below 32 selects a bit position. Larger values supply the filter mask. |
+| 3 | `Format` | `PCSTR` | `in` | `8/4B` | Nul-terminated, trusted narrow format string. Each conversion must match its promoted argument. |
+| 4 | `ArgList` | `va_list` | `in` | `8/4B` | Argument list initialized by va_start. The caller ends the list after the call. |
 
-- **Returns:** vDbgPrintExWithPrefix returns STATUS_SUCCESS if the operation succeeds. Otherwise, this routine returns the appropriate error code.
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns a 32-bit status. STATUS_SUCCESS does not guarantee the text was displayed because the message can be filtered.
+- **Status and boundary behavior** A short, well-formed format returns STATUS_SUCCESS on this build.
 ```cpp
-const auto res = CbNt::Native::InvokevDbgPrintExWithPrefix(nullptr, 0ULL, 0ULL, nullptr, nullptr);
-if (res.has_value()) { /* consume *res */ }
+using ExpectedRoutine = CbNt::Native::TFnvDbgPrintExWithPrefix;
+auto routine = CbNt::Native::ResolvevDbgPrintExWithPrefix();
+static_assert(std::is_same_v<decltype(routine)::value_type, ExpectedRoutine>);
 ```
 
 ### `ntdll!vsprintf`
@@ -36038,7 +36120,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll
 | 1 | `String2` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokewcscat(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -36086,7 +36168,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `_Ch` | `wchar_t` | `in` | `2/2B` | Value parameter (`wchar_t`) specifying ch. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 wchar_t _StrBuf[64]{};
 const auto res = CbNt::Native::Invokewcschr(_StrBuf, {});
@@ -36109,7 +36191,7 @@ Compares two null-terminated UTF-16LE wide strings lexicographically.
 | 1 | `_String2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 
 - **Returns:** `< 0`, `0`, or `> 0`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokewcscmp(L"", L"");
 if (res.has_value()) { /* consume *res */ }
@@ -36132,7 +36214,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll
 | 1 | `String2` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokewcscpy(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -36181,7 +36263,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `_Control` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for control. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t _ControlBuf[64]{};
 const auto res = CbNt::Native::Invokewcscspn(L"", _ControlBuf);
@@ -36203,7 +36285,7 @@ Computes the length of a null-terminated UTF-16LE wide string excluding the term
 | 0 | `_String` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 
 - **Returns:** Wide-character count (`std::size_t`).
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokewcslen(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -36226,7 +36308,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll
 | 2 | `MaxCount` | `ULONG64` | `in` | `8/8B` | Count or size value (`ULONG64`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokewcsncat(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -36276,7 +36358,7 @@ Compares up to `count` wide characters of two wide strings. In `ntdll.dll`, it a
 | 2 | `_MaxCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of max count. |
 
 - **Returns:** `< 0`, `0`, or `> 0`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Native::Invokewcsncmp(L"", L"", {});
 if (res.has_value()) { /* consume *res */ }
@@ -36300,7 +36382,7 @@ Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll
 | 2 | `MaxCount` | `ULONG64` | `in` | `8/8B` | Count or size value (`ULONG64`) specifying the extent of max count. |
 
 - **Returns:** Destination pointer, newly allocated copy, or `errno_t` (`0` on success) for `*_s` variants.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Native::Invokewcsncpy(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -36349,7 +36431,7 @@ Computes the length of a wide string bounded by a maximum scan count.
 | 1 | `_MaxCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of max count. |
 
 - **Returns:** Wide-character count up to `maxCount`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 wchar_t _SourceBuf[64]{};
 const auto res = CbNt::Native::Invokewcsnlen(_SourceBuf, {});
@@ -36373,7 +36455,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `_Control` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for control. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t _ControlBuf[64]{};
 const auto res = CbNt::Native::Invokewcspbrk(L"", _ControlBuf);
@@ -36396,7 +36478,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `_Ch` | `wchar_t` | `in` | `2/2B` | Value parameter (`wchar_t`) specifying ch. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 wchar_t _StrBuf[64]{};
 const auto res = CbNt::Native::Invokewcsrchr(_StrBuf, {});
@@ -36420,7 +36502,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `_Control` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for control. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t _ControlBuf[64]{};
 const auto res = CbNt::Native::Invokewcsspn(L"", _ControlBuf);
@@ -36443,7 +36525,7 @@ Searches, tokenizes, or measures a null-terminated or multibyte string.
 | 1 | `_SubStr` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for sub str. |
 
 - **Returns:** Pointer to match/token, character count, or `nullptr` if not found.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 wchar_t _StrBuf[64]{};
 wchar_t _SubStrBuf[64]{};

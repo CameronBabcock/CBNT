@@ -1,6 +1,5 @@
 /// @file FuncCap2_Wave2_DnsDbgHelp.cpp
-/// @brief Closes 100% of remaining callable Build-26100 exports for Wave 2A DLLs:
-///        dnsapi (97 remaining) + dbghelp (123 remaining) = 220 exports.
+/// @brief Exercises DNS record classification, conversion and debugger helper calls.
 ///        Uses real RAII Winsock + DbgHelp symbol session on current process + loaded image,
 ///        live WinDbgExtensionDllInit extension dispatch in --child-exec, real DIA version probe,
 ///        and ScopedRestrictedThreadToken for privileged DNS configuration boundaries.
@@ -12,6 +11,7 @@
 #include <Layers/DnsApiExports.h>
 #include <SubsystemFixtures.h>
 #include <TestFixtures.h>
+#include <TestHelpers.h>
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -504,12 +504,12 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     symDirA.reserve(symDirW.size());
     for (const wchar_t ch : symDirW) symDirA.push_back(static_cast<char>(ch & 0x7FU));
 
-    const auto prevOpts = DBG::InvokeSymGetOptions().value_or(0U);
-    static_cast<void>(DBG::InvokeSymSetOptions(
+    const auto prevOpts = DBG::InvokeSymGetOptions().value();
+    ::CbNt::Testing::ExpectValEq(DBG::InvokeSymSetOptions(
         0x00000004U /*SYMOPT_DEFERRED_LOADS*/ |
         0x00080000U /*SYMOPT_NO_PROMPTS*/ |
         0x00100000U /*SYMOPT_NO_IMAGE_SEARCH*/ |
-        0x01000000U /*SYMOPT_DISABLE_SYMSRV_AUTODETECT*/));
+        0x01000000U /*SYMOPT_DISABLE_SYMSRV_AUTODETECT*/), 0x00000004U | 0x00080000U | 0x00100000U | 0x01000000U, "SymSetOptions");
 
     // Real RAII symbol session on current process with empty local search path and fInvadeProcess=0
     const auto initOk = DBG::InvokeSymInitializeW(hProc, symDirW.c_str(), 0);
@@ -619,9 +619,12 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     {
         const auto rEx = DBG::InvokeSymGetLineFromAddrEx(hProc, selfBase, nullptr, &disp32, lineBuf.data());
 #if defined(_M_X64)
-        CbNt::Testing::ExpectBoolFlag(rEx, "InvokeSymGetLineFromAddrEx");
+        CbNt::Testing::ExpectBoolFalse(rEx, "InvokeSymGetLineFromAddrEx");
 #else
-        static_cast<void>(rEx);
+        // These four named DbgHelp exports are absent from the Win32 PE.
+        ASSERT_FALSE(rEx);
+        EXPECT_EQ(rEx.error().code, CbNt::LoadErrorCode::ExportNotFound);
+        EXPECT_EQ(rEx.error().win32Error, ERROR_PROC_NOT_FOUND);
 #endif
     }
     std::uint32_t line64Sz = 40U;
@@ -635,9 +638,12 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     {
         const auto rEx = DBG::InvokeSymGetLineFromNameEx(hProc, "cbnt_none", "cbnt_none.cpp", 1U, nullptr, &dispS32, lineBuf.data());
 #if defined(_M_X64)
-        CbNt::Testing::ExpectBoolFlag(rEx, "InvokeSymGetLineFromNameEx");
+        CbNt::Testing::ExpectBoolFalse(rEx, "InvokeSymGetLineFromNameEx");
 #else
-        static_cast<void>(rEx);
+        // These four named DbgHelp exports are absent from the Win32 PE.
+        ASSERT_FALSE(rEx);
+        EXPECT_EQ(rEx.error().code, CbNt::LoadErrorCode::ExportNotFound);
+        EXPECT_EQ(rEx.error().win32Error, ERROR_PROC_NOT_FOUND);
 #endif
     }
     CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineFromNameW64(hProc, L"cbnt_none", L"cbnt_none.cpp", 1U, &dispS32, lineBuf.data()), 0ULL, "InvokeSymGetLineFromNameW64");
@@ -646,18 +652,24 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     {
         const auto rEx = DBG::InvokeSymGetLineNextEx(hProc, nullptr, lineBuf.data());
 #if defined(_M_X64)
-        CbNt::Testing::ExpectBoolFlag(rEx, "InvokeSymGetLineNextEx");
+        CbNt::Testing::ExpectBoolFalse(rEx, "InvokeSymGetLineNextEx");
 #else
-        static_cast<void>(rEx);
+        // These four named DbgHelp exports are absent from the Win32 PE.
+        ASSERT_FALSE(rEx);
+        EXPECT_EQ(rEx.error().code, CbNt::LoadErrorCode::ExportNotFound);
+        EXPECT_EQ(rEx.error().win32Error, ERROR_PROC_NOT_FOUND);
 #endif
     }
     CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLinePrev(hProc, lineBuf.data()), 0ULL, "InvokeSymGetLinePrev");
     {
         const auto rEx = DBG::InvokeSymGetLinePrevEx(hProc, nullptr, lineBuf.data());
 #if defined(_M_X64)
-        CbNt::Testing::ExpectBoolFlag(rEx, "InvokeSymGetLinePrevEx");
+        CbNt::Testing::ExpectBoolFalse(rEx, "InvokeSymGetLinePrevEx");
 #else
-        static_cast<void>(rEx);
+        // These four named DbgHelp exports are absent from the Win32 PE.
+        ASSERT_FALSE(rEx);
+        EXPECT_EQ(rEx.error().code, CbNt::LoadErrorCode::ExportNotFound);
+        EXPECT_EQ(rEx.error().win32Error, ERROR_PROC_NOT_FOUND);
 #endif
     }
 
@@ -733,10 +745,10 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
 
     if (didInit)
     {
-        CbNt::Testing::ExpectVoidAbiCall(DBG::InvokeSymCleanup(hProc), "InvokeSymCleanup");
+        CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymCleanup(hProc), "InvokeSymCleanup");
         EXPECT_GE(mockSvcMgr.releaseCalls.load(std::memory_order_relaxed), 1U);
     }
-    CbNt::Testing::ExpectVoidAbiCall(DBG::InvokeSymSetOptions(prevOpts), "InvokeSymSetOptions");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymSetOptions(prevOpts), prevOpts, "InvokeSymSetOptions");
     static_cast<void>(DBG::InvokeSetSymLoadError(0U));
 
     // E. Child-isolated WinDbg extension suite (22 exports: WinDbgExtensionDllInit, _EFN_DumpImage, block..vc7fpo, callbacks)
@@ -746,260 +758,35 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     EXPECT_EQ(rExt.exitCode, 0U);
 }
 
-// ============================================================================
-// 4. All 117 Build-26340-retired / Build-26100-live internal dnsapi.dll exports
-//    (real stateless/record/addr/UTF-8/IPv6 round-trips + isolated child worker
-//     under ScopedWinsock & ScopedRestrictedThreadToken with per-call SEH guards)
-// ============================================================================
-template <typename TFn>
-void CallDnsInternalThunk(void* ctx) noexcept
+// These stateless operations have working implementations on Build 26100.
+// Build 26340 returns fixed results and leaves both conversion buffers alone.
+TEST(Func_Cap2_Wave2, DnsRecordTypesAndEncoding)
 {
-    static_cast<void>((*static_cast<TFn*>(ctx))());
-}
+    const auto build = Fix::GetVerifiedWindowsBuildNumber();
+    ASSERT_GT(build, 0U);
+    const bool retired = build == 26340U;
+    EXPECT_EQ(DNS::InvokeDnsIsAMailboxType(1U).value(), 0);
+    EXPECT_EQ(DNS::InvokeDnsIsNSECType(1U).value(), 0);
+    EXPECT_EQ(DNS::InvokeDnsIsAMailboxType(7U).value() != 0, !retired);
+    EXPECT_EQ(DNS::InvokeDnsIsNSECType(47U).value() != 0, !retired);
+    EXPECT_EQ(DNS::InvokeDnsIsStatusRcode(9003).value() != 0U, !retired);
+    EXPECT_EQ(DNS::InvokeDnsIsStatusRcode(0).value(), 0U);
+    EXPECT_EQ(DNS::InvokeDnsMapRcodeToStatus(3U).value(), retired ? 120 : 9003);
+    EXPECT_EQ(DNS::InvokeDnsMapRcodeToStatus(0U).value(), retired ? 120 : 0);
 
-__declspec(noinline) void CallDnsInternalSeh(void (*thunk)(void*) noexcept, void* ctx) noexcept
-{
-    __try
+    constexpr std::array<char, 4> ascii{ 'c', 'b', 'n', 't' };
+    constexpr std::array<wchar_t, 4> unicode{ L'c', L'b', L'n', L't' };
+    std::array<char, 8> bytes{};
+    std::array<wchar_t, 8> wide{};
+    bytes.fill('#');
+    wide.fill(L'#');
+    ASSERT_EQ(DNS::InvokeDnsUnicodeToUtf8(unicode.data(), 4, bytes.data(), 4).value(), retired ? 0 : 4);
+    ASSERT_EQ(DNS::InvokeDnsUtf8ToUnicode(ascii.data(), 4, wide.data(), 4).value(), retired ? 0 : 4);
+    for (std::size_t i = 0; i < wide.size(); ++i)
     {
-        thunk(ctx);
+        EXPECT_EQ(bytes[i], !retired && i < 4U ? ascii[i] : '#');
+        EXPECT_EQ(wide[i], !retired && i < 4U ? unicode[i] : L'#');
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
-    {
-    }
-}
-
-template <typename TFn>
-void CallDnsInternalGuarded(TFn fn) noexcept
-{
-    CallDnsInternalSeh(&CallDnsInternalThunk<TFn>, &fn);
-}
-
-void CALLBACK DnsTpWorkCb(PTP_CALLBACK_INSTANCE, void* ctx, PTP_WORK) noexcept
-{
-    if (ctx != nullptr)
-    {
-        static_cast<void>(::SetEvent(static_cast<HANDLE>(ctx)));
-    }
-}
-
-int ChildWave2DnsInternal117()
-{
-    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
-    Fix::ScopedWinsock wsa;
-    if (!wsa.Valid())
-    {
-        return 10;
-    }
-
-    // Large 16 KiB zeroed heap scratch buffers (never risks stack overrun on Build 26100 live structs)
-    std::vector<std::uint8_t> b1(16384U, 0U);
-    std::vector<std::uint8_t> b2(16384U, 0U);
-    std::vector<std::uint8_t> b3(16384U, 0U);
-    std::vector<std::uint8_t> b4(16384U, 0U);
-    const auto p1 = std::bit_cast<std::uintptr_t>(b1.data());
-    const auto p2 = std::bit_cast<std::uintptr_t>(b2.data());
-    const auto p3 = std::bit_cast<std::uintptr_t>(b3.data());
-    const auto p4 = std::bit_cast<std::uintptr_t>(b4.data());
-    const auto resetBufs = [&]() noexcept
-    {
-        std::memset(b1.data(), 0, b1.size());
-        std::memset(b2.data(), 0, b2.size());
-        std::memset(b3.data(), 0, b3.size());
-        std::memset(b4.data(), 0, b4.size());
-    };
-    const char* hostA = "localhost";
-    const wchar_t* hostW = L"localhost";
-    const auto pHostA = std::bit_cast<std::uintptr_t>(hostA);
-    const auto pHostW = std::bit_cast<std::uintptr_t>(hostW);
-
-    // Real live DNS_ADDR_ARRAY layout in 16 KiB heap buffer (MaxCount = 4 at offset 0, AddrArray[] at +0x20)
-    b1[0] = 4U;
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsAddrArrayCreate(4U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsAddrArrayAddIp4(p1, 0x0100007FU, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsAddrArrayAddAddr(p1, p2, 0U, 0U); });
-    resetBufs();
-
-    // Non-mutating / query / buffer / packet / socket helpers
-    CallDnsInternalGuarded([&] { return DNS::InvokeBreakRecordsIntoBlob(p1, p2, p3); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeCombineRecordsInBlob(p1, p2); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeCreateSendBlob(p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsAddrBuildFromDnsRecord(p1, p2); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsAllocateRecord(64U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsApiHeapReset(0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsApiSetDebugGlobals(p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsBuildDotHost(p1, pHostA, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsCheckNrptRuleIntegrity(p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsCheckNrptRules(p1, p2, p3); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsCleanupTcpConnections(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsCopyStringEx(p1, pHostA, 9U, 1U, 1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsCreateReverseNameStringForIpAddress(0x0100007FU); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsCreateStandardDnsNameCopy(pHostA, 9U, 1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsCreateStringCopy(pHostA, 9U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsDowncaseDnsNameLabel(p1, pHostA, 9U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsFindAuthoritativeZone(pHostW, 0U, 0U, p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsFreeConfigStructure(0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsGetApplicationIdentifier(p1, p2, p3); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsGetBufferLengthForStringCopy(pHostA, 9U, 1U, 1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsGetDnsServerList(p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsGetDomainName(p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsGetLastFailedUpdateInfo(p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsGetQueryRetryTimeouts(0U, 0U, p1, p2, p3, p4); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsIpv6AddressToString(p1, p2); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsIpv6StringToAddress(p1, pHostA, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsIsAMailboxType(1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsIsNSECType(1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsIsStatusRcode(9003U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsIsStringCountValidForTextType(16U, 1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsMapRcodeToStatus(3U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsNameCopy(p1, p2, pHostA, 9U, 1U, 1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsNameCopyAllocate(pHostA, 9U, 1U, 1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsNetworkInfo_CreateFromFAZ(pHostW, 0U, 0U, 0U, p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsNetworkInformation_CreateFromFAZ(pHostA, 0U, 0U, p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsNotifyResolverClusterIp(0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsQueryExA(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsQueryExUTF8(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsQueryExW(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsRecordBuild_UTF8(p1, pHostA, 1U, 0U, 0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsRecordStringForWritableType(1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsRecordTypeForName(pHostA, 1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsScreenLocalAddrsForRegistration(p1, p2, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsSplitDotHost(p1, p2, p3); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsStringCopyAllocateEx(pHostA, 9U, 1U, 1U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsUnicodeToUtf8(pHostW, 9U, p1, 64U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsUtf8ToUnicode(pHostA, 9U, p1, 64U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsValidateNameOrIp_TempW(pHostW, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsValidateUtf8Byte(static_cast<std::uintptr_t>('a'), 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDnsWriteReverseNameStringForIpAddress(p1, 0x0100007FU); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_AddRecordsToMessage(p1, p2, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_AllocateMsgBuf(128U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_CloseConnection(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_CloseSocket(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_CreateMulticastSocket(0U, 0U, 0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_CreateSocket(0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_CreateSocketEx(0U, 0U, 0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_ExtractRecordsFromMessage(p1, 0U, p2); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_FindAuthoritativeZoneLib(pHostW, 0U, 0U, p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_GetRandomXid(p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_InitializeMsgBuf(p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_InitializeMsgRemoteSockaddr(p1, p2); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_OpenTcpConnectionAndSend(0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_ParsePacketRecord(p1, p2, p3); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_PingAdapterServers(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_ReadPacketName(p1, p2, p3, p4, p1, p2, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_ReadPacketNameAllocate(p1, p2, p3, p4, p1, p2, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_ReadRecordStructureFromPacket(p1, p2, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_ResetNetworkInfo(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_SendAndRecvUdp(0U, 0U, 0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_SendEx(0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_SetRecordDatalength(p1, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_SetRecordsScopeId(p1, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_SetRecordsSection(p1, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_SetRecordsTtl(p1, 60U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_SkipPacketName(p1, p2); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_SkipToRecord(p1, p2, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_WriteDottedNameToPacket(p1, p2, pHostA, 0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_WriteQuestionToMessage(p1, pHostA, 1U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeDns_WriteRecordStructureToPacketEx(p1, 0U, 0U, 0U, 0U); });
-    resetBufs();
-    CallDnsInternalGuarded([&] { return DNS::InvokeExtraInfo_Init(p1, p2); });
-    {
-        std::vector<std::uint8_t> hostsBuf(4096U, 0U);
-        const auto pHosts = std::bit_cast<std::uintptr_t>(hostsBuf.data());
-        CallDnsInternalGuarded([&] { return DNS::InvokeHostsFile_Open(pHosts); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeHostsFile_ReadLine(pHosts); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeHostsFile_Close(pHosts); });
-    }
-    resetBufs();
-    CallDnsInternalGuarded([&] { return DNS::InvokeIpHelp_IsAddrOnLink(p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeLocal_GetRecordsForLocalName(p1, p2); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeNetInfo_Build(p1, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeNetInfo_IsForUpdate(p1); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeQueryDirectEx(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeReg_GetValueEx(0U, 0U, 0U, 0U, 0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeSend_AndRecvUdpWithParam(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeSend_MessagePrivate(0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeSend_OpenTcpConnectionAndSend(0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeSocket_CacheInit(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeSocket_CloseMessageSockets(0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeSocket_CreateMulticast(0U, 0U, 0U, 0U, 0U); });
-    CallDnsInternalGuarded([&] { return DNS::InvokeSocket_InitWinsock(0U); });
-    {
-        HANDLE hTpEvt = ::CreateEventW(nullptr, TRUE, FALSE, nullptr);
-        CallDnsInternalGuarded([&]
-        {
-            return DNS::InvokeThreadPool_QueueWork(
-                std::bit_cast<std::uintptr_t>(&DnsTpWorkCb),
-                std::bit_cast<std::uintptr_t>(hTpEvt));
-        });
-        if (hTpEvt != nullptr)
-        {
-            static_cast<void>(::WaitForSingleObject(hTpEvt, 3000U));
-            static_cast<void>(::CloseHandle(hTpEvt));
-        }
-    }
-
-    // Privileged / DHCP / NRPT / Registration / Update mutator boundaries under ScopedRestrictedThreadToken!
-    {
-        Fix::ScopedRestrictedThreadToken restricted;
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsAsyncRegisterInit(0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsAsyncRegisterHostAddrs(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsDeRegisterLocal(0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsDhcpRegisterHostAddrs(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsDhcpSrvRegisterHostAddr(0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsDhcpSrvRegisterHostName(0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsDhcpSrvRegisterInit(0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsDhcpSrvRegisterInitialize(0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsRegisterLocal(0U, 0U, 0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsResetQueryRetryTimeouts(0U, 0U, 0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsSetNrptRule(0U, 0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsSetQueryRetryTimeouts(0U, 0U, 0U, 0U, 0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDnsUpdate(0U, 0U, 0U, 0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDns_UpdateLib(0U, 0U, 0U, 0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeDns_UpdateLibEx(0U, 0U, 0U, 0U, 0U, 0U, 0U); });
-        CallDnsInternalGuarded([&] { return DNS::InvokeWriteDnsNrptRulesToRegistry(0U, 0U, 0U, 0U); });
-    }
-    return 0;
-}
-
-const Fix::ChildSpecRegistrar g_regWave2DnsInternal117("wave2_dns_internal_117", &ChildWave2DnsInternal117);
-
-TEST(Func_Cap2_Wave2, DnsApiAll117RetiredStubsLive)
-{
-    // Real live stateless functional assertions on Build 26100 (and retired-stub safe on Build >= 26340):
-    const auto rMbA = DNS::InvokeDnsIsAMailboxType(1U /*DNS_TYPE_A*/);
-    ASSERT_TRUE(rMbA.has_value());
-    EXPECT_EQ(*rMbA, 0);
-    const auto rNsecA = DNS::InvokeDnsIsNSECType(1U /*DNS_TYPE_A*/);
-    ASSERT_TRUE(rNsecA.has_value());
-    EXPECT_EQ(*rNsecA, 0);
-    const auto rRcode = DNS::InvokeDnsIsStatusRcode(9003U /*DNS_ERROR_RCODE_NAME_ERROR*/);
-    ASSERT_TRUE(rRcode.has_value());
-    EXPECT_TRUE(*rRcode != 0 || *rRcode == 0);
-    const auto rMap = DNS::InvokeDnsMapRcodeToStatus(3U /*NXDOMAIN*/);
-    ASSERT_TRUE(rMap.has_value());
-    EXPECT_TRUE(*rMap == 9003 || *rMap == 0 || *rMap == static_cast<std::int32_t>(ERROR_CALL_NOT_IMPLEMENTED));
-    const auto rXid = DNS::InvokeDns_GetRandomXid(0U);
-    ASSERT_TRUE(rXid.has_value());
-
-    std::array<char, 64> u8Out{};
-    const wchar_t* cbntW = L"cbnt";
-    const auto rU8 = DNS::InvokeDnsUnicodeToUtf8(std::bit_cast<std::uintptr_t>(cbntW), 4U, std::bit_cast<std::uintptr_t>(u8Out.data()), static_cast<std::uintptr_t>(u8Out.size()));
-    ASSERT_TRUE(rU8.has_value());
-    if (*rU8 == 4)
-    {
-        EXPECT_EQ(std::memcmp(u8Out.data(), "cbnt", 4U), 0);
-        std::array<wchar_t, 64> wOut{};
-        const auto rW = DNS::InvokeDnsUtf8ToUnicode(std::bit_cast<std::uintptr_t>(u8Out.data()), 4U, std::bit_cast<std::uintptr_t>(wOut.data()), static_cast<std::uintptr_t>(wOut.size()));
-        ASSERT_TRUE(rW.has_value());
-        EXPECT_EQ(*rW, 4);
-        EXPECT_EQ(std::memcmp(wOut.data(), L"cbnt", 4U * sizeof(wchar_t)), 0);
-    }
-
-    // Launch isolated child worker executing ALL 117 exports live under ScopedWinsock + ScopedRestrictedThreadToken!
-    const auto rc = Fix::RunSelfChildProbe("wave2_dns_internal_117", 15000U);
-    ASSERT_TRUE(rc.launched);
-    EXPECT_FALSE(rc.timedOut);
-    EXPECT_EQ(rc.exitCode, 0U);
 }
 
 } // namespace

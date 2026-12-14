@@ -60,11 +60,28 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Functional\RetiredImageFixture.h" />
     <ClInclude Include="LayerTestHarness.h" />
+    <ClInclude Include="Wow64Identities.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="LayerCoexistenceAndAbiTests.cpp" />
-    <ClCompile Include="LayerInstrumentedRoundTripTests.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_ComEvents.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_LocalRpc.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_DnsCfg.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_NCrypt_Streams.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_PolicyWait.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_Retired.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_Console.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_UcrtIntegerText.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_PackageIdentity.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_Nls.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_NCrypt_Provider.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_KernelBase_Text.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_UcrtMath.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_Shell32_Text.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_ShlwApi_Text.cpp" />
+    <ClCompile Include="Functional\Func_LayerInstrumentedRoundTripTests.cpp" />
     <ClCompile Include="Functional\FuncBatch1_UcrtBase_MathAndChar.cpp" />
     <ClCompile Include="Functional\FuncBatch1_UcrtBase_StrAndStdlib.cpp" />
     <ClCompile Include="LayerContractTests.cpp" />

@@ -952,9 +952,8 @@ using TFnEtwTraceEventInstance = std::uint32_t(CBNT_NTAPI*)(
 /// @param messageFlags [in] Source type `ULONG`.
 /// @param messageGuid [in] Source type `const GUID*`.
 /// @param messageNumber [in] Source type `USHORT`.
-/// @param ... [in,variadic] Variable argument list.
 /// @return `std::uint32_t`.
-/// @note Variadic __cdecl wrapper forwarding to EtwTraceMessageVa (SysWOW64 ret 0).
+/// @note Submits an event tracing message for a session. The fixed header is followed by pairs of data pointers and byte counts, terminated by a null pointer. Both x86 images use caller cleanup for the variable argument list.
 /// @note Kernel path: `NtAllocateVirtualMemory`, `NtQueryPerformanceCounter`, `NtSetEvent`, `NtTraceControl`, `NtTraceEvent`
 using TFnEtwTraceMessage = std::uint32_t(__cdecl*)(
     std::uint64_t sessionHandle,
@@ -967,6 +966,22 @@ using TFnEtwTraceMessage = std::uint32_t(__cdecl*)(
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnEtwTraceMessage>(s_cache, ModuleNames::NtDll, "EtwTraceMessage");
+}
+template<class... TArgs>
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeEtwTraceMessage(
+    std::uint64_t sessionHandle,
+    std::uint32_t messageFlags,
+    const GUID* messageGuid,
+    std::uint16_t messageNumber,
+    TArgs... arguments) noexcept
+{
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
+    const auto fn = ResolveEtwTraceMessage();
+    if (!fn)
+    {
+        return std::unexpected{ fn.error() };
+    }
+    return (*fn)(sessionHandle, messageFlags, messageGuid, messageNumber, arguments...);
 }
 
 /// @brief Exported ntdll routine `EtwTraceMessageVa` (manual-audited, ordinal 96, RVA 0x93880).

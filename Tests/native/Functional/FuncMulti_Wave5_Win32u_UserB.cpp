@@ -12,7 +12,7 @@
 ///   `HWND_MESSAGE` arguments.
 /// - Every allocated USER/GDI/kernel object uses strict RAII teardown (zero handle/GDI/USER/heap leaks).
 /// - Clean `NT::NativeErrorCode::ExportNotFound` handling ensures full pass parity across
-///   Windows 11 Build 26340 (`CBNT-TestVM`) and Windows Server 2022/2025 CI (`20348`/`26100`).
+///   Windows 11 Build 26340 and Windows Server 2022/2025 CI (`20348`/`26100`).
 
 #include <gtest/gtest.h>
 

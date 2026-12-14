@@ -16,6 +16,14 @@
 
 namespace CbNt::Layers::ComBase
 {
+/// @brief Opaque storage cleared by CoBeginProcessEvents on the inspected x64 and x86 builds.
+/// @note Keep one instance on the calling thread between the begin and end operations.
+struct alignas(void*) ModernStaWaitContext final
+{
+    std::array<std::byte, sizeof(void*) == 8U ? 96U : 64U> storage{};
+};
+static_assert(sizeof(ModernStaWaitContext) == (sizeof(void*) == 8U ? 96U : 64U));
+
 inline constexpr const wchar_t* ModuleName = L"combase.dll";
 inline constexpr std::string_view ModuleId = "combase";
 inline constexpr std::size_t kExportCount = 608U;
@@ -850,14 +858,14 @@ using TFnOrdinal_81 = std::int32_t(CBNT_WINAPI*)(void* context);
     }
     return (*fn)(context);
 }
-/// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=86 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
-using TFnOrdinal_86 = void(CBNT_WINAPI*)(void* context);
+/// @brief CoBeginProcessEvents clears a wait context and, on a modern single-threaded apartment, starts event processing. Keep the context on that thread until CoEndProcessEvents. (ord=86 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
+using TFnOrdinal_86 = void(CBNT_WINAPI*)(ModernStaWaitContext* context);
 [[nodiscard]] inline std::expected<TFnOrdinal_86, LoadError> ResolveOrdinal_86() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_86>(s_cache, ModuleName, 86U);
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeOrdinal_86(void* context) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeOrdinal_86(ModernStaWaitContext* context) noexcept
 {
     const auto fn = ResolveOrdinal_86();
     if (!fn)
@@ -867,30 +875,30 @@ using TFnOrdinal_86 = void(CBNT_WINAPI*)(void* context);
     (*fn)(context);
     return {};
 }
-/// @brief Exact-width types verified against SysWOW64 ret 24 & Build 26340 decomp (Rule-0). (ord=87 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=24B)
-using TFnOrdinal_87 = std::uint32_t(CBNT_WINAPI*)(void* context, std::uint32_t flags, const HANDLE* outItem, std::uint32_t flags2, std::uint32_t flags3, std::uint32_t flags4);
+/// @brief CoMsgWaitInProcessEvents waits for an object or queued input using an existing event-processing context. Outside a modern apartment it delegates to MsgWaitForMultipleObjectsEx after checking the count and flags. (ord=87 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=24B)
+using TFnOrdinal_87 = DWORD(CBNT_WINAPI*)(ModernStaWaitContext* context, DWORD handleCount, const HANDLE* handles, DWORD timeoutMilliseconds, DWORD wakeMask, DWORD waitFlags);
 [[nodiscard]] inline std::expected<TFnOrdinal_87, LoadError> ResolveOrdinal_87() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_87>(s_cache, ModuleName, 87U);
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeOrdinal_87(void* context, std::uint32_t flags, const HANDLE* outItem, std::uint32_t flags2, std::uint32_t flags3, std::uint32_t flags4) noexcept
+[[nodiscard]] inline std::expected<DWORD, LoadError> InvokeOrdinal_87(ModernStaWaitContext* context, DWORD handleCount, const HANDLE* handles, DWORD timeoutMilliseconds, DWORD wakeMask, DWORD waitFlags) noexcept
 {
     const auto fn = ResolveOrdinal_87();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, flags, outItem, flags2, flags3, flags4);
+    return (*fn)(context, handleCount, handles, timeoutMilliseconds, wakeMask, waitFlags);
 }
-/// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=88 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
-using TFnOrdinal_88 = void(CBNT_WINAPI*)(void* context);
+/// @brief CoEndProcessEvents ends the wait scope opened by CoBeginProcessEvents. A modern apartment destroys the context under its lock. Other threads leave the supplied storage unchanged. (ord=88 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
+using TFnOrdinal_88 = void(CBNT_WINAPI*)(ModernStaWaitContext* context);
 [[nodiscard]] inline std::expected<TFnOrdinal_88, LoadError> ResolveOrdinal_88() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_88>(s_cache, ModuleName, 88U);
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeOrdinal_88(void* context) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeOrdinal_88(ModernStaWaitContext* context) noexcept
 {
     const auto fn = ResolveOrdinal_88();
     if (!fn)

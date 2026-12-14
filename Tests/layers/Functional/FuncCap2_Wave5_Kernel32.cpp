@@ -93,7 +93,7 @@ struct K32Callbacks
     {
         auto* st = static_cast<std::array<void*, 4>*>(ctx);
         if (st == nullptr) return;
-        static_cast<void>(K32::InvokeCallbackMayRunLong(inst));
+        ::CbNt::Testing::ExpectBoolTrue(K32::InvokeCallbackMayRunLong(inst), "CallbackMayRunLong");
         if ((*st)[0] != nullptr)
         {
             ::EnterCriticalSection(static_cast<CRITICAL_SECTION*>((*st)[0]));
@@ -187,8 +187,8 @@ __declspec(noinline) void CallK32Basep5() noexcept
 __declspec(noinline) void CallK32Basep6() noexcept
 {
     void* envOut = nullptr;
-    static_cast<void>(K32::InvokeBasepAppContainerEnvironmentExtension(nullptr, nullptr, &envOut));
-    static_cast<void>(K32::InvokeBasepAllocateActivationContextActivationBlock(0, 0U, 0U, 0U));
+    ::CbNt::Testing::ExpectNtIn(K32::InvokeBasepAppContainerEnvironmentExtension(nullptr, nullptr, &envOut), { static_cast<std::int32_t>(0xC0000001U) }, "BasepAppContainerEnvironmentExtension");
+    ::CbNt::Testing::ExpectNtIn(K32::InvokeBasepAllocateActivationContextActivationBlock(0, 0U, 0U, 0U), { static_cast<std::int32_t>(0xC00000F2U) }, "BasepAllocateActivationContextActivationBlock");
     std::array<std::uint64_t, 4> ucpCtx{};
     static_cast<void>(K32::InvokeLogUnexpectedCodepath(std::bit_cast<HDC>(ucpCtx.data())));
 }
@@ -269,7 +269,17 @@ int ChildWave5K32Global()
     csbi.cbSize = sizeof(csbi);
     childVerify.VerifyBoolFlag(K32::InvokeSetConsoleScreenBufferInfoEx(hConUse, &csbi), "InvokeSetConsoleScreenBufferInfoEx");
     childVerify.VerifyBoolFlag(K32::InvokeSetConsoleScreenBufferSize(hConUse, COORD{ 80, 25 }), "InvokeSetConsoleScreenBufferSize");
-    childVerify.VerifyVoidAbiCall(K32::InvokeSetConsoleTextAttribute(hConUse, 7U), "InvokeSetConsoleTextAttribute");
+    const auto colored = K32::InvokeSetConsoleTextAttribute(hConUse, 7U);
+    const DWORD colorError = ::GetLastError();
+    if (hConUse != nullptr)
+    {
+        childVerify.VerifyBoolTrue(colored, "SetConsoleTextAttribute[screen]");
+    }
+    else
+    {
+        childVerify.VerifyBoolFalse(colored, "SetConsoleTextAttribute[unattached]");
+        childVerify.VerifyCond(colorError == ERROR_INVALID_HANDLE, "SetConsoleTextAttribute[last error]");
+    }
     SMALL_RECT sr{ 0, 0, 10, 10 };
     childVerify.VerifyBoolFlag(K32::InvokeSetConsoleWindowInfo(hConUse, TRUE, &sr), "InvokeSetConsoleWindowInfo");
     if (hConUse != nullptr) ::CloseHandle(hConUse);
@@ -348,7 +358,7 @@ int ChildWave5K32Global()
     wchar_t envW[] = L"CBNT_K32W=1\0";
     childVerify.VerifyBoolFlag(K32::InvokeSetEnvironmentStringsA(envA), "InvokeSetEnvironmentStringsA");
     childVerify.VerifyBoolFlag(K32::InvokeSetEnvironmentStringsW(envW), "InvokeSetEnvironmentStringsW");
-    childVerify.VerifyVoidAbiCall(K32::InvokeRegDisablePredefinedCacheEx(), "InvokeRegDisablePredefinedCacheEx");
+    childVerify.VerifyEq(K32::InvokeRegDisablePredefinedCacheEx(), ERROR_SUCCESS, "InvokeRegDisablePredefinedCacheEx");
 
     childVerify.VerifyHrOk(K32::InvokeRegisterApplicationRestart(L"/cbnt", 0U), "InvokeRegisterApplicationRestart");
     childVerify.VerifyHrOk(K32::InvokeRegisterApplicationRecoveryCallback(std::bit_cast<void*>(&K32Callbacks::AppRecoveryCb), nullptr, 5000U, 0U), "InvokeRegisterApplicationRecoveryCallback");
@@ -538,14 +548,20 @@ int ChildWave5K32Global()
     childVerify.VerifyBoolFlag(K32::InvokeCloseProfileUserMapping(), "InvokeCloseProfileUserMapping");
     childVerify.VerifyBoolFlag(K32::InvokeTermsrvAppInstallMode(), "InvokeTermsrvAppInstallMode");
     childVerify.VerifyBoolFlag(K32::InvokeSetTermsrvAppInstallMode(0), "InvokeSetTermsrvAppInstallMode");
-    static_cast<void>(K32::Invoke_misaligned_access(0U, 0U));
+    const auto misaligned = K32::Invoke_misaligned_access(0U, 0U);
+#if defined(_M_IX86)
+    childVerify.VerifyCond(!misaligned && misaligned.error().code == CbNt::LoadErrorCode::ExportNotFound &&
+        misaligned.error().win32Error == ERROR_PROC_NOT_FOUND, "__misaligned_access[absent on Win32]");
+#else
+    childVerify.VerifyVoid(misaligned, "__misaligned_access[x64]");
+#endif
     return childVerify.ExitCode();
 }
 
 int ChildWave5K32DebugBreak() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); static_cast<void>(K32::InvokeDebugBreak()); return 0; }
 int ChildWave5K32FatalA() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); Fix::ScopedAutoCloseModalHook hook; static_cast<void>(K32::InvokeFatalAppExitA(0U, "CbntK32A")); return 77; }
 int ChildWave5K32FatalW() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); Fix::ScopedAutoCloseModalHook hook; static_cast<void>(K32::InvokeFatalAppExitW(0U, L"CbntK32W")); return 77; }
-int ChildWave5K32Ctrl() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); static_cast<void>(K32::InvokeCtrlRoutine(0)); return 0; }
+int ChildWave5K32Ctrl() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); ::CbNt::Testing::ExpectValEq(K32::InvokeCtrlRoutine(0), 0U, "CtrlRoutine"); return 0; }
 int ChildWave5K32DeactPv() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); static_cast<void>(K32::InvokeDeactivatePackageVirtualizationContext(0U)); return 0; }
 int ChildWave5K32RelPv() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); static_cast<void>(K32::InvokeReleasePackageVirtualizationContext(0U)); return 0; }
 
@@ -952,7 +968,7 @@ TEST(Func_Cap2_Wave5, Kernel32FilesLzIoRingMemoryPssThreadsSyncAndPool)
     ::ReleaseSRWLockExclusive(&srw);
 
     CRITICAL_SECTION cs1{}, cs2{};
-    CbNt::Testing::ExpectVoidAbiCall(K32::InvokeInitializeCriticalSection(&cs1), "InvokeInitializeCriticalSection");
+    CbNt::Testing::ExpectVoidOk(K32::InvokeInitializeCriticalSection(&cs1), "InvokeInitializeCriticalSection");
     EXPECT_NE(K32::InvokeInitializeCriticalSectionEx(&cs2, 100U, 0U).value_or(0), 0);
     CONDITION_VARIABLE cv{};
     EXPECT_TRUE(K32::InvokeInitializeConditionVariable(&cv).has_value());

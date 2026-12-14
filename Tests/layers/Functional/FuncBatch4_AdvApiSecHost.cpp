@@ -163,11 +163,13 @@ TEST(Func_AdvApiSecHost, TokensPrivilegesSidSddlAclSdAccessCheckAndScmTwins)
         ASSERT_NE(ADV::InvokeAllocateAndInitializeSid(&worldAuth, 1U, SECURITY_WORLD_RID, 0U, 0U, 0U, 0U, 0U, 0U, 0U, &worldSid).value(), 0);
         EXPECT_NE(ADV::InvokeIsValidSid(worldSid).value(), 0);
         const std::uint32_t sidLen = ADV::InvokeGetLengthSid(worldSid).value();
+    EXPECT_EQ(sidLen, 12U); // SID header and one 32-bit subauthority.
         std::array<std::uint8_t, SECURITY_MAX_SID_SIZE> sidCopy{}, wkSid{};
         EXPECT_NE(ADV::InvokeCopySid(static_cast<std::uint32_t>(sidCopy.size()), sidCopy.data(), worldSid).value(), 0);
         EXPECT_NE(ADV::InvokeEqualSid(worldSid, sidCopy.data()).value(), 0);
         std::uint32_t wkLen = static_cast<std::uint32_t>(wkSid.size());
         EXPECT_NE(ADV::InvokeCreateWellKnownSid(WinWorldSid, nullptr, wkSid.data(), &wkLen).value(), 0);
+    EXPECT_EQ(wkLen, sidLen);
         std::int32_t isMem = 0;
         EXPECT_NE(ADV::InvokeCheckTokenMembership(hImp1, worldSid, &isMem).value(), 0);
         EXPECT_NE(isMem, 0);
@@ -253,9 +255,8 @@ TEST(Func_AdvApiSecHost, TokensPrivilegesSidSddlAclSdAccessCheckAndScmTwins)
         EXPECT_NE(accessOk, 0);
         EXPECT_NE(granted & FILE_READ_DATA, 0U);
 
-        CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeFreeSid(worldSid), "InvokeFreeSid");
-        static_cast<void>(sidLen);
-    }
+        CbNt::Testing::ExpectPtrNull(ADV::InvokeFreeSid(worldSid), "InvokeFreeSid");
+        }
 
     // 2. Read-only SCM queries across BOTH AdvApi32 and SecHost
     {
@@ -268,8 +269,12 @@ TEST(Func_AdvApiSecHost, TokensPrivilegesSidSddlAclSdAccessCheckAndScmTwins)
         EXPECT_NE(SEC::InvokeCloseServiceHandle(scmA).value(), 0);
 
         std::uint32_t needed = 0U, count = 0U, resume = 0U;
-        static_cast<void>(ADV::InvokeEnumServicesStatusExW(
-            scmAdv, SC_ENUM_PROCESS_INFO, SERVICE_WIN32, SERVICE_STATE_ALL, nullptr, 0U, &needed, &count, &resume, nullptr));
+        ::SetLastError(ERROR_SUCCESS);
+        const auto serviceQuery = ADV::InvokeEnumServicesStatusExW(
+            scmAdv, SC_ENUM_PROCESS_INFO, SERVICE_WIN32, SERVICE_STATE_ALL, nullptr, 0U, &needed, &count, &resume, nullptr);
+        const DWORD serviceQueryError = ::GetLastError();
+        ::CbNt::Testing::ExpectBoolFalse(serviceQuery, "EnumServicesStatusExW");
+        EXPECT_EQ(serviceQueryError, static_cast<DWORD>(ERROR_MORE_DATA));
         ASSERT_GT(needed, 0U);
         std::vector<std::uint8_t> svcBuf(needed + 4096U);
         resume = 0U;

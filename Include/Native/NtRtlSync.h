@@ -886,9 +886,9 @@ using TFnRtlLockBootStatusData = NtStatus(CBNT_NTAPI*)(ULongPtr bootStatusData);
     return (*fn)(bootStatusData);
 }
 
-/// @brief Exported ntdll routine `RtlLockCurrentThread` (clean-room binary inference, ordinal 1299, RVA 0xF9A40).
+/// @brief Exported ntdll routine `RtlLockCurrentThread` (manual-audited, ordinal 1299, RVA 0xF9A40).
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=0B, callconv=NTAPI).
+/// @note Locks the current thread's environment block and stack in the process working set. A second call on the same thread increments a nesting count.
 /// @note Kernel path: `NtLockVirtualMemory`, `NtUnlockVirtualMemory`
 using TFnRtlLockCurrentThread = NtStatus(CBNT_NTAPI*)();
 /// @brief Dynamically resolves `RtlLockCurrentThread` (build-adaptive, lock-free cached).

@@ -372,10 +372,10 @@ using TFnPfxRemovePrefix = void(CBNT_NTAPI*)(ULongPtr unusedArg1, void* objectPo
 }
 
 /// @brief Data export `ntdll!RtlNtdllName` (ordinal 1338, section `.rdata`, RVA 0x179E30).
-/// @note Static UNICODE_STRING naming L"ntdll.dll" (sizeof = 0x10).
-[[nodiscard]] inline std::expected<const void*, NativeError> ResolveRtlNtdllName() noexcept
+/// @note Address of a read-only pointer to the terminated UTF-16 module name ntdll.dll.
+[[nodiscard]] inline std::expected<const wchar_t* const*, NativeError> ResolveRtlNtdllName() noexcept
 {
-    return ResolveDataExport<const void*>(ModuleNames::NtDll, "RtlNtdllName");
+    return ResolveDataExport<const wchar_t* const*>(ModuleNames::NtDll, "RtlNtdllName");
 }
 
 /// @brief Data export `ntdll!RtlpFreezeTimeBias` (ordinal 1710, section `.data`, RVA 0x1D36B8).

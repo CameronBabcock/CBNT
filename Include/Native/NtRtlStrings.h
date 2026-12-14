@@ -1029,20 +1029,20 @@ using TFnRtlDuplicateUnicodeString = NtStatus(CBNT_NTAPI*)(UnicodeString* unicod
     return (*fn)(unicodeString, objectPointer, objectPointer2);
 }
 
-/// @brief Exported ntdll routine `RtlEqualPrefixSid` (clean-room binary inference, ordinal 992, RVA 0xB02B0).
+/// @brief Exported ntdll routine `RtlEqualPrefixSid` (manual-audited, ordinal 992, RVA 0xB02B0).
 /// @param sid1 [in] Source type `PSID`.
 /// @param sid2 [in] Source type `PSID`.
 /// @return `NtBoolean`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
+/// @note Compares SID prefixes, including revision, authority and count. For matching nonzero counts it ignores the final subauthority. Both x86 images have a 8-byte argument area.
 /// @note Win32 callers: `kernelbase!EqualPrefixSid`
-using TFnRtlEqualPrefixSid = NtBoolean(CBNT_NTAPI*)(void* sid1, void* sid2);
+using TFnRtlEqualPrefixSid = NtBoolean(CBNT_NTAPI*)(PSID sid1, PSID sid2);
 /// @brief Dynamically resolves `RtlEqualPrefixSid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlEqualPrefixSid, NativeError> ResolveRtlEqualPrefixSid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlEqualPrefixSid>(s_cache, ModuleNames::NtDll, "RtlEqualPrefixSid");
 }
-[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlEqualPrefixSid(void* sid1, void* sid2) noexcept
+[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlEqualPrefixSid(PSID sid1, PSID sid2) noexcept
 {
     const auto fn = ResolveRtlEqualPrefixSid();
     if (!fn)

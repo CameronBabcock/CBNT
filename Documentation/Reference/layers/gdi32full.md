@@ -115,7 +115,7 @@ Queries composition id within the Desktop Window Manager (exported by ordinal `#
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_1005()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeOrdinal_1005();
 if (res.has_value()) { /* consume *res */ }
@@ -289,7 +289,7 @@ The AbortPath function closes and discards any paths in the specified device con
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context from which a path will be discarded. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeAbortPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -315,7 +315,7 @@ The AddFontMemResourceEx function adds the font resource from a memory image to 
 | 3 | `pNumFonts` | `std::uint32_t*` | `in` | `8/4B` | A pointer to a variable that specifies the number of fonts installed. |
 
 - **Returns:** If the function succeeds, the return value specifies the handle to the font added. This handle uniquely identifies the fonts that were installed on the system. If the function fails, the return value is zero. No extended error information is available.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 std::uint32_t pNumFontsVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeAddFontMemResourceEx(nullptr, 0U, nullptr, &pNumFontsVal);
@@ -466,7 +466,7 @@ The AngleArc function draws a line segment and an arc. The line segment is drawn
 | 5 | `sweepAngle` | `float` | `in` | `4/4B` | Specifies the sweep angle, in degrees, relative to the starting angle. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeAngleArc(nullptr, 0, 0, 0U, 0.0F, 0.0F);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -492,7 +492,7 @@ The AnimatePalette function replaces entries in the specified logical palette.
 | 3 | `ppe` | `const PALETTEENTRY*` | `in` | `8/4B` | A pointer to the first member in an array of PALETTEENTRY structures used to replace the current entries. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeAnimatePalette(HPALETTE{}, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -511,7 +511,7 @@ Executes Win32 GDI subsystem `any linked fonts` operation in `gdi32full.dll`; de
 - **Signature:** `std::uintptr_t CBNT_WINAPI AnyLinkedFonts()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeAnyLinkedFonts();
 if (res.has_value()) { /* consume *res */ }
@@ -542,7 +542,7 @@ The Arc function draws an elliptical arc. In `gdi32full.dll`, it accepts 9 param
 | 8 | `y4` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical units, of the ending point of the radial line defining the ending point of the arc. |
 
 - **Returns:** If the arc is drawn, the return value is nonzero. If the arc is not drawn, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeArc(nullptr, 0, 0, 0, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -573,7 +573,7 @@ The ArcTo function draws an elliptical arc. In `gdi32full.dll`, it accepts 9 par
 | 8 | `yr2` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical units, of the endpoint of the radial defining the ending point of the arc. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeArcTo(nullptr, 0, 0, 0, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -595,7 +595,7 @@ The BeginPath function opens a path bracket in the specified device context.
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeBeginPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -618,7 +618,7 @@ Begins path impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`, `
 | 0 | `hdc` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying hdc. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeBeginPathImpl(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -672,7 +672,7 @@ The CancelDC function cancels any pending operation on the specified device cont
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the DC. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCancelDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -719,12 +719,12 @@ The ChoosePixelFormat function attempts to match an appropriate pixel format sup
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Specifies the device context that the function examines to determine the best match for the pixel format descriptor pointed to by ppfd . |
-| 1 | `ppfd` | `const void*` | `in` | `8/4B` | Pointer to a PIXELFORMATDESCRIPTOR structure that specifies the requested pixel format. In this context, the members of the PIXELFORMATDESCRIPTOR structure that ppfd points to are used as follows: |
+| 1 | `ppfd` | `const PIXELFORMATDESCRIPTOR*` | `in` | `8/4B` | Pointer to a PIXELFORMATDESCRIPTOR structure that specifies the requested pixel format. In this context, the members of the PIXELFORMATDESCRIPTOR structure that ppfd points to are used as follows: |
 
 - **Returns:** If the function succeeds, the return value is a pixel format index (one-based) that is the closest match to the given pixel format descriptor. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_SOME_NOT_MAPPED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_SUCH_FILE`, `STATUS_INVALID_THREAD`, `STATUS_NO_APPLICATION_PACKAGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeChoosePixelFormat(HDC hdc, const PIXELFORMATDESCRIPTOR* ppfd);
+const auto res = CbNt::Layers::Gdi32Full::InvokeChoosePixelFormat(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -753,7 +753,7 @@ The Chord function draws a chord (a region bounded by the intersection of an ell
 | 8 | `y4` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical coordinates, of the endpoint of the radial defining the end of the chord. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeChord(nullptr, 0, 0, 0, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -777,7 +777,7 @@ Clears bitmap attributes within the Win32 GDI subsystem; delegates to `win32u!Nt
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HGDIOBJ`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeClearBitmapAttributes(0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -846,7 +846,7 @@ The CloseFigure function closes an open figure in a path. In `gdi32full.dll`, it
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context in which the figure will be closed. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCloseFigure(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -869,7 +869,7 @@ Closes figure impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`,
 | 0 | `hdc` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying hdc. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCloseFigureImpl(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -969,7 +969,7 @@ The CombineTransform function concatenates two world-space to page-space transfo
 | 2 | `xform2` | `const XFORM*` | `in` | `8/4B` | A pointer to an XFORM structure that specifies the second transformation. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCombineTransform(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1135,12 +1135,12 @@ The CreateBrushIndirect function creates a logical brush that has the specified 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `plbrush` | `const void*` | `in` | `8/4B` | A pointer to a LOGBRUSH structure that contains information about the brush. |
+| 0 | `plbrush` | `const LOGBRUSH*` | `in` | `8/4B` | A pointer to a LOGBRUSH structure that contains information about the brush. |
 
 - **Returns:** If the function succeeds, the return value identifies a logical brush. If the function fails, the return value is NULL .
 - **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeCreateBrushIndirect(const LOGBRUSH* plbrush);
+const auto res = CbNt::Layers::Gdi32Full::InvokeCreateBrushIndirect(nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1182,7 +1182,7 @@ The CreateColorSpace function creates a logical color space. In `gdi32full.dll`,
 | 0 | `lcs` | `void*` | `in` | `8/4B` | Pointer to the LOGCOLORSPACE data structure. |
 
 - **Returns:** If this function succeeds, the return value is a handle that identifies a color space. If this function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateColorSpaceW(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1254,7 +1254,7 @@ The CreateDC function creates a device context (DC) for a device using the speci
 | 3 | `pdm` | `const DEVMODEA*` | `in` | `8/4B` | A pointer to a DEVMODE structure containing device-specific initialization data for the device driver. |
 
 - **Returns:** If the function succeeds, the return value is the handle to a DC for the specified device. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateDCA("", "", "", nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1333,7 +1333,7 @@ The CreateDC function creates a device context (DC) for a device using the speci
 | 3 | `pdm` | `const DEVMODEW*` | `in` | `8/4B` | A pointer to a DEVMODE structure containing device-specific initialization data for the device driver. |
 
 - **Returns:** If the function succeeds, the return value is the handle to a DC for the specified device. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateDCW(L"", L"", L"", nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1804,7 +1804,7 @@ The CreateHalftonePalette function creates a halftone palette for the specified 
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a logical halftone palette. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateHalftonePalette(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1878,7 +1878,7 @@ The CreateIC function creates an information context for the specified device. T
 | 3 | `pdm` | `const DEVMODEW*` | `in` | `8/4B` | A pointer to a DEVMODE structure containing device-specific initialization data for the device driver. |
 
 - **Returns:** If the function succeeds, the return value is the handle to an information context. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateICW(L"", L"", L"", nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -2015,12 +2015,12 @@ The CreatePenIndirect function creates a logical cosmetic pen that has the style
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `plpen` | `const void*` | `in` | `8/4B` | Pointer to a LOGPEN structure that specifies the pen's style, width, and color. |
+| 0 | `plpen` | `const LOGPEN*` | `in` | `8/4B` | Pointer to a LOGPEN structure that specifies the pen's style, width, and color. |
 
 - **Returns:** If the function succeeds, the return value is a handle that identifies a logical cosmetic pen. If the function fails, the return value is NULL .
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeCreatePenIndirect(const LOGPEN* plpen);
+const auto res = CbNt::Layers::Gdi32Full::InvokeCreatePenIndirect(nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2069,7 +2069,7 @@ The CreateRectRgn function creates a rectangular region. In `gdi32full.dll`, it 
 | 3 | `y2` | `std::int32_t` | `in` | `4/4B` | Specifies the y-coordinate of the lower-right corner of the region in logical units. |
 
 - **Returns:** If the function succeeds, the return value is the handle to the region. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateRectRgn(0, 0, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -2202,7 +2202,7 @@ Creates session mapped dib section within the Win32 GDI subsystem; delegates to 
 | 4 | `offset` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying offset. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeCreateSessionMappedDIBSection(nullptr, nullptr, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2249,7 +2249,7 @@ The DPtoLP function converts device coordinates into logical coordinates. The co
 | 2 | `c` | `std::int32_t` | `in` | `4/4B` | The number of points in the array. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDPtoLP(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2272,7 +2272,7 @@ The DeleteColorSpace function removes and destroys a specified color space.
 | 0 | `hcs` | `HCOLORSPACE` | `in` | `8/4B` | Specifies the handle to a color space to delete. |
 
 - **Returns:** If this function succeeds, the return value is TRUE . If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDeleteColorSpace(HCOLORSPACE{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2293,7 +2293,7 @@ The DeleteDC function deletes the specified device context (DC). (Forwarded dire
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDeleteDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2338,7 +2338,7 @@ The DeleteEnhMetaFile function deletes an enhanced-format metafile or an enhance
 | 0 | `hmf` | `HENHMETAFILE` | `in` | `8/4B` | A handle to an enhanced metafile. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDeleteEnhMetaFile(HENHMETAFILE{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2384,7 +2384,7 @@ The DeleteMetaFile function deletes a Windows-format metafile or Windows-format 
 | 0 | `hmf` | `HMETAFILE` | `in` | `8/4B` | A handle to a Windows-format metafile. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDeleteMetaFile(HMETAFILE{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2407,12 +2407,12 @@ The DescribePixelFormat function obtains information about the pixel format iden
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Specifies the device context. |
 | 1 | `iPixelFormat` | `std::int32_t` | `in` | `4/4B` | Index that specifies the pixel format. The pixel formats that a device context supports are identified by positive one-based integer indexes. |
 | 2 | `nBytes` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the structure pointed to by ppfd . The DescribePixelFormat function stores no more than nBytes bytes of data to that structure. Set this value to sizeof ( PIXELFORMATDESCRIPTOR ). |
-| 3 | `ppfd` | `void*` | `in` | `8/4B` | Pointer to a PIXELFORMATDESCRIPTOR structure whose members the function sets with pixel format data. |
+| 3 | `ppfd` | `PIXELFORMATDESCRIPTOR*` | `in` | `8/4B` | Pointer to a PIXELFORMATDESCRIPTOR structure whose members the function sets with pixel format data. |
 
 - **Returns:** If the function succeeds, the return value is the maximum pixel format index of the device context.
 - **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_SOME_NOT_MAPPED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_SUCH_FILE`, `STATUS_INVALID_THREAD`, `STATUS_NO_APPLICATION_PACKAGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeDescribePixelFormat(HDC hdc, std::int32_t iPixelFormat, std::uint32_t nBytes, PIXELFORMATDESCRIPTOR* ppfd);
+const auto res = CbNt::Layers::Gdi32Full::InvokeDescribePixelFormat(nullptr, 0, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -2436,7 +2436,7 @@ Executes Win32 GDI subsystem `device capabilities ex a` operation in `gdi32full.
 | 5 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDeviceCapabilitiesExA("", "", "", 0, "", nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2462,7 +2462,7 @@ The DrawEscape function provides drawing capabilities of the specified video dis
 | 3 | `in` | `const char*` | `in` | `8/4B` | A pointer to the input structure required for the specified escape. |
 
 - **Returns:** If the function is successful, the return value is greater than zero except for the QUERYESCSUPPORT draw escape, which checks for implementation only. If the escape is not implemented, the return value is zero. If an error occurred, the return value is less than zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDrawEscape(nullptr, 0, 0, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2481,7 +2481,7 @@ Executes Desktop Window Manager `created bitmap remoting output` operation in `g
 - **Signature:** `std::uintptr_t CBNT_WINAPI DwmCreatedBitmapRemotingOutput()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDwmCreatedBitmapRemotingOutput();
 if (res.has_value()) { /* consume *res */ }
@@ -2507,7 +2507,7 @@ Retrieves dirty rgn impl within the Desktop Window Manager; delegates to `gdi32!
 | 4 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeDwmGetDirtyRgnImpl(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2534,7 +2534,7 @@ The Ellipse function draws an ellipse. The center of the ellipse is the center o
 | 4 | `bottom` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical coordinates, of the lower-right corner of the bounding rectangle. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEllipse(nullptr, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2555,7 +2555,7 @@ The EndDoc function ends a print job. In `gdi32full.dll`, it accepts 1 parameter
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context for the print job. |
 
 - **Returns:** If the function succeeds, the return value is greater than zero. If the function fails, the return value is less than or equal to zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEndDoc(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2578,7 +2578,7 @@ Completes doc impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`,
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEndDocImpl(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2600,7 +2600,7 @@ Completes form page within the Win32 GDI subsystem; delegates to `gdi32full!Inte
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEndFormPage(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2622,7 +2622,7 @@ The EndPage function notifies the device that the application has finished writi
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context for the print job. |
 
 - **Returns:** If the function succeeds, the return value is greater than zero. If the function fails, the return value is less than or equal to zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEndPage(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2644,7 +2644,7 @@ Completes page impl within the Win32 GDI subsystem; delegates to `gdi32full!Inte
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEndPageImpl(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2666,7 +2666,7 @@ The EndPath function closes a path bracket and selects the path defined by the b
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context into which the new path is selected. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEndPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2689,7 +2689,7 @@ Completes path impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`
 | 0 | `hdc` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying hdc. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEndPathImpl(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2885,7 +2885,7 @@ The EngDeletePalette function sends a request to GDI to delete the specified pal
 | 0 | `hpal` | `HPALETTE` | `in` | `8/4B` | Handle to the palette to be deleted. This handle is supplied by EngCreatePalette . |
 
 - **Returns:** The return value is TRUE if the function is successful; otherwise, it returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngDeletePalette(HPALETTE{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2930,7 +2930,7 @@ The EngDeleteSurface function deletes the specified surface. In `gdi32full.dll`,
 | 0 | `hsurf` | `void*` | `in` | `8/4B` | Handle to the surface to delete. This handle can be an HSURF or HBM. |
 
 - **Returns:** EngDeleteSurface returns TRUE if it is successful in deleting the surface. Otherwise, it returns FALSE and an error code is logged.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngDeleteSurface(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3002,7 +3002,7 @@ The EngGetCurrentCodePage function returns the system's default OEM and ANSI cod
 | 1 | `ansiCodePage` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a USHORT that receives the system's default ANSI code page. |
 
 - **Returns:** None
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeEngGetCurrentCodePage(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -3024,7 +3024,7 @@ The EngGetDriverName function returns the name of the driver's DLL. In `gdi32ful
 | 0 | `hdev` | `void*` | `in` | `8/4B` | Handle to the device. This is the GDI handle received by the driver as the hdev parameter for DrvCompletePDEV . |
 
 - **Returns:** EngGetDriverName returns a pointer to the null-terminated string buffer in which the name of the driver's DLL is specified. The system obtains and stores the driver's name from the DRIVER_INFO_2 structure when the driver is first installed through the Win32 AddPrinterDriver routine.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngGetDriverName(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3047,7 +3047,7 @@ The EngGetPrinterDataFileName function retrieves the string name of the printer'
 | 0 | `hdev` | `void*` | `in` | `8/4B` | Handle to the device. This is the GDI handle received by the driver as the hdev parameter for DrvCompletePDEV . |
 
 - **Returns:** EngGetPrinterDataFileName returns a pointer to the null-terminated string buffer in which the name of the printer's data file is specified.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngGetPrinterDataFileName(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -3093,7 +3093,7 @@ The EngMultiByteToUnicodeN function converts the specified ANSI source string in
 | 0 | `unicodeString` | `wchar_t*` | `out` | `8/4B` | Pointer to the buffer that receives the resultant Unicode string. |
 | 1 | `maxBytesInUnicodeString` | `std::uint32_t` | `in` | `4/4B` | Supplies the maximum number of bytes to be written to UnicodeString. If this value is too small, causing UnicodeString to be a truncated equivalent of MultiByteString , no error condition results. |
 | 2 | `bytesInUnicodeString` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer to a ULONG that receives the number of bytes written to UnicodeString . |
-| 3 | `multiByteString` | `const void*` | `in` | `8/4B` | Pointer to the ANSI source string that is to be converted to Unicode. |
+| 3 | `multiByteString` | `const char*` | `in` | `8/4B` | Pointer to the ANSI source string that is to be converted to Unicode. |
 | 4 | `bytesInMultiByteString` | `std::uint32_t` | `in` | `4/4B` | Specifies the number of bytes in MultiByteString. |
 
 - **Returns:** None
@@ -3101,7 +3101,7 @@ The EngMultiByteToUnicodeN function converts the specified ANSI source string in
 ```cpp
     wchar_t unicodeStringBuf[64]{};
     std::uint32_t bytesInUnicodeStringVal{};
-if (auto res = CbNt::Layers::Gdi32Full::InvokeEngMultiByteToUnicodeN(wchar_t* unicodeString, std::uint32_t maxBytesInUnicodeString, std::uint32_t* bytesInUnicodeString, const char* multiByteString, std::uint32_t bytesInMultiByteString); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::Gdi32Full::InvokeEngMultiByteToUnicodeN(unicodeStringBuf, 0U, &bytesInUnicodeStringVal, nullptr, 0U); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `gdi32full!EngMultiByteToWideChar`
@@ -3149,7 +3149,7 @@ Build 26340 `Win32 GDI subsystem` constant-return stub for `eng query emf info` 
 | 1 | `pEMFInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing emf info storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEngQueryEMFInfo(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3213,7 +3213,7 @@ The EngUnicodeToMultiByteN function converts the specified Unicode string into a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `multiByteString` | `const void*` | `out` | `8/4B` | Pointer to the buffer that receives the resultant ANSI string. |
+| 0 | `multiByteString` | `char*` | `out` | `8/4B` | Pointer to the buffer that receives the resultant ANSI string. |
 | 1 | `maxBytesInMultiByteString` | `std::uint32_t` | `in` | `4/4B` | Specifies the maximum number of bytes to be written to MultiByteString. If this value is too small, causing MultiByteString to be a truncated equivalent of UnicodeString , then no error condition results. |
 | 2 | `bytesInMultiByteString` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer to a ULONG that receives the number of bytes written to MultiByteString . |
 | 3 | `unicodeString` | `wchar_t*` | `in` | `8/4B` | Pointer to the Unicode source string that is to be converted to ANSI. |
@@ -3224,7 +3224,7 @@ The EngUnicodeToMultiByteN function converts the specified Unicode string into a
 ```cpp
     std::uint32_t bytesInMultiByteStringVal{};
     wchar_t unicodeStringBuf[64]{};
-if (auto res = CbNt::Layers::Gdi32Full::InvokeEngUnicodeToMultiByteN(char* multiByteString, std::uint32_t maxBytesInMultiByteString, std::uint32_t* bytesInMultiByteString, wchar_t* unicodeString, std::uint32_t bytesInUnicodeString); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::Gdi32Full::InvokeEngUnicodeToMultiByteN(nullptr, 0U, &bytesInMultiByteStringVal, unicodeStringBuf, 0U); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `gdi32full!EngWideCharToMultiByte`
@@ -3276,7 +3276,7 @@ The EnumEnhMetaFile function enumerates the records within an enhanced-format me
 | 4 | `rect` | `const RECT*` | `in` | `8/4B` | A pointer to a RECT structure that specifies the coordinates, in logical units, of the picture's upper-left and lower-right corners. |
 
 - **Returns:** If the callback function successfully enumerates all the records in the enhanced metafile, the return value is nonzero. If the callback function does not successfully enumerate all the records in the enhanced metafile, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumEnhMetaFile(nullptr, HENHMETAFILE{}, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3301,7 +3301,7 @@ The EnumFontFamilies function enumerates the fonts in a specified font family th
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | A pointer to application-supplied data. The data is passed to the callback function along with the font information. |
 
 - **Returns:** The return value is the last value returned by the callback function. Its meaning is implementation specific.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumFontFamiliesA(nullptr, "", nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3327,7 +3327,7 @@ The EnumFontFamiliesEx function enumerates all uniquely-named fonts in the syste
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter is not used and must be zero. |
 
 - **Returns:** The return value is the last value returned by the callback function. This value depends on which font families are available for the specified device.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumFontFamiliesExA(nullptr, nullptr, nullptr, 0LL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3353,7 +3353,7 @@ The EnumFontFamiliesEx function enumerates all uniquely-named fonts in the syste
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter is not used and must be zero. |
 
 - **Returns:** The return value is the last value returned by the callback function. This value depends on which font families are available for the specified device.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumFontFamiliesExW(nullptr, nullptr, nullptr, 0LL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3378,7 +3378,7 @@ The EnumFontFamilies function enumerates the fonts in a specified font family th
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | A pointer to application-supplied data. The data is passed to the callback function along with the font information. |
 
 - **Returns:** The return value is the last value returned by the callback function. Its meaning is implementation specific.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumFontFamiliesW(nullptr, L"", nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3403,7 +3403,7 @@ The EnumFonts function enumerates the fonts available on a specified device. For
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | A pointer to any application-defined data. The data is passed to the callback function along with the font information. |
 
 - **Returns:** The return value is the last value returned by the callback function. Its meaning is defined by the application.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumFontsA(nullptr, "", nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3428,7 +3428,7 @@ The EnumFonts function enumerates the fonts available on a specified device. For
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | A pointer to any application-defined data. The data is passed to the callback function along with the font information. |
 
 - **Returns:** The return value is the last value returned by the callback function. Its meaning is defined by the application.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumFontsW(nullptr, L"", nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3452,7 +3452,7 @@ The EnumICMProfiles function enumerates the different output color profiles that
 | 2 | `param` | `std::intptr_t` | `in` | `8/4B` | Data supplied by the application that is passed to the callback function along with the color profile information. |
 
 - **Returns:** This function returns zero if the application interrupted the enumeration. The return value is -1 if there are no color profiles to enumerate. Otherwise, the return value is the last value returned by the callback function.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumICMProfilesA(nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3476,7 +3476,7 @@ The EnumICMProfiles function enumerates the different output color profiles that
 | 2 | `param` | `std::intptr_t` | `in` | `8/4B` | Data supplied by the application that is passed to the callback function along with the color profile information. |
 
 - **Returns:** This function returns zero if the application interrupted the enumeration. The return value is -1 if there are no color profiles to enumerate. Otherwise, the return value is the last value returned by the callback function.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumICMProfilesW(nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3501,7 +3501,7 @@ The EnumMetaFile function enumerates the records within a Windows-format metafil
 | 3 | `param` | `std::intptr_t` | `in, opt` | `8/4B` | Pointer to optional data. |
 
 - **Returns:** If the callback function successfully enumerates all the records in the Windows-format metafile, the return value is nonzero. If the callback function does not successfully enumerate all the records in the Windows-format metafile, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEnumMetaFile(nullptr, HMETAFILE{}, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3580,7 +3580,7 @@ Executes Win32 GDI subsystem `eudc load link w` operation in `gdi32full.dll` (UT
 | 3 | `fontLinkDefaultChar` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying font link default char. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEudcLoadLinkW(L"", L"", 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3604,7 +3604,7 @@ Executes Win32 GDI subsystem `eudc unload link w` operation in `gdi32full.dll` (
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeEudcUnloadLinkW(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3631,7 +3631,7 @@ The ExcludeClipRect function creates a new clipping region that consists of the 
 | 4 | `bottom` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical units, of the lower-right corner of the rectangle. |
 
 - **Returns:** The return value specifies the new clipping region's complexity; it can be one of the following values.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeExcludeClipRect(nullptr, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3653,14 +3653,14 @@ The ExtCreatePen function creates a logical cosmetic or geometric pen that has t
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `iPenStyle` | `std::uint32_t` | `in` | `4/4B` | A combination of type, style, end cap, and join attributes. The values from each category are combined by using the bitwise OR operator ( \| ). |
 | 1 | `cWidth` | `std::uint32_t` | `in` | `4/4B` | The width of the pen. If the dwPenStyle parameter is PS_GEOMETRIC, the width is given in logical units. If dwPenStyle is PS_COSMETIC, the width must be set to 1. |
-| 2 | `plbrush` | `const void*` | `in` | `8/4B` | A pointer to a LOGBRUSH structure. If dwPenStyle is PS_COSMETIC, the lbColor member specifies the color of the pen and the lpStyle member must be set to BS_SOLID. |
+| 2 | `plbrush` | `const LOGBRUSH*` | `in` | `8/4B` | A pointer to a LOGBRUSH structure. If dwPenStyle is PS_COSMETIC, the lbColor member specifies the color of the pen and the lpStyle member must be set to BS_SOLID. |
 | 3 | `cStyle` | `std::uint32_t` | `in` | `4/4B` | The length, in DWORD units, of the lpStyle array. This value must be zero if dwPenStyle is not PS_USERSTYLE. The style count is limited to 16. |
 | 4 | `pstyle` | `const std::uint32_t*` | `in` | `8/4B` | A pointer to an array. The first value specifies the length of the first dash in a user-defined style, the second value specifies the length of the first space, and so on. |
 
 - **Returns:** If the function succeeds, the return value is a handle that identifies a logical pen. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeExtCreatePen(std::uint32_t iPenStyle, std::uint32_t cWidth, const LOGBRUSH* plbrush, std::uint32_t cStyle, const std::uint32_t* pstyle);
+const auto res = CbNt::Layers::Gdi32Full::InvokeExtCreatePen(0U, 0U, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3714,7 +3714,7 @@ The ExtFloodFill function fills an area of the display surface with the current 
 | 4 | `type` | `std::uint32_t` | `in` | `4/4B` | The type of fill operation to be performed. This parameter must be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeExtFloodFill(nullptr, 0, 0, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3768,7 +3768,7 @@ The ExtTextOut function draws text using the currently selected font, background
 | 7 | `dx` | `const std::int32_t*` | `in, opt` | `8/4B` | A pointer to an optional array of values that indicate the distance between origins of adjacent character cells. For example, lpDx[ i ] logical units separate the origins of character cell i and character cell i + 1. |
 
 - **Returns:** If the string is drawn, the return value is nonzero. However, if the ANSI version of ExtTextOut is called with ETO_GLYPH_INDEX, the function returns TRUE even though the function does nothing. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeExtTextOutA(nullptr, 0, 0, 0U, nullptr, "", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3797,7 +3797,7 @@ Executes Kernel Executive `t text out a impl` operation in `gdi32full.dll`; dele
 | 7 | `inputInts` | `const std::int32_t*` | `in` | `8/4B` | Read-only pointer (`const std::int32_t*`) supplying input ints input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeExtTextOutAImpl(nullptr, 0, 0, 0U, nullptr, "", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3826,7 +3826,7 @@ The ExtTextOut function draws text using the currently selected font, background
 | 7 | `dx` | `const std::int32_t*` | `in, opt` | `8/4B` | A pointer to an optional array of values that indicate the distance between origins of adjacent character cells. For example, lpDx[ i ] logical units separate the origins of character cell i and character cell i + 1. |
 
 - **Returns:** If the string is drawn, the return value is nonzero. However, if the ANSI version of ExtTextOut is called with ETO_GLYPH_INDEX, the function returns TRUE even though the function does nothing. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeExtTextOutW(nullptr, 0, 0, 0U, nullptr, L"", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3879,7 +3879,7 @@ The FillPath function closes any open figures in the current path and fills the 
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to a device context that contains a valid path. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeFillPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3902,7 +3902,7 @@ Fills path impl within the Win32 GDI subsystem; delegates to `gdi32!pldcGet`, `g
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeFillPathImpl(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3927,7 +3927,7 @@ The FillRgn function fills a region by using the specified brush. In `gdi32full.
 | 2 | `hbr` | `HBRUSH` | `in` | `8/4B` | Handle to the brush to be used to fill the region. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeFillRgn(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3951,7 +3951,7 @@ Build 26340 `Win32 GDI subsystem` constant-return stub for `fix brush org ex` in
 | 3 | `ptl` | `POINT*` | `in` | `8/4B` | Pointer (`POINT*`) referencing ptl storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeFixBrushOrgEx(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3974,7 +3974,7 @@ The FlattenPath function transforms any curves in the path that is selected into
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to a DC that contains a valid path. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeFlattenPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4000,7 +4000,7 @@ The FloodFill function fills an area of the display surface with the current bru
 | 3 | `color` | `std::uint32_t` | `in` | `4/4B` | The color of the boundary or the area to be filled. To create a COLORREF color value, use the RGB macro. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeFloodFill(nullptr, 0, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4023,7 +4023,7 @@ Executes Win32 GDI subsystem `font is linked` operation in `gdi32full.dll`; dele
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeFontIsLinked(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4050,7 +4050,7 @@ The FrameRgn function draws a border around the specified region by using the sp
 | 4 | `h` | `std::int32_t` | `in` | `4/4B` | Specifies the height, in logical units, of horizontal brush strokes. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeFrameRgn(nullptr, nullptr, nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4100,7 +4100,7 @@ Adds gls bounds within the GDI graphics; delegates to `win32u!NtGdiSetBoundsRect
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiAddGlsBounds(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4125,7 +4125,7 @@ Adds gls record within the GDI graphics; delegates to `gdi32!pldcGet`, `gdi32ful
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiAddGlsRecord(0U, 0ULL, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4224,7 +4224,7 @@ Cleans cache dc within the GDI graphics; delegates to `gdi32!GdiSetLastError`; p
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiCleanCacheDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4248,7 +4248,7 @@ The GdiComment function copies a comment from a buffer into a specified enhanced
 | 2 | `data` | `const std::uint8_t*` | `in` | `8/4B` | A pointer to the buffer that contains the comment. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiComment(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4273,7 +4273,7 @@ Executes GDI graphics `console text out` operation in `gdi32full.dll`; delegates
 | 3 | `context3` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context3 storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConsoleTextOut(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4295,7 +4295,7 @@ Converts and check dc within the GDI graphics; delegates to `gdi32!pldcGet`, `gd
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `HDC`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertAndCheckDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4316,7 +4316,7 @@ Converts bitmap within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `g
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertBitmap(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4363,7 +4363,7 @@ Converts brush within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gd
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertBrush(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4384,7 +4384,7 @@ Converts dc within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi32
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4407,7 +4407,7 @@ Converts enh meta file within the GDI graphics; delegates to `gdi32full!pvClient
 | 0 | `item` | `HENHMETAFILE` | `in` | `8/4B` | Value parameter (`HENHMETAFILE`) specifying item. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertEnhMetaFile(HENHMETAFILE{});
 if (res.has_value()) { /* consume *res */ }
@@ -4428,7 +4428,7 @@ Converts font within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `gdi
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertFont(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4472,7 +4472,7 @@ Converts palette within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertPalette(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4493,7 +4493,7 @@ Converts region within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`, `g
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiConvertRegion(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4538,7 +4538,7 @@ Creates local enh meta file within the GDI graphics; delegates to `gdi32full!Int
 | 0 | `bitmap` | `HBITMAP` | `in` | `8/4B` | Handle (`HBITMAP`) identifying the target bitmap. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiCreateLocalEnhMetaFile(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4560,7 +4560,7 @@ Creates local meta file pict within the GDI graphics; delegates to `gdi32full!In
 | 0 | `bitmap` | `HBITMAP` | `in` | `8/4B` | Handle (`HBITMAP`) identifying the target bitmap. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiCreateLocalMetaFilePict(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4577,7 +4577,7 @@ Executes GDI graphics `current process spl wow64` operation in `gdi32full.dll`; 
 - **Signature:** `void CBNT_WINAPI GdiCurrentProcessSplWow64()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeGdiCurrentProcessSplWow64(); !res.has_value()) { /* handle load error */ }
 ```
@@ -4597,7 +4597,7 @@ Build 26340 `GDI graphics` constant-return stub for `delete local dc` in `gdi32f
 | 0 | `targetObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing target object storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiDeleteLocalDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4646,7 +4646,7 @@ Executes GDI graphics `describe pixel format` operation in `gdi32full.dll`; dele
 | 3 | `ppfd` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppfd storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiDescribePixelFormat(nullptr, 0, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4663,7 +4663,7 @@ Disables umpd sandboxing within the GDI graphics; invoked by `dxcore!DllMain`, `
 - **Signature:** `void CBNT_WINAPI GdiDisableUMPDSandboxing()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeGdiDisableUMPDSandboxing(); !res.has_value()) { /* handle load error */ }
 ```
@@ -4702,7 +4702,7 @@ Executes GDI graphics `dll initialize wrapper` operation in `gdi32full.dll`; inv
 - **Signature:** `void CBNT_WINAPI GdiDllInitializeWrapper()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeGdiDllInitializeWrapper(); !res.has_value()) { /* handle load error */ }
 ```
@@ -4796,7 +4796,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry1` in `gdi32full.dll` 
 | 1 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry1(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4818,7 +4818,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry10` in `gdi32full.dll`
 | 1 | `pbNewMode` | `std::int32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::int32_t*`) controlling pb new mode behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::int32_t pbNewModeVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry10(nullptr, &pbNewModeVal);
@@ -4841,7 +4841,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry11` in `gdi32full.dll`
 | 1 | `pSurfaceTo` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing surface to storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry11(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4863,7 +4863,7 @@ Executes GDI graphics `entry12` operation in `gdi32full.dll`; invoked by `dxcore
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry12(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -4885,7 +4885,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry14` in `gdi32full.dll`
 | 2 | `bRelease` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying release. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry14(nullptr, nullptr, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4908,7 +4908,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry15` in `gdi32full.dll`
 | 2 | `gammaRamp` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing gamma ramp storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry15(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4931,7 +4931,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry16` in `gdi32full.dll`
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry16(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4962,7 +4962,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry2` in `gdi32full.dll` 
 | 10 | `pvmList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pvm list storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 std::uint32_t pdwFourCCVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry2(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &pdwFourCCVal, nullptr);
@@ -4984,7 +4984,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry3` in `gdi32full.dll` 
 | 0 | `pDirectDrawGlobal` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing direct draw global storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry3(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5006,7 +5006,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry4` in `gdi32full.dll` 
 | 1 | `bPrimarySurface` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying primary surface. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry4(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5027,7 +5027,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry5` in `gdi32full.dll` 
 | 0 | `pSurfaceLocal` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing surface local storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry5(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5049,7 +5049,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry6` in `gdi32full.dll` 
 | 1 | `hWnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry6(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5071,7 +5071,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry7` in `gdi32full.dll` 
 | 1 | `pColorTable` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing color table storage. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry7(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5092,7 +5092,7 @@ Build 26340 `GDI graphics` constant-return stub for `entry8` in `gdi32full.dll` 
 | 0 | `pSurfaceLocal` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing surface local storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiEntry8(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5143,7 +5143,7 @@ Executes GDI graphics `fix up handle` operation in `gdi32full.dll`; delegates to
 | 0 | `fixed` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target fixed. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiFixUpHandle(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5162,7 +5162,7 @@ The GdiFlush function flushes the calling thread's current batch. In `gdi32full.
 - **Signature:** `std::int32_t CBNT_WINAPI GdiFlush()`
 
 - **Returns:** If all functions in the current batch succeed, the return value is nonzero. If not all functions in the current batch succeed, the return value is zero, indicating that at least one function returned an error.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiFlush();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5179,7 +5179,7 @@ The GdiGetBatchLimit function returns the maximum number of function calls that 
 - **Signature:** `std::uint32_t CBNT_WINAPI GdiGetBatchLimit()`
 
 - **Returns:** If the function succeeds, the return value is the batch limit. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetBatchLimit();
 if (res.has_value()) { /* consume *res */ }
@@ -5201,7 +5201,7 @@ Retrieves bitmap bits size within the GDI graphics; delegates to `gdi32full!CJSC
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetBitmapBitsSize(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -5249,7 +5249,7 @@ The GdiGetDC function returns a handle to a printer's device context.
 | 0 | `spoolFileHandle` | `HANDLE` | `in` | `8/4B` | Caller-supplied spool file handle, obtained by a previous call to GdiGetSpoolFileHandle . |
 
 - **Returns:** If the operation succeeds, the function returns a device context handle. Otherwise the function returns NULL .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5274,7 +5274,7 @@ The GdiGetDevmodeForPage function returns DEVMODEW structures for the specified 
 | 3 | `pLastDM` | `void*` | `in` | `8/4B` | Caller-supplied location to receive a pointer to a DEVMODE structure for the page previous to the one specified by dwPageNumber . |
 
 - **Returns:** If the operation succeeds, the function returns TRUE . Otherwise it returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetDevmodeForPage(nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5295,7 +5295,7 @@ Retrieves local brush within the GDI graphics; invoked by `gdi32!GdiConvertBitma
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetLocalBrush(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5316,7 +5316,7 @@ Retrieves local dc within the GDI graphics; invoked by `gdi32!GdiConvertBitmap`,
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetLocalDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5337,7 +5337,7 @@ Retrieves local font within the GDI graphics; invoked by `gdi32!GdiConvertBitmap
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetLocalFont(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5440,7 +5440,7 @@ Retrieves variation store delta within the GDI graphics; delegates to `gdi32full
 | 5 | `codeUnit2` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiGetVariationStoreDelta(0ULL, 0U, 0ULL, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -5490,7 +5490,7 @@ Handles being tracked within the GDI graphics; delegates to `gdi32full!NSInstrum
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiHandleBeingTracked(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5535,7 +5535,7 @@ Tests whether meta file dc within the GDI graphics; delegates to `gdi32!pldcGet`
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiIsMetaFileDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5557,7 +5557,7 @@ Tests whether meta print dc within the GDI graphics; delegates to `gdi32!pldcGet
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiIsMetaPrintDC(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5579,7 +5579,7 @@ Tests whether play metafile dc within the GDI graphics; delegates to `gdi32full!
 | 0 | `hdc` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying hdc. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiIsPlayMetafileDC(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -5601,7 +5601,7 @@ Tests whether screen dc within the GDI graphics; delegates to `user32!GetDC`, `g
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiIsScreenDC(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5666,7 +5666,7 @@ Build 26340 `GDI graphics` constant-return stub for `play dc script` in `gdi32fu
 | 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiPlayDCScript(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5720,7 +5720,7 @@ Build 26340 `GDI graphics` constant-return stub for `play journal` in `gdi32full
 | 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiPlayJournal(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5799,7 +5799,7 @@ Build 26340 `GDI graphics` constant-return stub for `play script` in `gdi32full.
 | 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused7. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiPlayScript(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5909,7 +5909,7 @@ Build 26340 `GDI graphics` constant-return stub for `release local dc` in `gdi32
 | 0 | `targetObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing target object storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiReleaseLocalDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5932,7 +5932,7 @@ The GdiResetDCEMF function resets a printer's device context during playback of 
 | 1 | `pCurrDM` | `void*` | `in` | `8/4B` | Caller-supplied pointer to a DEVMODEW structure, obtained by a previous call to GdiGetDevmodeForPage . |
 
 - **Returns:** If the operation succeeds, the function returns TRUE . Otherwise the function returns FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiResetDCEMF(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5953,7 +5953,7 @@ Build 26340 `GDI graphics` constant-return stub for `set attrs` in `gdi32full.dl
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiSetAttrs(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5976,7 +5976,7 @@ The GdiSetBatchLimit function sets the maximum number of function calls that can
 | 0 | `dw` | `std::uint32_t` | `in` | `4/4B` | Specifies the batch limit to be set. A value of 0 sets the default limit. A value of 1 disables batching. |
 
 - **Returns:** If the function succeeds, the return value is the previous batch limit. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiSetBatchLimit(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6000,7 +6000,7 @@ Updates or configures pixel format within the GDI graphics; delegates to `win32u
 | 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiSetPixelFormat(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6022,7 +6022,7 @@ Updates or configures server attr within the GDI graphics; invoked by `dxcore!Dl
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeGdiSetServerAttr(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6066,7 +6066,7 @@ The GdiStartPageEMF function performs initialization operations for a physical p
 | 0 | `spoolFileHandle` | `HANDLE` | `in` | `8/4B` | Caller-supplied spool file handle, obtained by a previous call to GdiGetSpoolFileHandle . |
 
 - **Returns:** If the operation succeeds, the function returns TRUE . Otherwise the function returns FALSE , and an error code can be obtained by calling GetLastError .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiStartPageEMF(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6083,7 +6083,7 @@ Build 26340 `GDI graphics` constant-return stub for `supports font change event`
 - **Signature:** `std::uintptr_t CBNT_WINAPI GdiSupportsFontChangeEvent()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiSupportsFontChangeEvent();
 if (res.has_value()) { /* consume *res */ }
@@ -6106,7 +6106,7 @@ Swaps buffers within the GDI graphics; delegates to `win32u!NtGdiSwapBuffers`; r
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiSwapBuffers(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6153,7 +6153,7 @@ Tracks h delete within the GDI graphics; delegates to `gdi32full!CGDIHandleLeakT
 | 0 | `hmf` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing hmf storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeGdiTrackHDelete(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -6185,7 +6185,7 @@ The GdiTransparentBlt function performs a bit-block transfer of the color data c
 | 10 | `crTransparent` | `std::uint32_t` | `in` | `4/4B` | The RGB color in the source bitmap to treat as transparent. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiTransparentBlt(nullptr, 0, 0, 0, 0, nullptr, 0, 0, 0, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6207,7 +6207,7 @@ Validates handle within the GDI graphics; delegates to `gdi32full!HANDLE_TO_INDE
 | 0 | `hdc` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiValidateHandle(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6226,7 +6226,7 @@ Waits on for text ready within the GDI graphics; delegates to `win32u!NtGdiWaitF
 - **Signature:** `std::uintptr_t CBNT_WINAPI GdiWaitForTextReady()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGdiWaitForTextReady();
 if (res.has_value()) { /* consume *res */ }
@@ -6243,7 +6243,7 @@ Executes Win32 GDI subsystem `gdit get caller tl storage` operation in `gdi32ful
 - **Signature:** `std::uintptr_t CBNT_WINAPI GditGetCallerTLStorage()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGditGetCallerTLStorage();
 if (res.has_value()) { /* consume *res */ }
@@ -6260,7 +6260,7 @@ Executes Win32 GDI subsystem `gdit pop caller info` operation in `gdi32full.dll`
 - **Signature:** `std::int32_t CBNT_WINAPI GditPopCallerInfo()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGditPopCallerInfo();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6282,7 +6282,7 @@ Executes Win32 GDI subsystem `gdit push caller info` operation in `gdi32full.dll
 | 0 | `retaddr` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing retaddr storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGditPushCallerInfo(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6304,7 +6304,7 @@ The GetArcDirection function retrieves the current arc direction for the specifi
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context. |
 
 - **Returns:** The return value specifies the current arc direction; it can be any one of the following values:
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetArcDirection(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6328,7 +6328,7 @@ The GetAspectRatioFilterEx function retrieves the setting for the current aspect
 | 1 | `size` | `SIZE*` | `out` | `8/4B` | Pointer to a SIZE structure that receives the current aspect-ratio filter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetAspectRatioFilterEx(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6349,7 +6349,7 @@ Retrieves bitmap attributes within the Win32 GDI subsystem; invoked by `gdi32!Ge
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetBitmapAttributes(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6374,7 +6374,7 @@ The GetBitmapBits function copies the bitmap bits of a specified device-dependen
 | 2 | `bits` | `void*` | `out` | `8/4B` | A pointer to a buffer to receive the bitmap bits. The bits are stored as an array of byte values. |
 
 - **Returns:** If the function succeeds, the return value is the number of bytes copied to the buffer. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetBitmapBits(nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6398,7 +6398,7 @@ The GetBitmapDimensionEx function retrieves the dimensions of a compatible bitma
 | 1 | `size` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure to receive the bitmap dimensions. For more information, see Remarks. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetBitmapDimensionEx(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6442,7 +6442,7 @@ The GetBkMode function returns the current background mix mode for a specified d
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context whose background mode is to be returned. |
 
 - **Returns:** If the function succeeds, the return value specifies the current background mix mode, either OPAQUE or TRANSPARENT. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetBkMode(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6467,7 +6467,7 @@ The GetBoundsRect function obtains the current accumulated bounding rectangle fo
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies how the GetBoundsRect function will behave. This parameter can be the following value. |
 
 - **Returns:** The return value specifies the state of the accumulated bounding rectangle; it can be one of the following values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetBoundsRect(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -6488,7 +6488,7 @@ Retrieves brush attributes within the Win32 GDI subsystem; invoked by `gdi32!Get
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetBrushAttributes(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6511,7 +6511,7 @@ The GetBrushOrgEx function retrieves the current brush origin for the specified 
 | 1 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure that receives the brush origin, in device coordinates. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetBrushOrgEx(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6533,12 +6533,12 @@ The GetCharABCWidths function retrieves the widths, in logical units, of consecu
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 | 1 | `wFirst` | `std::uint32_t` | `in` | `4/4B` | The first character in the group of consecutive characters from the current font. |
 | 2 | `wLast` | `std::uint32_t` | `in` | `4/4B` | The last character in the group of consecutive characters from the current font. |
-| 3 | `abc` | `void*` | `out` | `8/4B` | A pointer to an array of ABC structures that receives the character widths, in logical units. This array must contain at least as many ABC structures as there are characters in the range specified by the uFirstChar and uLastChar parameters. |
+| 3 | `abc` | `ABC*` | `out` | `8/4B` | A pointer to an array of ABC structures that receives the character widths, in logical units. This array must contain at least as many ABC structures as there are characters in the range specified by the uFirstChar and uLastChar parameters. |
 
 - **Returns:** If the function succeeds, the return value is nonzero If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsA(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, ABC* abc);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsA(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6561,7 +6561,7 @@ The GetCharABCWidthsFloat function retrieves the widths, in logical units, of co
 | 3 | `abc` | `void*` | `out` | `8/4B` | Pointer to an array of ABCFLOAT structures that receives the character widths, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsFloatA(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6588,7 +6588,7 @@ Retrieves char abc widths float i within the Win32 GDI subsystem; delegates to `
 | 4 | `abcFloat` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing abc float storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsFloatI(nullptr, 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6613,7 +6613,7 @@ The GetCharABCWidthsFloat function retrieves the widths, in logical units, of co
 | 3 | `abc` | `void*` | `out` | `8/4B` | Pointer to an array of ABCFLOAT structures that receives the character widths, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsFloatW(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6637,12 +6637,12 @@ The GetCharABCWidthsI function retrieves the widths, in logical units, of consec
 | 1 | `giFirst` | `std::uint32_t` | `in` | `4/4B` | The first glyph index in the group of consecutive glyph indices from the current font. This parameter is only used if the pgi parameter is NULL . |
 | 2 | `cgi` | `std::uint32_t` | `in` | `4/4B` | The number of glyph indices. |
 | 3 | `pgi` | `std::uint16_t*` | `in` | `8/4B` | A pointer to an array that contains glyph indices. If this parameter is NULL , the giFirst parameter is used instead. The cgi parameter specifies the number of glyph indices in this array. |
-| 4 | `pabc` | `void*` | `out` | `8/4B` | A pointer to an array of ABC structures that receives the character widths, in logical units. This array must contain at least as many ABC structures as there are glyph indices specified by the cgi parameter. |
+| 4 | `pabc` | `ABC*` | `out` | `8/4B` | A pointer to an array of ABC structures that receives the character widths, in logical units. This array must contain at least as many ABC structures as there are glyph indices specified by the cgi parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsI(HDC hdc, std::uint32_t giFirst, std::uint32_t cgi, std::uint16_t* pgi, ABC* pabc);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsI(nullptr, 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6662,12 +6662,12 @@ The GetCharABCWidths function retrieves the widths, in logical units, of consecu
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 | 1 | `wFirst` | `std::uint32_t` | `in` | `4/4B` | The first character in the group of consecutive characters from the current font. |
 | 2 | `wLast` | `std::uint32_t` | `in` | `4/4B` | The last character in the group of consecutive characters from the current font. |
-| 3 | `abc` | `void*` | `out` | `8/4B` | A pointer to an array of ABC structures that receives the character widths, in logical units. This array must contain at least as many ABC structures as there are characters in the range specified by the uFirstChar and uLastChar parameters. |
+| 3 | `abc` | `ABC*` | `out` | `8/4B` | A pointer to an array of ABC structures that receives the character widths, in logical units. This array must contain at least as many ABC structures as there are characters in the range specified by the uFirstChar and uLastChar parameters. |
 
 - **Returns:** If the function succeeds, the return value is nonzero If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsW(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, ABC* abc);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsW(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6690,7 +6690,7 @@ The GetCharWidth32 function retrieves the widths, in logical coordinates, of con
 | 3 | `buffer` | `std::int32_t*` | `out` | `8/4B` | A pointer to a buffer that receives the character widths, in logical coordinates. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t bufferVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidth32A(nullptr, 0U, 0U, &bufferVal);
@@ -6716,7 +6716,7 @@ The GetCharWidth32 function retrieves the widths, in logical coordinates, of con
 | 3 | `buffer` | `std::int32_t*` | `out` | `8/4B` | A pointer to a buffer that receives the character widths, in logical coordinates. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t bufferVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidth32W(nullptr, 0U, 0U, &bufferVal);
@@ -6742,7 +6742,7 @@ The GetCharWidth function retrieves the widths, in logical coordinates, of conse
 | 3 | `buffer` | `std::int32_t*` | `out` | `8/4B` | A pointer to a buffer that receives the character widths, in logical coordinates. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t bufferVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthA(nullptr, 0U, 0U, &bufferVal);
@@ -6765,12 +6765,12 @@ The GetCharWidthFloat function retrieves the fractional widths of consecutive ch
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 | 1 | `iFirst` | `std::uint32_t` | `in` | `4/4B` | The code point of the first character in the group of consecutive characters. |
 | 2 | `iLast` | `std::uint32_t` | `in` | `4/4B` | The code point of the last character in the group of consecutive characters. |
-| 3 | `buffer` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the character widths, in logical units. |
+| 3 | `buffer` | `float*` | `out` | `8/4B` | A pointer to a buffer that receives the character widths, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthFloatA(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, float* buffer);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthFloatA(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6790,12 +6790,12 @@ The GetCharWidthFloat function retrieves the fractional widths of consecutive ch
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 | 1 | `iFirst` | `std::uint32_t` | `in` | `4/4B` | The code point of the first character in the group of consecutive characters. |
 | 2 | `iLast` | `std::uint32_t` | `in` | `4/4B` | The code point of the last character in the group of consecutive characters. |
-| 3 | `buffer` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the character widths, in logical units. |
+| 3 | `buffer` | `float*` | `out` | `8/4B` | A pointer to a buffer that receives the character widths, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthFloatW(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, float* buffer);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthFloatW(nullptr, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6820,7 +6820,7 @@ The GetCharWidthI function retrieves the widths, in logical coordinates, of cons
 | 4 | `piWidths` | `std::int32_t*` | `out` | `8/4B` | A pointer to a buffer that receives the widths, in logical coordinates. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 std::int32_t piWidthsVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthI(nullptr, 0U, 0U, nullptr, &piWidthsVal);
@@ -6846,7 +6846,7 @@ The GetCharWidth function retrieves the widths, in logical coordinates, of conse
 | 3 | `buffer` | `std::int32_t*` | `out` | `8/4B` | A pointer to a buffer that receives the character widths, in logical coordinates. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t bufferVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthW(nullptr, 0U, 0U, &bufferVal);
@@ -6926,7 +6926,7 @@ The GetClipBox function retrieves the dimensions of the tightest bounding rectan
 | 1 | `rect` | `RECT*` | `out` | `8/4B` | A pointer to a RECT structure that is to receive the rectangle dimensions, in logical units. |
 
 - **Returns:** If the function succeeds, the return value specifies the clipping box's complexity and can be one of the following values. GetClipBox returns logical coordinates based on the given device context.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetClipBox(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6950,7 +6950,7 @@ Retrieves clip box impl within the Win32 GDI subsystem; delegates to `win32u!NtG
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetClipBoxImpl(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6997,7 +6997,7 @@ Retrieves code page within the Win32 GDI subsystem; delegates to `gdi32!GdiGetEn
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCodePage(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7021,7 +7021,7 @@ The GetColorAdjustment function retrieves the color adjustment values for the sp
 | 1 | `ca` | `const void*` | `out` | `8/4B` | A pointer to a COLORADJUSTMENT structure that receives the color adjustment values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetColorAdjustment(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7043,7 +7043,7 @@ The GetColorSpace function retrieves the handle to the input color space from a 
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Specifies a device context that is to have its input color space handle retrieved. |
 
 - **Returns:** If the function succeeds, the return value is the current input color space handle. If this function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetColorSpace(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7067,7 +7067,7 @@ The GetCurrentObject function retrieves a handle to an object of the specified t
 | 1 | `type` | `std::uint32_t` | `in` | `4/4B` | The object type to be queried. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the specified object. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCurrentObject(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7091,7 +7091,7 @@ The GetCurrentPositionEx function retrieves the current position in logical coor
 | 1 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure that receives the logical coordinates of the current position. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetCurrentPositionEx(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7136,7 +7136,7 @@ Retrieves dc dpi scale value within the Win32 GDI subsystem; delegates to `gdi32
 | 0 | `hdc` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetDCDpiScaleValue(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7160,7 +7160,7 @@ The GetDCOrgEx function retrieves the final translation origin for a specified d
 | 1 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure that receives the final translation origin, in device coordinates. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetDCOrgEx(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7208,7 +7208,7 @@ The GetDIBColorTable function retrieves RGB (red, green, blue) color values from
 | 3 | `prgbq` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives an array of RGBQUAD data structures containing color information from the DIB color table. The buffer must be large enough to contain as many RGBQUAD data structures as the value of cEntries . |
 
 - **Returns:** If the function succeeds, the return value is the number of color table entries that the function retrieves. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetDIBColorTable(nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7260,7 +7260,7 @@ The GetDeviceCaps function retrieves device-specific information for the specifi
 | 1 | `index` | `std::int32_t` | `in` | `4/4B` | The item to be returned. This parameter can be one of the following values. If the hdc parameter is a handle to the DC of an enhanced metafile, the device technology is that of the referenced device as specified to the CreateEnhMetaFile function. |
 
 - **Returns:** The return value specifies the value of the desired item. When nIndex is BITSPIXEL and the device has 15bpp or 16bpp, the return value is 16.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetDeviceCaps(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7283,7 +7283,7 @@ The GetDeviceGammaRamp function gets the gamma ramp on direct color display boar
 | 1 | `ramp` | `void*` | `in` | `8/4B` | Points to a buffer where the function can place the current gamma ramp of the color display board. |
 
 - **Returns:** If this function succeeds, the return value is TRUE . If this function fails, the return value is FALSE . Example
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetDeviceGammaRamp(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7326,7 +7326,7 @@ Retrieves eudc time stamp within the Win32 GDI subsystem; delegates to `win32u!N
 - **Signature:** `std::uintptr_t CBNT_WINAPI GetEUDCTimeStamp()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetEUDCTimeStamp();
 if (res.has_value()) { /* consume *res */ }
@@ -7349,7 +7349,7 @@ Retrieves eudc time stamp ex w within the Win32 GDI subsystem (UTF-16 wide-chara
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetEUDCTimeStampExW(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7395,7 +7395,7 @@ The GetEnhMetaFileBits function retrieves the contents of the specified enhanced
 | 2 | `data` | `std::uint8_t*` | `out` | `8/4B` | A pointer to a buffer that receives the metafile data. The buffer must be sufficiently large to contain the data. If lpbBuffer is NULL , the function returns the size necessary to hold the data. |
 
 - **Returns:** If the function succeeds and the buffer pointer is NULL , the return value is the size of the enhanced metafile, in bytes.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetEnhMetaFileBits(HENHMETAFILE{}, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7466,12 +7466,12 @@ The GetEnhMetaFileHeader function retrieves the record containing the header for
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hemf` | `HENHMETAFILE` | `in` | `8/4B` | A handle to the enhanced metafile for which the header is to be retrieved. |
 | 1 | `nSize` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the buffer to receive the data. Only this many bytes will be copied. |
-| 2 | `enhMetaHeader` | `void*` | `out` | `8/4B` | A pointer to an ENHMETAHEADER structure that receives the header record. If this parameter is NULL , the function returns the size of the header record. |
+| 2 | `enhMetaHeader` | `ENHMETAHEADER*` | `out` | `8/4B` | A pointer to an ENHMETAHEADER structure that receives the header record. If this parameter is NULL , the function returns the size of the header record. |
 
 - **Returns:** If the function succeeds and the structure pointer is NULL , the return value is the size of the record that contains the header; if the structure pointer is a valid pointer, the return value is the number of bytes copied. Otherwise, it is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetEnhMetaFileHeader(HENHMETAFILE hemf, std::uint32_t nSize, ENHMETAHEADER* enhMetaHeader);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetEnhMetaFileHeader(HENHMETAFILE{}, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7539,7 +7539,7 @@ The GetEnhMetaFile function creates a handle that identifies the enhanced-format
 | 0 | `name` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the name of an enhanced metafile. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the enhanced metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetEnhMetaFileW(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -7562,7 +7562,7 @@ Retrieves font assoc status within the Win32 GDI subsystem; delegates to `win32u
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetFontAssocStatus(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -7615,7 +7615,7 @@ Retrieves font data impl within the Win32 GDI subsystem; delegates to `win32u!Nt
 | 4 | `flags3` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags3 behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetFontDataImpl(nullptr, 0U, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7693,7 +7693,7 @@ The GetFontLanguageInfo function returns information about the currently selecte
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to a display device context. |
 
 - **Returns:** The return value identifies characteristics of the currently selected font. The function returns 0 if the font is "normalized" and can be treated as a simple Latin font; it returns GCP_ERROR if an error occurs.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetFontLanguageInfo(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7767,12 +7767,12 @@ The GetFontUnicodeRanges function returns information about which Unicode charac
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
-| 1 | `gs` | `void*` | `out` | `8/4B` | A pointer to a GLYPHSET structure that receives the glyph set information. If this parameter is NULL , the function returns the size of the GLYPHSET structure required to store the information. |
+| 1 | `gs` | `GLYPHSET*` | `out` | `8/4B` | A pointer to a GLYPHSET structure that receives the glyph set information. If this parameter is NULL , the function returns the size of the GLYPHSET structure required to store the information. |
 
 - **Returns:** If the function succeeds, it returns number of bytes written to the GLYPHSET structure or, if the lpgs parameter is NULL , it returns the size of the GLYPHSET structure required to store the information. If the function fails, it returns zero. No extended error information is available.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetFontUnicodeRanges(HDC hdc, GLYPHSET* gs);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetFontUnicodeRanges(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7909,7 +7909,7 @@ Retrieves glyph outline wow within the Win32 GDI subsystem; delegates to `gdi32f
 | 6 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetGlyphOutlineWow(nullptr, 0U, 0U, nullptr, 0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -7931,7 +7931,7 @@ The GetGraphicsMode function retrieves the current graphics mode for the specifi
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value is the current graphics mode. It can be one of the following values. Otherwise, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetGraphicsMode(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7953,7 +7953,7 @@ Retrieves hfont within the Win32 GDI subsystem; delegates to `gdi32!GdiGetEntry`
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetHFONT(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -8004,7 +8004,7 @@ The GetICMProfile function retrieves the file name of the current output color p
 | 2 | `pszFilename` | `wchar_t*` | `out` | `8/4B` | Points to the buffer that receives the path name of the profile. |
 
 - **Returns:** If this function succeeds, the return value is TRUE . It also returns TRUE if the lpszFilename parameter is NULL and the size required for the buffer is copied into lpcbName. If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 std::uint32_t pBufSizeVal{};
 wchar_t pszFilenameBuf[64]{};
@@ -8028,12 +8028,12 @@ The GetKerningPairs function retrieves the character-kerning pairs for the curre
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 | 1 | `nPairs` | `std::uint32_t` | `in` | `4/4B` | The number of pairs in the lpkrnpair array. If the font has more than nNumPairs kerning pairs, the function returns an error. |
-| 2 | `kernPair` | `void*` | `out` | `8/4B` | A pointer to an array of KERNINGPAIR structures that receives the kerning pairs. The array must contain at least as many structures as specified by the nNumPairs parameter. |
+| 2 | `kernPair` | `KERNINGPAIR*` | `out` | `8/4B` | A pointer to an array of KERNINGPAIR structures that receives the kerning pairs. The array must contain at least as many structures as specified by the nNumPairs parameter. |
 
 - **Returns:** If the function succeeds, the return value is the number of kerning pairs returned. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetKerningPairsA(HDC hdc, std::uint32_t nPairs, KERNINGPAIR* kernPair);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetKerningPairsA(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8053,12 +8053,12 @@ The GetKerningPairs function retrieves the character-kerning pairs for the curre
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 | 1 | `nPairs` | `std::uint32_t` | `in` | `4/4B` | The number of pairs in the lpkrnpair array. If the font has more than nNumPairs kerning pairs, the function returns an error. |
-| 2 | `kernPair` | `void*` | `out` | `8/4B` | A pointer to an array of KERNINGPAIR structures that receives the kerning pairs. The array must contain at least as many structures as specified by the nNumPairs parameter. |
+| 2 | `kernPair` | `KERNINGPAIR*` | `out` | `8/4B` | A pointer to an array of KERNINGPAIR structures that receives the kerning pairs. The array must contain at least as many structures as specified by the nNumPairs parameter. |
 
 - **Returns:** If the function succeeds, the return value is the number of kerning pairs returned. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetKerningPairsW(HDC hdc, std::uint32_t nPairs, KERNINGPAIR* kernPair);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetKerningPairsW(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8128,7 +8128,7 @@ The GetLogColorSpace function retrieves the color space definition identified by
 | 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | Specifies the maximum size of the buffer. |
 
 - **Returns:** If this function succeeds, the return value is TRUE. If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetLogColorSpaceW(HCOLORSPACE{}, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8150,7 +8150,7 @@ The GetMapMode function retrieves the current mapping mode. In `gdi32full.dll`, 
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value specifies the mapping mode. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetMapMode(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8196,7 +8196,7 @@ The GetMetaFileBitsEx function retrieves the contents of a Windows-format metafi
 | 2 | `data` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the metafile data. The buffer must be sufficiently large to contain the data. If lpvData is NULL , the function returns the number of bytes required to hold the data. |
 
 - **Returns:** If the function succeeds and the buffer pointer is NULL , the return value is the number of bytes required for the buffer; if the function succeeds and the buffer pointer is a valid pointer, the return value is the number of bytes copied. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetMetaFileBitsEx(HMETAFILE{}, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8218,7 +8218,7 @@ if (res.has_value()) { /* consume *res */ }
 | 0 | `name` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the name of a metafile. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetMetaFileW(L"");
 if (res.has_value()) { /* consume *res */ }
@@ -8242,7 +8242,7 @@ The GetMetaRgn function retrieves the current metaregion for the specified devic
 | 1 | `hrgn` | `HRGN` | `in` | `8/4B` | A handle to an existing region before the function is called. After the function returns, this parameter is a handle to a copy of the current metaregion. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetMetaRgn(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8263,12 +8263,12 @@ The GetMiterLimit function retrieves the miter limit for the specified device co
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context. |
-| 1 | `plimit` | `void*` | `out` | `8/4B` | Pointer to a floating-point value that receives the current miter limit. |
+| 1 | `plimit` | `float*` | `out` | `8/4B` | Pointer to a floating-point value that receives the current miter limit. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetMiterLimit(HDC hdc, float* plimit);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetMiterLimit(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8362,7 +8362,7 @@ The GetObjectType retrieves the type of the specified object. In `gdi32full.dll`
 | 0 | `h` | `HGDIOBJ` | `in` | `8/4B` | A handle to the graphics object. |
 
 - **Returns:** If the function succeeds, the return value identifies the object. This value can be one of the following. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetObjectType(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8387,7 +8387,7 @@ The GetObject function retrieves information for the specified graphics object.
 | 2 | `pv` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the information about the specified graphics object. |
 
 - **Returns:** If the function succeeds, and lpvObject is a valid pointer, the return value is the number of bytes stored into the buffer.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetObjectW(nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8436,7 +8436,7 @@ The GetOutlineTextMetrics function retrieves text metrics for TrueType fonts.
 | 2 | `potm` | `void*` | `out, opt` | `8/4B` | A pointer to an OUTLINETEXTMETRIC structure. If this parameter is NULL , the function returns the size of the buffer required for the retrieved metric data. |
 
 - **Returns:** If the function succeeds, the return value is nonzero or the size of the required buffer. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetOutlineTextMetricsW(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8462,7 +8462,7 @@ The GetPaletteEntries function retrieves a specified range of palette entries fr
 | 3 | `pPalEntries` | `PALETTEENTRY*` | `out` | `8/4B` | A pointer to an array of PALETTEENTRY structures to receive the palette entries. The array must contain at least as many structures as specified by the nEntries parameter. |
 
 - **Returns:** If the function succeeds and the handle to the logical palette is a valid pointer (not NULL ), the return value is the number of entries retrieved from the logical palette.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetPaletteEntries(HPALETTE{}, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8488,7 +8488,7 @@ The GetPath function retrieves the coordinates defining the endpoints of lines a
 | 3 | `cpt` | `std::int32_t` | `in` | `4/4B` | The total number of POINT structures that can be stored in the array pointed to by lpPoints . This value must be the same as the number of bytes that can be placed in the array pointed to by lpTypes . |
 
 - **Returns:** If the nSize parameter is nonzero, the return value is the number of points enumerated. If nSize is 0, the return value is the total number of points in the path (and GetPath writes nothing to the buffers). If nSize is nonzero and is less than the number of points in the path, the return value is 1.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetPath(nullptr, nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8558,7 +8558,7 @@ The GetPolyFillMode function retrieves the current polygon fill mode.
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value specifies the polygon fill mode, which can be one of the following values. If an error occurs, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetPolyFillMode(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8609,7 +8609,7 @@ The GetROP2 function retrieves the foreground mix mode of the specified device c
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value specifies the foreground mix mode. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetROP2(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8634,7 +8634,7 @@ The GetRandomRgn function copies the system clipping region of a specified devic
 | 2 | `i` | `std::int32_t` | `in` | `4/4B` | This parameter must be SYSRGN. |
 
 - **Returns:** If the function succeeds, the return value is 1. If the function fails, the return value is -1. If the region to be retrieved is NULL , the return value is 0. If the function fails or the region to be retrieved is NULL , hrgn is not initialized.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetRandomRgn(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8658,7 +8658,7 @@ The GetRasterizerCaps function returns flags indicating whether TrueType fonts a
 | 1 | `cjBytes` | `std::uint32_t` | `in` | `4/4B` | The number of bytes to be copied into the structure pointed to by the lprs parameter. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetRasterizerCaps(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8678,12 +8678,12 @@ The GetRegionData function fills the specified buffer with data describing a reg
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hrgn` | `HRGN` | `in` | `8/4B` | A handle to the region. |
 | 1 | `nCount` | `std::uint32_t` | `in` | `4/4B` | The size, in bytes, of the *lpRgnData* buffer. |
-| 2 | `rgnData` | `void*` | `out` | `8/4B` | A pointer to a RGNDATA structure that receives the information. The dimensions of the region are in logical units. If this parameter is NULL, then the return value contains the number of bytes needed for the region data. |
+| 2 | `rgnData` | `RGNDATA*` | `out` | `8/4B` | A pointer to a RGNDATA structure that receives the information. The dimensions of the region are in logical units. If this parameter is NULL, then the return value contains the number of bytes needed for the region data. |
 
 - **Returns:** If the function succeeds and *nCount* specifies an adequate number of bytes, then the return value equals the actual number of bytes used (less than or equal to *nCount*).
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetRegionData(HRGN hrgn, std::uint32_t nCount, RGNDATA* rgnData);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetRegionData(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8704,7 +8704,7 @@ Retrieves rel abs within the Win32 GDI subsystem; delegates to `gdi32full!GetDCD
 | 1 | `reserved` | `std::uint32_t` | `in, opt` | `4/4B` | Reserved ABI parameter (`std::uint32_t`); ignored by the retired stub. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetRelAbs(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8727,7 +8727,7 @@ The GetRgnBox function retrieves the bounding rectangle of the specified region.
 | 1 | `rect` | `RECT*` | `out` | `8/4B` | A pointer to a RECT structure that receives the bounding rectangle in logical units. |
 
 - **Returns:** The return value specifies the region's complexity. It can be one of the following values: If the hrgn parameter does not identify a valid region, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetRgnBox(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8750,7 +8750,7 @@ The GetStockObject function retrieves a handle to one of the stock pens, brushes
 | 0 | `i` | `std::int32_t` | `in` | `4/4B` | The type of stock object. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the requested logical object. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetStockObject(0);
 if (res.has_value()) { /* consume *res */ }
@@ -8772,7 +8772,7 @@ The GetStretchBltMode function retrieves the current stretching mode. The stretc
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value is the current stretching mode. This can be one of the following values. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetStretchBltMode(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8825,7 +8825,7 @@ The GetSystemPaletteEntries function retrieves a range of palette entries from t
 | 3 | `pPalEntries` | `PALETTEENTRY*` | `out` | `8/4B` | A pointer to an array of PALETTEENTRY structures to receive the palette entries. The array must contain at least as many structures as specified by the cEntries parameter. |
 
 - **Returns:** If the function succeeds, the return value is the number of entries retrieved from the palette. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetSystemPaletteEntries(nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8848,7 +8848,7 @@ The GetSystemPaletteUse function retrieves the current state of the system (phys
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value is the current state of the system palette. This parameter can be one of the following values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetSystemPaletteUse(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8892,7 +8892,7 @@ The GetTextCharacterExtra function retrieves the current intercharacter spacing 
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value is the current intercharacter spacing, in logical coordinates. If the function fails, the return value is 0x8000000.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextCharacterExtra(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8915,7 +8915,7 @@ Retrieves a character set identifier for the font that is currently selected int
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to a device context. The function obtains a character set identifier for the font that is selected into this device context. |
 
 - **Returns:** If successful, returns a value identifying the character set of the font that is currently selected into the specified device context. For a list of possible values, see *lfCharSet* field of the LOGFONT structure . If the function fails, it returns DEFAULT_CHARSET.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextCharset(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8936,13 +8936,13 @@ Retrieves information about the character set of the font that is currently sele
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle to a device context. The function obtains information about the font that is selected into this device context. |
-| 1 | `sig` | `void*` | `out, opt` | `8/4B` | Pointer to a FONTSIGNATURE data structure that receives font-signature information. |
+| 1 | `sig` | `FONTSIGNATURE*` | `out, opt` | `8/4B` | Pointer to a FONTSIGNATURE data structure that receives font-signature information. |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved; must be set to 0. |
 
 - **Returns:** If successful, returns a value identifying the character set of the font currently selected into the specified device context. For a list of possible values, see *lfCharSet* field of the LOGFONT structure . If the function fails, the return value is DEFAULT_CHARSET.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextCharsetInfo(HDC hdc, FONTSIGNATURE* sig, std::uint32_t dwFlags);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextCharsetInfo(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -9022,7 +9022,7 @@ The GetTextExtentExPointI function retrieves the number of characters in a speci
 | 6 | `size` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the dimensions of the glyph indices array, in logical units. This value cannot be NULL . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t fitVal{};
 std::int32_t dxVal{};
@@ -9084,7 +9084,7 @@ Retrieves text extent ex point w pri within the Win32 GDI subsystem; delegates t
 | 6 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextExtentExPointWPri(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -9109,7 +9109,7 @@ The GetTextExtentPoint32 function computes the width and height of the specified
 | 3 | `psizl` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the dimensions of the string, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextExtentPoint32A(nullptr, "", 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9161,7 +9161,7 @@ The GetTextExtentPoint function computes the width and height of the specified s
 | 3 | `str` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the dimensions of the string, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextExtentPointA(nullptr, "", 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9187,7 +9187,7 @@ The GetTextExtentPointI function computes the width and height of the specified 
 | 3 | `psize` | `SIZE*` | `out` | `8/4B` | Pointer to a SIZE structure that receives the dimensions of the string, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextExtentPointI(nullptr, nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9265,7 +9265,7 @@ Retrieves text face alias w within the Win32 GDI subsystem (UTF-16 wide-characte
 | 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextFaceAliasW(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9290,7 +9290,7 @@ The GetTextFace function retrieves the typeface name of the font that is selecte
 | 2 | `name` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer that receives the typeface name. If this parameter is NULL , the function returns the number of characters in the name, including the terminating null character. |
 
 - **Returns:** If the function succeeds, the return value is the number of characters copied to the buffer. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 wchar_t nameBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextFaceW(nullptr, 0, nameBuf);
@@ -9313,7 +9313,7 @@ The GetTextMetrics function fills the specified buffer with the metrics for the 
 | 1 | `textMetric` | `TEXTMETRICA*` | `out` | `8/4B` | A pointer to the TEXTMETRIC structure that receives the text metrics. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextMetricsA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9388,7 +9388,7 @@ Retrieves transform within the Win32 GDI subsystem; delegates to `win32u!NtGdiGe
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetTransform(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9412,7 +9412,7 @@ The GetViewportExtEx function retrieves the x-extent and y-extent of the current
 | 1 | `size` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the x- and y-extents, in device units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetViewportExtEx(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9435,7 +9435,7 @@ The GetViewportOrgEx function retrieves the x-coordinates and y-coordinates of t
 | 1 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure that receives the coordinates of the origin, in device units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetViewportOrgEx(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9485,7 +9485,7 @@ This function retrieves the x-extent and y-extent of the window for the specifie
 | 1 | `size` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the x- and y-extents in page-space units, that is, logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetWindowExtEx(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9508,7 +9508,7 @@ The GetWindowOrgEx function retrieves the x-coordinates and y-coordinates of the
 | 1 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure that receives the coordinates, in logical units, of the window origin. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetWindowOrgEx(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9532,7 +9532,7 @@ The GetWorldTransform function retrieves the current world-space to page-space t
 | 1 | `xform` | `XFORM*` | `out` | `8/4B` | A pointer to an XFORM structure that receives the current world-space to page-space transformation. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeGetWorldTransform(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9632,7 +9632,7 @@ The IntersectClipRect function creates a new clipping region from the intersecti
 | 4 | `bottom` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical units, of the lower-right corner of the rectangle. |
 
 - **Returns:** The return value specifies the new clipping region's type and can be one of the following values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeIntersectClipRect(nullptr, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9659,7 +9659,7 @@ Intersects clip rect impl within the Win32 GDI subsystem; delegates to `win32u!N
 | 4 | `yd` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying yd. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeIntersectClipRectImpl(nullptr, 0U, 0U, 0U, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9683,7 +9683,7 @@ The InvertRgn function inverts the colors in the specified region. In `gdi32full
 | 1 | `hrgn` | `HRGN` | `in` | `8/4B` | Handle to the region for which colors are inverted. The region's coordinates are presumed to be logical coordinates. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeInvertRgn(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9706,7 +9706,7 @@ Tests whether valid enh meta record within the Win32 GDI subsystem; delegates to
 | 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeIsValidEnhMetaRecord(0ULL, &outValueVal);
@@ -9732,7 +9732,7 @@ Tests whether valid enh meta record off ext within the Win32 GDI subsystem; dele
 | 3 | `bitmapBitsSizeSpecificHeight` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of bitmap bits size specific height. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeIsValidEnhMetaRecordOffExt(nullptr, nullptr, 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9757,7 +9757,7 @@ The LPtoDP function converts logical coordinates into device coordinates. The co
 | 2 | `c` | `std::int32_t` | `in` | `4/4B` | The number of points in the array. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeLPtoDP(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9783,7 +9783,7 @@ The LineDDA function determines which pixels should be highlighted for a line de
 | 5 | `data` | `std::intptr_t` | `in` | `8/4B` | Pointer to the application-defined data. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeLineDDA(0, 0, 0, 0, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9807,7 +9807,7 @@ The LineTo function draws a line from the current position up to, but not includ
 | 2 | `y` | `std::int32_t` | `in` | `4/4B` | Specifies the y-coordinate, in logical units, of the line's ending point. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeLineTo(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9832,7 +9832,7 @@ Executes Win32 GDI subsystem `line to impl` operation in `gdi32full.dll`; delega
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeLineToImpl(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9862,7 +9862,7 @@ Executes Win32 GDI subsystem `lpk draw text ex` operation in `gdi32full.dll`; de
 | 9 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeLpkDrawTextEx(nullptr, 0ULL, 0, L"", 0, 0, 0, 0ULL, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9891,7 +9891,7 @@ Executes Win32 GDI subsystem `lpk ext text out` operation in `gdi32full.dll`; de
 | 8 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t dxVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeLpkExtTextOut(nullptr, 0, 0, 0, nullptr, L"", 0U, &dxVal, 0);
@@ -10021,7 +10021,7 @@ Executes Win32 GDI subsystem `lpk present` operation in `gdi32full.dll`; invoked
 - **Signature:** `void CBNT_WINAPI LpkPresent()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::Gdi32Full::InvokeLpkPresent(); !res.has_value()) { /* handle load error */ }
 ```
@@ -10080,7 +10080,7 @@ Executes Win32 GDI subsystem `lpk use gdi width cache` operation in `gdi32full.d
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeLpkUseGDIWidthCache(nullptr, bufferBuf, 0, 0, 0);
@@ -10162,7 +10162,7 @@ Executes Kernel Memory Manager `rror rgn` operation in `gdi32full.dll`; delegate
 | 1 | `hrgnDst` | `HRGN` | `in` | `8/4B` | Handle (`HRGN`) identifying the target hrgn dst. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeMirrorRgn(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10186,7 +10186,7 @@ Build 26340 `Win32 GDI subsystem` constant-return stub for `moderncore create ic
 | 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeModerncoreCreateICW(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10207,7 +10207,7 @@ Build 26340 `Win32 GDI subsystem` constant-return stub for `moderncore delete dc
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeModerncoreDeleteDC(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10224,7 +10224,7 @@ Build 26340 `Win32 GDI subsystem` constant-return stub for `moderncore gdi init`
 - **Signature:** `std::uintptr_t CBNT_WINAPI ModerncoreGdiInit()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeModerncoreGdiInit();
 if (res.has_value()) { /* consume *res */ }
@@ -10249,7 +10249,7 @@ The ModifyWorldTransform function changes the world transformation for a device 
 | 2 | `mode` | `std::uint32_t` | `in` | `4/4B` | Specifies how the transformation data modifies the current world transformation. This parameter must be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeModifyWorldTransform(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10274,7 +10274,7 @@ The MoveToEx function updates the current position to the specified point and op
 | 3 | `point` | `POINT*` | `out` | `8/4B` | Pointer to a POINT structure that receives the previous current position. If this parameter is a NULL pointer, the previous position is not returned. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeMoveToEx(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10299,7 +10299,7 @@ Moves to ex impl within the Win32 GDI subsystem; delegates to `gdi32!GdiGetEntry
 | 3 | `point` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing point storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeMoveToExImpl(nullptr, 0, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10350,7 +10350,7 @@ Aborts doc within the GDI graphics engine; delegates to `win32u!NtGdiAbortDoc`; 
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiAbortDoc(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10372,7 +10372,7 @@ Aborts path within the GDI graphics engine; delegates to `win32u!NtGdiAbortPath`
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiAbortPath(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10395,7 +10395,7 @@ Adds emb font to dc within the GDI graphics engine; delegates to `win32u!NtGdiAd
 | 1 | `pageNumber` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying page number. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiAddEmbFontToDC(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10421,7 +10421,7 @@ Adds font mem resource ex within the GDI graphics engine; delegates to `win32u!N
 | 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiAddFontMemResourceEx(0ULL, 0U, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10448,7 +10448,7 @@ Adds font resource w within the GDI graphics engine (UTF-16 wide-character varia
 | 5 | `designVector` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing design vector storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiAddFontResourceW(L"", 0U, 0U, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10473,7 +10473,7 @@ Adds remote font to dc within the GDI graphics engine; delegates to `win32u!NtGd
 | 3 | `universalFontId` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing universal font id storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiAddRemoteFontToDC(nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10497,7 +10497,7 @@ Adds remote mm instance to dc within the GDI graphics engine; delegates to `win3
 | 2 | `length` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiAddRemoteMMInstanceToDC(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -10530,7 +10530,7 @@ Executes GDI graphics engine `alpha blend` operation in `gdi32full.dll`; delegat
 | 11 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiAlphaBlend(0ULL, 0ULL, 0ULL, 0ULL, 0, 0ULL, 0, 0, 0, 0, 0, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10557,7 +10557,7 @@ Executes GDI graphics engine `angle arc` operation in `gdi32full.dll`; delegates
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiAngleArc(0ULL, 0ULL, 0ULL, 0U, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10575,7 +10575,7 @@ Executes GDI graphics engine `any linked fonts` operation in `gdi32full.dll`; de
 - **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiAnyLinkedFonts()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiAnyLinkedFonts();
 if (res.has_value()) { /* consume *res */ }
@@ -10606,7 +10606,7 @@ Executes GDI graphics engine `arc internal` operation in `gdi32full.dll`; delega
 | 9 | `value6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value6. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiArcInternal(0ULL, 0ULL, 0ULL, 0ULL, 0, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10629,7 +10629,7 @@ Executes GDI graphics engine `brushobj delete rbrush` operation in `gdi32full.dl
 | 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiBRUSHOBJ_DeleteRbrush(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -10651,7 +10651,7 @@ Executes GDI graphics engine `brushobj h get color transform` operation in `gdi3
 | 0 | `pbo` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pbo storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiBRUSHOBJ_hGetColorTransform(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10674,7 +10674,7 @@ Executes GDI graphics engine `brushobj pv alloc rbrush` operation in `gdi32full.
 | 1 | `cj` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying cj. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiBRUSHOBJ_pvAllocRbrush(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10696,7 +10696,7 @@ Executes GDI graphics engine `brushobj pv get rbrush` operation in `gdi32full.dl
 | 0 | `pbo` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pbo storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiBRUSHOBJ_pvGetRbrush(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10718,7 +10718,7 @@ Executes GDI graphics engine `brushobj ul get brush color` operation in `gdi32fu
 | 0 | `pbo` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pbo storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiBRUSHOBJ_ulGetBrushColor(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10742,7 +10742,7 @@ Begins gdi rendering within the GDI graphics engine; delegates to `win32u!NtGdiB
 | 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiBeginGdiRendering(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -10764,7 +10764,7 @@ Begins path within the GDI graphics engine; delegates to `win32u!NtGdiBeginPath`
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiBeginPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10796,7 +10796,7 @@ Executes GDI graphics engine `bit blt` operation in `gdi32full.dll`; delegates t
 | 10 | `value6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value6. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiBitBlt(0ULL, 0ULL, 0ULL, 0ULL, 0, 0ULL, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10820,7 +10820,7 @@ Executes GDI graphics engine `clipobj b enum` operation in `gdi32full.dll`; dele
 | 2 | `pul` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pulVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCLIPOBJ_bEnum(nullptr, 0U, &pulVal);
@@ -10847,7 +10847,7 @@ Executes GDI graphics engine `clipobj c enum start` operation in `gdi32full.dll`
 | 4 | `limit` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying limit. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCLIPOBJ_cEnumStart(nullptr, 0, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -10869,7 +10869,7 @@ Executes GDI graphics engine `clipobj ppo get path` operation in `gdi32full.dll`
 | 0 | `pco` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pco storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCLIPOBJ_ppoGetPath(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10891,7 +10891,7 @@ Cancels dc within the GDI graphics engine; delegates to `win32u!NtGdiCancelDC` (
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCancelDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10914,7 +10914,7 @@ Changes ghost font within the GDI graphics engine; delegates to `win32u!NtGdiCha
 | 1 | `length` | `std::int32_t` | `in` | `4/4B` | Count or size value (`std::int32_t`) specifying the extent of length. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiChangeGhostFont(0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -10943,7 +10943,7 @@ Checks bitmap bits within the GDI graphics engine; delegates to `win32u!NtGdiChe
 | 7 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCheckBitmapBits(0ULL, 0ULL, 0ULL, 0ULL, 0U, 0, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -10966,7 +10966,7 @@ Clears bitmap attributes within the GDI graphics engine; delegates to `win32u!Nt
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiClearBitmapAttributes(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -11011,7 +11011,7 @@ Closes figure within the GDI graphics engine; delegates to `win32u!NtGdiCloseFig
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCloseFigure(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11038,7 +11038,7 @@ Executes GDI graphics engine `color correct palette` operation in `gdi32full.dll
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiColorCorrectPalette(0ULL, 0ULL, 0U, 0U, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -11063,7 +11063,7 @@ Combines rgn within the GDI graphics engine; delegates to `win32u!NtGdiCombineRg
 | 3 | `mode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling mode behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCombineRgn(nullptr, nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11087,7 +11087,7 @@ Combines transform within the GDI graphics engine; delegates to `win32u!NtGdiCom
 | 2 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCombineTransform(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11109,7 +11109,7 @@ Computes xform coefficients within the GDI graphics engine; delegates to `win32u
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiComputeXformCoefficients(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11157,7 +11157,7 @@ Converts metafile rect within the GDI graphics engine; delegates to `win32u!NtGd
 | 1 | `left` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying left. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiConvertMetafileRect(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11183,7 +11183,7 @@ Creates bitmap within the GDI graphics engine; delegates to `win32u!NtGdiCreateB
 | 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateBitmap(0ULL, 0ULL, 0U, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11209,7 +11209,7 @@ Creates bitmap from dx surface within the GDI graphics engine; delegates to `win
 | 4 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateBitmapFromDxSurface(nullptr, 0U, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11237,7 +11237,7 @@ Creates bitmap from dx surface2 within the GDI graphics engine; delegates to `wi
 | 6 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateBitmapFromDxSurface2(nullptr, 0U, 0U, 0U, 0U, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11259,7 +11259,7 @@ Creates client obj within the GDI graphics engine; delegates to `win32u!NtGdiCre
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateClientObj(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -11281,7 +11281,7 @@ Creates color space within the GDI graphics engine; delegates to `win32u!NtGdiCr
 | 0 | `logColorSpace` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying log color space input data. |
 
 - **Returns:** Returns `HCOLORSPACE`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateColorSpace(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11310,7 +11310,7 @@ Creates color transform within the GDI graphics engine; delegates to `win32u!NtG
 | 7 | `enabled2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateColorTransform(nullptr, nullptr, nullptr, 0U, nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11334,7 +11334,7 @@ Creates compatible bitmap within the GDI graphics engine; delegates to `win32u!N
 | 2 | `height` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying height. |
 
 - **Returns:** Returns `HBITMAP`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateCompatibleBitmap(nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -11356,7 +11356,7 @@ Creates compatible dc within the GDI graphics engine; delegates to `win32u!NtGdi
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateCompatibleDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11383,7 +11383,7 @@ Creates dib brush within the GDI graphics engine; delegates to `win32u!NtGdiCrea
 | 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateDIBBrush(0ULL, 0U, 0ULL, 0ULL, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11445,7 +11445,7 @@ Creates di bitmap internal within the GDI graphics engine; delegates to `win32u!
 | 10 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateDIBitmapInternal(0ULL, 0ULL, 0ULL, 0U, nullptr, 0ULL, 0, 0, 0, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11470,7 +11470,7 @@ Creates elliptic rgn within the GDI graphics engine; delegates to `win32u!NtGdiC
 | 3 | `y2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying y2. |
 
 - **Returns:** Returns `HRGN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateEllipticRgn(0, 0, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -11492,7 +11492,7 @@ Creates halftone palette within the GDI graphics engine; delegates to `win32u!Nt
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `HPALETTE`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateHalftonePalette(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11516,7 +11516,7 @@ Creates hatch brush internal within the GDI graphics engine; delegates to `win32
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateHatchBrushInternal(0ULL, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11538,7 +11538,7 @@ Creates metafile dc within the GDI graphics engine; delegates to `win32u!NtGdiCr
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateMetafileDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11587,7 +11587,7 @@ Creates opm protected outputs within the GDI graphics engine; delegates to `win3
 | 4 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t resultLengthVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateOPMProtectedOutputs(nullptr, 0ULL, 0ULL, &resultLengthVal, nullptr);
@@ -11611,7 +11611,7 @@ Creates palette internal within the GDI graphics engine; delegates to `win32u!Nt
 | 1 | `bufferSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer size. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreatePaletteInternal(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -11635,7 +11635,7 @@ Creates pattern brush internal within the GDI graphics engine; delegates to `win
 | 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreatePatternBrushInternal(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11660,7 +11660,7 @@ Creates pen within the GDI graphics engine; delegates to `win32u!NtGdiCreatePen`
 | 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreatePen(0ULL, 0ULL, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11685,7 +11685,7 @@ Creates rect rgn within the GDI graphics engine; delegates to `win32u!NtGdiCreat
 | 3 | `bottom` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying bottom. |
 
 - **Returns:** Returns `HRGN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateRectRgn(0, 0, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -11712,7 +11712,7 @@ Creates round rect rgn within the GDI graphics engine; delegates to `win32u!NtGd
 | 5 | `h` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying h. |
 
 - **Returns:** Returns `HRGN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateRoundRectRgn(0, 0, 0, 0, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -11739,7 +11739,7 @@ Creates server meta file within the GDI graphics engine; delegates to `win32u!Nt
 | 5 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateServerMetaFile(0ULL, 0U, nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11791,7 +11791,7 @@ Creates solid brush within the GDI graphics engine; delegates to `win32u!NtGdiCr
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiCreateSolidBrush(0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11815,7 +11815,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d context create` 
 | 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiD3dContextCreate(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11836,7 +11836,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d context destroy`
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiD3dContextDestroy(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11857,7 +11857,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d context destroy 
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiD3dContextDestroyAll(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11884,7 +11884,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d draw primitives2
 | 6 | `unused7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused7. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiD3dDrawPrimitives2(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11905,7 +11905,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `d3d validate texture
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiD3dValidateTextureStageState(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11952,7 +11952,7 @@ Executes GDI graphics engine `ddcci get capabilities string length` operation in
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDDCCIGetCapabilitiesStringLength(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11975,7 +11975,7 @@ Executes GDI graphics engine `ddcci get timing report` operation in `gdi32full.d
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDDCCIGetTimingReport(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12001,7 +12001,7 @@ Executes GDI graphics engine `ddcci get vcp feature` operation in `gdi32full.dll
 | 4 | `outputBuffer3` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer3 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDDCCIGetVCPFeature(0U, 0U, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12023,7 +12023,7 @@ Executes GDI graphics engine `ddcci save current settings` operation in `gdi32fu
 | 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDDCCISaveCurrentSettings(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12047,7 +12047,7 @@ Executes GDI graphics engine `ddcci set vcp feature` operation in `gdi32full.dll
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDDCCISetVCPFeature(0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12070,7 +12070,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd add attached surf
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdAddAttachedSurface(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12093,7 +12093,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd alpha blt` in `gd
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdAlphaBlt(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12115,7 +12115,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd attach surface` i
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdAttachSurface(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12137,7 +12137,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd begin mo comp fra
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdBeginMoCompFrame(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12160,7 +12160,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd blt` in `gdi32ful
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdBlt(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12182,7 +12182,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd can create d3 d b
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdCanCreateD3DBuffer(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12204,7 +12204,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd can create surfac
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdCanCreateSurface(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12226,7 +12226,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd color control` in
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdColorControl(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12254,7 +12254,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create d3 d buffe
 | 7 | `unused8` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused8. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdCreateD3DBuffer(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12275,7 +12275,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create direct dra
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdCreateDirectDrawObject(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12322,7 +12322,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create mo comp` i
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdCreateMoComp(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12350,7 +12350,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create surface` i
 | 7 | `unused8` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused8. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdCreateSurface(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12373,7 +12373,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create surface ex
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdCreateSurfaceEx(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12399,7 +12399,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd create surface ob
 | 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdCreateSurfaceObject(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12420,7 +12420,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd delete direct dra
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdDeleteDirectDrawObject(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12441,7 +12441,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd delete surface ob
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdDeleteSurfaceObject(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12462,7 +12462,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd destroy d3 d buff
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdDestroyD3DBuffer(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12507,7 +12507,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd destroy mo comp` 
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdDestroyMoComp(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12529,7 +12529,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd destroy surface` 
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdDestroySurface(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12551,7 +12551,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd end mo comp frame
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdEndMoCompFrame(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12576,7 +12576,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd flip` in `gdi32fu
 | 4 | `unused5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused5. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdFlip(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12598,7 +12598,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd flip to gdi surfa
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdFlipToGDISurface(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12620,7 +12620,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get avail driver 
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetAvailDriverMemory(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12642,7 +12642,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get blt status` i
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetBltStatus(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12664,7 +12664,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get dc` in `gdi32
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetDC(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12686,7 +12686,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get driver info` 
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetDriverInfo(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12707,7 +12707,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get driver state`
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetDriverState(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12730,7 +12730,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get dx handle` in
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetDxHandle(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12752,7 +12752,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get flip status` 
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetFlipStatus(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12774,7 +12774,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get internal mo c
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetInternalMoCompInfo(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12796,7 +12796,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get mo comp buff 
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetMoCompBuffInfo(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12818,7 +12818,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get mo comp forma
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetMoCompFormats(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12840,7 +12840,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get mo comp guids
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetMoCompGuids(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12862,7 +12862,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd get scan line` in
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdGetScanLine(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12885,7 +12885,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd lock` in `gdi32fu
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdLock(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12907,7 +12907,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd lock d3 d` in `gd
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdLockD3D(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12961,7 +12961,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd query direct draw
 | 10 | `unused11` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused11. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdQueryDirectDrawObject(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12983,7 +12983,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd query mo comp sta
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdQueryMoCompStatus(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13001,7 +13001,7 @@ Executes GDI graphics engine `dd query vis rgn uniqueness` operation in `gdi32fu
 - **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDdQueryVisRgnUniqueness()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdQueryVisRgnUniqueness();
 if (res.has_value()) { /* consume *res */ }
@@ -13023,7 +13023,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd reenable direct d
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdReenableDirectDrawObject(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13044,7 +13044,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd release dc` in `g
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdReleaseDC(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13066,7 +13066,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd render mo comp` i
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdRenderMoComp(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13088,7 +13088,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd reset visrgn` in 
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdResetVisrgn(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13110,7 +13110,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set color key` in
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdSetColorKey(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13132,7 +13132,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set exclusive mod
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdSetExclusiveMode(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13155,7 +13155,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set gamma ramp` i
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdSetGammaRamp(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13178,7 +13178,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd set overlay posit
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdSetOverlayPosition(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13222,7 +13222,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd unlock` in `gdi32
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdUnlock(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13244,7 +13244,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd unlock d3 d` in `
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdUnlockD3D(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13267,7 +13267,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd update overlay` i
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdUpdateOverlay(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13289,7 +13289,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dd wait for vertical
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDdWaitForVerticalBlank(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13311,7 +13311,7 @@ Deletes client obj within the GDI graphics engine; delegates to `win32u!NtGdiDel
 | 0 | `hmf` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target hmf. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDeleteClientObj(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13333,7 +13333,7 @@ Deletes color space within the GDI graphics engine; delegates to `win32u!NtGdiDe
 | 0 | `item` | `HCOLORSPACE` | `in` | `8/4B` | Value parameter (`HCOLORSPACE`) specifying item. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDeleteColorSpace(HCOLORSPACE{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13356,7 +13356,7 @@ Deletes color transform within the GDI graphics engine; delegates to `win32u!NtG
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDeleteColorTransform(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13378,7 +13378,7 @@ Deletes object app within the GDI graphics engine; delegates to `win32u!NtGdiDel
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDeleteObjectApp(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13403,7 +13403,7 @@ Executes GDI graphics engine `describe pixel format` operation in `gdi32full.dll
 | 3 | `ppfd` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppfd storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDescribePixelFormat(nullptr, 0, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13425,7 +13425,7 @@ Destroys opm protected output within the GDI graphics engine; delegates to `win3
 | 0 | `OPMProtectedOutput` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving opm protected output on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDestroyOPMProtectedOutput(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13447,7 +13447,7 @@ Destroys physical monitor within the GDI graphics engine; delegates to `win32u!N
 | 0 | `monitor` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDestroyPhysicalMonitor(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13472,7 +13472,7 @@ Executes GDI graphics engine `do banding` operation in `gdi32full.dll`; delegate
 | 3 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDoBanding(nullptr, 0, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13499,7 +13499,7 @@ Executes GDI graphics engine `do palette` operation in `gdi32full.dll`; delegate
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDoPalette(0ULL, 0U, 0U, 0ULL, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -13524,7 +13524,7 @@ Draws escape within the GDI graphics engine; delegates to `win32u!NtGdiDrawEscap
 | 3 | `inValue` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying in value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDrawEscape(nullptr, 0, 0, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13548,7 +13548,7 @@ Draws stream within the GDI graphics engine; delegates to `win32u!NtGdiDrawStrea
 | 2 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDrawStream(nullptr, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13571,7 +13571,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp acquire notifica
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpAcquireNotification(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13593,7 +13593,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp can create video
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpCanCreateVideoPort(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13615,7 +13615,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp color control` i
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpColorControl(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13637,7 +13637,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp create video por
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpCreateVideoPort(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13659,7 +13659,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp destroy video po
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpDestroyVideoPort(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13683,7 +13683,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp flip video port`
 | 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpFlipVideoPort(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13705,7 +13705,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port b
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpGetVideoPortBandwidth(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13727,7 +13727,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port c
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpGetVideoPortConnectInfo(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13749,7 +13749,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port f
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpGetVideoPortField(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13771,7 +13771,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port f
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpGetVideoPortFlipStatus(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13793,7 +13793,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port i
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpGetVideoPortInputFormats(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13815,7 +13815,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port l
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpGetVideoPortLine(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13837,7 +13837,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video port o
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpGetVideoPortOutputFormats(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13859,7 +13859,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp get video signal
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpGetVideoSignalStatus(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13881,7 +13881,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp release notifica
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpReleaseNotification(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13905,7 +13905,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp update video por
 | 3 | `unused4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused4. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpUpdateVideoPort(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13927,7 +13927,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dvp wait for video p
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDvpWaitForVideoPortSync(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13945,7 +13945,7 @@ Executes GDI graphics engine `dwm created bitmap remoting output` operation in `
 - **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiDwmCreatedBitmapRemotingOutput()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDwmCreatedBitmapRemotingOutput();
 if (res.has_value()) { /* consume *res */ }
@@ -13971,7 +13971,7 @@ Build 26340 `GDI graphics engine` constant-return stub for `dxg generic thunk` i
 | 5 | `unused6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused6. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiDxgGenericThunk(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13997,7 +13997,7 @@ Executes GDI graphics engine `ellipse` operation in `gdi32full.dll`; delegates t
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEllipse(0ULL, 0ULL, 0ULL, 0ULL, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14019,7 +14019,7 @@ Enables eudc within the GDI graphics engine; delegates to `win32u!NtGdiEnableEud
 | 0 | `eudcEnabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying eudc enabled. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEnableEudc(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14041,7 +14041,7 @@ Completes doc within the GDI graphics engine; delegates to `win32u!NtGdiEndDoc`;
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEndDoc(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14066,7 +14066,7 @@ Completes gdi rendering within the GDI graphics engine; delegates to `win32u!NtG
 | 3 | `optionValue2` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEndGdiRendering(0U, 0ULL, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14088,7 +14088,7 @@ Completes page within the GDI graphics engine; delegates to `win32u!NtGdiEndPage
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEndPage(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14110,7 +14110,7 @@ Completes path within the GDI graphics engine; delegates to `win32u!NtGdiEndPath
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEndPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14138,7 +14138,7 @@ Executes GDI graphics engine `eng alpha blend` operation in `gdi32full.dll`; del
 | 6 | `blendObj` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing blend obj storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngAlphaBlend(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14162,7 +14162,7 @@ Executes GDI graphics engine `eng associate surface` operation in `gdi32full.dll
 | 2 | `hooks` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying hooks. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngAssociateSurface(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14194,7 +14194,7 @@ Executes GDI graphics engine `eng bit blt` operation in `gdi32full.dll`; delegat
 | 10 | `rop4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying rop4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngBitBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14216,7 +14216,7 @@ Executes GDI graphics engine `eng check abort` operation in `gdi32full.dll`; del
 | 0 | `pso` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pso storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngCheckAbort(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14240,7 +14240,7 @@ Executes GDI graphics engine `eng compute glyph set` operation in `gdi32full.dll
 | 2 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngComputeGlyphSet(0, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -14267,7 +14267,7 @@ Executes GDI graphics engine `eng copy bits` operation in `gdi32full.dll`; deleg
 | 5 | `pptlSrc` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pptl src storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngCopyBits(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14285,7 +14285,7 @@ Executes GDI graphics engine `eng create clip` operation in `gdi32full.dll`; del
 - **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiEngCreateClip()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngCreateClip();
 if (res.has_value()) { /* consume *res */ }
@@ -14353,7 +14353,7 @@ Executes GDI graphics engine `eng erase surface` operation in `gdi32full.dll`; d
 | 2 | `color` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying color. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngEraseSurface(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14381,7 +14381,7 @@ Executes GDI graphics engine `eng fill path` operation in `gdi32full.dll`; deleg
 | 6 | `options` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling options behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngFillPath(nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14412,7 +14412,7 @@ Executes GDI graphics engine `eng gradient fill` operation in `gdi32full.dll`; d
 | 9 | `mode` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling mode behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngGradientFill(nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14442,7 +14442,7 @@ Executes GDI graphics engine `eng line to` operation in `gdi32full.dll`; delegat
 | 8 | `mix` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying mix. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngLineTo(nullptr, nullptr, nullptr, 0, 0, 0, 0, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14464,7 +14464,7 @@ Executes GDI graphics engine `eng lock surface` operation in `gdi32full.dll`; de
 | 0 | `hsurf` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing hsurf storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngLockSurface(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -14486,7 +14486,7 @@ Executes GDI graphics engine `eng mark banding surface` operation in `gdi32full.
 | 0 | `hsurf` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing hsurf storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngMarkBandingSurface(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14512,7 +14512,7 @@ Executes GDI graphics engine `eng paint` operation in `gdi32full.dll`; delegates
 | 4 | `mix` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying mix. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngPaint(nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14544,7 +14544,7 @@ Executes GDI graphics engine `eng plg blt` operation in `gdi32full.dll`; delegat
 | 10 | `mode` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling mode behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngPlgBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14576,7 +14576,7 @@ Executes GDI graphics engine `eng stretch blt` operation in `gdi32full.dll`; del
 | 10 | `mode` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling mode behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngStretchBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14610,7 +14610,7 @@ Executes GDI graphics engine `eng stretch blt rop` operation in `gdi32full.dll`;
 | 12 | `rop4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying rop4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngStretchBltROP(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14641,7 +14641,7 @@ Executes GDI graphics engine `eng stroke and fill path` operation in `gdi32full.
 | 9 | `options` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling options behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngStrokeAndFillPath(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14670,7 +14670,7 @@ Executes GDI graphics engine `eng stroke path` operation in `gdi32full.dll`; del
 | 7 | `mix` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying mix. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngStrokePath(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14701,7 +14701,7 @@ Executes GDI graphics engine `eng text out` operation in `gdi32full.dll`; delega
 | 9 | `mix` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying mix. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngTextOut(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14730,7 +14730,7 @@ Executes GDI graphics engine `eng transparent blt` operation in `gdi32full.dll`;
 | 7 | `calledFromBitBlt` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying called from bit blt. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEngTransparentBlt(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -14774,7 +14774,7 @@ Executes GDI graphics engine `ensure dpi dep default gui font for plateau` opera
 | 0 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEnsureDpiDepDefaultGuiFontForPlateau(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14803,7 +14803,7 @@ Enumerates fonts within the GDI graphics engine; delegates to `win32u!NtGdiEnumF
 | 7 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEnumFonts(nullptr, 0U, 0U, L"", nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14828,7 +14828,7 @@ Enumerates objects within the GDI graphics engine; delegates to `win32u!NtGdiEnu
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Value parameter (`std::intptr_t`) specifying param. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEnumObjects(nullptr, 0, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14879,7 +14879,7 @@ Executes GDI graphics engine `eudc load unload link` operation in `gdi32full.dll
 | 6 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiEudcLoadUnloadLink(L"", 0ULL, nullptr, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14905,7 +14905,7 @@ Excludes clip rect within the GDI graphics engine; delegates to `win32u!NtGdiExc
 | 4 | `bottom` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying bottom. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiExcludeClipRect(nullptr, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14937,7 +14937,7 @@ Executes GDI graphics engine `ext create pen` operation in `gdi32full.dll`; dele
 | 10 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiExtCreatePen(0U, 0U, 0ULL, 0ULL, 0ULL, 0ULL, 0, 0ULL, 0, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -14961,7 +14961,7 @@ Executes GDI graphics engine `ext create region` operation in `gdi32full.dll`; d
 | 2 | `data` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying data input data. |
 
 - **Returns:** Returns `HRGN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiExtCreateRegion(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15016,7 +15016,7 @@ Executes GDI graphics engine `ext flood fill` operation in `gdi32full.dll`; dele
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiExtFloodFill(0ULL, 0ULL, 0ULL, 0U, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15040,7 +15040,7 @@ Executes GDI graphics engine `ext get object w` operation in `gdi32full.dll` (UT
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiExtGetObjectW(nullptr, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15064,7 +15064,7 @@ Executes GDI graphics engine `ext select clip rgn` operation in `gdi32full.dll`;
 | 2 | `mode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling mode behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiExtSelectClipRgn(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15094,7 +15094,7 @@ Executes GDI graphics engine `ext text out w` operation in `gdi32full.dll` (UTF-
 | 8 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiExtTextOutW(nullptr, 0ULL, 0ULL, 0ULL, nullptr, 0ULL, 0, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -15117,7 +15117,7 @@ Executes GDI graphics engine `fontobj c get all glyph handles` operation in `gdi
 | 1 | `phg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing phg storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFONTOBJ_cGetAllGlyphHandles(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15143,7 +15143,7 @@ Executes GDI graphics engine `fontobj c get glyphs` operation in `gdi32full.dll`
 | 4 | `glyph2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing glyph2 storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFONTOBJ_cGetGlyphs(nullptr, 0U, 0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15166,7 +15166,7 @@ Executes GDI graphics engine `fontobj p query glyph attrs` operation in `gdi32fu
 | 1 | `mode` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling mode behavior. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFONTOBJ_pQueryGlyphAttrs(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -15188,7 +15188,7 @@ Executes GDI graphics engine `fontobj pfdg` operation in `gdi32full.dll`; delega
 | 0 | `pfo` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pfo storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFONTOBJ_pfdg(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -15210,7 +15210,7 @@ Executes GDI graphics engine `fontobj pifi` operation in `gdi32full.dll`; delega
 | 0 | `pfo` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pfo storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFONTOBJ_pifi(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -15233,7 +15233,7 @@ Executes GDI graphics engine `fontobj pv true type font file` operation in `gdi3
 | 1 | `pcjFile` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pcj file storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pcjFileVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFONTOBJ_pvTrueTypeFontFile(nullptr, &pcjFileVal);
@@ -15256,7 +15256,7 @@ Executes GDI graphics engine `fontobj pxo get xform` operation in `gdi32full.dll
 | 0 | `pfo` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pfo storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFONTOBJ_pxoGetXform(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -15301,7 +15301,7 @@ Fills path within the GDI graphics engine; delegates to `win32u!NtGdiFillPath`; 
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFillPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15325,7 +15325,7 @@ Fills rgn within the GDI graphics engine; delegates to `win32u!NtGdiFillRgn` (fi
 | 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFillRgn(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15347,7 +15347,7 @@ Executes GDI graphics engine `flatten path` operation in `gdi32full.dll`; delega
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFlattenPath(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15365,7 +15365,7 @@ Flushes the target GDI graphics engine state or object; delegates to `win32u!NtG
 - **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiFlush()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFlush();
 if (res.has_value()) { /* consume *res */ }
@@ -15387,7 +15387,7 @@ Executes GDI graphics engine `font is linked` operation in `gdi32full.dll`; dele
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFontIsLinked(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15410,7 +15410,7 @@ Executes GDI graphics engine `force ufi mapping` operation in `gdi32full.dll`; d
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiForceUFIMapping(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15436,7 +15436,7 @@ Executes GDI graphics engine `frame rgn` operation in `gdi32full.dll`; delegates
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiFrameRgn(0ULL, 0ULL, 0ULL, 0ULL, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15488,7 +15488,7 @@ Retrieves and set dc dword within the GDI graphics engine; delegates to `win32u!
 | 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetAndSetDCDword(0ULL, 0ULL, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -15511,7 +15511,7 @@ Retrieves app clip box within the GDI graphics engine; delegates to `win32u!NtGd
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetAppClipBox(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15535,7 +15535,7 @@ Retrieves bitmap bits within the GDI graphics engine; delegates to `win32u!NtGdi
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetBitmapBits(nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15558,7 +15558,7 @@ Retrieves bitmap dimension within the GDI graphics engine; delegates to `win32u!
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetBitmapDimension(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15580,7 +15580,7 @@ Retrieves bitmap dpi scale value within the GDI graphics engine; delegates to `w
 | 0 | `objHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target obj handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetBitmapDpiScaleValue(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15604,7 +15604,7 @@ Retrieves bounds rect within the GDI graphics engine; delegates to `win32u!NtGdi
 | 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetBoundsRect(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -15702,7 +15702,7 @@ Retrieves certificate size within the GDI graphics engine; delegates to `win32u!
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetCertificateSize(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15726,7 +15726,7 @@ Retrieves certificate size by handle within the GDI graphics engine; delegates t
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetCertificateSizeByHandle(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15753,7 +15753,7 @@ Retrieves char abc widths w within the GDI graphics engine (UTF-16 wide-characte
 | 5 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetCharABCWidthsW(nullptr, 0U, 0ULL, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15775,7 +15775,7 @@ Retrieves char set within the GDI graphics engine; delegates to `win32u!NtGdiGet
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetCharSet(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15798,7 +15798,7 @@ Retrieves char width info within the GDI graphics engine; delegates to `win32u!N
 | 1 | `outputValue64` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving output value64 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t outputValue64Val{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetCharWidthInfo(nullptr, &outputValue64Val);
@@ -15826,7 +15826,7 @@ Retrieves char width w within the GDI graphics engine (UTF-16 wide-character var
 | 5 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetCharWidthW(nullptr, 0U, 0ULL, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15853,7 +15853,7 @@ Retrieves character placement w within the GDI graphics engine (UTF-16 wide-char
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetCharacterPlacementW(nullptr, L"", 0, 0, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -15876,7 +15876,7 @@ Retrieves color adjustment within the GDI graphics engine; delegates to `win32u!
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetColorAdjustment(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15898,7 +15898,7 @@ Retrieves color spacefor bitmap within the GDI graphics engine; delegates to `wi
 | 0 | `objHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target obj handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetColorSpaceforBitmap(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15921,7 +15921,7 @@ Retrieves current dpi info within the GDI graphics engine; delegates to `win32u!
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetCurrentDpiInfo(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15943,7 +15943,7 @@ Retrieves dc dpi scale value within the GDI graphics engine; delegates to `win32
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetDCDpiScaleValue(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15967,7 +15967,7 @@ Retrieves dc dword within the GDI graphics engine; delegates to `win32u!NtGdiGet
 | 2 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetDCDword(nullptr, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15990,7 +15990,7 @@ Retrieves dc object within the GDI graphics engine; delegates to `win32u!NtGdiGe
 | 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetDCObject(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16014,7 +16014,7 @@ Retrieves dc point within the GDI graphics engine; delegates to `win32u!NtGdiGet
 | 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetDCPoint(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16036,7 +16036,7 @@ Retrieves d cfor bitmap within the GDI graphics engine; delegates to `win32u!NtG
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HDC`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetDCforBitmap(0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -16066,7 +16066,7 @@ Retrieves di bits internal within the GDI graphics engine; delegates to `win32u!
 | 8 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetDIBitsInternal(0ULL, 0ULL, 0U, 0U, 0ULL, 0ULL, 0, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -16089,7 +16089,7 @@ Retrieves device caps within the GDI graphics engine; delegates to `win32u!NtGdi
 | 1 | `index` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying index. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetDeviceCaps(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16112,7 +16112,7 @@ Retrieves device caps all within the GDI graphics engine; delegates to `win32u!N
 | 1 | `devcaps` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing devcaps storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetDeviceCapsAll(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16134,7 +16134,7 @@ Retrieves device width within the GDI graphics engine; delegates to `win32u!NtGd
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetDeviceWidth(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16156,7 +16156,7 @@ Retrieves dhpdev within the GDI graphics engine; delegates to `win32u!NtGdiGetDh
 | 0 | `deviceHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target device handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetDhpdev(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16179,7 +16179,7 @@ Retrieves etm within the GDI graphics engine; delegates to `win32u!NtGdiGetETM`;
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetETM(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16207,7 +16207,7 @@ Retrieves emb ufi within the GDI graphics engine; delegates to `win32u!NtGdiGetE
 | 6 | `outputPointer3` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer3 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetEmbUFI(nullptr, nullptr, nullptr, 0ULL, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16225,7 +16225,7 @@ Retrieves embed fonts within the GDI graphics engine; delegates to `win32u!NtGdi
 - **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiGetEmbedFonts()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetEmbedFonts();
 if (res.has_value()) { /* consume *res */ }
@@ -16272,7 +16272,7 @@ Retrieves eudc time stamp ex within the GDI graphics engine; delegates to `win32
 | 2 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetEudcTimeStampEx(0U, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16298,7 +16298,7 @@ Retrieves font data within the GDI graphics engine; delegates to `win32u!NtGdiGe
 | 4 | `cjBuffer` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying cj buffer. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetFontData(nullptr, 0U, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16350,7 +16350,7 @@ Retrieves font file info within the GDI graphics engine; delegates to `win32u!Nt
 | 4 | `outputBuffer2` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer2 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetFontFileInfo(0U, 0U, nullptr, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16378,7 +16378,7 @@ Retrieves font resource info internal w within the GDI graphics engine (UTF-16 w
 | 6 | `value2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetFontResourceInfoInternalW(L"", 0ULL, 0U, 0ULL, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16401,7 +16401,7 @@ Retrieves font unicode ranges within the GDI graphics engine; delegates to `win3
 | 1 | `gs` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing gs storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetFontUnicodeRanges(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16427,7 +16427,7 @@ Retrieves glyph indices w within the GDI graphics engine (UTF-16 wide-character 
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetGlyphIndicesW(nullptr, L"", 0, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16454,7 +16454,7 @@ Retrieves glyph indices w internal within the GDI graphics engine; delegates to 
 | 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetGlyphIndicesWInternal(0ULL, 0ULL, 0ULL, nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -16483,7 +16483,7 @@ Retrieves glyph outline within the GDI graphics engine; delegates to `win32u!NtG
 | 7 | `ignoreRotation` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying ignore rotation. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetGlyphOutline(nullptr, 0U, 0U, nullptr, 0ULL, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16507,7 +16507,7 @@ Retrieves kerning pairs within the GDI graphics engine; delegates to `win32u!NtG
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetKerningPairs(0ULL, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16531,7 +16531,7 @@ Retrieves linked uf is within the GDI graphics engine; delegates to `win32u!NtGd
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetLinkedUFIs(0ULL, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16554,7 +16554,7 @@ Retrieves miter limit within the GDI graphics engine; delegates to `win32u!NtGdi
 | 1 | `outFloat` | `float*` | `out` | `8/4B` | Pointer (`float*`) to caller-supplied storage receiving out float on output. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetMiterLimit(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16578,7 +16578,7 @@ Retrieves monitor id within the GDI graphics engine; delegates to `win32u!NtGdiG
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetMonitorID(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16601,7 +16601,7 @@ Retrieves nearest color within the GDI graphics engine; delegates to `win32u!NtG
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetNearestColor(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16624,7 +16624,7 @@ Retrieves nearest palette index within the GDI graphics engine; delegates to `wi
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetNearestPaletteIndex(HPALETTE{}, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16647,7 +16647,7 @@ Retrieves number of physical monitors within the GDI graphics engine; delegates 
 | 1 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetNumberOfPhysicalMonitors(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16694,7 +16694,7 @@ Retrieves opm random number within the GDI graphics engine; delegates to `win32u
 | 1 | `outputBuffer2` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer2 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetOPMRandomNumber(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16717,7 +16717,7 @@ Retrieves object bitmap handle within the GDI graphics engine; delegates to `win
 | 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetObjectBitmapHandle(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16742,7 +16742,7 @@ Retrieves outline text metrics internal w within the GDI graphics engine (UTF-16
 | 3 | `outputValue64` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving output value64 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t outputValue64Val{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetOutlineTextMetricsInternalW(nullptr, 0ULL, nullptr, &outputValue64Val);
@@ -16768,7 +16768,7 @@ Retrieves path within the GDI graphics engine; delegates to `win32u!NtGdiGetPath
 | 3 | `cpt` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying cpt. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetPath(nullptr, nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16791,7 +16791,7 @@ Retrieves per band info within the GDI graphics engine; delegates to `win32u!NtG
 | 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetPerBandInfo(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16864,7 +16864,7 @@ Retrieves physical monitors within the GDI graphics engine; delegates to `win32u
 | 3 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetPhysicalMonitors(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16888,7 +16888,7 @@ Retrieves pixel within the GDI graphics engine; delegates to `win32u!NtGdiGetPix
 | 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetPixel(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16912,7 +16912,7 @@ Retrieves random rgn within the GDI graphics engine; delegates to `win32u!NtGdiG
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetRandomRgn(0ULL, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -16935,7 +16935,7 @@ Retrieves rasterizer caps within the GDI graphics engine; delegates to `win32u!N
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetRasterizerCaps(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16958,7 +16958,7 @@ Retrieves realization info within the GDI graphics engine; delegates to `win32u!
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetRealizationInfo(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16982,7 +16982,7 @@ Retrieves region data within the GDI graphics engine; delegates to `win32u!NtGdi
 | 2 | `rgnData` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing rgn data storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetRegionData(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17005,7 +17005,7 @@ Retrieves rgn box within the GDI graphics engine; delegates to `win32u!NtGdiGetR
 | 1 | `rect` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing rect storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetRgnBox(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17033,7 +17033,7 @@ Retrieves server meta file bits within the GDI graphics engine; delegates to `wi
 | 6 | `outputBuffer5` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer5 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetServerMetaFileBits(0ULL, 0ULL, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17085,7 +17085,7 @@ Retrieves stats within the GDI graphics engine; delegates to `win32u!NtGdiGetSta
 | 4 | `resultSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of result size. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetStats(nullptr, 0, 0, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17111,7 +17111,7 @@ Retrieves string bitmap w within the GDI graphics engine (UTF-16 wide-character 
 | 4 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetStringBitmapW(nullptr, nullptr, 0ULL, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17134,7 +17134,7 @@ Retrieves suggested opm protected output array size within the GDI graphics engi
 | 1 | `resultLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving result length on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t resultLengthVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetSuggestedOPMProtectedOutputArraySize(nullptr, &resultLengthVal);
@@ -17157,7 +17157,7 @@ Retrieves system palette use within the GDI graphics engine; delegates to `win32
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetSystemPaletteUse(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17182,7 +17182,7 @@ Retrieves text charset info within the GDI graphics engine; delegates to `win32u
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetTextCharsetInfo(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17208,7 +17208,7 @@ Retrieves text extent within the GDI graphics engine; delegates to `win32u!NtGdi
 | 4 | `fit` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying fit. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetTextExtent(nullptr, L"", 0ULL, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -17237,7 +17237,7 @@ Retrieves text extent ex w within the GDI graphics engine (UTF-16 wide-character
 | 7 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outIntVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetTextExtentExW(0ULL, nullptr, 0ULL, 0ULL, 0ULL, &outIntVal, 0ULL, 0);
@@ -17263,7 +17263,7 @@ Retrieves text face w within the GDI graphics engine (UTF-16 wide-character vari
 | 3 | `source2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source2 input data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t nameBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetTextFaceW(nullptr, nullptr, nameBuf, nullptr);
@@ -17288,7 +17288,7 @@ Retrieves text metrics w within the GDI graphics engine (UTF-16 wide-character v
 | 2 | `inputBufferLength` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of input buffer length. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetTextMetricsW(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17312,7 +17312,7 @@ Retrieves transform within the GDI graphics engine; delegates to `win32u!NtGdiGe
 | 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetTransform(0ULL, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17339,7 +17339,7 @@ Retrieves ufi within the GDI graphics engine; delegates to `win32u!NtGdiGetUFI`;
 | 5 | `outputPointer3` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer3 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetUFI(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17370,7 +17370,7 @@ Retrieves ufi pathname within the GDI graphics engine; delegates to `win32u!NtGd
 | 9 | `outputPointer2` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer2 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetUFIPathname(nullptr, nullptr, nullptr, nullptr, 0U, nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17398,7 +17398,7 @@ Retrieves width table within the GDI graphics engine; delegates to `win32u!NtGdi
 | 6 | `contextValue6` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value6. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGetWidthTable(0ULL, 0ULL, nullptr, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17425,7 +17425,7 @@ Executes GDI graphics engine `gradient fill` operation in `gdi32full.dll`; deleg
 | 5 | `mode` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling mode behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiGradientFill(nullptr, nullptr, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17500,7 +17500,7 @@ Executes GDI graphics engine `ht get8 bpp format palette` operation in `gdi32ful
 | 3 | `blueGamma` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying blue gamma. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiHT_Get8BPPFormatPalette(nullptr, 0U, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17527,7 +17527,7 @@ Executes GDI graphics engine `ht get8 bpp mask palette` operation in `gdi32full.
 | 5 | `blueGamma` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying blue gamma. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiHT_Get8BPPMaskPalette(nullptr, 0, 0U, 0U, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17553,7 +17553,7 @@ Executes GDI graphics engine `hfont create` operation in `gdi32full.dll`; delega
 | 4 | `cliData` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing cli data storage. |
 
 - **Returns:** Returns `HFONT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiHfontCreate(nullptr, 0U, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17582,7 +17582,7 @@ Executes GDI graphics engine `icm brush info` operation in `gdi32full.dll`; dele
 | 7 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiIcmBrushInfo(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17600,7 +17600,7 @@ Initializes the target GDI graphics engine state or object; delegates to `win32u
 - **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiInit()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiInit();
 if (res.has_value()) { /* consume *res */ }
@@ -17618,7 +17618,7 @@ Initializes 2 within the GDI graphics engine; delegates to `win32u!NtGdiInit2`; 
 - **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiInit2()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiInit2();
 if (res.has_value()) { /* consume *res */ }
@@ -17636,7 +17636,7 @@ Initializes spool within the GDI graphics engine; delegates to `win32u!NtGdiInit
 - **Signature:** `std::uintptr_t CBNT_WINAPI NtGdiInitSpool()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiInitSpool();
 if (res.has_value()) { /* consume *res */ }
@@ -17662,7 +17662,7 @@ Intersects clip rect within the GDI graphics engine; delegates to `win32u!NtGdiI
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiIntersectClipRect(nullptr, 0ULL, 0ULL, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -17685,7 +17685,7 @@ Executes GDI graphics engine `invert rgn` operation in `gdi32full.dll`; delegate
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiInvertRgn(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17709,7 +17709,7 @@ Executes GDI graphics engine `line to` operation in `gdi32full.dll`; delegates t
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiLineTo(0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -17735,7 +17735,7 @@ Constructs font dir within the GDI graphics engine; delegates to `win32u!NtGdiMa
 | 4 | `length` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiMakeFontDir(0U, nullptr, 0ULL, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17758,7 +17758,7 @@ Constructs info dc within the GDI graphics engine; delegates to `win32u!NtGdiMak
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiMakeInfoDC(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -17780,7 +17780,7 @@ Constructs object un xferable within the GDI graphics engine; delegates to `win3
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiMakeObjectUnXferable(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17803,7 +17803,7 @@ Constructs object xferable within the GDI graphics engine; delegates to `win32u!
 | 1 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiMakeObjectXferable(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -17837,7 +17837,7 @@ Executes GDI graphics engine `mask blt` operation in `gdi32full.dll`; delegates 
 | 12 | `value7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value7. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiMaskBlt(0ULL, 0ULL, 0ULL, 0ULL, 0, 0ULL, 0, 0, 0ULL, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17859,7 +17859,7 @@ Executes GDI graphics engine `mirror window org` operation in `gdi32full.dll`; d
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiMirrorWindowOrg(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17883,7 +17883,7 @@ Modifies world transform within the GDI graphics engine; delegates to `win32u!Nt
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiModifyWorldTransform(0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -17905,7 +17905,7 @@ Executes GDI graphics engine `mono bitmap` operation in `gdi32full.dll`; delegat
 | 0 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiMonoBitmap(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17930,7 +17930,7 @@ Moves to within the GDI graphics engine; delegates to `win32u!NtGdiMoveTo`; reac
 | 3 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiMoveTo(nullptr, 0, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -17954,7 +17954,7 @@ Offsets clip rgn within the GDI graphics engine; delegates to `win32u!NtGdiOffse
 | 2 | `y` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying y. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiOffsetClipRgn(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17978,7 +17978,7 @@ Offsets rgn within the GDI graphics engine; delegates to `win32u!NtGdiOffsetRgn`
 | 2 | `y` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying y. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiOffsetRgn(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18008,7 +18008,7 @@ Opens a handle or reference to dcw within the GDI graphics engine; delegates to 
 | 8 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiOpenDCW(nullptr, nullptr, 0ULL, 0ULL, "", 0ULL, 0ULL, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18031,7 +18031,7 @@ Executes GDI graphics engine `pathobj b enum` operation in `gdi32full.dll`; dele
 | 1 | `ppd` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppd storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiPATHOBJ_bEnum(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18055,7 +18055,7 @@ Executes GDI graphics engine `pathobj b enum clip lines` operation in `gdi32full
 | 2 | `pcl` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pcl storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiPATHOBJ_bEnumClipLines(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18152,7 +18152,7 @@ Executes GDI graphics engine `pat blt` operation in `gdi32full.dll`; delegates t
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiPatBlt(nullptr, 0ULL, 0ULL, 0ULL, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18174,7 +18174,7 @@ Executes GDI graphics engine `path to region` operation in `gdi32full.dll`; dele
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `HRGN`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiPathToRegion(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18206,7 +18206,7 @@ Executes GDI graphics engine `plg blt` operation in `gdi32full.dll`; delegates t
 | 10 | `value6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value6. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiPlgBlt(0ULL, 0ULL, 0ULL, 0ULL, 0, 0, 0, 0ULL, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18231,7 +18231,7 @@ Executes GDI graphics engine `poly draw` operation in `gdi32full.dll`; delegates
 | 3 | `cpt` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying cpt. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiPolyDraw(nullptr, nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18257,7 +18257,7 @@ Executes GDI graphics engine `poly pat blt` operation in `gdi32full.dll`; delega
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiPolyPatBlt(nullptr, 0U, nullptr, 0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -18308,7 +18308,7 @@ Executes GDI graphics engine `poly text out w` operation in `gdi32full.dll` (UTF
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiPolyTextOutW(0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -18332,7 +18332,7 @@ Executes GDI graphics engine `pt in region` operation in `gdi32full.dll`; delega
 | 2 | `y` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying y. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiPtInRegion(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18356,7 +18356,7 @@ Executes GDI graphics engine `pt visible` operation in `gdi32full.dll`; delegate
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiPtVisible(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18378,7 +18378,7 @@ Queries font assoc info within the GDI graphics engine; delegates to `win32u!NtG
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiQueryFontAssocInfo(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18402,7 +18402,7 @@ Queries fonts within the GDI graphics engine; delegates to `win32u!NtGdiQueryFon
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiQueryFonts(nullptr, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18425,7 +18425,7 @@ Executes GDI graphics engine `rect in region` operation in `gdi32full.dll`; dele
 | 1 | `rect` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying rect input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiRectInRegion(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18448,7 +18448,7 @@ Executes GDI graphics engine `rect visible` operation in `gdi32full.dll`; delega
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiRectVisible(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18474,7 +18474,7 @@ Executes GDI graphics engine `rectangle` operation in `gdi32full.dll`; delegates
 | 4 | `bottom` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying bottom. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiRectangle(nullptr, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18496,7 +18496,7 @@ Removes font mem resource ex within the GDI graphics engine; delegates to `win32
 | 0 | `h` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target h. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiRemoveFontMemResourceEx(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18523,7 +18523,7 @@ Removes font resource w within the GDI graphics engine (UTF-16 wide-character va
 | 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiRemoveFontResourceW(0ULL, 0ULL, 0ULL, 0U, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18546,7 +18546,7 @@ Removes merge font within the GDI graphics engine; delegates to `win32u!NtGdiRem
 | 1 | `flags` | `std::uintptr_t` | `in` | `8/4B` | Bitmask or mode selector (`std::uintptr_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiRemoveMergeFont(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18572,7 +18572,7 @@ Resets dc within the GDI graphics engine; delegates to `win32u!NtGdiResetDC`; re
 | 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiResetDC(0ULL, nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -18595,7 +18595,7 @@ Resizes palette within the GDI graphics engine; delegates to `win32u!NtGdiResize
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiResizePalette(0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18618,7 +18618,7 @@ Restores dc within the GDI graphics engine; delegates to `win32u!NtGdiRestoreDC`
 | 1 | `savedDC` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying saved dc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiRestoreDC(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18646,7 +18646,7 @@ Executes GDI graphics engine `round rect` operation in `gdi32full.dll`; delegate
 | 6 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiRoundRect(0ULL, 0ULL, 0ULL, 0ULL, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18670,7 +18670,7 @@ Executes GDI graphics engine `strobj b enum` operation in `gdi32full.dll`; deleg
 | 2 | `ppgpos` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppgpos storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pcVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSTROBJ_bEnum(nullptr, &pcVal, nullptr);
@@ -18695,7 +18695,7 @@ Executes GDI graphics engine `strobj b enum positions only` operation in `gdi32f
 | 2 | `ppgpos` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppgpos storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pcVal{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSTROBJ_bEnumPositionsOnly(nullptr, &pcVal, nullptr);
@@ -18721,7 +18721,7 @@ Executes GDI graphics engine `strobj b get advance widths` operation in `gdi32fu
 | 3 | `pptqD` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pptq d storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSTROBJ_bGetAdvanceWidths(nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18743,7 +18743,7 @@ Executes GDI graphics engine `strobj dw get code page` operation in `gdi32full.d
 | 0 | `pstro` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pstro storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSTROBJ_dwGetCodePage(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18787,7 +18787,7 @@ Saves dc within the GDI graphics engine; delegates to `win32u!NtGdiSaveDC`; reac
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSaveDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18810,7 +18810,7 @@ Scales rgn within the GDI graphics engine; delegates to `win32u!NtGdiScaleRgn`; 
 | 1 | `regionHandle` | `HRGN` | `in` | `8/4B` | Handle (`HRGN`) identifying the target region handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiScaleRgn(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18834,7 +18834,7 @@ Scales values within the GDI graphics engine; delegates to `win32u!NtGdiScaleVal
 | 2 | `destination` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing destination storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiScaleValues(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18861,7 +18861,7 @@ Scales viewport ext ex within the GDI graphics engine; delegates to `win32u!NtGd
 | 5 | `str` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing str storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiScaleViewportExtEx(nullptr, 0, 0, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18888,7 +18888,7 @@ Scales window ext ex within the GDI graphics engine; delegates to `win32u!NtGdiS
 | 5 | `str` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing str storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiScaleWindowExtEx(nullptr, 0, 0, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18911,7 +18911,7 @@ Selects bitmap within the GDI graphics engine; delegates to `win32u!NtGdiSelectB
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSelectBitmap(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18934,7 +18934,7 @@ Selects brush within the GDI graphics engine; delegates to `win32u!NtGdiSelectBr
 | 1 | `brushHandle` | `HBRUSH` | `in` | `8/4B` | Handle (`HBRUSH`) identifying the target brush handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSelectBrush(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -18957,7 +18957,7 @@ Selects clip path within the GDI graphics engine; delegates to `win32u!NtGdiSele
 | 1 | `mode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling mode behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSelectClipPath(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18980,7 +18980,7 @@ Selects font within the GDI graphics engine; delegates to `win32u!NtGdiSelectFon
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSelectFont(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19003,7 +19003,7 @@ Selects pen within the GDI graphics engine; delegates to `win32u!NtGdiSelectPen`
 | 1 | `penHandle` | `HPEN` | `in` | `8/4B` | Handle (`HPEN`) identifying the target pen handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSelectPen(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19026,7 +19026,7 @@ Updates or configures bitmap attributes within the GDI graphics engine; delegate
 | 1 | `flags` | `std::uintptr_t` | `in` | `8/4B` | Bitmask or mode selector (`std::uintptr_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetBitmapAttributes(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19050,7 +19050,7 @@ Updates or configures bitmap bits within the GDI graphics engine; delegates to `
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetBitmapBits(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19075,7 +19075,7 @@ Updates or configures bitmap dimension within the GDI graphics engine; delegates
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetBitmapDimension(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19099,7 +19099,7 @@ Updates or configures bounds rect within the GDI graphics engine; delegates to `
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetBoundsRect(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19147,7 +19147,7 @@ Updates or configures brush org within the GDI graphics engine; delegates to `wi
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetBrushOrg(nullptr, 0ULL, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19170,7 +19170,7 @@ Updates or configures color adjustment within the GDI graphics engine; delegates
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetColorAdjustment(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19193,7 +19193,7 @@ Updates or configures color space within the GDI graphics engine; delegates to `
 | 1 | `hcs` | `HCOLORSPACE` | `in` | `8/4B` | Value parameter (`HCOLORSPACE`) specifying hcs. |
 
 - **Returns:** Returns `HCOLORSPACE`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetColorSpace(nullptr, HCOLORSPACE{});
 if (res.has_value()) { /* consume *res */ }
@@ -19230,7 +19230,7 @@ Updates or configures di bits to device internal within the GDI graphics engine;
 | 15 | `contextValue8` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value8. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetDIBitsToDeviceInternal(0ULL, 0ULL, 0ULL, 0U, 0, 0, 0, 0, 0, 0ULL, 0ULL, 0ULL, 0ULL, 0, 0, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19252,7 +19252,7 @@ Updates or configures font enumeration within the GDI graphics engine; delegates
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetFontEnumeration(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19276,7 +19276,7 @@ Updates or configures font xform within the GDI graphics engine; delegates to `w
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetFontXform(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19300,7 +19300,7 @@ Updates or configures icm mode within the GDI graphics engine; delegates to `win
 | 2 | `action` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying action. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetIcmMode(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19324,7 +19324,7 @@ Updates or configures layout within the GDI graphics engine; delegates to `win32
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetLayout(0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19348,7 +19348,7 @@ Updates or configures linked uf is within the GDI graphics engine; delegates to 
 | 2 | `length` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetLinkedUFIs(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19372,7 +19372,7 @@ Updates or configures magic colors within the GDI graphics engine; delegates to 
 | 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetMagicColors(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19394,7 +19394,7 @@ Updates or configures meta rgn within the GDI graphics engine; delegates to `win
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetMetaRgn(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19418,7 +19418,7 @@ Updates or configures miter limit within the GDI graphics engine; delegates to `
 | 2 | `old` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing old storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetMiterLimit(nullptr, 0.0F, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19466,7 +19466,7 @@ Updates or configures pumpdobj within the GDI graphics engine; delegates to `win
 | 3 | `outputPointer2` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer2 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t outputValue64Val{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetPUMPDOBJ(&outputValue64Val, 0ULL, nullptr, nullptr);
@@ -19492,7 +19492,7 @@ Updates or configures pixel within the GDI graphics engine; delegates to `win32u
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetPixel(0ULL, 0ULL, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19515,7 +19515,7 @@ Updates or configures pixel format within the GDI graphics engine; delegates to 
 | 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetPixelFormat(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19541,7 +19541,7 @@ Updates or configures rect rgn within the GDI graphics engine; delegates to `win
 | 4 | `bottom` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying bottom. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetRectRgn(nullptr, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19565,7 +19565,7 @@ Updates or configures size device within the GDI graphics engine; delegates to `
 | 2 | `enabled2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetSizeDevice(nullptr, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19588,7 +19588,7 @@ Updates or configures system palette use within the GDI graphics engine; delegat
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetSystemPaletteUse(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19612,7 +19612,7 @@ Updates or configures text justification within the GDI graphics engine; delegat
 | 2 | `count` | `std::int32_t` | `in` | `4/4B` | Count or size value (`std::int32_t`) specifying the extent of count. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetTextJustification(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19634,7 +19634,7 @@ Updates or configures umpd sandbox state within the GDI graphics engine; delegat
 | 0 | `UMPDSandboxState` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying umpd sandbox state. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetUMPDSandboxState(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19660,7 +19660,7 @@ Updates or configures virtual resolution within the GDI graphics engine; delegat
 | 4 | `enabled4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSetVirtualResolution(nullptr, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19685,7 +19685,7 @@ Starts doc within the GDI graphics engine; delegates to `win32u!NtGdiStartDoc`; 
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiStartDoc(nullptr, nullptr, nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -19707,7 +19707,7 @@ Starts page within the GDI graphics engine; delegates to `win32u!NtGdiStartPage`
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiStartPage(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19740,7 +19740,7 @@ Scales and copies blt within the GDI graphics engine; delegates to `win32u!NtGdi
 | 11 | `value7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value7. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiStretchBlt(0ULL, 0ULL, 0ULL, 0ULL, 0, 0ULL, 0, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19777,7 +19777,7 @@ Scales and copies di bits internal within the GDI graphics engine; delegates to 
 | 15 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiStretchDIBitsInternal(nullptr, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr, 0ULL, 0U, 0ULL, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19799,7 +19799,7 @@ Executes GDI graphics engine `stroke and fill path` operation in `gdi32full.dll`
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiStrokeAndFillPath(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19821,7 +19821,7 @@ Executes GDI graphics engine `stroke path` operation in `gdi32full.dll`; delegat
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiStrokePath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19843,7 +19843,7 @@ Swaps buffers within the GDI graphics engine; delegates to `win32u!NtGdiSwapBuff
 | 0 | `deviceContext` | `HDC` | `in, opt` | `8/4B` | Handle (`HDC`) identifying the target device context. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiSwapBuffers(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19869,7 +19869,7 @@ Transforms points within the GDI graphics engine; delegates to `win32u!NtGdiTran
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiTransformPoints(nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19901,7 +19901,7 @@ Executes GDI graphics engine `transparent blt` operation in `gdi32full.dll`; del
 | 10 | `value6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value6. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiTransparentBlt(0ULL, 0ULL, 0ULL, 0ULL, 0, 0ULL, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19923,7 +19923,7 @@ Executes GDI graphics engine `umpd eng free user mem` operation in `gdi32full.dl
 | 0 | `UMPDEngFreeUserMemData` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying umpd eng free user mem data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiUMPDEngFreeUserMem(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19990,7 +19990,7 @@ Executes GDI graphics engine `unrealize object` operation in `gdi32full.dll`; de
 | 0 | `h` | `HGDIOBJ` | `in` | `8/4B` | Handle (`HGDIOBJ`) identifying the target h. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiUnrealizeObject(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20012,7 +20012,7 @@ Updates colors within the GDI graphics engine; delegates to `win32u!NtGdiUpdateC
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiUpdateColors(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20034,7 +20034,7 @@ Updates transform within the GDI graphics engine; delegates to `win32u!NtGdiUpda
 | 0 | `dcHandle` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target dc handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiUpdateTransform(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20056,7 +20056,7 @@ Executes GDI graphics engine `widen path` operation in `gdi32full.dll`; delegate
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiWidenPath(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20082,7 +20082,7 @@ Executes GDI graphics engine `xformobj b apply xform` operation in `gdi32full.dl
 | 4 | `outValue` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiXFORMOBJ_bApplyXform(nullptr, 0U, 0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20105,7 +20105,7 @@ Executes GDI graphics engine `xformobj i get xform` operation in `gdi32full.dll`
 | 1 | `pxform` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pxform storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiXFORMOBJ_iGetXform(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20130,7 +20130,7 @@ Executes GDI graphics engine `xlateobj c get palette` operation in `gdi32full.dl
 | 3 | `pal3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pal3 storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pal3Val{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiXLATEOBJ_cGetPalette(nullptr, 0U, 0U, &pal3Val);
@@ -20153,7 +20153,7 @@ Executes GDI graphics engine `xlateobj h get color transform` operation in `gdi3
 | 0 | `pxlo` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pxlo storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiXLATEOBJ_hGetColorTransform(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -20176,7 +20176,7 @@ Executes GDI graphics engine `xlateobj i xlate` operation in `gdi32full.dll`; de
 | 1 | `color` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying color. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeNtGdiXLATEOBJ_iXlate(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20201,7 +20201,7 @@ The OffsetClipRgn function moves the clipping region of a device context by the 
 | 2 | `y` | `std::int32_t` | `in` | `4/4B` | The number of logical units to move up or down. |
 
 - **Returns:** The return value specifies the new region's complexity and can be one of the following values.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeOffsetClipRgn(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20227,7 +20227,7 @@ The OffsetViewportOrgEx function modifies the viewport origin for a device conte
 | 3 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure. The previous viewport origin, in device units, is placed in this structure. If lpPoint is NULL , the previous viewport origin is not returned. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeOffsetViewportOrgEx(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20253,7 +20253,7 @@ The OffsetWindowOrgEx function modifies the window origin for a device context u
 | 3 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure. The logical coordinates of the previous window origin are placed in this structure. If lpPoint is NULL , the previous origin is not returned. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeOffsetWindowOrgEx(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20277,7 +20277,7 @@ The PaintRgn function paints the specified region by using the brush currently s
 | 1 | `hrgn` | `HRGN` | `in` | `8/4B` | Handle to the region to be filled. The region's coordinates are presumed to be logical coordinates. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePaintRgn(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20359,7 +20359,7 @@ The Pie function draws a pie-shaped wedge bounded by the intersection of an elli
 | 8 | `yr2` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical coordinates, of the endpoint of the second radial. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePie(nullptr, 0, 0, 0, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20383,7 +20383,7 @@ The PlayEnhMetaFile function displays the picture stored in the specified enhanc
 | 2 | `rect` | `const RECT*` | `in` | `8/4B` | A pointer to a RECT structure that contains the coordinates of the bounding rectangle used to display the picture. The coordinates are specified in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePlayEnhMetaFile(nullptr, HENHMETAFILE{}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20432,7 +20432,7 @@ The PlayMetaFile function displays the picture stored in the given Windows-forma
 | 1 | `hmf` | `HMETAFILE` | `in` | `8/4B` | Handle to a Windows-format metafile. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePlayMetaFile(nullptr, HMETAFILE{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20539,7 +20539,7 @@ The PolyBezierTo function draws one or more Bézier curves. In `gdi32full.dll`, 
 | 2 | `cpt` | `std::uint32_t` | `in` | `4/4B` | The number of points in the lppt array. This value must be three times the number of curves to be drawn because each Bézier curve requires two control points and an ending point. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePolyBezierTo(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20590,7 +20590,7 @@ Executes Kernel Power Manager `ly draw impl` operation in `gdi32full.dll`; deleg
 | 3 | `size` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of size. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePolyDrawImpl(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20719,7 +20719,7 @@ The PolyTextOut function draws several strings using the font and text colors cu
 | 2 | `nstrings` | `std::int32_t` | `in` | `4/4B` | The number of POLYTEXT structures in the pptxt array. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePolyTextOutW(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20819,7 +20819,7 @@ The PtInRegion function determines whether the specified point is inside the spe
 | 2 | `y` | `std::int32_t` | `in` | `4/4B` | Specifies the y-coordinate of the point in logical units. |
 
 - **Returns:** If the specified point is in the region, the return value is nonzero. If the specified point is not in the region, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePtInRegion(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20844,7 +20844,7 @@ The PtVisible function determines whether the specified point is within the clip
 | 2 | `y` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical units, of the point. |
 
 - **Returns:** If the specified point is within the clipping region of the device context, the return value is TRUE (1). If the specified point is not within the clipping region of the device context, the return value is FALSE (0). If the HDC is not valid, the return value is (BOOL)-1.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokePtVisible(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20863,7 +20863,7 @@ Queries font assoc status within the Win32 GDI subsystem; delegates to `win32u!N
 - **Signature:** `std::uint32_t CBNT_WINAPI QueryFontAssocStatus()`
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeQueryFontAssocStatus();
 if (res.has_value()) { /* consume *res */ }
@@ -20909,7 +20909,7 @@ The RectVisible function determines whether any part of the specified rectangle 
 | 1 | `rect` | `const RECT*` | `in` | `8/4B` | A pointer to a RECT structure that contains the logical coordinates of the specified rectangle. |
 
 - **Returns:** If the current transform does not have a rotation and the rectangle lies within the clipping region, the return value is TRUE (1).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRectVisible(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20935,7 +20935,7 @@ The Rectangle function draws a rectangle. The rectangle is outlined by using the
 | 4 | `bottom` | `std::int32_t` | `in` | `4/4B` | The y-coordinate, in logical coordinates, of the lower-right corner of the rectangle. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRectangle(nullptr, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20962,7 +20962,7 @@ Executes Win32 GDI subsystem `rectangle impl` operation in `gdi32full.dll`; dele
 | 4 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRectangleImpl(nullptr, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20985,7 +20985,7 @@ The RemoveFontMemResourceEx function removes the fonts added from a memory image
 | 0 | `h` | `HANDLE` | `in` | `8/4B` | A handle to the font-resource. This handle is returned by the AddFontMemResourceEx function. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. No extended error information is available.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRemoveFontMemResourceEx(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21153,7 +21153,7 @@ Resets dcw impl within the Win32 GDI subsystem; delegates to `gdi32full!ResetDCW
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeResetDCWImpl(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -21177,7 +21177,7 @@ The ResizePalette function increases or decreases the size of a logical palette 
 | 1 | `n` | `std::uint32_t` | `in` | `4/4B` | The number of entries in the palette after it has been resized. The number of entries is limited to 1024. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeResizePalette(HPALETTE{}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21200,7 +21200,7 @@ The RestoreDC function restores a device context (DC) to the specified state. Th
 | 1 | `nSavedDC` | `std::int32_t` | `in` | `4/4B` | The saved state to be restored. If this parameter is positive, nSavedDC represents a specific instance of the state to be restored. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRestoreDC(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21254,7 +21254,7 @@ The RoundRect function draws a rectangle with rounded corners. The rectangle is 
 | 6 | `height` | `std::int32_t` | `in` | `4/4B` | The height, in logical coordinates, of the ellipse used to draw the rounded corners. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeRoundRect(nullptr, 0, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21276,7 +21276,7 @@ The SaveDC function saves the current state of the specified device context (DC)
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the DC whose state is to be saved. |
 
 - **Returns:** If the function succeeds, the return value identifies the saved state. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSaveDC(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21299,7 +21299,7 @@ Saves dc impl within the Win32 GDI subsystem; delegates to `gdi32full!HANDLE_TO_
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSaveDCImpl(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21327,7 +21327,7 @@ The ScaleViewportExtEx function modifies the viewport for a device context using
 | 5 | `str` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the previous viewport extents, in device units. If lpSize is NULL , this parameter is not used. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScaleViewportExtEx(nullptr, 0, 0, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21355,7 +21355,7 @@ The ScaleWindowExtEx function modifies the window for a device context using the
 | 5 | `str` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the previous window extents, in logical units. If lpSize is NULL , this parameter is not used. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScaleWindowExtEx(nullptr, 0, 0, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21406,14 +21406,14 @@ Takes an array of advance widths for a run and generates an array of adjusted ad
 | 4 | `psva` | `const void*` | `in` | `8/4B` | Pointer to a SCRIPT_VISATTR structure from ScriptShape and updated by ScriptPlace . |
 | 5 | `piAdvance` | `const std::int32_t*` | `in` | `8/4B` | Pointer to an array of glyph advance widths from ScriptPlace . |
 | 6 | `psa` | `const void*` | `in` | `8/4B` | Pointer to a SCRIPT_ANALYSIS structure from ScriptItemize and updated by ScriptShape and ScriptPlace . |
-| 7 | `pABC` | `void*` | `inout, opt` | `8/4B` | Pointer to the overall ABC width of a run. On input, the parameter should contain the run ABC widths retrieved by ScriptPlace . On output, the parameter indicates the ABC width updated to match the new widths. |
+| 7 | `pABC` | `ABC*` | `inout, opt` | `8/4B` | Pointer to the overall ABC width of a run. On input, the parameter should contain the run ABC widths retrieved by ScriptPlace . On output, the parameter indicates the ABC width updated to match the new widths. |
 | 8 | `piJustify` | `std::int32_t*` | `out` | `8/4B` | Pointer to an array in which the function retrieves the glyph advance widths. This array is suitable for passing to the piJustify parameter of ScriptTextOut . |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed. The application can test the return value with the SUCCEEDED and FAILED macros.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
 ```cpp
 std::int32_t piJustifyVal{};
-const auto res = CbNt::Layers::Gdi32Full::InvokeScriptApplyLogicalWidth(const std::int32_t* piDx, std::int32_t cChars, std::int32_t cGlyphs, const std::uint16_t* pwLogClust, const void* psva, const std::int32_t* piAdvance, const void* psa, ABC* pABC, std::int32_t* piJustify);
+const auto res = CbNt::Layers::Gdi32Full::InvokeScriptApplyLogicalWidth(nullptr, 0, 0, nullptr, nullptr, nullptr, nullptr, nullptr, &piJustifyVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -21709,12 +21709,12 @@ Retrieves the ABC width of a given glyph. In `gdi32full.dll`, it accepts 4 param
 | 0 | `hdc` | `HDC` | `in, opt` | `8/4B` | Optional. Handle to the device context. For more information, see Caching . |
 | 1 | `psc` | `void*` | `inout` | `8/4B` | Pointer to a SCRIPT_CACHE structure identifying the script cache. |
 | 2 | `wGlyph` | `std::uint16_t` | `in` | `2/2B` | Glyph to analyze. |
-| 3 | `pABC` | `void*` | `out` | `8/4B` | Pointer to the ABC width of the specified glyph. |
+| 3 | `pABC` | `ABC*` | `out` | `8/4B` | Pointer to the ABC width of the specified glyph. |
 
 - **Returns:** Returns S_OK if the ABC width of the glyph is retrieved. The function returns a nonzero HRESULT value if it does not succeed. The function returns E_HANDLE if the font or operating system does not support glyph indexes.
 - **Possible Error / Status Codes:** `S_OK`, `E_HANDLE`, `E_INVALIDARG`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeScriptGetGlyphABCWidth(HDC hdc, void* psc, std::uint16_t wGlyph, ABC* pABC);
+const auto res = CbNt::Layers::Gdi32Full::InvokeScriptGetGlyphABCWidth(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -21932,14 +21932,14 @@ Generates glyph advance width and two-dimensional offset information from the ou
 | 5 | `psa` | `void*` | `inout` | `8/4B` | Pointer to a SCRIPT_ANALYSIS structure. On input, this structure is obtained from a previous call to ScriptItemize . On output, this structure contains values retrieved by ScriptPlace . |
 | 6 | `piAdvance` | `std::int32_t*` | `out` | `8/4B` | Pointer to an array in which this function retrieves advance width information. |
 | 7 | `pGoffset` | `std::uint64_t*` | `out, opt` | `8/4B` | Optional. Pointer to an array of GOFFSET structures in which this function retrieves the x and y offsets of combining glyphs. This array must be of length indicated by cGlyphs . |
-| 8 | `pABC` | `void*` | `out` | `8/4B` | Pointer to an ABC structure in which this function retrieves the ABC width for the entire run . |
+| 8 | `pABC` | `ABC*` | `out` | `8/4B` | Pointer to an ABC structure in which this function retrieves the ABC width for the entire run . |
 
 - **Returns:** Returns 0 if successful. The function returns a nonzero HRESULT value if it does not succeed.
 - **Possible Error / Status Codes:** `E_PENDING`, `E_INVALIDARG`, `OLE_E_OLEVERB`, `S_OK`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 std::int32_t piAdvanceVal{};
 std::uint64_t pGoffsetVal{};
-const auto res = CbNt::Layers::Gdi32Full::InvokeScriptPlace(HDC hdc, void* psc, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const void* psva, void* psa, std::int32_t* piAdvance, std::uint64_t* pGoffset, ABC* pABC);
+const auto res = CbNt::Layers::Gdi32Full::InvokeScriptPlace(nullptr, nullptr, nullptr, 0, nullptr, nullptr, &piAdvanceVal, &pGoffsetVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -22342,7 +22342,7 @@ Returns a pointer to a logical attributes buffer for an analyzed string.
 | 0 | `ssa` | `void*` | `in` | `8/4B` | A SCRIPT_STRING_ANALYSIS structure for the string. |
 
 - **Returns:** Returns a pointer to a buffer containing SCRIPT_LOGATTR structures defining logical attributes if successful. The function returns NULL if it does not succeed.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptString_pLogAttr(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -22362,7 +22362,7 @@ Returns a pointer to a SIZE structure for an analyzed string. In `gdi32full.dll`
 | 0 | `ssa` | `void*` | `in` | `8/4B` | A SCRIPT_STRING_ANALYSIS structure for a string. |
 
 - **Returns:** Returns a pointer to a SIZE structure containing the size (width and height) of the analyzed string if successful. The function returns NULL if it does not succeed.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptString_pSize(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -22382,7 +22382,7 @@ Returns a pointer to the length of a string after clipping. In `gdi32full.dll`, 
 | 0 | `ssa` | `void*` | `in` | `8/4B` | A SCRIPT_STRING_ANALYSIS structure for the string. |
 
 - **Returns:** Returns a pointer to the length of the string after clipping if successful. The length is the number of Unicode code points. The function returns NULL if it does not succeed.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeScriptString_pcOutChars(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -22503,7 +22503,7 @@ Executes Security Reference Monitor `lect brush local` operation in `gdi32full.d
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSelectBrushLocal(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -22525,7 +22525,7 @@ The SelectClipPath function selects the current path as a clipping region for a 
 | 1 | `mode` | `std::int32_t` | `in` | `4/4B` | The way to use the path. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSelectClipPath(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22549,7 +22549,7 @@ Executes Security Reference Monitor `lect clip path impl` operation in `gdi32ful
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSelectClipPathImpl(0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22571,7 +22571,7 @@ The SelectClipRgn function selects a region as the current clipping region for t
 | 1 | `hrgn` | `HRGN` | `in` | `8/4B` | A handle to the region to be selected. |
 
 - **Returns:** The return value specifies the region's complexity and can be one of the following values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSelectClipRgn(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22594,7 +22594,7 @@ Executes Security Reference Monitor `lect clip rgn impl` operation in `gdi32full
 | 1 | `hrgn` | `HRGN` | `in` | `8/4B` | Handle (`HRGN`) identifying the target hrgn. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSelectClipRgnImpl(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22616,7 +22616,7 @@ Executes Security Reference Monitor `lect font local` operation in `gdi32full.dl
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSelectFontLocal(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -22688,7 +22688,7 @@ The SelectPalette function selects the specified logical palette into a device c
 | 2 | `bForceBkgd` | `std::int32_t` | `in` | `4/4B` | Specifies whether the logical palette is forced to be a background palette. If this value is TRUE , the RealizePalette function causes the logical palette to be mapped to the colors already in the physical palette in the best possible way. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the device context's previous logical palette. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSelectPalette(nullptr, HPALETTE{}, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -22711,7 +22711,7 @@ The SetAbortProc function sets the application-defined abort function that allow
 | 1 | `proc` | `void*` | `in` | `8/4B` | Pointer to the application-defined abort function. For more information about the callback function, see the AbortProc callback function. |
 
 - **Returns:** If the function succeeds, the return value is greater than zero. If the function fails, the return value is SP_ERROR.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetAbortProc(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22735,7 +22735,7 @@ The SetArcDirection sets the drawing direction to be used for arc and rectangle 
 | 1 | `dir` | `std::int32_t` | `in` | `4/4B` | The new arc direction. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value specifies the old arc direction. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetArcDirection(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22759,7 +22759,7 @@ Executes Security Reference Monitor `t bitmap attributes` operation in `gdi32ful
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetBitmapAttributes(0ULL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -22784,7 +22784,7 @@ The SetBitmapBits function sets the bits of color data for a bitmap to the speci
 | 2 | `pvBits` | `const void*` | `in` | `8/4B` | A pointer to an array of bytes that contain color data for the specified bitmap. |
 
 - **Returns:** If the function succeeds, the return value is the number of bytes used in setting the bitmap bits. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetBitmapBits(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22810,7 +22810,7 @@ The SetBitmapDimensionEx function assigns preferred dimensions to a bitmap. Thes
 | 3 | `str` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure to receive the previous dimensions of the bitmap. This pointer can be NULL . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetBitmapDimensionEx(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22856,7 +22856,7 @@ The SetBkMode function sets the background mix mode of the specified device cont
 | 1 | `mode` | `std::int32_t` | `in` | `4/4B` | The background mode. This parameter can be one of the following values. \|Value\|Meaning\| \|-\|-\| \|OPAQUE\|Background is filled with the current background color before the text, hatched brush, or pen is drawn.\| \|TRANSPARENT\|Background is unaffected.\| |
 
 - **Returns:** If the function succeeds, the return value specifies the previous background mode. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetBkMode(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22879,7 +22879,7 @@ Executes Security Reference Monitor `t bk mode impl` operation in `gdi32full.dll
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetBkModeImpl(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22904,7 +22904,7 @@ The SetBoundsRect function controls the accumulation of bounding rectangle infor
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies how the new rectangle will be combined with the accumulated rectangle. This parameter can be one of more of the following values. |
 
 - **Returns:** If the function succeeds, the return value specifies the previous state of the bounding rectangle. This state can be a combination of the following values. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetBoundsRect(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -22975,12 +22975,12 @@ The SetColorAdjustment function sets the color adjustment values for a device co
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
-| 1 | `ca` | `const void*` | `in` | `8/4B` | A pointer to a COLORADJUSTMENT structure containing the color adjustment values. |
+| 1 | `ca` | `const COLORADJUSTMENT*` | `in` | `8/4B` | A pointer to a COLORADJUSTMENT structure containing the color adjustment values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeSetColorAdjustment(HDC hdc, const COLORADJUSTMENT* ca);
+const auto res = CbNt::Layers::Gdi32Full::InvokeSetColorAdjustment(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -23001,7 +23001,7 @@ The SetColorSpace function defines the input color space for a given device cont
 | 1 | `hcs` | `HCOLORSPACE` | `in` | `8/4B` | Identifies handle to the color space to set. |
 
 - **Returns:** If this function succeeds, the return value is a handle to the hColorSpace being replaced. If this function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetColorSpace(nullptr, HCOLORSPACE{});
 if (res.has_value()) { /* consume *res */ }
@@ -23075,7 +23075,7 @@ The SetDIBColorTable function sets RGB (red, green, blue) color values in a rang
 | 3 | `prgbq` | `const void*` | `in` | `8/4B` | A pointer to an array of RGBQUAD structures containing new color information for the DIB's color table. |
 
 - **Returns:** If the function succeeds, the return value is the number of color table entries that the function sets. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetDIBColorTable(nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -23184,7 +23184,7 @@ The SetEnhMetaFileBits function creates a memory-based enhanced-format metafile 
 | 1 | `pb` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to a buffer that contains enhanced-metafile data. (It is assumed that the data in the buffer was obtained by calling the GetEnhMetaFileBits function.) |
 
 - **Returns:** If the function succeeds, the return value is a handle to a memory-based enhanced metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetEnhMetaFileBits(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -23207,7 +23207,7 @@ Executes Security Reference Monitor `t font enumeration` operation in `gdi32full
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetFontEnumeration(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23231,7 +23231,7 @@ The SetGraphicsMode function sets the graphics mode for the specified device con
 | 1 | `iMode` | `std::int32_t` | `in` | `4/4B` | The graphics mode. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the old graphics mode. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetGraphicsMode(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23255,7 +23255,7 @@ Executes Security Reference Monitor `t icm mode impl` operation in `gdi32full.dl
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetICMModeImpl(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23278,7 +23278,7 @@ The SetICMProfile function sets a specified color profile as the output profile 
 | 1 | `fileName` | `char*` | `in` | `8/4B` | Specifies the path name of the color profile to be set. |
 
 - **Returns:** If this function succeeds, the return value is TRUE . If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char fileNameBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetICMProfileA(nullptr, fileNameBuf);
@@ -23302,7 +23302,7 @@ The SetICMProfile function sets a specified color profile as the output profile 
 | 1 | `fileName` | `wchar_t*` | `in` | `8/4B` | Specifies the path name of the color profile to be set. |
 
 - **Returns:** If this function succeeds, the return value is TRUE . If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t fileNameBuf[64]{};
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetICMProfileW(nullptr, fileNameBuf);
@@ -23352,7 +23352,7 @@ Executes Security Reference Monitor `t layout width` operation in `gdi32full.dll
 | 2 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetLayoutWidth(0ULL, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23376,7 +23376,7 @@ The SetMapMode function sets the mapping mode of the specified device context. T
 | 1 | `iMode` | `std::int32_t` | `in` | `4/4B` | The new mapping mode. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value identifies the previous mapping mode. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetMapMode(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23423,7 +23423,7 @@ The SetMetaFileBitsEx function creates a memory-based Windows-format metafile fr
 | 1 | `data` | `const std::uint8_t*` | `in` | `8/4B` | Pointer to a buffer that contains the Windows-format metafile. (It is assumed that the data was obtained by using the GetMetaFileBitsEx function.) |
 
 - **Returns:** If the function succeeds, the return value is a handle to a memory-based Windows-format metafile. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetMetaFileBitsEx(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -23446,7 +23446,7 @@ The SetMetaRgn function intersects the current clipping region for the specified
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
 - **Returns:** The return value specifies the new clipping region's complexity and can be one of the following values.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetMetaRgn(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23471,7 +23471,7 @@ Executes Security Reference Monitor `t miter limit impl` operation in `gdi32full
 | 2 | `oldLimit` | `float*` | `in` | `8/4B` | Pointer (`float*`) referencing old limit storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetMiterLimitImpl(nullptr, 0.0F, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23497,7 +23497,7 @@ The SetPaletteEntries function sets RGB (red, green, blue) color values and flag
 | 3 | `pPalEntries` | `const PALETTEENTRY*` | `in` | `8/4B` | A pointer to the first member of an array of PALETTEENTRY structures containing the RGB values and flags. |
 
 - **Returns:** If the function succeeds, the return value is the number of entries that were set in the logical palette. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetPaletteEntries(HPALETTE{}, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -23545,12 +23545,12 @@ The SetPixelFormat function sets the pixel format of the specified device contex
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Specifies the device context whose pixel format the function attempts to set. |
 | 1 | `format` | `std::int32_t` | `in` | `4/4B` | Index that identifies the pixel format to set. The various pixel formats supported by a device context are identified by one-based indexes. |
-| 2 | `ppfd` | `const void*` | `in` | `8/4B` | Pointer to a PIXELFORMATDESCRIPTOR structure that contains the logical pixel format specification. |
+| 2 | `ppfd` | `const PIXELFORMATDESCRIPTOR*` | `in` | `8/4B` | Pointer to a PIXELFORMATDESCRIPTOR structure that contains the logical pixel format specification. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_SOME_NOT_MAPPED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_SUCH_FILE`, `STATUS_INVALID_THREAD`, `STATUS_NO_APPLICATION_PACKAGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeSetPixelFormat(HDC hdc, std::int32_t format, const PIXELFORMATDESCRIPTOR* ppfd);
+const auto res = CbNt::Layers::Gdi32Full::InvokeSetPixelFormat(nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -23574,7 +23574,7 @@ The SetPixelV function sets the pixel at the specified coordinates to the closes
 | 3 | `color` | `std::uint32_t` | `in` | `4/4B` | The color to be used to paint the point. To create a COLORREF color value, use the RGB macro. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetPixelV(nullptr, 0, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23596,7 +23596,7 @@ The SetPolyFillMode function sets the polygon fill mode for functions that fill 
 | 1 | `mode` | `std::int32_t` | `in` | `4/4B` | The new fill mode. This parameter can be one of the following values. |
 
 - **Returns:** The return value specifies the previous filling mode. If an error occurs, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetPolyFillMode(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23620,7 +23620,7 @@ Executes Security Reference Monitor `t poly fill mode impl` operation in `gdi32f
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetPolyFillModeImpl(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23644,7 +23644,7 @@ The SetROP2 function sets the current foreground mix mode. GDI uses the foregrou
 | 1 | `rop2` | `std::int32_t` | `in` | `4/4B` | The mix mode. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value specifies the previous mix mode. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetROP2(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23667,7 +23667,7 @@ Executes Security Reference Monitor `t rel abs` operation in `gdi32full.dll`; de
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetRelAbs(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23713,7 +23713,7 @@ Executes Security Reference Monitor `t stretch blt mode impl` operation in `gdi3
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetStretchBltModeImpl(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23737,7 +23737,7 @@ The SetSystemPaletteUse function allows an application to specify whether the sy
 | 1 | `use` | `std::uint32_t` | `in` | `4/4B` | The new use of the system palette. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the previous system palette. It can be either SYSPAL_NOSTATIC, SYSPAL_NOSTATIC256, or SYSPAL_STATIC. If the function fails, the return value is SYSPAL_ERROR.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetSystemPaletteUse(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23783,7 +23783,7 @@ Executes Security Reference Monitor `t text align impl` operation in `gdi32full.
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetTextAlignImpl(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23807,7 +23807,7 @@ The SetTextCharacterExtra function sets the intercharacter spacing. Intercharact
 | 1 | `extra` | `std::int32_t` | `in` | `4/4B` | The amount of extra space, in logical units, to be added to each character. If the current mapping mode is not MM_TEXT, the nCharExtra parameter is transformed and rounded to the nearest pixel. |
 
 - **Returns:** If the function succeeds, the return value is the previous intercharacter spacing. If the function fails, the return value is 0x80000000.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetTextCharacterExtra(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23853,7 +23853,7 @@ Executes Security Reference Monitor `t text color impl` operation in `gdi32full.
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetTextColorImpl(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23878,7 +23878,7 @@ The SetTextJustification function specifies the amount of space the system shoul
 | 2 | `count` | `std::int32_t` | `in` | `4/4B` | The number of break characters in the line. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetTextJustification(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23904,7 +23904,7 @@ The SetViewportExtEx function sets the horizontal and vertical extents of the vi
 | 3 | `str` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the previous viewport extents, in device units. If lpSize is NULL , this parameter is not used. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetViewportExtEx(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23929,7 +23929,7 @@ The SetViewportOrgEx function specifies which device point maps to the window or
 | 3 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure that receives the previous viewport origin, in device coordinates. If lpPoint is NULL , this parameter is not used. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetViewportOrgEx(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23956,7 +23956,7 @@ Executes Security Reference Monitor `t virtual resolution` operation in `gdi32fu
 | 4 | `enabled4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetVirtualResolution(nullptr, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -24008,7 +24008,7 @@ The SetWindowExtEx function sets the horizontal and vertical extents of the wind
 | 3 | `str` | `SIZE*` | `out` | `8/4B` | A pointer to a SIZE structure that receives the previous window extents, in logical units. If lpSize is NULL , this parameter is not used. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetWindowExtEx(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24034,7 +24034,7 @@ The SetWindowOrgEx function specifies which window point maps to the viewport or
 | 3 | `point` | `POINT*` | `out` | `8/4B` | A pointer to a POINT structure that receives the previous origin of the window, in logical units. If lpPoint is NULL , this parameter is not used. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetWindowOrgEx(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24057,7 +24057,7 @@ The SetWorldTransform function sets a two-dimensional linear transformation betw
 | 1 | `xform` | `const XFORM*` | `in` | `8/4B` | A pointer to an XFORM structure that contains the transformation data. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetWorldTransform(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24081,7 +24081,7 @@ Executes Security Reference Monitor `t world transform impl` operation in `gdi32
 | 1 | `xform` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing xform storage. |
 
 - **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeSetWorldTransformImpl(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -24102,12 +24102,12 @@ The StartDoc function starts a print job. In `gdi32full.dll`, it accepts 2 param
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context for the print job. |
-| 1 | `di` | `const void*` | `in` | `8/4B` | A pointer to a DOCINFO structure containing the name of the document file and the name of the output file. |
+| 1 | `di` | `const DOCINFOA*` | `in` | `8/4B` | A pointer to a DOCINFO structure containing the name of the document file and the name of the output file. |
 
 - **Returns:** If the function succeeds, the return value is greater than zero. This value is the print job identifier for the document. If the function fails, the return value is less than or equal to zero.
 - **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeStartDocA(HDC hdc, const DOCINFOA* di);
+const auto res = CbNt::Layers::Gdi32Full::InvokeStartDocA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -24124,12 +24124,12 @@ The StartDoc function starts a print job. In `gdi32full.dll`, it accepts 2 param
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context for the print job. |
-| 1 | `di` | `const void*` | `in` | `8/4B` | A pointer to a DOCINFO structure containing the name of the document file and the name of the output file. |
+| 1 | `di` | `const DOCINFOW*` | `in` | `8/4B` | A pointer to a DOCINFO structure containing the name of the document file and the name of the output file. |
 
 - **Returns:** If the function succeeds, the return value is greater than zero. This value is the print job identifier for the document. If the function fails, the return value is less than or equal to zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeStartDocW(HDC hdc, const DOCINFOW* di);
+const auto res = CbNt::Layers::Gdi32Full::InvokeStartDocW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -24173,7 +24173,7 @@ The StartPage function prepares the printer driver to accept data. In `gdi32full
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context for the print job. |
 
 - **Returns:** If the function succeeds, the return value is greater than zero. If the function fails, the return value is less than or equal to zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeStartFormPage(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24195,7 +24195,7 @@ The StartPage function prepares the printer driver to accept data. In `gdi32full
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context for the print job. |
 
 - **Returns:** If the function succeeds, the return value is greater than zero. If the function fails, the return value is less than or equal to zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeStartPage(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24251,7 +24251,7 @@ The StretchBlt function copies a bitmap from a source rectangle into a destinati
 | 10 | `rop` | `std::uint32_t` | `in` | `4/4B` | The raster operation to be performed. Raster operation codes define how the system combines colors in output operations that involve a brush, a source bitmap, and a destination bitmap. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeStretchBlt(nullptr, 0, 0, 0, 0, nullptr, 0, 0, 0, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24343,7 +24343,7 @@ The StrokeAndFillPath function closes any open figures in a path, strokes the ou
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeStrokeAndFillPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24366,7 +24366,7 @@ Executes Win32 GDI subsystem `stroke path impl` operation in `gdi32full.dll`; de
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeStrokePathImpl(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24415,7 +24415,7 @@ The TextOut function writes a character string at the specified location, using 
 | 4 | `c` | `std::int32_t` | `in` | `4/4B` | The length of the string pointed to by lpString , in characters. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeTextOutA(nullptr, 0, 0, "", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24442,7 +24442,7 @@ The TextOut function writes a character string at the specified location, using 
 | 4 | `c` | `std::int32_t` | `in` | `4/4B` | The length of the string pointed to by lpString , in characters. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeTextOutW(nullptr, 0, 0, L"", 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24487,14 +24487,14 @@ Translates character set information and sets all members of a destination struc
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `src` | `std::uint32_t*` | `inout` | `8/4B` | Pointer to the fsCsb member of a FONTSIGNATURE structure if dwFlags is set to TCI_SRCFONTSIG. Otherwise, this parameter is set to a DWORD value indicating the source. |
-| 1 | `cs` | `const void*` | `out` | `8/4B` | Pointer to a CHARSETINFO structure that receives the translated character set information. |
+| 1 | `cs` | `CHARSETINFO*` | `out` | `8/4B` | Pointer to a CHARSETINFO structure that receives the translated character set information. |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags specifying how to perform the translation. This parameter can be one of the following values. |
 
 - **Returns:** Returns a nonzero value if successful, or 0 otherwise. To get extended error information, the application can call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t srcVal{};
-const auto res = CbNt::Layers::Gdi32Full::InvokeTranslateCharsetInfo(std::uint32_t* src, CHARSETINFO* cs, std::uint32_t dwFlags);
+const auto res = CbNt::Layers::Gdi32Full::InvokeTranslateCharsetInfo(&srcVal, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -24514,7 +24514,7 @@ Unloads network fonts within the Win32 GDI subsystem; delegates to `gdi32full!Re
 | 0 | `reserved` | `std::uint32_t` | `in, opt` | `4/4B` | Reserved ABI parameter (`std::uint32_t`); ignored by the retired stub. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeUnloadNetworkFonts(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24537,7 +24537,7 @@ The UnrealizeObject function resets the origin of a brush or resets a logical pa
 | 0 | `h` | `HGDIOBJ` | `in` | `8/4B` | A handle to the logical palette to be reset. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeUnrealizeObject(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24560,7 +24560,7 @@ The UpdateColors function updates the client area of the specified device contex
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to the device context. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeUpdateColors(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24585,7 +24585,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 3 | `command` | `std::uint32_t` | `in` | `4/4B` | Specifies a function to execute. It can have one of the following values. |
 
 - **Returns:** If this function succeeds, the return value is TRUE . If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 char cmidBuf[64]{};
 char fileNameBuf[64]{};
@@ -24612,7 +24612,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 3 | `command` | `std::uint32_t` | `in` | `4/4B` | Specifies a function to execute. It can have one of the following values. |
 
 - **Returns:** If this function succeeds, the return value is TRUE . If this function fails, the return value is FALSE .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 wchar_t cmidBuf[64]{};
 wchar_t fileNameBuf[64]{};
@@ -24712,7 +24712,7 @@ The WidenPath function redefines the current path as the area that would be pain
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | A handle to a device context that contains a closed path. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeWidenPath(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24733,7 +24733,7 @@ The XLATEOBJ_piVector function retrieves a translation vector that the driver ca
 | 0 | `pxlo` | `void*` | `in` | `8/4B` | Pointer to a XLATEOBJ structure that defines the indexed source object. |
 
 - **Returns:** The return value is a pointer to a vector of translation entries if the function is successful. Otherwise, it is null, and an error code is logged.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::Gdi32Full::InvokeXLATEOBJ_piVector(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -24876,7 +24876,7 @@ Executes Win32 GDI subsystem `gdi play spool stream` operation in `gdi32full.dll
 | 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success; `nullptr` (or `INVALID_HANDLE_VALUE`) on failure with `GetLastError()` set.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 char bufferBuf[64]{};
 char buffer2Buf[64]{};

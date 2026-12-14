@@ -131,10 +131,17 @@ std::int32_t CallWFileScanf(UCRT::TFn_stdio_common_vfwscanf fn, std::uint64_t op
     return r;
 }
 
-void SuppressChildDialogs() noexcept
+bool SuppressChildDialogs() noexcept
 {
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
-    static_cast<void>(UCRT::Invoke_set_abort_behavior(0U, 0x00000003U /*_WRITE_ABORT_MSG | _CALL_REPORTFAULT*/));
+    const auto before = UCRT::Invoke_set_abort_behavior(0U, 0U);
+    const auto previous = UCRT::Invoke_set_abort_behavior(0U, 3U);
+    const auto current = UCRT::Invoke_set_abort_behavior(0U, 0U);
+    if (!before || !previous || !current || *previous != *before || *current != (*before & ~3U))
+    {
+        return false;
+    }
+    return true;
 }
 
 // ============================================================================
@@ -222,70 +229,100 @@ int ChildUcrtStdinReaders()
 
 int ChildUcrtAssert()
 {
-    SuppressChildDialogs();
+    if (!SuppressChildDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_assert("cbnt_assert_probe", "FuncCap_UcrtBase_Remaining.cpp", 1U));
     return 0;
 }
 
 int ChildUcrtWAssert()
 {
-    SuppressChildDialogs();
+    if (!SuppressChildDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_wassert(L"cbnt_wassert_probe", L"FuncCap_UcrtBase_Remaining.cpp", 1U));
     return 0;
 }
 
 int ChildUcrtPurecall()
 {
-    SuppressChildDialogs();
+    if (!SuppressChildDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_purecall());
     return 0;
 }
 
 int ChildUcrtOPurecall()
 {
-    SuppressChildDialogs();
+    if (!SuppressChildDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_o_purecall());
     return 0;
 }
 
 int ChildUcrtOTerminate()
 {
-    SuppressChildDialogs();
+    if (!SuppressChildDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_o_terminate());
     return 0;
 }
 
 int ChildUcrtStdTerminate()
 {
-    SuppressChildDialogs();
+    if (!SuppressChildDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_std_terminate());
     return 0;
 }
 
 int ChildUcrtUnexpected()
 {
-    SuppressChildDialogs();
+    if (!SuppressChildDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invokeunexpected());
     return 0;
 }
 
 int ChildUcrtReportGsFailure()
 {
-    SuppressChildDialogs();
+    if (!SuppressChildDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_report_gsfailure(0xDEADBEEFU));
     return 0;
 }
 
 int ChildUcrtInvalidParamNoreturn()
 {
-    SuppressChildDialogs();
+    if (!SuppressChildDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_invalid_parameter_noinfo_noreturn());
     return 0;
 }
 
 int ChildUcrtOInvalidParamNoreturn()
 {
-    SuppressChildDialogs();
+    if (!SuppressChildDialogs())
+    {
+        return 121;
+    }
     static_cast<void>(UCRT::Invoke_o_invalid_parameter_noinfo_noreturn());
     return 0;
 }
@@ -675,6 +712,7 @@ TEST(Func_CapUcrtBase, ChildIsolatedStdinReadersAndTerminationHandlers)
         const auto res = Fix::RunSelfChildProbe(spec, 8000U);
         EXPECT_TRUE(res.launched) << spec;
         EXPECT_FALSE(res.timedOut) << spec;
+        EXPECT_NE(res.exitCode, 121U) << "CRT setup failed";
         EXPECT_NE(res.exitCode, 0U) << spec;
     }
 }

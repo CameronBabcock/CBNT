@@ -258,7 +258,6 @@ int ChildWave3ComBaseApartments()
 {
 #if defined(_M_X64)
     // Test Ordinal_134 (RoInitializeASTA), Ordinal_162 (RoInitializeBridgeSTA), Ordinal_179 (RoInitializeStrict)
-    // and Ordinal_86/87/88 (CoBeginProcessEvents / CoMsgWaitInProcessEvents / CoEndProcessEvents) on dedicated threads!
     auto runInThread = [](auto fn) {
         std::thread t(fn);
         t.join();
@@ -267,30 +266,7 @@ int ChildWave3ComBaseApartments()
         const HRESULT hr = CB::InvokeOrdinal_134().value_or(E_FAIL);
         if (hr == S_OK || hr == S_FALSE)
         {
-            // Mode 1: signaled event -> WAIT_OBJECT_0
-            std::array<std::uint64_t, 32> waitCtx{};
-            static_cast<void>(CB::InvokeOrdinal_86(waitCtx.data()));
-            HANDLE hEv = ::CreateEventW(nullptr, TRUE, TRUE, nullptr);
-            if (hEv != nullptr)
-            {
-                const auto rWait87 = CB::InvokeOrdinal_87(waitCtx.data(), 1U, &hEv, 0U, 0U, 0U);
-                if (rWait87.value_or(WAIT_FAILED) != WAIT_OBJECT_0) std::fprintf(stderr, "Ordinal_87 signaled unexpected\n");
-                ::CloseHandle(hEv);
-            }
-            static_cast<void>(CB::InvokeOrdinal_88(waitCtx.data()));
-
-            // Mode 2: unsignaled event with 0ms timeout and QS_ALLINPUT wake mask
-            std::array<std::uint64_t, 32> waitCtx2{};
-            static_cast<void>(CB::InvokeOrdinal_86(waitCtx2.data()));
-            HANDLE hEvUnsig = ::CreateEventW(nullptr, TRUE, FALSE, nullptr);
-            if (hEvUnsig != nullptr)
-            {
-                const auto rWait87b = CB::InvokeOrdinal_87(waitCtx2.data(), 1U, &hEvUnsig, 0U, QS_ALLINPUT, 0U);
-                if (rWait87b.value_or(WAIT_FAILED) == WAIT_FAILED) std::fprintf(stderr, "Ordinal_87 timeout failed\n");
-                ::CloseHandle(hEvUnsig);
-            }
-            static_cast<void>(CB::InvokeOrdinal_88(waitCtx2.data()));
-
+            // Event processing is exercised on a fresh thread by Func_Arguments_ComEvents.
             static_cast<void>(CB::InvokeRoUninitialize());
         }
     });

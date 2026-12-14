@@ -109,18 +109,6 @@ struct LocalIoRingCqe
     std::uintptr_t Information{ 0U };
 };
 
-struct LocalPackageIdA
-{
-    std::uint32_t reserved{ 0U };
-    std::uint32_t processorArchitecture{ 9U }; // PROCESSOR_ARCHITECTURE_AMD64
-    std::uint64_t version{ (1ULL << 48) | (2ULL << 32) | (3ULL << 16) | 4ULL };
-    char* name{ nullptr };
-    char* publisher{ nullptr };
-    char* resourceId{ nullptr };
-    char* publisherId{ nullptr };
-};
-static_assert(sizeof(LocalPackageIdA) == (sizeof(void*) == 8U ? 48U : 32U), "LocalPackageIdA ABI mismatch");
-
 struct LocalAppXContextProbe
 {
     std::array<void*, 6> handlesAndPtrs{}; // [0..5]: 0x00..0x2F (x64) / 0x00..0x17 (x86)
@@ -472,7 +460,7 @@ public:
     {
         if (m_ring != nullptr)
         {
-            static_cast<void>(KB::InvokeCloseIoRing(m_ring));
+            ::CbNt::Testing::ExpectValEq(KB::InvokeCloseIoRing(m_ring), 0U, "CloseIoRing");
         }
         m_ring = next;
     }
@@ -591,7 +579,7 @@ struct TpMainWorkCtx
     CRITICAL_SECTION* cs{ nullptr };
     HMODULE modToFree{ nullptr };
     std::atomic<std::int32_t> mayRunLong{ -1 };
-    std::atomic<std::int32_t> enterCsStatus{ -1 };
+    std::atomic<LONG> enteredDepth{ 0 };
     std::atomic<bool> leaveOk{ false };
     std::atomic<bool> freeLibOk{ false };
 };
@@ -613,7 +601,7 @@ void __stdcall W4KbP1TpWorkMainCb(PTP_CALLBACK_INSTANCE inst, void* ctxPtr, PTP_
         const auto rEnt = KB::InvokeEnterCriticalSection(ctx->cs);
         if (rEnt.has_value())
         {
-            ctx->enterCsStatus.store(*rEnt, std::memory_order_release);
+            ctx->enteredDepth.store(ctx->cs->RecursionCount, std::memory_order_release);
             const auto rLeave = KB::InvokeLeaveCriticalSectionWhenCallbackReturns(
                 inst, ctx->cs);
             ctx->leaveOk.store(rLeave.has_value(), std::memory_order_release);
@@ -2498,9 +2486,9 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, SyncPipesIocpOverlappedAndThreadpool)
         // CriticalSections (InitializeCriticalSection [NTSTATUS=0], AndSpinCount [BOOL], Ex [BOOL], EnterCriticalSection [NTSTATUS=0])
         {
             ScopedCritSec cs1;
-            ExpectNtOk(KB::InvokeInitializeCriticalSection(cs1.Get()), "InitializeCriticalSection");
+            CbNt::Testing::ExpectVoidOk(KB::InvokeInitializeCriticalSection(cs1.Get()), "InitializeCriticalSection");
             cs1.MarkInitialized();
-            ExpectNtOk(KB::InvokeEnterCriticalSection(cs1.Get()), "EnterCriticalSection");
+            CbNt::Testing::ExpectVoidOk(KB::InvokeEnterCriticalSection(cs1.Get()), "EnterCriticalSection");
             ::LeaveCriticalSection(cs1.Get());
 
             ScopedCritSec cs2;
@@ -2752,7 +2740,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, SyncPipesIocpOverlappedAndThreadpool)
             ExpectVoidOk(KB::InvokeCloseThreadpoolWork(work1), "CloseThreadpoolWork[main]");
 
             EXPECT_GE(wctx.mayRunLong.load(std::memory_order_acquire), 0);
-            EXPECT_EQ(wctx.enterCsStatus.load(std::memory_order_acquire), 0);
+            EXPECT_EQ(wctx.enteredDepth.load(std::memory_order_acquire), 1L);
             EXPECT_TRUE(wctx.leaveOk.load(std::memory_order_acquire));
             EXPECT_TRUE(wctx.freeLibOk.load(std::memory_order_acquire));
             // Verify CS was actually released by LeaveCriticalSectionWhenCallbackReturns
@@ -3128,7 +3116,10 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, MemoryHeapsPointersModulesResourcesAndIoR
         // BaseFreeAppCompatDataForProcess (need=2): paired with BaseReadAppCompatDataForProcess + null no-op
         std::uint64_t appCompatPtr = 0ULL;
         std::uint64_t appCompatSz = 0ULL;
-        static_cast<void>(KB::InvokeBaseReadAppCompatDataForProcess(::GetCurrentProcess(), &appCompatPtr, &appCompatSz));
+        CbNt::Testing::ExpectValEq(
+            KB::InvokeBaseReadAppCompatDataForProcess(::GetCurrentProcess(), &appCompatPtr, &appCompatSz),
+            0U, "BaseReadAppCompatDataForProcess[current]");
+        EXPECT_EQ(appCompatPtr == 0ULL, appCompatSz == 0ULL);
         wchar_t* const readBuf = (appCompatPtr != 0ULL)
             ? std::bit_cast<wchar_t*>(static_cast<std::uintptr_t>(appCompatPtr))
             : nullptr;
@@ -3502,7 +3493,9 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, SecurityAppModelAndFreeHelpers)
         //    ANSI variants require publisherId directly, returning ERROR_NOT_SUPPORTED if publisherId is null)
         {
             char pubIdPart[] = "8wekyb3d8bbwe";
-            LocalPackageIdA pkgId{};
+            KB::PACKAGE_IDA pkgId{};
+            pkgId.processorArchitecture = PROCESSOR_ARCHITECTURE_AMD64;
+            pkgId.version.Version = (1ULL << 48) | (2ULL << 32) | (3ULL << 16) | 4ULL;
             pkgId.name = namePart;
             pkgId.publisher = publisherDn;
             pkgId.publisherId = pubIdPart;
@@ -3552,20 +3545,26 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, SecurityAppModelAndFreeHelpers)
 
         // AppContainerFreeMemory: paired with AppContainerLookupMoniker (non-AppContainer SID -> null out) + direct null
         std::uint64_t acMonOut = 0ULL;
-        static_cast<void>(KB::InvokeAppContainerLookupMoniker(scopedSd.UserSid(), &acMonOut));
+        CbNt::Testing::ExpectValEq(KB::InvokeAppContainerLookupMoniker(scopedSd.UserSid(), &acMonOut),
+            HRESULT_FROM_WIN32(ERROR_NOT_APPCONTAINER), "AppContainerLookupMoniker[ordinary SID]");
+        EXPECT_EQ(acMonOut, 0ULL);
         void* const acMonPtr = std::bit_cast<void*>(static_cast<std::uintptr_t>(acMonOut));
         ExpectVoidOrNotFound(KB::InvokeAppContainerFreeMemory(acMonPtr), "AppContainerFreeMemory[lookup_out]");
         ExpectVoidOrNotFound(KB::InvokeAppContainerFreeMemory(nullptr), "AppContainerFreeMemory[null]");
 
         // AppXFreeMemory: paired with AppXLookupMoniker + AppXLookupDisplayName (both free any returned ptr safely)
         std::uint64_t appxMonOut = 0ULL;
-        static_cast<void>(KB::InvokeAppXLookupMoniker(scopedSd.UserSid(), &appxMonOut));
+        CbNt::Testing::ExpectValEq(KB::InvokeAppXLookupMoniker(scopedSd.UserSid(), &appxMonOut),
+            HRESULT_FROM_WIN32(ERROR_NOT_APPCONTAINER), "AppXLookupMoniker[ordinary SID]");
+        EXPECT_EQ(appxMonOut, 0ULL);
         ExpectVoidOrNotFound(
             KB::InvokeAppXFreeMemory(std::bit_cast<void*>(static_cast<std::uintptr_t>(appxMonOut))),
             "AppXFreeMemory[lookup_moniker]");
 
         std::uint64_t appxDispOut = 0ULL;
-        static_cast<void>(KB::InvokeAppXLookupDisplayName(scopedSd.UserSid(), &appxDispOut));
+        CbNt::Testing::ExpectValEq(KB::InvokeAppXLookupDisplayName(scopedSd.UserSid(), &appxDispOut),
+            HRESULT_FROM_WIN32(ERROR_NOT_APPCONTAINER), "AppXLookupDisplayName[ordinary SID]");
+        EXPECT_EQ(appxDispOut, 0ULL);
         ExpectVoidOrNotFound(
             KB::InvokeAppXFreeMemory(std::bit_cast<void*>(static_cast<std::uintptr_t>(appxDispOut))),
             "AppXFreeMemory[lookup_display]");
@@ -3585,7 +3584,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, SecurityAppModelAndFreeHelpers)
 
         // DsFreeNameResultW (need=2: failed DsCrackNamesW null result + direct null)
         void* crackRes = nullptr;
-        static_cast<void>(KB::InvokeDsCrackNamesW(nullptr, 0U, 0U, 0U, 0U, nullptr, &crackRes));
+        ::CbNt::Testing::ExpectValEq(KB::InvokeDsCrackNamesW(nullptr, 0U, 0U, 0U, 0U, nullptr, &crackRes), ERROR_INVALID_PARAMETER, "DsCrackNamesW");
         ExpectVoidOrNotFound(KB::InvokeDsFreeNameResultW(crackRes), "DsFreeNameResultW[crack_out]");
         ExpectVoidOrNotFound(KB::InvokeDsFreeNameResultW(nullptr), "DsFreeNameResultW[null]");
 

@@ -11,78 +11,82 @@
 
 namespace CbNt::Native
 {
-/// @brief Exported ntdll routine `TpAllocAlpcCompletion` (clean-room binary inference, ordinal 1758, RVA 0xC3C40).
-/// @param alpcReturn [in] Source type `ULONG_PTR`.
+struct TpAlpc;
+struct TpCallbackInstance;
+struct TpCallbackEnvironV3;
+using TpAlpcCallback = void(CBNT_NTAPI*)(TpCallbackInstance*, void*, TpAlpc*);
+using TpAlpcCallbackEx = void(CBNT_NTAPI*)(TpCallbackInstance*, void*, TpAlpc*, void*);
+
+/// @brief Exported ntdll routine `TpAllocAlpcCompletion` (manual-audited, ordinal 1758, RVA 0xC3C40).
+/// @param alpcReturn [out] Source type `PTP_ALPC*`.
 /// @param portHandle [in] Source type `HANDLE`.
-/// @param callback [in] Source type `ULONG_PTR`.
-/// @param context [in] Source type `ULONG_PTR`.
-/// @param callbackEnvironV3 [in,out] Source type `PVOID`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=20B, callconv=NTAPI).
+/// @param callback [in] Source type `PTP_ALPC_CALLBACK`.
+/// @param context [in,optional] Source type `PVOID`.
+/// @param callbackEnviron [in,optional] Source type `PTP_CALLBACK_ENVIRON`.
+/// @return `NtStatus`.
+/// @note Binds an ALPC port to the thread pool and installs a three-argument callback. This form does not enable completion-list registration.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAlpcSetInformation`, `NtClose`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtSetInformationWorkerFactory`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
-using TFnTpAllocAlpcCompletion = void(CBNT_NTAPI*)(
-    ULongPtr alpcReturn,
+using TFnTpAllocAlpcCompletion = NtStatus(CBNT_NTAPI*)(
+    TpAlpc** alpcReturn,
     NtHandle portHandle,
-    ULongPtr callback,
-    ULongPtr context,
-    void* callbackEnvironV3);
+    TpAlpcCallback callback,
+    void* context,
+    TpCallbackEnvironV3* callbackEnviron);
 /// @brief Dynamically resolves `TpAllocAlpcCompletion` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpAllocAlpcCompletion, NativeError> ResolveTpAllocAlpcCompletion() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpAllocAlpcCompletion>(s_cache, ModuleNames::NtDll, "TpAllocAlpcCompletion");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpAllocAlpcCompletion(
-    ULongPtr alpcReturn,
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeTpAllocAlpcCompletion(
+    TpAlpc** alpcReturn,
     NtHandle portHandle,
-    ULongPtr callback,
-    ULongPtr context,
-    void* callbackEnvironV3) noexcept
+    TpAlpcCallback callback,
+    void* context,
+    TpCallbackEnvironV3* callbackEnviron) noexcept
 {
     const auto fn = ResolveTpAllocAlpcCompletion();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(alpcReturn, portHandle, callback, context, callbackEnvironV3);
-    return {};
+    return (*fn)(alpcReturn, portHandle, callback, context, callbackEnviron);
 }
 
-/// @brief Exported ntdll routine `TpAllocAlpcCompletionEx` (clean-room binary inference, ordinal 1759, RVA 0xC3D40).
-/// @param alpcReturn [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `TpAllocAlpcCompletionEx` (manual-audited, ordinal 1759, RVA 0xC3D40).
+/// @param alpcReturn [out] Source type `PTP_ALPC*`.
 /// @param portHandle [in] Source type `HANDLE`.
-/// @param callback [in] Source type `ULONG_PTR`.
-/// @param context [in] Source type `ULONG_PTR`.
-/// @param callbackEnviron [in] Source type `ULONG_PTR`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=20B, callconv=NTAPI).
+/// @param callback [in] Source type `PTP_ALPC_CALLBACK_EX`.
+/// @param context [in,optional] Source type `PVOID`.
+/// @param callbackEnviron [in,optional] Source type `PTP_CALLBACK_ENVIRON`.
+/// @return `NtStatus`.
+/// @note Creates an extended ALPC work item, binds the port to the pool and enables completion-list registration.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAlpcSetInformation`, `NtClose`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtSetInformationWorkerFactory`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
-using TFnTpAllocAlpcCompletionEx = void(CBNT_NTAPI*)(
-    ULongPtr alpcReturn,
+using TFnTpAllocAlpcCompletionEx = NtStatus(CBNT_NTAPI*)(
+    TpAlpc** alpcReturn,
     NtHandle portHandle,
-    ULongPtr callback,
-    ULongPtr context,
-    ULongPtr callbackEnviron);
+    TpAlpcCallbackEx callback,
+    void* context,
+    TpCallbackEnvironV3* callbackEnviron);
 /// @brief Dynamically resolves `TpAllocAlpcCompletionEx` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpAllocAlpcCompletionEx, NativeError> ResolveTpAllocAlpcCompletionEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpAllocAlpcCompletionEx>(s_cache, ModuleNames::NtDll, "TpAllocAlpcCompletionEx");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpAllocAlpcCompletionEx(
-    ULongPtr alpcReturn,
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeTpAllocAlpcCompletionEx(
+    TpAlpc** alpcReturn,
     NtHandle portHandle,
-    ULongPtr callback,
-    ULongPtr context,
-    ULongPtr callbackEnviron) noexcept
+    TpAlpcCallbackEx callback,
+    void* context,
+    TpCallbackEnvironV3* callbackEnviron) noexcept
 {
     const auto fn = ResolveTpAllocAlpcCompletionEx();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(alpcReturn, portHandle, callback, context, callbackEnviron);
-    return {};
+    return (*fn)(alpcReturn, portHandle, callback, context, callbackEnviron);
 }
 
 /// @brief Exported ntdll routine `TpAllocCleanupGroup` (clean-room binary inference, ordinal 1760, RVA 0xF8980).
@@ -282,19 +286,19 @@ using TFnTpAllocWork = NtStatus(CBNT_NTAPI*)(void** workReturn, void* callback, 
     return (*fn)(workReturn, callback, context, callbackEnviron);
 }
 
-/// @brief Exported ntdll routine `TpAlpcRegisterCompletionList` (clean-room binary inference, ordinal 1767, RVA 0xEDA90).
-/// @param alpc [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `TpAlpcRegisterCompletionList` (manual-audited, ordinal 1767, RVA 0xEDA90).
+/// @param alpc [in] Source type `PTP_ALPC`.
 /// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @note Enables completion-list processing on an extended ALPC work item. The routine resets the concurrency estimate and recalculates the port limit.
 /// @note Kernel path: `NtAlpcSetInformation`
-using TFnTpAlpcRegisterCompletionList = void(CBNT_NTAPI*)(ULongPtr alpc);
+using TFnTpAlpcRegisterCompletionList = void(CBNT_NTAPI*)(TpAlpc* alpc);
 /// @brief Dynamically resolves `TpAlpcRegisterCompletionList` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpAlpcRegisterCompletionList, NativeError> ResolveTpAlpcRegisterCompletionList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpAlpcRegisterCompletionList>(s_cache, ModuleNames::NtDll, "TpAlpcRegisterCompletionList");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpAlpcRegisterCompletionList(ULongPtr alpc) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpAlpcRegisterCompletionList(TpAlpc* alpc) noexcept
 {
     const auto fn = ResolveTpAlpcRegisterCompletionList();
     if (!fn)
@@ -305,18 +309,18 @@ using TFnTpAlpcRegisterCompletionList = void(CBNT_NTAPI*)(ULongPtr alpc);
     return {};
 }
 
-/// @brief Exported ntdll routine `TpAlpcUnregisterCompletionList` (clean-room binary inference, ordinal 1768, RVA 0xC2750).
-/// @param alpc [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `TpAlpcUnregisterCompletionList` (manual-audited, ordinal 1768, RVA 0xC2750).
+/// @param alpc [in] Source type `PTP_ALPC`.
 /// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnTpAlpcUnregisterCompletionList = void(CBNT_NTAPI*)(ULongPtr alpc);
+/// @note Clears the completion-list registration on an extended ALPC item without releasing it or closing its port.
+using TFnTpAlpcUnregisterCompletionList = void(CBNT_NTAPI*)(TpAlpc* alpc);
 /// @brief Dynamically resolves `TpAlpcUnregisterCompletionList` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpAlpcUnregisterCompletionList, NativeError> ResolveTpAlpcUnregisterCompletionList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpAlpcUnregisterCompletionList>(s_cache, ModuleNames::NtDll, "TpAlpcUnregisterCompletionList");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpAlpcUnregisterCompletionList(ULongPtr alpc) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpAlpcUnregisterCompletionList(TpAlpc* alpc) noexcept
 {
     const auto fn = ResolveTpAlpcUnregisterCompletionList();
     if (!fn)
@@ -463,18 +467,18 @@ using TFnTpCallbackReleaseSemaphoreOnCompletion = void(CBNT_NTAPI*)(ULongPtr ins
     return {};
 }
 
-/// @brief Exported ntdll routine `TpCallbackSendAlpcMessageOnCompletion` (clean-room binary inference, ordinal 1775, RVA 0x310D0).
-/// @param outputStruct [out] Source type `PVOID`.
-/// @param object [in] Source type `ULONG_PTR`.
-/// @param parameter [in] Source type `ULONG_PTR`.
-/// @param source [in] Source type `const void*`.
+/// @brief Exported ntdll routine `TpCallbackSendAlpcMessageOnCompletion` (manual-audited, ordinal 1775, RVA 0x310D0).
+/// @param instance [in,out] Source type `PTP_CALLBACK_INSTANCE`.
+/// @param portHandle [in] Source type `HANDLE`.
+/// @param flags [in] Source type `ULONG`.
+/// @param message [in] Source type `PCPORT_MESSAGE`.
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=16B, callconv=NTAPI).
+/// @note Copies a message for transmission when the current ALPC callback completes. The port must match the instance and only one send can be pending.
 using TFnTpCallbackSendAlpcMessageOnCompletion = NtStatus(CBNT_NTAPI*)(
-    void* outputStruct,
-    ULongPtr object,
-    ULongPtr parameter,
-    const void* source);
+    TpCallbackInstance* instance,
+    NtHandle portHandle,
+    std::uint32_t flags,
+    const PortMessage* message);
 /// @brief Dynamically resolves `TpCallbackSendAlpcMessageOnCompletion` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpCallbackSendAlpcMessageOnCompletion, NativeError> ResolveTpCallbackSendAlpcMessageOnCompletion() noexcept
 {
@@ -482,39 +486,39 @@ using TFnTpCallbackSendAlpcMessageOnCompletion = NtStatus(CBNT_NTAPI*)(
     return ResolveExportCached<TFnTpCallbackSendAlpcMessageOnCompletion>(s_cache, ModuleNames::NtDll, "TpCallbackSendAlpcMessageOnCompletion");
 }
 [[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeTpCallbackSendAlpcMessageOnCompletion(
-    void* outputStruct,
-    ULongPtr object,
-    ULongPtr parameter,
-    const void* source) noexcept
+    TpCallbackInstance* instance,
+    NtHandle portHandle,
+    std::uint32_t flags,
+    const PortMessage* message) noexcept
 {
     const auto fn = ResolveTpCallbackSendAlpcMessageOnCompletion();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct, object, parameter, source);
+    return (*fn)(instance, portHandle, flags, message);
 }
 
-/// @brief Exported ntdll routine `TpCallbackSendPendingAlpcMessage` (clean-room binary inference, ordinal 1776, RVA 0xE26A0).
-/// @param objectPointer [in] Source type `PVOID`.
+/// @brief Exported ntdll routine `TpCallbackSendPendingAlpcMessage` (manual-audited, ordinal 1776, RVA 0xE26A0).
+/// @param instance [in,out] Source type `PTP_CALLBACK_INSTANCE`.
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @note Sends the copy queued on an ALPC callback by TpCallbackSendAlpcMessageOnCompletion and clears its pending bit.
 /// @note Kernel path: `NtAlpcSendWaitReceivePort`
-using TFnTpCallbackSendPendingAlpcMessage = NtStatus(CBNT_NTAPI*)(void* objectPointer);
+using TFnTpCallbackSendPendingAlpcMessage = NtStatus(CBNT_NTAPI*)(TpCallbackInstance* instance);
 /// @brief Dynamically resolves `TpCallbackSendPendingAlpcMessage` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpCallbackSendPendingAlpcMessage, NativeError> ResolveTpCallbackSendPendingAlpcMessage() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpCallbackSendPendingAlpcMessage>(s_cache, ModuleNames::NtDll, "TpCallbackSendPendingAlpcMessage");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeTpCallbackSendPendingAlpcMessage(void* objectPointer) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeTpCallbackSendPendingAlpcMessage(TpCallbackInstance* instance) noexcept
 {
     const auto fn = ResolveTpCallbackSendPendingAlpcMessage();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(objectPointer);
+    return (*fn)(instance);
 }
 
 /// @brief Exported ntdll routine `TpCallbackSetEventOnCompletion` (clean-room binary inference, ordinal 1777, RVA 0x103EB0).
@@ -796,18 +800,18 @@ using TFnTpQueryPoolStackInformation = NtStatus(CBNT_NTAPI*)(void* ptpp, void* p
     return (*fn)(ptpp, ptpsi);
 }
 
-/// @brief Exported ntdll routine `TpReleaseAlpcCompletion` (clean-room binary inference, ordinal 1789, RVA 0xC2960).
-/// @param alpc [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `TpReleaseAlpcCompletion` (manual-audited, ordinal 1789, RVA 0xC2960).
+/// @param alpc [in] Source type `PTP_ALPC`.
 /// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnTpReleaseAlpcCompletion = void(CBNT_NTAPI*)(ULongPtr alpc);
+/// @note Releases the caller's reference to an ALPC work item. The final release disposes of the thread pool binding. Do not reuse the item afterwards.
+using TFnTpReleaseAlpcCompletion = void(CBNT_NTAPI*)(TpAlpc* alpc);
 /// @brief Dynamically resolves `TpReleaseAlpcCompletion` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpReleaseAlpcCompletion, NativeError> ResolveTpReleaseAlpcCompletion() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpReleaseAlpcCompletion>(s_cache, ModuleNames::NtDll, "TpReleaseAlpcCompletion");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpReleaseAlpcCompletion(ULongPtr alpc) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpReleaseAlpcCompletion(TpAlpc* alpc) noexcept
 {
     const auto fn = ResolveTpReleaseAlpcCompletion();
     if (!fn)
@@ -1430,19 +1434,19 @@ using TFnTpTrimPools = NtStatus(CBNT_NTAPI*)();
     return (*fn)();
 }
 
-/// @brief Exported ntdll routine `TpWaitForAlpcCompletion` (clean-room binary inference, ordinal 1815, RVA 0xC2790).
-/// @param alpc [in] Source type `ULONG_PTR`.
+/// @brief Exported ntdll routine `TpWaitForAlpcCompletion` (manual-audited, ordinal 1815, RVA 0xC2790).
+/// @param alpc [in] Source type `PTP_ALPC`.
 /// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @note Waits at the ALPC work item's callback barrier. When a deferred send is outstanding, the port is queried before the barrier is adjusted.
 /// @note Kernel path: `NtAlpcQueryInformation`
-using TFnTpWaitForAlpcCompletion = void(CBNT_NTAPI*)(ULongPtr alpc);
+using TFnTpWaitForAlpcCompletion = void(CBNT_NTAPI*)(TpAlpc* alpc);
 /// @brief Dynamically resolves `TpWaitForAlpcCompletion` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpWaitForAlpcCompletion, NativeError> ResolveTpWaitForAlpcCompletion() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpWaitForAlpcCompletion>(s_cache, ModuleNames::NtDll, "TpWaitForAlpcCompletion");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpWaitForAlpcCompletion(ULongPtr alpc) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeTpWaitForAlpcCompletion(TpAlpc* alpc) noexcept
 {
     const auto fn = ResolveTpWaitForAlpcCompletion();
     if (!fn)
@@ -1569,49 +1573,48 @@ using TFnTpWaitForWork = void(CBNT_NTAPI*)(void* work, NtBoolean cancelPendingCa
     return {};
 }
 
-/// @brief Exported ntdll routine `TpWorkOnBehalfClearTicket` (clean-room binary inference, ordinal 1821, RVA 0xE7E90).
-/// @param parameter [in] Source type `ULONG_PTR`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnTpWorkOnBehalfClearTicket = void(CBNT_NTAPI*)(ULongPtr parameter);
+/// @brief Exported ntdll routine `TpWorkOnBehalfClearTicket` (manual-audited, ordinal 1821, RVA 0xE7E90).
+/// @param instance [in,out] Source type `PTP_CALLBACK_INSTANCE`.
+/// @return `NtStatus`.
+/// @note Clears the callback's stored ticket before asking the current thread to clear its work-on-behalf state.
+using TFnTpWorkOnBehalfClearTicket = NtStatus(CBNT_NTAPI*)(TpCallbackInstance* instance);
 /// @brief Dynamically resolves `TpWorkOnBehalfClearTicket` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpWorkOnBehalfClearTicket, NativeError> ResolveTpWorkOnBehalfClearTicket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpWorkOnBehalfClearTicket>(s_cache, ModuleNames::NtDll, "TpWorkOnBehalfClearTicket");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeTpWorkOnBehalfClearTicket(ULongPtr parameter) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeTpWorkOnBehalfClearTicket(TpCallbackInstance* instance) noexcept
 {
     const auto fn = ResolveTpWorkOnBehalfClearTicket();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(parameter);
-    return {};
+    return (*fn)(instance);
 }
 
-/// @brief Exported ntdll routine `TpWorkOnBehalfSetTicket` (clean-room binary inference, ordinal 1822, RVA 0xD5C20).
-/// @param outputStruct [out] Source type `PVOID`.
-/// @param threadInformation [in,optional] Source type `PVOID`.
+/// @brief Exported ntdll routine `TpWorkOnBehalfSetTicket` (manual-audited, ordinal 1822, RVA 0xD5C20).
+/// @param instance [in,out] Source type `PTP_CALLBACK_INSTANCE`.
+/// @param ticket [in] Source type `PCULONGLONG`.
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
+/// @note Associates the supplied work ticket with an active callback. Matching the thread's current ticket avoids an extra thread information update.
 /// @note Kernel path: `NtSetInformationThread`
-using TFnTpWorkOnBehalfSetTicket = NtStatus(CBNT_NTAPI*)(void* outputStruct, void* threadInformation);
+using TFnTpWorkOnBehalfSetTicket = NtStatus(CBNT_NTAPI*)(TpCallbackInstance* instance, const std::uint64_t* ticket);
 /// @brief Dynamically resolves `TpWorkOnBehalfSetTicket` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnTpWorkOnBehalfSetTicket, NativeError> ResolveTpWorkOnBehalfSetTicket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnTpWorkOnBehalfSetTicket>(s_cache, ModuleNames::NtDll, "TpWorkOnBehalfSetTicket");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeTpWorkOnBehalfSetTicket(void* outputStruct, void* threadInformation) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeTpWorkOnBehalfSetTicket(TpCallbackInstance* instance, const std::uint64_t* ticket) noexcept
 {
     const auto fn = ResolveTpWorkOnBehalfSetTicket();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct, threadInformation);
+    return (*fn)(instance, ticket);
 }
 
 } // namespace CbNt::Native

@@ -147,7 +147,7 @@ public:
     {
         if (m_active && m_name != 0ULL)
         {
-            static_cast<void>(NT::InvokeNtDeleteWnfStateName(&m_name));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtDeleteWnfStateName(&m_name), { 0 }, "NtDeleteWnfStateName");
         }
     }
     [[nodiscard]] NT::WnfStateName* MutablePtr() noexcept { return &m_name; }
@@ -865,7 +865,7 @@ int ChildRegistryOps()
     if (NT::InvokeNtCreateTransactionManager(hVolTm.Put(), kTmAllAccess, &anonOa, nullptr, kTmVolatile, 0U).value_or(-1) >= 0)
     {
         static_cast<void>(ChildCheckKtmStatus(v, NT::InvokeNtRecoverTransactionManager(hVolTm.Get()), "RegTx_RecoverVolTm"));
-        static_cast<void>(NT::InvokeNtCreateTransaction(hVolTx.Put(), kTxAllAccess, &anonOa, nullptr, nullptr, 0U, 0U, 0U, nullptr, nullptr));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCreateTransaction(hVolTx.Put(), kTxAllAccess, &anonOa, nullptr, nullptr, 0U, 0U, 0U, nullptr, nullptr), { 0 }, "NtCreateTransaction");
     }
     NT::ObjectAttributes subCOa = NT::MakeObjectAttributes(
         &subCUs, NT::ObjectAttributeFlags::CaseInsensitive, static_cast<NT::NtHandle>(rootKey.Get()));
@@ -1073,21 +1073,21 @@ int ChildKtmVolatileTransactions()
     ScopedNtHandle enlSup2;
     if (rm1Ok && tx1Ok)
     {
-        static_cast<void>(NT::InvokeNtCreateEnlistment(enlRo1.Put(), kEnlistmentAllAccess, rm1.Get(), tx1.Get(), &anonOa, 0U, kTxNotifyBasicMask, nullptr));
-        static_cast<void>(NT::InvokeNtCreateEnlistment(enlSub1.Put(), kEnlistmentAllAccess, rm1.Get(), tx1.Get(), &anonOa, 0U, kTxNotifyBasicMask, nullptr));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCreateEnlistment(enlRo1.Put(), kEnlistmentAllAccess, rm1.Get(), tx1.Get(), &anonOa, 0U, kTxNotifyBasicMask, nullptr), { 0 }, "NtCreateEnlistment");
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCreateEnlistment(enlSub1.Put(), kEnlistmentAllAccess, rm1.Get(), tx1.Get(), &anonOa, 0U, kTxNotifyBasicMask, nullptr), { 0 }, "NtCreateEnlistment");
     }
     if (rm2Ok && tx2Ok)
     {
-        static_cast<void>(NT::InvokeNtCreateEnlistment(enlRo2.Put(), kEnlistmentAllAccess, rm2.Get(), tx2.Get(), &anonOa, 0U, kTxNotifyBasicMask, nullptr));
-        static_cast<void>(NT::InvokeNtCreateEnlistment(enlSub2.Put(), kEnlistmentAllAccess, rm2.Get(), tx2.Get(), &anonOa, 0U, kTxNotifyBasicMask, nullptr));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCreateEnlistment(enlRo2.Put(), kEnlistmentAllAccess, rm2.Get(), tx2.Get(), &anonOa, 0U, kTxNotifyBasicMask, nullptr), { 0 }, "NtCreateEnlistment");
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCreateEnlistment(enlSub2.Put(), kEnlistmentAllAccess, rm2.Get(), tx2.Get(), &anonOa, 0U, kTxNotifyBasicMask, nullptr), { 0 }, "NtCreateEnlistment");
     }
     if (rm1Ok && txSup1Ok)
     {
-        static_cast<void>(NT::InvokeNtCreateEnlistment(enlSup1.Put(), kEnlistmentAllAccess, rm1.Get(), txSup1.Get(), &anonOa, kEnlistmentSuperior, kTxNotifyBasicMask, nullptr));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCreateEnlistment(enlSup1.Put(), kEnlistmentAllAccess, rm1.Get(), txSup1.Get(), &anonOa, kEnlistmentSuperior, kTxNotifyBasicMask, nullptr), { static_cast<std::int32_t>(0xC000000DU) }, "NtCreateEnlistment");
     }
     if (rm2Ok && txSup2Ok)
     {
-        static_cast<void>(NT::InvokeNtCreateEnlistment(enlSup2.Put(), kEnlistmentAllAccess, rm2.Get(), txSup2.Get(), &anonOa, kEnlistmentSuperior, kTxNotifyBasicMask, nullptr));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCreateEnlistment(enlSup2.Put(), kEnlistmentAllAccess, rm2.Get(), txSup2.Get(), &anonOa, kEnlistmentSuperior, kTxNotifyBasicMask, nullptr), { static_cast<std::int32_t>(0xC000000DU) }, "NtCreateEnlistment");
     }
 
     // NtReadOnlyEnlistment / ZwReadOnlyEnlistment
@@ -1380,7 +1380,7 @@ int ChildProcThreadSecDebugWf()
         NT::UnicodeString symNameUs = NT::MakeUnicodeString(symName);
         NT::UnicodeString symTargetUs = NT::MakeUnicodeString(symTarget);
         NT::ObjectAttributes symOa = NT::MakeObjectAttributes(&symNameUs, NT::ObjectAttributeFlags::CaseInsensitive, privDir.Get());
-        static_cast<void>(NT::InvokeNtCreateSymbolicLinkObject(privSym.Put(), kSymbolicLinkAllAccess, &symOa, &symTargetUs));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCreateSymbolicLinkObject(privSym.Put(), kSymbolicLinkAllAccess, &symOa, &symTargetUs), { 0 }, "NtCreateSymbolicLinkObject");
     }
     std::uint32_t symData = 0U;
     ChildCheckNtErr(v, NT::InvokeNtSetInformationSymbolicLink(privSym.IsValid() ? privSym.Get() : badH, 99U, &symData, sizeof(symData)), "NtSetInformationSymbolicLink_badClass");
@@ -1429,8 +1429,8 @@ int ChildProcThreadSecDebugWf()
     if (NT::InvokeNtCreateIoCompletion(wfIocp.Put(), NT::IoCompletionAccess::AllAccess, &anonOa, 1U).value_or(-1) >= 0)
     {
         void* wfStart = std::bit_cast<void*>(&SyscallBCallbacks::DummyWfStart);
-        static_cast<void>(NT::InvokeNtCreateWorkerFactory(wf1.Put(), kWorkerFactoryAllAccess, &anonOa, wfIocp.Get(), curProc, wfStart, nullptr, 0U, 0U, 0U));
-        static_cast<void>(NT::InvokeNtCreateWorkerFactory(wf2.Put(), kWorkerFactoryAllAccess, &anonOa, wfIocp.Get(), curProc, wfStart, nullptr, 0U, 0U, 0U));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCreateWorkerFactory(wf1.Put(), kWorkerFactoryAllAccess, &anonOa, wfIocp.Get(), curProc, wfStart, nullptr, 0U, 0U, 0U), { 0 }, "NtCreateWorkerFactory");
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCreateWorkerFactory(wf2.Put(), kWorkerFactoryAllAccess, &anonOa, wfIocp.Get(), curProc, wfStart, nullptr, 0U, 0U, 0U), { 0 }, "NtCreateWorkerFactory");
     }
 
     static_cast<void>(ChildCheckNtZeroOrNeg(v, NT::InvokeNtReleaseWorkerFactoryWorker(wf1.IsValid() ? wf1.Get() : badH), "NtReleaseWorkerFactoryWorker_wf"));
@@ -1522,11 +1522,11 @@ int ChildWaitsIocpAlpc()
     // 2. NtWaitForAlertByThreadId / ZwWaitForAlertByThreadId (pre-alerted STATUS_ALERTED + 0ms STATUS_TIMEOUT)
     const NT::NtHandle selfTid = std::bit_cast<NT::NtHandle>(static_cast<std::uintptr_t>(::GetCurrentThreadId()));
     std::uint32_t alertAddr = 0U;
-    static_cast<void>(NT::InvokeNtAlertThreadByThreadId(selfTid));
+    ::CbNt::Testing::ExpectNtIn(NT::InvokeNtAlertThreadByThreadId(selfTid), { 0 }, "NtAlertThreadByThreadId");
     static_cast<void>(ChildCheckNtIn(v, NT::InvokeNtWaitForAlertByThreadId(&alertAddr, &zeroTo), { NT::NtStatusCode::Alerted, NT::NtStatusCode::Timeout, 0 }, "NtWaitForAlertByThreadId_alerted"));
     static_cast<void>(ChildCheckNtIn(v, NT::InvokeNtWaitForAlertByThreadId(&alertAddr, &zeroTo), { NT::NtStatusCode::Timeout, NT::NtStatusCode::Alerted, 0 }, "NtWaitForAlertByThreadId_timeout"));
 
-    static_cast<void>(NT::InvokeNtAlertThreadByThreadId(selfTid));
+    ::CbNt::Testing::ExpectNtIn(NT::InvokeNtAlertThreadByThreadId(selfTid), { 0 }, "NtAlertThreadByThreadId");
     static_cast<void>(ChildCheckNtIn(v, NT::InvokeZwWaitForAlertByThreadId(&alertAddr, &zeroTo), { NT::NtStatusCode::Alerted, NT::NtStatusCode::Timeout, 0 }, "ZwWaitForAlertByThreadId_alerted"));
     static_cast<void>(ChildCheckNtIn(v, NT::InvokeZwWaitForAlertByThreadId(&alertAddr, &zeroTo), { NT::NtStatusCode::Timeout, NT::NtStatusCode::Alerted, 0 }, "ZwWaitForAlertByThreadId_timeout"));
 
@@ -1563,24 +1563,24 @@ int ChildWaitsIocpAlpc()
     if (epCreateRes.has_value() && *epCreateRes >= 0 && evPair.IsValid())
     {
         v.VerifyNtOk(epCreateRes, "CreateEventPair");
-        static_cast<void>(NT::InvokeNtSetHighEventPair(evPair.Get()));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtSetHighEventPair(evPair.Get()), { 0 }, "NtSetHighEventPair");
         static_cast<void>(ChildCheckNtOk(v, NT::InvokeNtWaitHighEventPair(evPair.Get()), "NtWaitHighEventPair_pos"));
-        static_cast<void>(NT::InvokeNtSetHighEventPair(evPair.Get()));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtSetHighEventPair(evPair.Get()), { 0 }, "NtSetHighEventPair");
         static_cast<void>(ChildCheckNtOk(v, NT::InvokeZwWaitHighEventPair(evPair.Get()), "ZwWaitHighEventPair_pos"));
 
-        static_cast<void>(NT::InvokeNtSetLowEventPair(evPair.Get()));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtSetLowEventPair(evPair.Get()), { 0 }, "NtSetLowEventPair");
         static_cast<void>(ChildCheckNtOk(v, NT::InvokeNtWaitLowEventPair(evPair.Get()), "NtWaitLowEventPair_pos"));
-        static_cast<void>(NT::InvokeNtSetLowEventPair(evPair.Get()));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtSetLowEventPair(evPair.Get()), { 0 }, "NtSetLowEventPair");
         static_cast<void>(ChildCheckNtOk(v, NT::InvokeZwWaitLowEventPair(evPair.Get()), "ZwWaitLowEventPair_pos"));
 
-        static_cast<void>(NT::InvokeNtSetLowEventPair(evPair.Get()));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtSetLowEventPair(evPair.Get()), { 0 }, "NtSetLowEventPair");
         static_cast<void>(ChildCheckNtOk(v, NT::InvokeNtSetHighWaitLowEventPair(evPair.Get()), "NtSetHighWaitLowEventPair_pos"));
-        static_cast<void>(NT::InvokeNtSetLowEventPair(evPair.Get()));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtSetLowEventPair(evPair.Get()), { 0 }, "NtSetLowEventPair");
         static_cast<void>(ChildCheckNtOk(v, NT::InvokeZwSetHighWaitLowEventPair(evPair.Get()), "ZwSetHighWaitLowEventPair_pos"));
 
-        static_cast<void>(NT::InvokeNtSetHighEventPair(evPair.Get()));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtSetHighEventPair(evPair.Get()), { 0 }, "NtSetHighEventPair");
         static_cast<void>(ChildCheckNtOk(v, NT::InvokeNtSetLowWaitHighEventPair(evPair.Get()), "NtSetLowWaitHighEventPair_pos"));
-        static_cast<void>(NT::InvokeNtSetHighEventPair(evPair.Get()));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtSetHighEventPair(evPair.Get()), { 0 }, "NtSetHighEventPair");
         static_cast<void>(ChildCheckNtOk(v, NT::InvokeZwSetLowWaitHighEventPair(evPair.Get()), "ZwSetLowWaitHighEventPair_pos"));
     }
     else
@@ -1675,7 +1675,7 @@ int ChildWaitsIocpAlpc()
 
     // 6. Legacy LPC / ALPC Port Syscalls (non-blocking 0ms timeout + invalid handles)
     ScopedNtHandle alpcPort;
-    static_cast<void>(NT::InvokeNtAlpcCreatePort(alpcPort.Put(), nullptr, nullptr));
+    ::CbNt::Testing::ExpectNtIn(NT::InvokeNtAlpcCreatePort(alpcPort.Put(), nullptr, nullptr), { 0 }, "NtAlpcCreatePort");
 
     alignas(8) std::array<std::uint8_t, 64> portInfoBuf{};
     std::uint32_t portRetLen = 0U;
@@ -2260,7 +2260,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ObjectNamespaceAndSyncNonBlocking)
                 EXPECT_EQ(tbiRet, sizeof(tbi));
             }
             CheckNtErr(NT::InvokeZwQueryTimer(badH, NT::TimerInformationClass::TimerBasicInformation, &tbi, sizeof(tbi), &tbiRet), "ZwQueryTimer_badH");
-            static_cast<void>(NT::InvokeNtCancelTimer(hTmr.Get(), nullptr));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCancelTimer(hTmr.Get(), nullptr), { 0 }, "NtCancelTimer");
 
             // NtSetTimerEx / ZwSetTimerEx
             CoalescableTimerInfo coalInfo{};
@@ -2272,7 +2272,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ObjectNamespaceAndSyncNonBlocking)
             CheckNtErr(NT::InvokeNtSetTimerEx(badH, coalClass, &coalInfo, sizeof(coalInfo)), "NtSetTimerEx_badH");
             static_cast<void>(CheckNtOk(NT::InvokeZwSetTimerEx(hTmr.Get(), coalClass, &coalInfo, sizeof(coalInfo)), "ZwSetTimerEx_pos"));
             CheckNtErr(NT::InvokeZwSetTimerEx(hTmr.Get(), 99U, &coalInfo, sizeof(coalInfo)), "ZwSetTimerEx_badClass");
-            static_cast<void>(NT::InvokeNtCancelTimer(hTmr.Get(), nullptr));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCancelTimer(hTmr.Get(), nullptr), { 0 }, "NtCancelTimer");
 
             // NtSetTimer2 / ZwSetTimer2 (NtCreateTimer2 requires ObjectAttributes == nullptr!)
             ScopedNtHandle hTmr2;
@@ -2282,7 +2282,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ObjectNamespaceAndSyncNonBlocking)
             {
                 static_cast<void>(CheckNtOk(NT::InvokeNtSetTimer2(hTmr2.Get(), &farDue, nullptr, &t2Set), "NtSetTimer2_pos"));
                 static_cast<void>(CheckNtOk(NT::InvokeZwSetTimer2(hTmr2.Get(), &farDue, nullptr, &t2Set), "ZwSetTimer2_pos"));
-                static_cast<void>(NT::InvokeNtCancelTimer2(hTmr2.Get(), &t2Cancel));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCancelTimer2(hTmr2.Get(), &t2Cancel), { 0 }, "NtCancelTimer2");
             }
             else
             {
@@ -2624,7 +2624,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, FileIoMemoryAndReadOnlyQueries)
             {
                 if (!CheckNtOk(NT::InvokeNtUnmapViewOfSectionEx(curProc, viewBase, 0U), "NtUnmapViewOfSectionEx_pos"))
                 {
-                    static_cast<void>(NT::InvokeNtUnmapViewOfSection(curProc, viewBase));
+                    ::CbNt::Testing::ExpectNtIn(NT::InvokeNtUnmapViewOfSection(curProc, viewBase), { 0 }, "NtUnmapViewOfSection");
                 }
             }
             CheckNtErr(NT::InvokeNtUnmapViewOfSectionEx(curProc, nullptr, 0U), "NtUnmapViewOfSectionEx_null");
@@ -2635,7 +2635,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, FileIoMemoryAndReadOnlyQueries)
             {
                 if (!CheckNtOk(NT::InvokeZwUnmapViewOfSectionEx(curProc, viewBase, 0U), "ZwUnmapViewOfSectionEx_pos"))
                 {
-                    static_cast<void>(NT::InvokeNtUnmapViewOfSection(curProc, viewBase));
+                    ::CbNt::Testing::ExpectNtIn(NT::InvokeNtUnmapViewOfSection(curProc, viewBase), { 0 }, "NtUnmapViewOfSection");
                 }
             }
             CheckNtErr(NT::InvokeZwUnmapViewOfSectionEx(curProc, nullptr, 0U), "ZwUnmapViewOfSectionEx_null");
@@ -2687,7 +2687,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, FileIoMemoryAndReadOnlyQueries)
             CheckNtErr(NT::InvokeZwReadVirtualMemoryEx(badH, vmBase, &vmRead, sizeof(vmRead), &xferred, 0U), "ZwReadVirtualMemoryEx_badH");
 
             NT::SizeT freeSz = 0U;
-            static_cast<void>(NT::InvokeNtFreeVirtualMemory(curProc, &vmBase, &freeSz, MEM_RELEASE));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtFreeVirtualMemory(curProc, &vmBase, &freeSz, MEM_RELEASE), { 0 }, "NtFreeVirtualMemory");
 
             // NtResetWriteWatch / ZwResetWriteWatch (dedicated MEM_WRITE_WATCH page)
             void* wwBase = nullptr;
@@ -2699,7 +2699,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, FileIoMemoryAndReadOnlyQueries)
                 *static_cast<std::uint8_t*>(wwBase) = 0xA5U;
                 static_cast<void>(CheckNtOk(NT::InvokeZwResetWriteWatch(curProc, wwBase, 4096U), "ZwResetWriteWatch_pos"));
                 NT::SizeT wwFree = 0U;
-                static_cast<void>(NT::InvokeNtFreeVirtualMemory(curProc, &wwBase, &wwFree, MEM_RELEASE));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtFreeVirtualMemory(curProc, &wwBase, &wwFree, MEM_RELEASE), { 0 }, "NtFreeVirtualMemory");
             }
             else
             {

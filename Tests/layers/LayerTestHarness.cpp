@@ -3,6 +3,9 @@
 ///        `GTEST_SKIP()` accounting, and baseline JSON exporter for `layers.Tests.exe`.
 
 #include "LayerTestHarness.h"
+#if defined(_M_IX86)
+#include "Wow64Identities.h"
+#endif
 #include "../Common/EnumDriftDetector.h"
 #include "../Common/TestAutoUpdate.h"
 
@@ -724,16 +727,13 @@ std::vector<CrossBuildDriftEntry> g_crossBuildDrifts{};
         }
         case 34U:
         {
-            const auto p = std::bit_cast<std::intptr_t(WINAPI*)(HWND, int)>(
-                ::GetProcAddress(ctx->Module(LayerDllCode::User32), "GetWindowLongPtrW"));
-            *outRet = static_cast<std::uint64_t>(p(badHwnd, static_cast<int>(val)));
+            // The SDK selects GetWindowLongW for 32-bit callers.
+            *outRet = static_cast<std::uint64_t>(::GetWindowLongPtrW(badHwnd, static_cast<int>(val)));
             break;
         }
         case 35U:
         {
-            const auto p = std::bit_cast<std::uintptr_t(WINAPI*)(HWND, int)>(
-                ::GetProcAddress(ctx->Module(LayerDllCode::User32), "GetClassLongPtrW"));
-            *outRet = static_cast<std::uint64_t>(p(badHwnd, static_cast<int>(val)));
+            *outRet = static_cast<std::uint64_t>(::GetClassLongPtrW(badHwnd, static_cast<int>(val)));
             break;
         }
         case 36U:
@@ -1152,6 +1152,39 @@ void ExecuteLayerPerFunctionCheck(const LayerPerFunctionDescriptor& desc)
 
     const bool isOrdinalOnly = (desc.exportKind == static_cast<std::uint8_t>(ExportKind::OrdinalOnly))
         || (desc.exportName[0] == '\0');
+#if defined(_M_IX86)
+    // An x64 descriptor can name a function absent on both x86 builds.
+    // In 25 other cases the same ordinal identifies a different named API.
+    // Never dispatch through that address using the x64 contract.
+    for (const auto& entry : kWow64Identities)
+    {
+        if (entry.dllCode != desc.dllCode || entry.ordinal != desc.ordinal) continue;
+        ASSERT_STREQ(desc.exportName, entry.referenceName);
+        if (isOrdinalOnly)
+        {
+            const char* const expected = ctx.LiveBuildNumber() >= 26340U ? entry.target26340 : entry.target26100;
+            ASSERT_NE(expected[0], '\0');
+            const auto byName = ::GetProcAddress(mod, expected);
+            ASSERT_NE(byName, nullptr) << expected;
+            const auto byOrdinal = ::GetProcAddress(
+                mod, std::bit_cast<const char*>(static_cast<std::uintptr_t>(entry.ordinal)));
+            ASSERT_EQ(byOrdinal, byName) << expected;
+            ::testing::Test::RecordProperty("lookup_only", expected);
+        }
+        else
+        {
+            ASSERT_NE(entry.referenceName[0], '\0');
+            ::SetLastError(ERROR_SUCCESS);
+            const auto byName = ::GetProcAddress(mod, entry.referenceName);
+            const auto error = ::GetLastError();
+            ASSERT_EQ(byName, nullptr) << entry.referenceName;
+            ASSERT_EQ(error, ERROR_PROC_NOT_FOUND) << entry.referenceName;
+            ::testing::Test::RecordProperty("lookup_only", "absent on Win32");
+        }
+        counters.verifiedLookupOnly.fetch_add(1U, std::memory_order_relaxed);
+        return;
+    }
+#endif
     const FARPROC proc = isOrdinalOnly
         ? ::GetProcAddress(mod, std::bit_cast<const char*>(static_cast<std::uintptr_t>(desc.ordinal)))
         : ::GetProcAddress(mod, desc.exportName);

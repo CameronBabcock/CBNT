@@ -4,7 +4,7 @@
 /// @file DnsApiExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for dnsapi.dll.
 /// @note DNS client resolver & packet API.
-///       Total exports: 353 | Typed wrappers: 352/352 (100.0%: 352 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 352 | Data: 1 | Untyped: 0 | Forwarded: 0 | Undocumented: 353 | Added in 26340: 3.
+///       Total exports: 353 | Typed wrappers: 352/352 (100.0%: 352 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 352 | Data: 1 | Untyped: 0 | Forwarded: 0 | Undocumented: 349 | Added in 26340: 3.
 
 #include "LayerCommon.h"
 
@@ -27,7 +27,7 @@ inline constexpr std::size_t kDataExportCount = 1U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 0U;
-inline constexpr std::size_t kUndocumentedCount = 353U;
+inline constexpr std::size_t kUndocumentedCount = 349U;
 inline constexpr std::size_t kAddedIn26340Count = 3U;
 
 inline constexpr std::array<ExportDescriptor, 353U> kExports{{
@@ -40,8 +40,8 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "CreateSendBlob", 17U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
     ExportDescriptor{ "DeRefQueryBlobEx", 18U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "DelaySortDAServerlist", 19U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::CrossDllOracleVerified, 0, false },
-    ExportDescriptor{ "DnsAcquireContextHandle_A", 20U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "DnsAcquireContextHandle_W", 21U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DnsAcquireContextHandle_A", 20U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "DnsAcquireContextHandle_W", 21U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "DnsAddrArrayAddAddr", 22U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 16, false },
     ExportDescriptor{ "DnsAddrArrayAddIp4", 23U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
     ExportDescriptor{ "DnsAddrArrayCreate", 24U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
@@ -118,7 +118,7 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsFreeNrptRule", 95U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "DnsFreeNrptRuleNamesList", 96U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "DnsFreePolicyConfig", 97U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "DnsFreeProxyName", 98U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsFreeProxyName", 98U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "DnsFreeWellKnownServerProperty", 99U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "DnsFreeWellKnownServerPropertyEx", 100U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "DnsFreeWellKnownServers", 101U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
@@ -139,7 +139,7 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsGetDdrInfoCancel", 116U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "DnsGetDdrInfoInternal", 117U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "DnsGetDnsServerList", 118U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
-    ExportDescriptor{ "DnsGetDomainName", 119U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
+    ExportDescriptor{ "DnsGetDomainName", 119U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 0, false },
     ExportDescriptor{ "DnsGetInterfaceSettings", 120U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
     ExportDescriptor{ "DnsGetInterfaceSettingsInProc", 121U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
     ExportDescriptor{ "DnsGetLastFailedUpdateInfo", 122U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
@@ -168,14 +168,14 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsIp6ReverseNameToAddressW", 145U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "DnsIpv6AddressToString", 146U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "DnsIpv6StringToAddress", 147U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
-    ExportDescriptor{ "DnsIsAMailboxType", 148U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
+    ExportDescriptor{ "DnsIsAMailboxType", 148U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 0, false },
     ExportDescriptor{ "DnsIsFlatRecord", 149U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "DnsIsNSECType", 150U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
-    ExportDescriptor{ "DnsIsStatusRcode", 151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
+    ExportDescriptor{ "DnsIsNSECType", 150U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 0, false },
+    ExportDescriptor{ "DnsIsStatusRcode", 151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 0, false },
     ExportDescriptor{ "DnsIsStringCountValidForTextType", 152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "DnsIsZtEnabled", 10U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::SdkOracleVerified, 0, false },
     ExportDescriptor{ "DnsLogEvent", 153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "DnsMapRcodeToStatus", 154U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
+    ExportDescriptor{ "DnsMapRcodeToStatus", 154U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 0, false },
     ExportDescriptor{ "DnsModifyRecordsInSet_A", 155U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "DnsModifyRecordsInSet_UTF8", 156U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "DnsModifyRecordsInSet_W", 157U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
@@ -218,7 +218,7 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsRecordStringForWritableType", 194U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
     ExportDescriptor{ "DnsRecordTypeForName", 195U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "DnsRegisterLocal", 196U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 16, false },
-    ExportDescriptor{ "DnsReleaseContextHandle", 197U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "DnsReleaseContextHandle", 197U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "DnsRemoveNrptRule", 198U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "DnsRemoveRegistrations", 199U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::DecompOracleVerified, 0, false },
     ExportDescriptor{ "DnsReplaceRecordSetA", 200U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
@@ -255,14 +255,14 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "DnsStringCopyAllocateEx", 231U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 16, false },
     ExportDescriptor{ "DnsStringToAddress", 232U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
     ExportDescriptor{ "DnsTraceServerConfig", 233U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
-    ExportDescriptor{ "DnsUnicodeToUtf8", 234U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 16, false },
+    ExportDescriptor{ "DnsUnicodeToUtf8", 234U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "DnsUpdate", 235U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::RetiredStubOracleVerified, 20, false },
     ExportDescriptor{ "DnsUpdateCaptivePortalPresence", 236U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "DnsUpdateMachinePresence", 237U, ExportKind::Function, DocStatus::Undocumented, 26100U, 0, true, "", "General", AbiSource::CrossDllOracleVerified, 0, false },
     ExportDescriptor{ "DnsUpdateTest_A", 238U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "DnsUpdateTest_UTF8", 239U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "DnsUpdateTest_W", 240U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "DnsUtf8ToUnicode", 241U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 16, false },
+    ExportDescriptor{ "DnsUtf8ToUnicode", 241U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "DnsValidateNameOrIp_TempW", 242U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "DnsValidateName_A", 243U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
     ExportDescriptor{ "DnsValidateName_UTF8", 244U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
@@ -305,8 +305,8 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "Dns_ParseMessage", 281U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "Dns_ParsePacketRecord", 282U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
     ExportDescriptor{ "Dns_PingAdapterServers", 283U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
-    ExportDescriptor{ "Dns_ReadPacketName", 284U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::RetiredStubOracleVerified, 28, false },
-    ExportDescriptor{ "Dns_ReadPacketNameAllocate", 285U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::RetiredStubOracleVerified, 28, false },
+    ExportDescriptor{ "Dns_ReadPacketName", 284U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::RetiredStubOracleVerified, 20, false },
+    ExportDescriptor{ "Dns_ReadPacketNameAllocate", 285U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::RetiredStubOracleVerified, 20, false },
     ExportDescriptor{ "Dns_ReadRecordStructureFromPacket", 286U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
     ExportDescriptor{ "Dns_RecvTcp", 287U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
     ExportDescriptor{ "Dns_ResetNetworkInfo", 288U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::RetiredStubOracleVerified, 4, false },
@@ -316,7 +316,7 @@ inline constexpr std::array<ExportDescriptor, 353U> kExports{{
     ExportDescriptor{ "Dns_SetRecordsScopeId", 292U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
     ExportDescriptor{ "Dns_SetRecordsSection", 293U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
     ExportDescriptor{ "Dns_SetRecordsTtl", 294U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
-    ExportDescriptor{ "Dns_SkipPacketName", 295U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 8, false },
+    ExportDescriptor{ "Dns_SkipPacketName", 295U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::RetiredStubOracleVerified, 0, false },
     ExportDescriptor{ "Dns_SkipToRecord", 296U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::RetiredStubOracleVerified, 12, false },
     ExportDescriptor{ "Dns_UpdateLib", 297U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::RetiredStubOracleVerified, 20, false },
     ExportDescriptor{ "Dns_UpdateLibEx", 298U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::RetiredStubOracleVerified, 28, false },
@@ -437,21 +437,22 @@ using TFnAddRefQueryBlobEx = void(CBNT_WINAPI*)(std::int32_t* mem, const char* t
     (*fn)(mem, text, contextValue, value);
     return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=14 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
-using TFnBreakRecordsIntoBlob = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=14 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+using TFnBreakRecordsIntoBlob = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnBreakRecordsIntoBlob, LoadError> ResolveBreakRecordsIntoBlob() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBreakRecordsIntoBlob>(s_cache, ModuleName, "BreakRecordsIntoBlob");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeBreakRecordsIntoBlob(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeBreakRecordsIntoBlob(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3) noexcept
 {
     const auto fn = ResolveBreakRecordsIntoBlob();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2, unused3);
+    (*fn)(unused1, unused2, unused3);
+    return {};
 }
 /// @brief Dynamic wrapper for `Coalesce_UpdateNetVersion` (ord=15 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=0B).
 using TFnCoalesce_UpdateNetVersion = void(CBNT_WINAPI*)();
@@ -470,23 +471,24 @@ using TFnCoalesce_UpdateNetVersion = void(CBNT_WINAPI*)();
     (*fn)();
     return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=16 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
-using TFnCombineRecordsInBlob = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=16 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnCombineRecordsInBlob = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnCombineRecordsInBlob, LoadError> ResolveCombineRecordsInBlob() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCombineRecordsInBlob>(s_cache, ModuleName, "CombineRecordsInBlob");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCombineRecordsInBlob(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeCombineRecordsInBlob(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
 {
     const auto fn = ResolveCombineRecordsInBlob();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2);
+    (*fn)(unused1, unused2);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=17 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=17 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnCreateSendBlob = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnCreateSendBlob, LoadError> ResolveCreateSendBlob() noexcept
 {
@@ -536,14 +538,14 @@ using TFnDelaySortDAServerlist = void(CBNT_WINAPI*)();
     (*fn)();
     return {};
 }
-/// @brief Dynamic wrapper for `DnsAcquireContextHandle_A` (ord=20 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnDnsAcquireContextHandle_A = std::int32_t(CBNT_WINAPI*)(std::uint32_t credentialFlags, void* credentials, HANDLE* pContext);
+/// @brief Copies the supplied ANSI identity for a later DNS operation. Acquisition does not send a DNS update. (ord=20 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B)
+using TFnDnsAcquireContextHandle_A = LONG(CBNT_WINAPI*)(DWORD credentialFlags, PVOID credentials, PHANDLE pContext);
 [[nodiscard]] inline std::expected<TFnDnsAcquireContextHandle_A, LoadError> ResolveDnsAcquireContextHandle_A() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsAcquireContextHandle_A>(s_cache, ModuleName, "DnsAcquireContextHandle_A");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsAcquireContextHandle_A(std::uint32_t credentialFlags, void* credentials, HANDLE* pContext) noexcept
+[[nodiscard]] inline std::expected<LONG, LoadError> InvokeDnsAcquireContextHandle_A(DWORD credentialFlags, PVOID credentials, PHANDLE pContext) noexcept
 {
     const auto fn = ResolveDnsAcquireContextHandle_A();
     if (!fn)
@@ -552,14 +554,14 @@ using TFnDnsAcquireContextHandle_A = std::int32_t(CBNT_WINAPI*)(std::uint32_t cr
     }
     return (*fn)(credentialFlags, credentials, pContext);
 }
-/// @brief Dynamic wrapper for `DnsAcquireContextHandle_W` (ord=21 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnDnsAcquireContextHandle_W = std::int32_t(CBNT_WINAPI*)(std::uint32_t credentialFlags, void* credentials, HANDLE* pContext);
+/// @brief Copies the supplied Unicode identity for a later DNS operation. Acquisition does not send a DNS update. (ord=21 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B)
+using TFnDnsAcquireContextHandle_W = LONG(CBNT_WINAPI*)(DWORD credentialFlags, PVOID credentials, PHANDLE pContext);
 [[nodiscard]] inline std::expected<TFnDnsAcquireContextHandle_W, LoadError> ResolveDnsAcquireContextHandle_W() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsAcquireContextHandle_W>(s_cache, ModuleName, "DnsAcquireContextHandle_W");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsAcquireContextHandle_W(std::uint32_t credentialFlags, void* credentials, HANDLE* pContext) noexcept
+[[nodiscard]] inline std::expected<LONG, LoadError> InvokeDnsAcquireContextHandle_W(DWORD credentialFlags, PVOID credentials, PHANDLE pContext) noexcept
 {
     const auto fn = ResolveDnsAcquireContextHandle_W();
     if (!fn)
@@ -568,7 +570,7 @@ using TFnDnsAcquireContextHandle_W = std::int32_t(CBNT_WINAPI*)(std::uint32_t cr
     }
     return (*fn)(credentialFlags, credentials, pContext);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=22 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=22 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDnsAddrArrayAddAddr = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDnsAddrArrayAddAddr, LoadError> ResolveDnsAddrArrayAddAddr() noexcept
 {
@@ -584,7 +586,7 @@ using TFnDnsAddrArrayAddAddr = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1
     }
     return (*fn)(unused1, unused2, unused3, unused4);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=23 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=23 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDnsAddrArrayAddIp4 = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDnsAddrArrayAddIp4, LoadError> ResolveDnsAddrArrayAddIp4() noexcept
 {
@@ -600,7 +602,7 @@ using TFnDnsAddrArrayAddIp4 = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1,
     }
     return (*fn)(unused1, unused2, unused3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=24 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=24 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsAddrArrayCreate = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsAddrArrayCreate, LoadError> ResolveDnsAddrArrayCreate() noexcept
 {
@@ -616,7 +618,7 @@ using TFnDnsAddrArrayCreate = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1)
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=25 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=25 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnDnsAddrBuildFromDnsRecord = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsAddrBuildFromDnsRecord, LoadError> ResolveDnsAddrBuildFromDnsRecord() noexcept
 {
@@ -632,7 +634,7 @@ using TFnDnsAddrBuildFromDnsRecord = std::int32_t(CBNT_WINAPI*)(std::uintptr_t u
     }
     return (*fn)(unused1, unused2);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=26 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=26 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsAllocateRecord = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsAllocateRecord, LoadError> ResolveDnsAllocateRecord() noexcept
 {
@@ -697,21 +699,22 @@ using TFnDnsApiFree = void(CBNT_WINAPI*)(void* mem);
     (*fn)(mem);
     return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=30 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
-using TFnDnsApiHeapReset = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=30 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+using TFnDnsApiHeapReset = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDnsApiHeapReset, LoadError> ResolveDnsApiHeapReset() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsApiHeapReset>(s_cache, ModuleName, "DnsApiHeapReset");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDnsApiHeapReset(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsApiHeapReset(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3) noexcept
 {
     const auto fn = ResolveDnsApiHeapReset();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2, unused3);
+    (*fn)(unused1, unused2, unused3);
+    return {};
 }
 /// @brief SysWOW64 [ebp+8..+0Ch] + WPP_SF_I confirms 8B flags (8B stdcall). (ord=31 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=8B)
 using TFnDnsApiOnNetworkChange = std::uint32_t(CBNT_WINAPI*)(std::uint64_t flags);
@@ -745,7 +748,7 @@ using TFnDnsApiRealloc = void*(CBNT_WINAPI*)(void* mem, std::size_t dwBytes);
     }
     return (*fn)(mem, dwBytes);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=33 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=33 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsApiSetDebugGlobals = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsApiSetDebugGlobals, LoadError> ResolveDnsApiSetDebugGlobals() noexcept
 {
@@ -761,7 +764,7 @@ using TFnDnsApiSetDebugGlobals = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unuse
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 40). (ord=34 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=40B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=34 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=40B)
 using TFnDnsAsyncRegisterHostAddrs = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10);
 [[nodiscard]] inline std::expected<TFnDnsAsyncRegisterHostAddrs, LoadError> ResolveDnsAsyncRegisterHostAddrs() noexcept
 {
@@ -777,7 +780,7 @@ using TFnDnsAsyncRegisterHostAddrs = std::int32_t(CBNT_WINAPI*)(std::uintptr_t u
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5, unused6, unused7, unused8, unused9, unused10);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=35 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=35 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsAsyncRegisterInit = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsAsyncRegisterInit, LoadError> ResolveDnsAsyncRegisterInit() noexcept
 {
@@ -809,7 +812,7 @@ using TFnDnsAsyncRegisterTerm = std::uintptr_t(CBNT_WINAPI*)();
     }
     return (*fn)();
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=37 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=37 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDnsBuildDotHost = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDnsBuildDotHost, LoadError> ResolveDnsBuildDotHost() noexcept
 {
@@ -857,7 +860,7 @@ using TFnDnsCancelQueryRaw = std::int32_t(CBNT_WINAPI*)(void* cancelHandle);
     }
     return (*fn)(cancelHandle);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=40 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=40 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsCheckNrptRuleIntegrity = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsCheckNrptRuleIntegrity, LoadError> ResolveDnsCheckNrptRuleIntegrity() noexcept
 {
@@ -873,7 +876,7 @@ using TFnDnsCheckNrptRuleIntegrity = std::int32_t(CBNT_WINAPI*)(std::uintptr_t u
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=41 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=41 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDnsCheckNrptRules = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDnsCheckNrptRules, LoadError> ResolveDnsCheckNrptRules() noexcept
 {
@@ -889,21 +892,22 @@ using TFnDnsCheckNrptRules = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, 
     }
     return (*fn)(unused1, unused2, unused3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=42 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDnsCleanupTcpConnections = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=42 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+using TFnDnsCleanupTcpConnections = void(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsCleanupTcpConnections, LoadError> ResolveDnsCleanupTcpConnections() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsCleanupTcpConnections>(s_cache, ModuleName, "DnsCleanupTcpConnections");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDnsCleanupTcpConnections(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsCleanupTcpConnections(std::uintptr_t unused1) noexcept
 {
     const auto fn = ResolveDnsCleanupTcpConnections();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    (*fn)(unused1);
+    return {};
 }
 /// @brief Dynamic wrapper for `DnsConnectionDeletePolicyEntries` (ord=43 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnDnsConnectionDeletePolicyEntries = std::uint32_t(CBNT_WINAPI*)(std::uint32_t policyEntryTag);
@@ -1197,7 +1201,7 @@ using TFnDnsConnectionUpdateIfIndexTable = std::uint32_t(CBNT_WINAPI*)(void* pCo
     }
     return (*fn)(pConnectionIfIndexEntries);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 20). (ord=61 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=61 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
 using TFnDnsCopyStringEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
 [[nodiscard]] inline std::expected<TFnDnsCopyStringEx, LoadError> ResolveDnsCopyStringEx() noexcept
 {
@@ -1213,7 +1217,7 @@ using TFnDnsCopyStringEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, st
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=62 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=62 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsCreateReverseNameStringForIpAddress = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsCreateReverseNameStringForIpAddress, LoadError> ResolveDnsCreateReverseNameStringForIpAddress() noexcept
 {
@@ -1229,7 +1233,7 @@ using TFnDnsCreateReverseNameStringForIpAddress = std::int32_t(CBNT_WINAPI*)(std
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=63 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=63 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDnsCreateStandardDnsNameCopy = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDnsCreateStandardDnsNameCopy, LoadError> ResolveDnsCreateStandardDnsNameCopy() noexcept
 {
@@ -1245,7 +1249,7 @@ using TFnDnsCreateStandardDnsNameCopy = std::int32_t(CBNT_WINAPI*)(std::uintptr_
     }
     return (*fn)(unused1, unused2, unused3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=64 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=64 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnDnsCreateStringCopy = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsCreateStringCopy, LoadError> ResolveDnsCreateStringCopy() noexcept
 {
@@ -1261,7 +1265,7 @@ using TFnDnsCreateStringCopy = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1
     }
     return (*fn)(unused1, unused2);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=65 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=65 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnDnsDeRegisterLocal = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsDeRegisterLocal, LoadError> ResolveDnsDeRegisterLocal() noexcept
 {
@@ -1325,7 +1329,7 @@ using TFnDnsDhcpRegisterAddrs = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t conte
     }
     return (*fn)(contextValue);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 40). (ord=69 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=40B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=69 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=40B)
 using TFnDnsDhcpRegisterHostAddrs = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10);
 [[nodiscard]] inline std::expected<TFnDnsDhcpRegisterHostAddrs, LoadError> ResolveDnsDhcpRegisterHostAddrs() noexcept
 {
@@ -1389,7 +1393,7 @@ using TFnDnsDhcpRemoveRegistrations = std::uintptr_t(CBNT_WINAPI*)();
     }
     return (*fn)();
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=73 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=73 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsDhcpSrvRegisterHostAddr = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsDhcpSrvRegisterHostAddr, LoadError> ResolveDnsDhcpSrvRegisterHostAddr() noexcept
 {
@@ -1421,7 +1425,7 @@ using TFnDnsDhcpSrvRegisterHostAddrEx = std::uint32_t(CBNT_WINAPI*)(std::uintptr
     }
     return (*fn)(contextValue);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 48). (ord=75 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=48B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=75 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=48B)
 using TFnDnsDhcpSrvRegisterHostName = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10, std::uintptr_t unused11, std::uintptr_t unused12);
 [[nodiscard]] inline std::expected<TFnDnsDhcpSrvRegisterHostName, LoadError> ResolveDnsDhcpSrvRegisterHostName() noexcept
 {
@@ -1453,7 +1457,7 @@ using TFnDnsDhcpSrvRegisterHostNameEx = std::uint32_t(CBNT_WINAPI*)(HostAddrEntr
     }
     return (*fn)(hostAddress, hostName, leaseTime, flags, callback, callbackParam, dnsServerName, serverCount, doForward, doReverse, credentials);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=77 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=77 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnDnsDhcpSrvRegisterInit = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsDhcpSrvRegisterInit, LoadError> ResolveDnsDhcpSrvRegisterInit() noexcept
 {
@@ -1485,7 +1489,7 @@ using TFnDnsDhcpSrvRegisterInitEx = std::int32_t(CBNT_WINAPI*)(void* objectConte
     }
     return (*fn)(objectContext, flags, flags2);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=79 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=79 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsDhcpSrvRegisterInitialize = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsDhcpSrvRegisterInitialize, LoadError> ResolveDnsDhcpSrvRegisterInitialize() noexcept
 {
@@ -1533,7 +1537,7 @@ using TFnDnsDisableIdnEncoding = std::int32_t(CBNT_WINAPI*)(std::int32_t value, 
     }
     return (*fn)(value, text);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=82 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=82 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDnsDowncaseDnsNameLabel = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDnsDowncaseDnsNameLabel, LoadError> ResolveDnsDowncaseDnsNameLabel() noexcept
 {
@@ -1581,7 +1585,7 @@ using TFnDnsExtractRecordsFromMessage_W = std::int32_t(CBNT_WINAPI*)(void* pDnsB
     }
     return (*fn)(pDnsBuffer, wMessageLength, ppRecord);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=85 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=85 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDnsFindAuthoritativeZone = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDnsFindAuthoritativeZone, LoadError> ResolveDnsFindAuthoritativeZone() noexcept
 {
@@ -1695,21 +1699,22 @@ using TFnDnsFreeAdaptersInfo = void(CBNT_WINAPI*)(std::uint32_t flags, void** ou
     (*fn)(flags, outPointer);
     return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=92 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
-using TFnDnsFreeConfigStructure = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=92 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnDnsFreeConfigStructure = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsFreeConfigStructure, LoadError> ResolveDnsFreeConfigStructure() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsFreeConfigStructure>(s_cache, ModuleName, "DnsFreeConfigStructure");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDnsFreeConfigStructure(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsFreeConfigStructure(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
 {
     const auto fn = ResolveDnsFreeConfigStructure();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2);
+    (*fn)(unused1, unused2);
+    return {};
 }
 /// @brief Dynamic wrapper for `DnsFreeCustomServers` (ord=93 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
 using TFnDnsFreeCustomServers = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, void** outPointer);
@@ -1795,14 +1800,14 @@ using TFnDnsFreePolicyConfig = void(CBNT_WINAPI*)(std::uintptr_t mem);
     (*fn)(mem);
     return {};
 }
-/// @brief Dynamic wrapper for `DnsFreeProxyName` (ord=98 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnDnsFreeProxyName = void(CBNT_WINAPI*)(wchar_t* proxyName);
+/// @brief Releases a proxy name allocated by the DNS service library. The inspected implementation ignores null. (ord=98 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B)
+using TFnDnsFreeProxyName = void(CBNT_WINAPI*)(PWSTR proxyName);
 [[nodiscard]] inline std::expected<TFnDnsFreeProxyName, LoadError> ResolveDnsFreeProxyName() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsFreeProxyName>(s_cache, ModuleName, "DnsFreeProxyName");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsFreeProxyName(wchar_t* proxyName) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsFreeProxyName(PWSTR proxyName) noexcept
 {
     const auto fn = ResolveDnsFreeProxyName();
     if (!fn)
@@ -1981,7 +1986,7 @@ using TFnDnsGetAdaptersInfo = std::uint32_t(CBNT_WINAPI*)(std::uint32_t family, 
     }
     return (*fn)(family, flags, interfaceIndex, reserved, outAdapters);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=109 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=109 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDnsGetApplicationIdentifier = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDnsGetApplicationIdentifier, LoadError> ResolveDnsGetApplicationIdentifier() noexcept
 {
@@ -2013,7 +2018,7 @@ using TFnDnsGetApplicationSettings = std::uintptr_t(CBNT_WINAPI*)(std::uint32_t*
     }
     return (*fn)(outValue, outQword, contextValue);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=111 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=111 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDnsGetBufferLengthForStringCopy = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDnsGetBufferLengthForStringCopy, LoadError> ResolveDnsGetBufferLengthForStringCopy() noexcept
 {
@@ -2125,7 +2130,7 @@ using TFnDnsGetDdrInfoInternal = std::uint32_t(CBNT_WINAPI*)(std::int16_t* outIt
     }
     return (*fn)(outItem, value, outPointer);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=118 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=118 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsGetDnsServerList = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsGetDnsServerList, LoadError> ResolveDnsGetDnsServerList() noexcept
 {
@@ -2141,7 +2146,7 @@ using TFnDnsGetDnsServerList = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=119 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=119 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=0B)
 using TFnDnsGetDomainName = std::int32_t(__fastcall*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsGetDomainName, LoadError> ResolveDnsGetDomainName() noexcept
 {
@@ -2189,21 +2194,22 @@ using TFnDnsGetInterfaceSettingsInProc = std::int32_t(CBNT_WINAPI*)(GUID interfa
     }
     return (*fn)(interfaceGuid, settings);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=122 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDnsGetLastFailedUpdateInfo = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=122 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+using TFnDnsGetLastFailedUpdateInfo = void(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsGetLastFailedUpdateInfo, LoadError> ResolveDnsGetLastFailedUpdateInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsGetLastFailedUpdateInfo>(s_cache, ModuleName, "DnsGetLastFailedUpdateInfo");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDnsGetLastFailedUpdateInfo(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsGetLastFailedUpdateInfo(std::uintptr_t unused1) noexcept
 {
     const auto fn = ResolveDnsGetLastFailedUpdateInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    (*fn)(unused1);
+    return {};
 }
 /// @brief SysWOW64 lea esi,[ebp+8] by-value GUID + count/servers (24B stdcall). (ord=123 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=24B)
 using TFnDnsGetNetworkServers = std::uint32_t(CBNT_WINAPI*)(GUID interfaceGuid, std::uint32_t* outCount, void** outServers);
@@ -2349,7 +2355,7 @@ using TFnDnsGetProxyInformationEx = std::uint32_t(CBNT_WINAPI*)(const wchar_t* h
     }
     return (*fn)(hostName, flags, proxyInformation, defaultProxyInformation, completionRoutine, completionContext);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 24). (ord=132 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=24B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=132 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=24B)
 using TFnDnsGetQueryRetryTimeouts = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6);
 [[nodiscard]] inline std::expected<TFnDnsGetQueryRetryTimeouts, LoadError> ResolveDnsGetQueryRetryTimeouts() noexcept
 {
@@ -2568,23 +2574,24 @@ using TFnDnsIp6ReverseNameToAddressW = std::int32_t(CBNT_WINAPI*)(void* terminat
     }
     return (*fn)(terminator, wideText);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=146 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
-using TFnDnsIpv6AddressToString = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=146 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnDnsIpv6AddressToString = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsIpv6AddressToString, LoadError> ResolveDnsIpv6AddressToString() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsIpv6AddressToString>(s_cache, ModuleName, "DnsIpv6AddressToString");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDnsIpv6AddressToString(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsIpv6AddressToString(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
 {
     const auto fn = ResolveDnsIpv6AddressToString();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2);
+    (*fn)(unused1, unused2);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=147 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=147 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDnsIpv6StringToAddress = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDnsIpv6StringToAddress, LoadError> ResolveDnsIpv6StringToAddress() noexcept
 {
@@ -2600,21 +2607,21 @@ using TFnDnsIpv6StringToAddress = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unus
     }
     return (*fn)(unused1, unused2, unused3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=148 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDnsIsAMailboxType = std::int32_t(__fastcall*)(std::uintptr_t unused1);
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=148 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=0B)
+using TFnDnsIsAMailboxType = std::int32_t(__fastcall*)(std::uint16_t recordType);
 [[nodiscard]] inline std::expected<TFnDnsIsAMailboxType, LoadError> ResolveDnsIsAMailboxType() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsIsAMailboxType>(s_cache, ModuleName, "DnsIsAMailboxType");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsIsAMailboxType(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsIsAMailboxType(std::uint16_t recordType) noexcept
 {
     const auto fn = ResolveDnsIsAMailboxType();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    return (*fn)(recordType);
 }
 /// @brief Dynamic wrapper for `DnsIsFlatRecord` (ord=149 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnDnsIsFlatRecord = std::int32_t(CBNT_WINAPI*)(void* pRecord, std::uint64_t ullFlags, std::int32_t* pfFlat);
@@ -2632,39 +2639,39 @@ using TFnDnsIsFlatRecord = std::int32_t(CBNT_WINAPI*)(void* pRecord, std::uint64
     }
     return (*fn)(pRecord, ullFlags, pfFlat);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=150 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDnsIsNSECType = std::int32_t(__fastcall*)(std::uintptr_t unused1);
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=150 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=0B)
+using TFnDnsIsNSECType = std::int32_t(__fastcall*)(std::uint16_t recordType);
 [[nodiscard]] inline std::expected<TFnDnsIsNSECType, LoadError> ResolveDnsIsNSECType() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsIsNSECType>(s_cache, ModuleName, "DnsIsNSECType");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsIsNSECType(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsIsNSECType(std::uint16_t recordType) noexcept
 {
     const auto fn = ResolveDnsIsNSECType();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    return (*fn)(recordType);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=151 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDnsIsStatusRcode = std::int32_t(__fastcall*)(std::uintptr_t unused1);
+/// @brief Build 26340 ignores the legacy input slots and returns a false byte. (ord=151 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=0B)
+using TFnDnsIsStatusRcode = std::uint8_t(__fastcall*)(std::int32_t status);
 [[nodiscard]] inline std::expected<TFnDnsIsStatusRcode, LoadError> ResolveDnsIsStatusRcode() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsIsStatusRcode>(s_cache, ModuleName, "DnsIsStatusRcode");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsIsStatusRcode(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeDnsIsStatusRcode(std::int32_t status) noexcept
 {
     const auto fn = ResolveDnsIsStatusRcode();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    return (*fn)(status);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=152 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=152 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnDnsIsStringCountValidForTextType = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsIsStringCountValidForTextType, LoadError> ResolveDnsIsStringCountValidForTextType() noexcept
 {
@@ -2713,21 +2720,21 @@ using TFnDnsLogEvent = void(CBNT_WINAPI*)(const void* eventDescriptor, std::uint
     (*fn)(eventDescriptor, flags, outInt64, value);
     return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=154 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDnsMapRcodeToStatus = std::int32_t(__fastcall*)(std::uintptr_t unused1);
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=154 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=0B)
+using TFnDnsMapRcodeToStatus = std::int32_t(__fastcall*)(std::uint8_t responseCode);
 [[nodiscard]] inline std::expected<TFnDnsMapRcodeToStatus, LoadError> ResolveDnsMapRcodeToStatus() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsMapRcodeToStatus>(s_cache, ModuleName, "DnsMapRcodeToStatus");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsMapRcodeToStatus(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsMapRcodeToStatus(std::uint8_t responseCode) noexcept
 {
     const auto fn = ResolveDnsMapRcodeToStatus();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    return (*fn)(responseCode);
 }
 /// @brief Dynamic wrapper for `DnsModifyRecordsInSet_A` (ord=155 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
 using TFnDnsModifyRecordsInSet_A = std::int32_t(CBNT_WINAPI*)(void* pAddRecords, void* pDeleteRecords, std::uint32_t options, HANDLE hCredentials, void* pExtraList, void* pReserved);
@@ -2873,7 +2880,7 @@ using TFnDnsNameCompare_W = std::int32_t(CBNT_WINAPI*)(const wchar_t* pName1, co
     }
     return (*fn)(pName1, pName2);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 24). (ord=164 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=24B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=164 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=24B)
 using TFnDnsNameCopy = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6);
 [[nodiscard]] inline std::expected<TFnDnsNameCopy, LoadError> ResolveDnsNameCopy() noexcept
 {
@@ -2889,7 +2896,7 @@ using TFnDnsNameCopy = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::u
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5, unused6);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=165 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=165 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDnsNameCopyAllocate = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDnsNameCopyAllocate, LoadError> ResolveDnsNameCopyAllocate() noexcept
 {
@@ -2905,7 +2912,7 @@ using TFnDnsNameCopyAllocate = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1
     }
     return (*fn)(unused1, unused2, unused3, unused4);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 20). (ord=166 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=166 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
 using TFnDnsNetworkInfo_CreateFromFAZ = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
 [[nodiscard]] inline std::expected<TFnDnsNetworkInfo_CreateFromFAZ, LoadError> ResolveDnsNetworkInfo_CreateFromFAZ() noexcept
 {
@@ -2921,7 +2928,7 @@ using TFnDnsNetworkInfo_CreateFromFAZ = std::int32_t(CBNT_WINAPI*)(std::uintptr_
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=167 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=167 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDnsNetworkInformation_CreateFromFAZ = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDnsNetworkInformation_CreateFromFAZ, LoadError> ResolveDnsNetworkInformation_CreateFromFAZ() noexcept
 {
@@ -2969,21 +2976,22 @@ using TFnDnsNotifyResolver = std::uint32_t(CBNT_WINAPI*)(std::int32_t value, voi
     }
     return (*fn)(value, context);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=170 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
-using TFnDnsNotifyResolverClusterIp = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=170 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnDnsNotifyResolverClusterIp = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsNotifyResolverClusterIp, LoadError> ResolveDnsNotifyResolverClusterIp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsNotifyResolverClusterIp>(s_cache, ModuleName, "DnsNotifyResolverClusterIp");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDnsNotifyResolverClusterIp(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsNotifyResolverClusterIp(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
 {
     const auto fn = ResolveDnsNotifyResolverClusterIp();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2);
+    (*fn)(unused1, unused2);
+    return {};
 }
 /// @brief Dynamic wrapper for `DnsNotifyResolverEx` (ord=171 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
 using TFnDnsNotifyResolverEx = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4);
@@ -3065,7 +3073,7 @@ using TFnDnsQueryEx = std::int32_t(CBNT_WINAPI*)(void* pQueryRequest, void* pQue
     }
     return (*fn)(pQueryRequest, pQueryResults, pCancelHandle);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=176 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=176 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsQueryExA = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsQueryExA, LoadError> ResolveDnsQueryExA() noexcept
 {
@@ -3081,7 +3089,7 @@ using TFnDnsQueryExA = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=177 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=177 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsQueryExUTF8 = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsQueryExUTF8, LoadError> ResolveDnsQueryExUTF8() noexcept
 {
@@ -3097,7 +3105,7 @@ using TFnDnsQueryExUTF8 = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=178 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=178 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsQueryExW = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsQueryExW, LoadError> ResolveDnsQueryExW() noexcept
 {
@@ -3194,7 +3202,7 @@ using TFnDnsQuery_W = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszName, std::ui
     }
     return (*fn)(pszName, wType, options, pExtra, ppQueryResults, pReserved);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 28). (ord=184 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=28B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=184 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=28B)
 using TFnDnsRecordBuild_UTF8 = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7);
 [[nodiscard]] inline std::expected<TFnDnsRecordBuild_UTF8, LoadError> ResolveDnsRecordBuild_UTF8() noexcept
 {
@@ -3355,7 +3363,7 @@ using TFnDnsRecordStringForType = const char*(CBNT_WINAPI*)(std::uint16_t codeUn
     }
     return (*fn)(codeUnit);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=194 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=194 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsRecordStringForWritableType = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDnsRecordStringForWritableType, LoadError> ResolveDnsRecordStringForWritableType() noexcept
 {
@@ -3371,14 +3379,14 @@ using TFnDnsRecordStringForWritableType = std::int32_t(CBNT_WINAPI*)(std::uintpt
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=195 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
-using TFnDnsRecordTypeForName = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Build 26340 ignores the legacy input slots and returns a zero 16-bit value. (ord=195 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnDnsRecordTypeForName = std::uint16_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsRecordTypeForName, LoadError> ResolveDnsRecordTypeForName() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsRecordTypeForName>(s_cache, ModuleName, "DnsRecordTypeForName");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsRecordTypeForName(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeDnsRecordTypeForName(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
 {
     const auto fn = ResolveDnsRecordTypeForName();
     if (!fn)
@@ -3387,7 +3395,7 @@ using TFnDnsRecordTypeForName = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused
     }
     return (*fn)(unused1, unused2);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=196 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=196 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDnsRegisterLocal = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDnsRegisterLocal, LoadError> ResolveDnsRegisterLocal() noexcept
 {
@@ -3403,7 +3411,7 @@ using TFnDnsRegisterLocal = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, s
     }
     return (*fn)(unused1, unused2, unused3, unused4);
 }
-/// @brief Dynamic wrapper for `DnsReleaseContextHandle` (ord=197 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
+/// @brief Disposes of the local identity and associated resources held by a DNS update context. (ord=197 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B)
 using TFnDnsReleaseContextHandle = void(CBNT_WINAPI*)(HANDLE hContext);
 [[nodiscard]] inline std::expected<TFnDnsReleaseContextHandle, LoadError> ResolveDnsReleaseContextHandle() noexcept
 {
@@ -3500,7 +3508,7 @@ using TFnDnsReplaceRecordSetW = std::int32_t(CBNT_WINAPI*)(void* pReplaceSet, st
     }
     return (*fn)(pReplaceSet, options, hContext, pExtraInfo, pReserved);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=203 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=203 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDnsResetQueryRetryTimeouts = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDnsResetQueryRetryTimeouts, LoadError> ResolveDnsResetQueryRetryTimeouts() noexcept
 {
@@ -3548,7 +3556,7 @@ using TFnDnsResolverQueryHvsi = std::int32_t(CBNT_WINAPI*)(const wchar_t* wideTe
     }
     return (*fn)(wideText, codeUnit, value, value2, value3, contextValue, contextValue2, contextValue3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=206 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=206 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDnsScreenLocalAddrsForRegistration = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDnsScreenLocalAddrsForRegistration, LoadError> ResolveDnsScreenLocalAddrsForRegistration() noexcept
 {
@@ -3789,7 +3797,7 @@ using TFnDnsSetInterfaceSettings = std::uint32_t(CBNT_WINAPI*)(GUID interfaceGui
     }
     return (*fn)(interfaceGuid, settings);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=221 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=221 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDnsSetNrptRule = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDnsSetNrptRule, LoadError> ResolveDnsSetNrptRule() noexcept
 {
@@ -3821,7 +3829,7 @@ using TFnDnsSetNrptRules = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValu
     }
     return (*fn)(contextValue, contextValue2, contextValue3, flags);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 24). (ord=223 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=24B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=223 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=24B)
 using TFnDnsSetQueryRetryTimeouts = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6);
 [[nodiscard]] inline std::expected<TFnDnsSetQueryRetryTimeouts, LoadError> ResolveDnsSetQueryRetryTimeouts() noexcept
 {
@@ -3885,7 +3893,7 @@ using TFnDnsSetZtSettings = std::uint32_t(CBNT_WINAPI*)(std::uint64_t flags, con
     }
     return (*fn)(flags, settings);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=227 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=227 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDnsSplitDotHost = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDnsSplitDotHost, LoadError> ResolveDnsSplitDotHost() noexcept
 {
@@ -3949,7 +3957,7 @@ using TFnDnsStopMulticastQuery = std::int32_t(CBNT_WINAPI*)(void* pHandle);
     }
     return (*fn)(pHandle);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=231 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=231 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDnsStringCopyAllocateEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDnsStringCopyAllocateEx, LoadError> ResolveDnsStringCopyAllocateEx() noexcept
 {
@@ -3998,23 +4006,23 @@ using TFnDnsTraceServerConfig = void(CBNT_WINAPI*)(void** outPointer, std::int32
     (*fn)(outPointer, value, value2);
     return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=234 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
-using TFnDnsUnicodeToUtf8 = std::int32_t(__fastcall*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=234 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnDnsUnicodeToUtf8 = std::int32_t(__fastcall*)(const wchar_t* source, std::int32_t sourceCharacters, char* destination, std::int32_t capacityBytes);
 [[nodiscard]] inline std::expected<TFnDnsUnicodeToUtf8, LoadError> ResolveDnsUnicodeToUtf8() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsUnicodeToUtf8>(s_cache, ModuleName, "DnsUnicodeToUtf8");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsUnicodeToUtf8(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsUnicodeToUtf8(const wchar_t* source, std::int32_t sourceCharacters, char* destination, std::int32_t capacityBytes) noexcept
 {
     const auto fn = ResolveDnsUnicodeToUtf8();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2, unused3, unused4);
+    return (*fn)(source, sourceCharacters, destination, capacityBytes);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 20). (ord=235 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=235 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
 using TFnDnsUpdate = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
 [[nodiscard]] inline std::expected<TFnDnsUpdate, LoadError> ResolveDnsUpdate() noexcept
 {
@@ -4111,23 +4119,23 @@ using TFnDnsUpdateTest_W = std::uint32_t(CBNT_WINAPI*)(HANDLE handle, const wcha
     }
     return (*fn)(handle, wideText, value, pExtra);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=241 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
-using TFnDnsUtf8ToUnicode = std::int32_t(__fastcall*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=241 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnDnsUtf8ToUnicode = std::int32_t(__fastcall*)(const char* source, std::int32_t sourceBytes, wchar_t* destination, std::int32_t capacityCharacters);
 [[nodiscard]] inline std::expected<TFnDnsUtf8ToUnicode, LoadError> ResolveDnsUtf8ToUnicode() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsUtf8ToUnicode>(s_cache, ModuleName, "DnsUtf8ToUnicode");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsUtf8ToUnicode(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsUtf8ToUnicode(const char* source, std::int32_t sourceBytes, wchar_t* destination, std::int32_t capacityCharacters) noexcept
 {
     const auto fn = ResolveDnsUtf8ToUnicode();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2, unused3, unused4);
+    return (*fn)(source, sourceBytes, destination, capacityCharacters);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=242 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=242 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnDnsValidateNameOrIp_TempW = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsValidateNameOrIp_TempW, LoadError> ResolveDnsValidateNameOrIp_TempW() noexcept
 {
@@ -4271,7 +4279,7 @@ using TFnDnsValidateServer_W = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t contex
     }
     return (*fn)(contextValue, addressString, value);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=251 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=251 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnDnsValidateUtf8Byte = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsValidateUtf8Byte, LoadError> ResolveDnsValidateUtf8Byte() noexcept
 {
@@ -4319,7 +4327,7 @@ using TFnDnsWriteQuestionToBuffer_W = std::int32_t(CBNT_WINAPI*)(void* pDnsBuffe
     }
     return (*fn)(pDnsBuffer, pdwBufferSize, pszName, wType, xid, fRecursionDesired);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=254 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=254 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnDnsWriteReverseNameStringForIpAddress = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDnsWriteReverseNameStringForIpAddress, LoadError> ResolveDnsWriteReverseNameStringForIpAddress() noexcept
 {
@@ -4415,7 +4423,7 @@ using TFnDnsZtNotifyDnscache = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t contex
     }
     return (*fn)(contextValue, wideText, contextValue2);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=260 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=260 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDns_AddRecordsToMessage = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDns_AddRecordsToMessage, LoadError> ResolveDns_AddRecordsToMessage() noexcept
 {
@@ -4431,7 +4439,7 @@ using TFnDns_AddRecordsToMessage = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unu
     }
     return (*fn)(unused1, unused2, unused3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=261 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=261 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDns_AllocateMsgBuf = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDns_AllocateMsgBuf, LoadError> ResolveDns_AllocateMsgBuf() noexcept
 {
@@ -4544,46 +4552,48 @@ using TFnDns_CleanupWinsock = std::uint32_t(CBNT_WINAPI*)();
     }
     return (*fn)();
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=268 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDns_CloseConnection = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=268 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+using TFnDns_CloseConnection = void(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDns_CloseConnection, LoadError> ResolveDns_CloseConnection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_CloseConnection>(s_cache, ModuleName, "Dns_CloseConnection");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDns_CloseConnection(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDns_CloseConnection(std::uintptr_t unused1) noexcept
 {
     const auto fn = ResolveDns_CloseConnection();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    (*fn)(unused1);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=269 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDns_CloseSocket = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=269 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+using TFnDns_CloseSocket = void(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDns_CloseSocket, LoadError> ResolveDns_CloseSocket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_CloseSocket>(s_cache, ModuleName, "Dns_CloseSocket");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDns_CloseSocket(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDns_CloseSocket(std::uintptr_t unused1) noexcept
 {
     const auto fn = ResolveDns_CloseSocket();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    (*fn)(unused1);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 20). (ord=270 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
-using TFnDns_CreateMulticastSocket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
+/// @brief Build 26340 ignores the legacy input slots and returns INVALID_SOCKET. (ord=270 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
+using TFnDns_CreateMulticastSocket = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
 [[nodiscard]] inline std::expected<TFnDns_CreateMulticastSocket, LoadError> ResolveDns_CreateMulticastSocket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_CreateMulticastSocket>(s_cache, ModuleName, "Dns_CreateMulticastSocket");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDns_CreateMulticastSocket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeDns_CreateMulticastSocket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5) noexcept
 {
     const auto fn = ResolveDns_CreateMulticastSocket();
     if (!fn)
@@ -4592,14 +4602,14 @@ using TFnDns_CreateMulticastSocket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t u
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=271 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
-using TFnDns_CreateSocket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
+/// @brief Build 26340 ignores the legacy input slots and returns INVALID_SOCKET. (ord=271 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+using TFnDns_CreateSocket = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDns_CreateSocket, LoadError> ResolveDns_CreateSocket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_CreateSocket>(s_cache, ModuleName, "Dns_CreateSocket");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDns_CreateSocket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeDns_CreateSocket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3) noexcept
 {
     const auto fn = ResolveDns_CreateSocket();
     if (!fn)
@@ -4608,14 +4618,14 @@ using TFnDns_CreateSocket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, s
     }
     return (*fn)(unused1, unused2, unused3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 20). (ord=272 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
-using TFnDns_CreateSocketEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
+/// @brief Build 26340 ignores the legacy input slots and returns INVALID_SOCKET. (ord=272 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
+using TFnDns_CreateSocketEx = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
 [[nodiscard]] inline std::expected<TFnDns_CreateSocketEx, LoadError> ResolveDns_CreateSocketEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_CreateSocketEx>(s_cache, ModuleName, "Dns_CreateSocketEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDns_CreateSocketEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeDns_CreateSocketEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5) noexcept
 {
     const auto fn = ResolveDns_CreateSocketEx();
     if (!fn)
@@ -4624,7 +4634,7 @@ using TFnDns_CreateSocketEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1,
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=273 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=273 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDns_ExtractRecordsFromMessage = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDns_ExtractRecordsFromMessage, LoadError> ResolveDns_ExtractRecordsFromMessage() noexcept
 {
@@ -4640,7 +4650,7 @@ using TFnDns_ExtractRecordsFromMessage = std::int32_t(CBNT_WINAPI*)(std::uintptr
     }
     return (*fn)(unused1, unused2, unused3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=274 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=274 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDns_FindAuthoritativeZoneLib = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDns_FindAuthoritativeZoneLib, LoadError> ResolveDns_FindAuthoritativeZoneLib() noexcept
 {
@@ -4673,14 +4683,14 @@ using TFnDns_FreeMsgBuf = void(CBNT_WINAPI*)(char* mem);
     (*fn)(mem);
     return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=276 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDns_GetRandomXid = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
+/// @brief Build 26340 ignores the legacy input slots and returns a zero 16-bit value. (ord=276 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+using TFnDns_GetRandomXid = std::uint16_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDns_GetRandomXid, LoadError> ResolveDns_GetRandomXid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_GetRandomXid>(s_cache, ModuleName, "Dns_GetRandomXid");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDns_GetRandomXid(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeDns_GetRandomXid(std::uintptr_t unused1) noexcept
 {
     const auto fn = ResolveDns_GetRandomXid();
     if (!fn)
@@ -4689,37 +4699,39 @@ using TFnDns_GetRandomXid = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=277 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDns_InitializeMsgBuf = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=277 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+using TFnDns_InitializeMsgBuf = void(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDns_InitializeMsgBuf, LoadError> ResolveDns_InitializeMsgBuf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_InitializeMsgBuf>(s_cache, ModuleName, "Dns_InitializeMsgBuf");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDns_InitializeMsgBuf(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDns_InitializeMsgBuf(std::uintptr_t unused1) noexcept
 {
     const auto fn = ResolveDns_InitializeMsgBuf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    (*fn)(unused1);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=278 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
-using TFnDns_InitializeMsgRemoteSockaddr = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=278 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnDns_InitializeMsgRemoteSockaddr = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDns_InitializeMsgRemoteSockaddr, LoadError> ResolveDns_InitializeMsgRemoteSockaddr() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_InitializeMsgRemoteSockaddr>(s_cache, ModuleName, "Dns_InitializeMsgRemoteSockaddr");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDns_InitializeMsgRemoteSockaddr(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDns_InitializeMsgRemoteSockaddr(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
 {
     const auto fn = ResolveDns_InitializeMsgRemoteSockaddr();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2);
+    (*fn)(unused1, unused2);
+    return {};
 }
 /// @brief Dynamic wrapper for `Dns_InitializeWinsock` (ord=279 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=0B).
 using TFnDns_InitializeWinsock = std::uintptr_t(CBNT_WINAPI*)();
@@ -4737,7 +4749,7 @@ using TFnDns_InitializeWinsock = std::uintptr_t(CBNT_WINAPI*)();
     }
     return (*fn)();
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=280 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=280 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDns_OpenTcpConnectionAndSend = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDns_OpenTcpConnectionAndSend, LoadError> ResolveDns_OpenTcpConnectionAndSend() noexcept
 {
@@ -4769,7 +4781,7 @@ using TFnDns_ParseMessage = std::uint32_t(CBNT_WINAPI*)(std::int64_t* dst, std::
     }
     return (*fn)(dst, mem, value, flags, value2);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=282 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=282 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDns_ParsePacketRecord = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDns_ParsePacketRecord, LoadError> ResolveDns_ParsePacketRecord() noexcept
 {
@@ -4785,7 +4797,7 @@ using TFnDns_ParsePacketRecord = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unuse
     }
     return (*fn)(unused1, unused2, unused3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=283 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=283 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDns_PingAdapterServers = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDns_PingAdapterServers, LoadError> ResolveDns_PingAdapterServers() noexcept
 {
@@ -4801,7 +4813,7 @@ using TFnDns_PingAdapterServers = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unus
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 28). (ord=284 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=28B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=284 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
 using TFnDns_ReadPacketName = std::int32_t(__fastcall*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7);
 [[nodiscard]] inline std::expected<TFnDns_ReadPacketName, LoadError> ResolveDns_ReadPacketName() noexcept
 {
@@ -4817,7 +4829,7 @@ using TFnDns_ReadPacketName = std::int32_t(__fastcall*)(std::uintptr_t unused1, 
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5, unused6, unused7);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 28). (ord=285 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=28B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=285 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
 using TFnDns_ReadPacketNameAllocate = std::int32_t(__fastcall*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7);
 [[nodiscard]] inline std::expected<TFnDns_ReadPacketNameAllocate, LoadError> ResolveDns_ReadPacketNameAllocate() noexcept
 {
@@ -4833,7 +4845,7 @@ using TFnDns_ReadPacketNameAllocate = std::int32_t(__fastcall*)(std::uintptr_t u
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5, unused6, unused7);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=286 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=286 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDns_ReadRecordStructureFromPacket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDns_ReadRecordStructureFromPacket, LoadError> ResolveDns_ReadRecordStructureFromPacket() noexcept
 {
@@ -4865,23 +4877,24 @@ using TFnDns_RecvTcp = std::uint32_t(CBNT_WINAPI*)(void* mem);
     }
     return (*fn)(mem);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=288 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnDns_ResetNetworkInfo = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=288 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+using TFnDns_ResetNetworkInfo = void(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnDns_ResetNetworkInfo, LoadError> ResolveDns_ResetNetworkInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_ResetNetworkInfo>(s_cache, ModuleName, "Dns_ResetNetworkInfo");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDns_ResetNetworkInfo(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDns_ResetNetworkInfo(std::uintptr_t unused1) noexcept
 {
     const auto fn = ResolveDns_ResetNetworkInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    (*fn)(unused1);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 20). (ord=289 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=289 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
 using TFnDns_SendAndRecvUdp = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
 [[nodiscard]] inline std::expected<TFnDns_SendAndRecvUdp, LoadError> ResolveDns_SendAndRecvUdp() noexcept
 {
@@ -4897,7 +4910,7 @@ using TFnDns_SendAndRecvUdp = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1,
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=290 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=290 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDns_SendEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDns_SendEx, LoadError> ResolveDns_SendEx() noexcept
 {
@@ -4913,71 +4926,75 @@ using TFnDns_SendEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::ui
     }
     return (*fn)(unused1, unused2, unused3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=291 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
-using TFnDns_SetRecordDatalength = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=291 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnDns_SetRecordDatalength = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDns_SetRecordDatalength, LoadError> ResolveDns_SetRecordDatalength() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_SetRecordDatalength>(s_cache, ModuleName, "Dns_SetRecordDatalength");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDns_SetRecordDatalength(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDns_SetRecordDatalength(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
 {
     const auto fn = ResolveDns_SetRecordDatalength();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2);
+    (*fn)(unused1, unused2);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=292 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
-using TFnDns_SetRecordsScopeId = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=292 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+using TFnDns_SetRecordsScopeId = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDns_SetRecordsScopeId, LoadError> ResolveDns_SetRecordsScopeId() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_SetRecordsScopeId>(s_cache, ModuleName, "Dns_SetRecordsScopeId");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDns_SetRecordsScopeId(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDns_SetRecordsScopeId(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3) noexcept
 {
     const auto fn = ResolveDns_SetRecordsScopeId();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2, unused3);
+    (*fn)(unused1, unused2, unused3);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=293 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
-using TFnDns_SetRecordsSection = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=293 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnDns_SetRecordsSection = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDns_SetRecordsSection, LoadError> ResolveDns_SetRecordsSection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_SetRecordsSection>(s_cache, ModuleName, "Dns_SetRecordsSection");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDns_SetRecordsSection(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDns_SetRecordsSection(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
 {
     const auto fn = ResolveDns_SetRecordsSection();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2);
+    (*fn)(unused1, unused2);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=294 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
-using TFnDns_SetRecordsTtl = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=294 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnDns_SetRecordsTtl = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDns_SetRecordsTtl, LoadError> ResolveDns_SetRecordsTtl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDns_SetRecordsTtl>(s_cache, ModuleName, "Dns_SetRecordsTtl");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDns_SetRecordsTtl(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDns_SetRecordsTtl(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
 {
     const auto fn = ResolveDns_SetRecordsTtl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2);
+    (*fn)(unused1, unused2);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=295 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=295 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=0B)
 using TFnDns_SkipPacketName = std::int32_t(__fastcall*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnDns_SkipPacketName, LoadError> ResolveDns_SkipPacketName() noexcept
 {
@@ -4993,7 +5010,7 @@ using TFnDns_SkipPacketName = std::int32_t(__fastcall*)(std::uintptr_t unused1, 
     }
     return (*fn)(unused1, unused2);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=296 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=296 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnDns_SkipToRecord = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnDns_SkipToRecord, LoadError> ResolveDns_SkipToRecord() noexcept
 {
@@ -5009,7 +5026,7 @@ using TFnDns_SkipToRecord = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, s
     }
     return (*fn)(unused1, unused2, unused3);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 20). (ord=297 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=297 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
 using TFnDns_UpdateLib = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
 [[nodiscard]] inline std::expected<TFnDns_UpdateLib, LoadError> ResolveDns_UpdateLib() noexcept
 {
@@ -5025,7 +5042,7 @@ using TFnDns_UpdateLib = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std:
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 28). (ord=298 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=28B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=298 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=28B)
 using TFnDns_UpdateLibEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7);
 [[nodiscard]] inline std::expected<TFnDns_UpdateLibEx, LoadError> ResolveDns_UpdateLibEx() noexcept
 {
@@ -5041,7 +5058,7 @@ using TFnDns_UpdateLibEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, st
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5, unused6, unused7);
 }
-/// @brief Promoted to __fastcall via OneCore.Lib:@Dns_WriteDottedNameToPacket@24. Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 24). (ord=299 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=299 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDns_WriteDottedNameToPacket = std::int32_t(__fastcall*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6);
 [[nodiscard]] inline std::expected<TFnDns_WriteDottedNameToPacket, LoadError> ResolveDns_WriteDottedNameToPacket() noexcept
 {
@@ -5057,7 +5074,7 @@ using TFnDns_WriteDottedNameToPacket = std::int32_t(__fastcall*)(std::uintptr_t 
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5, unused6);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=300 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=300 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnDns_WriteQuestionToMessage = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnDns_WriteQuestionToMessage, LoadError> ResolveDns_WriteQuestionToMessage() noexcept
 {
@@ -5073,7 +5090,7 @@ using TFnDns_WriteQuestionToMessage = std::int32_t(CBNT_WINAPI*)(std::uintptr_t 
     }
     return (*fn)(unused1, unused2, unused3, unused4);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 20). (ord=301 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=301 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
 using TFnDns_WriteRecordStructureToPacketEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
 [[nodiscard]] inline std::expected<TFnDns_WriteRecordStructureToPacketEx, LoadError> ResolveDns_WriteRecordStructureToPacketEx() noexcept
 {
@@ -5089,21 +5106,22 @@ using TFnDns_WriteRecordStructureToPacketEx = std::int32_t(CBNT_WINAPI*)(std::ui
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=302 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
-using TFnExtraInfo_Init = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=302 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+using TFnExtraInfo_Init = void(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnExtraInfo_Init, LoadError> ResolveExtraInfo_Init() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnExtraInfo_Init>(s_cache, ModuleName, "ExtraInfo_Init");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeExtraInfo_Init(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeExtraInfo_Init(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
 {
     const auto fn = ResolveExtraInfo_Init();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2);
+    (*fn)(unused1, unused2);
+    return {};
 }
 /// @brief Dynamic wrapper for `Faz_AreServerListsInSameNameSpace` (ord=303 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
 using TFnFaz_AreServerListsInSameNameSpace = std::int32_t(CBNT_WINAPI*)(wchar_t* string2, void* serverListUnknownFormat, void* context);
@@ -5154,23 +5172,24 @@ using TFnGetCurrentTimeInSeconds = std::uintptr_t(CBNT_WINAPI*)();
     }
     return (*fn)();
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=306 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnHostsFile_Close = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=306 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+using TFnHostsFile_Close = void(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnHostsFile_Close, LoadError> ResolveHostsFile_Close() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnHostsFile_Close>(s_cache, ModuleName, "HostsFile_Close");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeHostsFile_Close(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeHostsFile_Close(std::uintptr_t unused1) noexcept
 {
     const auto fn = ResolveHostsFile_Close();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    (*fn)(unused1);
+    return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=307 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=307 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnHostsFile_Open = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnHostsFile_Open, LoadError> ResolveHostsFile_Open() noexcept
 {
@@ -5186,7 +5205,7 @@ using TFnHostsFile_Open = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=308 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=308 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnHostsFile_ReadLine = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnHostsFile_ReadLine, LoadError> ResolveHostsFile_ReadLine() noexcept
 {
@@ -5202,7 +5221,7 @@ using TFnHostsFile_ReadLine = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1)
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=309 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=309 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnIpHelp_IsAddrOnLink = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnIpHelp_IsAddrOnLink, LoadError> ResolveIpHelp_IsAddrOnLink() noexcept
 {
@@ -5218,7 +5237,7 @@ using TFnIpHelp_IsAddrOnLink = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=310 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=310 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnLocal_GetRecordsForLocalName = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnLocal_GetRecordsForLocalName, LoadError> ResolveLocal_GetRecordsForLocalName() noexcept
 {
@@ -5250,7 +5269,7 @@ using TFnLocal_GetRecordsForLocalNameEx = std::uintptr_t(CBNT_WINAPI*)(std::int3
     }
     return (*fn)(mem, string2, wideText, contextValue, value);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=312 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=312 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnNetInfo_Build = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnNetInfo_Build, LoadError> ResolveNetInfo_Build() noexcept
 {
@@ -5427,7 +5446,7 @@ using TFnNetInfo_IsAddrConfig = std::int32_t(CBNT_WINAPI*)(void** outPointer, st
     }
     return (*fn)(outPointer, shortValue);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=323 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. (ord=323 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnNetInfo_IsForUpdate = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnNetInfo_IsForUpdate, LoadError> ResolveNetInfo_IsForUpdate() noexcept
 {
@@ -5523,7 +5542,7 @@ using TFnNetInfo_UpdateServerReachability = std::uintptr_t(CBNT_WINAPI*)(std::ui
     }
     return (*fn)(mem, contextValue, buffer);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 40). (ord=329 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=40B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=329 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=40B)
 using TFnQueryDirectEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10);
 [[nodiscard]] inline std::expected<TFnQueryDirectEx, LoadError> ResolveQueryDirectEx() noexcept
 {
@@ -5605,7 +5624,7 @@ using TFnReg_FreeUpdateInfo = void(CBNT_WINAPI*)(void* mem, std::int32_t value);
     (*fn)(mem, value);
     return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 28). (ord=334 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=28B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=334 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=28B)
 using TFnReg_GetValueEx = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7);
 [[nodiscard]] inline std::expected<TFnReg_GetValueEx, LoadError> ResolveReg_GetValueEx() noexcept
 {
@@ -5670,7 +5689,7 @@ using TFnSecurity_ContextListTimeout = void(CBNT_WINAPI*)(std::int32_t value);
     (*fn)(value);
     return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=338 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=338 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnSend_AndRecvUdpWithParam = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnSend_AndRecvUdpWithParam, LoadError> ResolveSend_AndRecvUdpWithParam() noexcept
 {
@@ -5686,7 +5705,7 @@ using TFnSend_AndRecvUdpWithParam = std::int32_t(CBNT_WINAPI*)(std::uintptr_t un
     }
     return (*fn)(unused1);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=339 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=339 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnSend_MessagePrivate = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnSend_MessagePrivate, LoadError> ResolveSend_MessagePrivate() noexcept
 {
@@ -5718,7 +5737,7 @@ using TFnSend_MessagePrivateEx = std::uint32_t(CBNT_WINAPI*)(void* msgBuf_New, v
     }
     return (*fn)(msgBuf_New, buf1, contextValue, value);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 12). (ord=341 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=341 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=12B)
 using TFnSend_OpenTcpConnectionAndSend = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3);
 [[nodiscard]] inline std::expected<TFnSend_OpenTcpConnectionAndSend, LoadError> ResolveSend_OpenTcpConnectionAndSend() noexcept
 {
@@ -5750,7 +5769,7 @@ using TFnSocket_CacheCleanup = std::uint32_t(CBNT_WINAPI*)();
     }
     return (*fn)();
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=343 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=343 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnSocket_CacheInit = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnSocket_CacheInit, LoadError> ResolveSocket_CacheInit() noexcept
 {
@@ -5816,21 +5835,22 @@ using TFnSocket_CloseEx = void(CBNT_WINAPI*)(std::uintptr_t contextValue, std::u
     (*fn)(contextValue, contextValue2);
     return {};
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=347 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
-using TFnSocket_CloseMessageSockets = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
+/// @brief Build 26340 may record a trace event and returns without defining a result or changing caller storage. (ord=347 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+using TFnSocket_CloseMessageSockets = void(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnSocket_CloseMessageSockets, LoadError> ResolveSocket_CloseMessageSockets() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSocket_CloseMessageSockets>(s_cache, ModuleName, "Socket_CloseMessageSockets");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeSocket_CloseMessageSockets(std::uintptr_t unused1) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeSocket_CloseMessageSockets(std::uintptr_t unused1) noexcept
 {
     const auto fn = ResolveSocket_CloseMessageSockets();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1);
+    (*fn)(unused1);
+    return {};
 }
 /// @brief Dynamic wrapper for `Socket_Create` (ord=348 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
 using TFnSocket_Create = std::uintptr_t(CBNT_WINAPI*)(std::uint32_t af, std::uint32_t type, const wchar_t* targetHandle, std::uint16_t codeUnit, std::uint32_t dwFlags);
@@ -5848,7 +5868,7 @@ using TFnSocket_Create = std::uintptr_t(CBNT_WINAPI*)(std::uint32_t af, std::uin
     }
     return (*fn)(af, type, targetHandle, codeUnit, dwFlags);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 20). (ord=349 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
+/// @brief Build 26340 ignores the legacy input slots and returns zero. It sets DNS_ERROR_NO_TCPIP. (ord=349 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=20B)
 using TFnSocket_CreateMulticast = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5);
 [[nodiscard]] inline std::expected<TFnSocket_CreateMulticast, LoadError> ResolveSocket_CreateMulticast() noexcept
 {
@@ -5864,7 +5884,7 @@ using TFnSocket_CreateMulticast = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unus
     }
     return (*fn)(unused1, unused2, unused3, unused4, unused5);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=350 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=350 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnSocket_InitWinsock = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
 [[nodiscard]] inline std::expected<TFnSocket_InitWinsock, LoadError> ResolveSocket_InitWinsock() noexcept
 {
@@ -5976,7 +5996,7 @@ using TFnSocket_TcpListen = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t mem);
     }
     return (*fn)(mem);
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 8). (ord=357 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=357 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=8B)
 using TFnThreadPool_QueueWork = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
 [[nodiscard]] inline std::expected<TFnThreadPool_QueueWork, LoadError> ResolveThreadPool_QueueWork() noexcept
 {
@@ -6056,7 +6076,7 @@ using TFnUtil_IsRunningOnXboxOne = std::uintptr_t(CBNT_WINAPI*)();
     }
     return (*fn)();
 }
-/// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 16). (ord=362 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+/// @brief Build 26340 ignores the legacy input slots and returns ERROR_CALL_NOT_IMPLEMENTED. (ord=362 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
 using TFnWriteDnsNrptRulesToRegistry = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnWriteDnsNrptRulesToRegistry, LoadError> ResolveWriteDnsNrptRulesToRegistry() noexcept
 {

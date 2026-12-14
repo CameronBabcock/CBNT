@@ -45,8 +45,8 @@ int ChildWave2AdvApi32Isolated()
     {
         return 11;
     }
-    childVerify.VerifyVoidAbiCall(ADV::InvokeRegDisablePredefinedCache(), "InvokeRegDisablePredefinedCache");
-    childVerify.VerifyVoidAbiCall(ADV::InvokeRegDisablePredefinedCacheEx(), "InvokeRegDisablePredefinedCacheEx");
+    childVerify.VerifyEq(ADV::InvokeRegDisablePredefinedCache(), ERROR_SUCCESS, "InvokeRegDisablePredefinedCache");
+    childVerify.VerifyEq(ADV::InvokeRegDisablePredefinedCacheEx(), ERROR_SUCCESS, "InvokeRegDisablePredefinedCacheEx");
 
     // 2. Process-global thread token impersonation & revert + WaitChain COM callback + Idle task reg
     if (ADV::InvokeImpersonateAnonymousToken(::GetCurrentThread()).value_or(0) != 0)
@@ -502,9 +502,24 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
         EXPECT_EQ(ADV::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleA("Cbnt", &granted, nullptr, "Obj", "Name", &initSd, nullptr, FILE_GENERIC_READ, 0U, 0U, nullptr, 0U, &gm, 0, &granted, &accStU, &genClose).value_or(1), 0);
         EXPECT_EQ(ADV::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(L"Cbnt", &granted, nullptr, L"Obj", L"Name", &initSd, nullptr, FILE_GENERIC_READ, 0U, 0U, nullptr, 0U, &gm, 0, &granted, &accStU, &genClose).value_or(1), 0);
     }
-    void* audSids = nullptr;
-    ASSERT_TRUE(ADV::InvokeAuditEnumeratePerUserPolicy(&audSids).has_value());
-    EXPECT_TRUE(ADV::InvokeAuditFree(audSids).has_value());
+    void* policyUsers = nullptr;
+    const auto enumerated = ADV::InvokeAuditEnumeratePerUserPolicy(&policyUsers);
+    const DWORD enumerateError = ::GetLastError();
+    ASSERT_TRUE(enumerated);
+    if (*enumerated == FALSE)
+    {
+        EXPECT_EQ(enumerateError, ERROR_ACCESS_DENIED);
+        EXPECT_EQ(policyUsers, nullptr);
+    }
+    else
+    {
+        EXPECT_EQ(*enumerated, TRUE);
+        ASSERT_NE(policyUsers, nullptr);
+    }
+    if (policyUsers != nullptr)
+    {
+        CbNt::Testing::ExpectVoidOk(ADV::InvokeAuditFree(policyUsers), "AuditFree[policy users]");
+    }
 
     // D. Safer / CodeAuthz, Logon, CreateProcessAsUser/WithLogon/WithToken, EventLog, EFS
     void* lvlH = nullptr;
@@ -620,17 +635,17 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
         void* polInfo = nullptr;
         if (ADV::InvokeLsaQueryInformationPolicy(hPol, 5U /*PolicyAccountDomainInformation*/, &polInfo).value_or(-1) >= 0 && polInfo != nullptr)
         {
-            CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(polInfo), "InvokeLsaFreeMemory");
+            CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(polInfo), 0, "InvokeLsaFreeMemory");
         }
         void* domInfo = nullptr;
         if (ADV::InvokeLsaQueryDomainInformationPolicy(hPol, 2U /*PolicyDomainEfsInformation*/, &domInfo).value_or(-1) >= 0 && domInfo != nullptr)
         {
-            CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(domInfo), "InvokeLsaFreeMemory");
+            CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(domInfo), 0, "InvokeLsaFreeMemory");
         }
         void* polSd = nullptr;
         if (ADV::InvokeLsaQuerySecurityObject(hPol, OWNER_SECURITY_INFORMATION, &polSd).value_or(-1) >= 0 && polSd != nullptr)
         {
-            CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(polSd), "InvokeLsaFreeMemory");
+            CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(polSd), 0, "InvokeLsaFreeMemory");
         }
         wchar_t privStr[] = L"SeChangeNotifyPrivilege";
         LocalLsaUStr privU{ 46U, 48U, privStr };
@@ -640,25 +655,25 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
             void* pName = nullptr;
             if (ADV::InvokeLsaLookupPrivilegeName(hPol, &privLuid, &pName).value_or(-1) >= 0 && pName != nullptr)
             {
-                CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(pName), "InvokeLsaFreeMemory");
+                CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(pName), 0, "InvokeLsaFreeMemory");
             }
             void* pDisp = nullptr;
             std::int16_t lang = 0;
             if (ADV::InvokeLsaLookupPrivilegeDisplayName(hPol, &privU, &pDisp, &lang).value_or(-1) >= 0 && pDisp != nullptr)
             {
-                CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(pDisp), "InvokeLsaFreeMemory");
+                CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(pDisp), 0, "InvokeLsaFreeMemory");
             }
         }
         std::uint32_t enumCtx = 0U, cntRet = 0U;
         void* enumBuf = nullptr;
         if (ADV::InvokeLsaEnumeratePrivileges(hPol, &enumCtx, &enumBuf, 4096U, &cntRet).value_or(-1) >= 0 && enumBuf != nullptr)
         {
-            CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(enumBuf), "InvokeLsaFreeMemory");
+            CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(enumBuf), 0, "InvokeLsaFreeMemory");
         }
         enumCtx = 0U; cntRet = 0U; enumBuf = nullptr;
         if (ADV::InvokeLsaEnumerateAccounts(hPol, &enumCtx, &enumBuf, 4096U, &cntRet).value_or(-1) >= 0 && enumBuf != nullptr)
         {
-            CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(enumBuf), "InvokeLsaFreeMemory");
+            CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(enumBuf), 0, "InvokeLsaFreeMemory");
         }
         CbNt::Testing::ExpectValEq(ADV::InvokeLsaClose(hPol), 0ULL, "InvokeLsaClose");
     }
@@ -667,8 +682,8 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
     void* lsaDom = nullptr;
     if (ADV::InvokeLsaGetUserName(&lsaUser, &lsaDom).value_or(-1) >= 0)
     {
-        if (lsaUser != nullptr) CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(lsaUser), "InvokeLsaFreeMemory");
-        if (lsaDom != nullptr) CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(lsaDom), "InvokeLsaFreeMemory");
+        if (lsaUser != nullptr) CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(lsaUser), 0, "InvokeLsaFreeMemory");
+        if (lsaDom != nullptr) CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(lsaDom), 0, "InvokeLsaFreeMemory");
     }
     LUID zeroLuid{};
     CbNt::Testing::ExpectHrErr(ADV::InvokeLsaValidateProcUniqueLuid(&zeroLuid), "InvokeLsaValidateProcUniqueLuid");

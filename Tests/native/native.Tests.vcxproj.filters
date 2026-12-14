@@ -20,7 +20,28 @@
     <ClCompile Include="CoexistenceAndAbiTests.cpp">
       <Filter>Source Files\Family Tests</Filter>
     </ClCompile>
-    <ClCompile Include="NativeInstrumentedRoundTripTests.cpp">
+    <ClCompile Include="Functional\Func_Arguments_RtlSid.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_NativeIntegerText.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_RtlScheduling.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_RtlTables.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_TpAlpc.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_Variadic.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncMulti_PositiveExpansion_Native.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_NativeInstrumentedRoundTripTests.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="DeepEnumAndBoundsTests.cpp">

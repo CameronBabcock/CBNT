@@ -228,11 +228,11 @@ TEST(Func_Cap2_Wave1, BCryptAndNCryptCompleteRemaining)
 
     // SslChangeNotify (always returns NTE_NOT_SUPPORTED = 0x80090029) & SslDeriveSessionTicketKey (real provider + null out -> NTE_INVALID_PARAMETER)
     EXPECT_EQ(static_cast<std::uint32_t>(NC::InvokeSslChangeNotify(0U, 0U).value_or(0)), 0x80090029U);
-    void* hSslProv = nullptr;
-    if (NC::InvokeSslOpenProvider(&hSslProv, L"Microsoft SSL Protocol Provider", 0U).value_or(-1) == 0 && hSslProv != nullptr)
+    NCRYPT_PROV_HANDLE hSslProv = 0U;
+    if (NC::InvokeSslOpenProvider(&hSslProv, L"Microsoft SSL Protocol Provider", 0U).value_or(-1) == 0 && hSslProv != 0U)
     {
-        EXPECT_FALSE(NtOk(NC::InvokeSslDeriveSessionTicketKey(static_cast<std::uint32_t*>(hSslProv), 0U, 0U, 0U, 0U, 0, nullptr, 0).value_or(0)));
-        CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeObject(static_cast<std::int32_t*>(hSslProv), 0U), "InvokeSslFreeObject");
+        EXPECT_FALSE(NtOk(NC::InvokeSslDeriveSessionTicketKey(std::bit_cast<std::uint32_t*>(hSslProv), 0U, 0U, 0U, 0U, 0, nullptr, 0).value_or(0)));
+        CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeObject(hSslProv, 0U), "InvokeSslFreeObject");
     }
     else
     {

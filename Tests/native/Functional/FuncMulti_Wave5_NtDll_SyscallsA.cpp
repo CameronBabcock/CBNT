@@ -283,8 +283,8 @@ public:
         {
             void* base = m_base;
             NT::SizeT sz = 0U;
-            static_cast<void>(NT::InvokeNtFreeVirtualMemory(
-                NT::PseudoHandles::CurrentProcess(), &base, &sz, NT::MemoryAlloc::Release));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtFreeVirtualMemory(
+                NT::PseudoHandles::CurrentProcess(), &base, &sz, NT::MemoryAlloc::Release), { 0 }, "NtFreeVirtualMemory");
             m_base = nullptr;
         }
     }
@@ -324,8 +324,8 @@ public:
     {
         if (m_base != nullptr)
         {
-            static_cast<void>(NT::InvokeNtUnmapViewOfSection(
-                NT::PseudoHandles::CurrentProcess(), m_base));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtUnmapViewOfSection(
+                NT::PseudoHandles::CurrentProcess(), m_base), { 0 }, "NtUnmapViewOfSection");
             m_base = nullptr;
         }
     }
@@ -1210,7 +1210,7 @@ int ChildW5NtSaProcThreadSync()
     tracker.VerifyStatusZeroOrNeg(rNls1, "NtInitializeNlsFiles[valid]");
     if (rNls1.has_value() && *rNls1 >= 0 && nlsBase1 != nullptr)
     {
-        static_cast<void>(NT::InvokeNtUnmapViewOfSection(NT::PseudoHandles::CurrentProcess(), nlsBase1));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtUnmapViewOfSection(NT::PseudoHandles::CurrentProcess(), nlsBase1), { 0 }, "NtUnmapViewOfSection");
     }
     tracker.VerifyNtErr(NT::InvokeNtInitializeNlsFiles(nullptr, nullptr, nullptr), "NtInitializeNlsFiles[null]");
 
@@ -1221,7 +1221,7 @@ int ChildW5NtSaProcThreadSync()
     tracker.VerifyStatusZeroOrNeg(rNls2, "ZwInitializeNlsFiles[valid]");
     if (rNls2.has_value() && *rNls2 >= 0 && nlsBase2 != nullptr)
     {
-        static_cast<void>(NT::InvokeNtUnmapViewOfSection(NT::PseudoHandles::CurrentProcess(), nlsBase2));
+        ::CbNt::Testing::ExpectNtIn(NT::InvokeNtUnmapViewOfSection(NT::PseudoHandles::CurrentProcess(), nlsBase2), { 0 }, "NtUnmapViewOfSection");
     }
     tracker.VerifyNtErr(NT::InvokeZwInitializeNlsFiles(nullptr, nullptr, nullptr), "ZwInitializeNlsFiles[null]");
 
@@ -2322,7 +2322,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, FileIoPipesMailslotsAndDirectoryNotify)
                 "NtCancelIoFileEx[positive]");
             if (rDirNt.has_value() && *rDirNt == NtStatusCode::Pending)
             {
-                static_cast<void>(NT::InvokeNtWaitForSingleObject(ev1.Get(), 0U, &wait2s));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtWaitForSingleObject(ev1.Get(), 0U, &wait2s), { 0 }, "NtWaitForSingleObject");
             }
             ExpectNtErr(NT::InvokeNtCancelIoFileEx(BogusNtHandle(), &dirIosb1, &cancelIosb), "NtCancelIoFileEx[bogus]");
             ExpectNtErr(
@@ -2339,7 +2339,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, FileIoPipesMailslotsAndDirectoryNotify)
                 "ZwCancelIoFileEx[positive]");
             if (rDirZw.has_value() && *rDirZw == NtStatusCode::Pending)
             {
-                static_cast<void>(NT::InvokeNtWaitForSingleObject(ev2.Get(), 0U, &wait2s));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtWaitForSingleObject(ev2.Get(), 0U, &wait2s), { 0 }, "NtWaitForSingleObject");
             }
             ExpectNtErr(NT::InvokeZwCancelIoFileEx(BogusNtHandle(), &dirIosb2, &cancelIosb), "ZwCancelIoFileEx[bogus]");
             ExpectNtErr(
@@ -2354,8 +2354,8 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, FileIoPipesMailslotsAndDirectoryNotify)
             ExpectNtOkOrNotFound(rDirExNt, "NtNotifyChangeDirectoryFileEx[async]");
             if (rDirExNt.has_value() && *rDirExNt == NtStatusCode::Pending)
             {
-                static_cast<void>(NT::InvokeNtCancelIoFileEx(dirH.Get(), &dirIosb1, &cancelIosb));
-                static_cast<void>(NT::InvokeNtWaitForSingleObject(ev1.Get(), 0U, &wait2s));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtCancelIoFileEx(dirH.Get(), &dirIosb1, &cancelIosb), { 0 }, "NtCancelIoFileEx");
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtWaitForSingleObject(ev1.Get(), 0U, &wait2s), { 0 }, "NtWaitForSingleObject");
             }
             ExpectNtErrOrNotFound(
                 NT::InvokeNtNotifyChangeDirectoryFileEx(
@@ -2368,8 +2368,8 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, FileIoPipesMailslotsAndDirectoryNotify)
             ExpectNtOkOrNotFound(rDirExZw, "ZwNotifyChangeDirectoryFileEx[async]");
             if (rDirExZw.has_value() && *rDirExZw == NtStatusCode::Pending)
             {
-                static_cast<void>(NT::InvokeZwCancelIoFileEx(dirH.Get(), &dirIosb2, &cancelIosb));
-                static_cast<void>(NT::InvokeNtWaitForSingleObject(ev2.Get(), 0U, &wait2s));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeZwCancelIoFileEx(dirH.Get(), &dirIosb2, &cancelIosb), { 0 }, "ZwCancelIoFileEx");
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtWaitForSingleObject(ev2.Get(), 0U, &wait2s), { 0 }, "NtWaitForSingleObject");
             }
             ExpectNtErrOrNotFound(
                 NT::InvokeZwNotifyChangeDirectoryFileEx(
@@ -2612,7 +2612,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, RegistryKeysNotifyAndKtmTransactions)
             ExpectStatusZeroOrNeg(rTkNt, "NtCreateKeyTransacted[volatile_tx]");
             if (rTkNt.has_value() && *rTkNt >= 0 && txKeyNt.IsValid())
             {
-                static_cast<void>(NT::InvokeNtDeleteKey(txKeyNt.Get()));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtDeleteKey(txKeyNt.Get()), { 0 }, "NtDeleteKey");
             }
             ExpectNtErr(
                 NT::InvokeNtCreateKeyTransacted(badKey.Put(), NT::KeyAccess::AllAccess, &txOa1, 0U, nullptr, REG_OPTION_VOLATILE, BogusNtHandle(), &disp),
@@ -2622,12 +2622,12 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, RegistryKeysNotifyAndKtmTransactions)
             ExpectStatusZeroOrNeg(rTkZw, "ZwCreateKeyTransacted[volatile_tx]");
             if (rTkZw.has_value() && *rTkZw >= 0 && txKeyZw.IsValid())
             {
-                static_cast<void>(NT::InvokeNtDeleteKey(txKeyZw.Get()));
+                ::CbNt::Testing::ExpectNtIn(NT::InvokeNtDeleteKey(txKeyZw.Get()), { 0 }, "NtDeleteKey");
             }
             ExpectNtErr(
                 NT::InvokeZwCreateKeyTransacted(badKey.Put(), NT::KeyAccess::AllAccess, &txOa2, 0U, nullptr, REG_OPTION_VOLATILE, BogusNtHandle(), &disp),
                 "ZwCreateKeyTransacted[bogus_tx]");
-            static_cast<void>(NT::InvokeNtRollbackTransaction(ktmTx.Get(), 0U));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtRollbackTransaction(ktmTx.Get(), 0U), { 0 }, "NtRollbackTransaction");
         }
 
         // NtDeleteKey / ZwDeleteKey
@@ -2682,10 +2682,10 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, RegistryKeysNotifyAndKtmTransactions)
                 NT::InvokeNtGetNotificationResourceManager(rmNt.Get(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U),
                 { NtStatusCode::Success, kStatusTimeout },
                 "NtGetNotificationResourceManager[preprepare]");
-            static_cast<void>(NT::InvokeNtPrePrepareComplete(enNt.Get(), nullptr));
-            static_cast<void>(NT::InvokeNtGetNotificationResourceManager(rmNt.Get(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U));
-            static_cast<void>(NT::InvokeNtPrepareComplete(enNt.Get(), nullptr));
-            static_cast<void>(NT::InvokeNtGetNotificationResourceManager(rmNt.Get(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtPrePrepareComplete(enNt.Get(), nullptr), { static_cast<std::int32_t>(0x103U) }, "NtPrePrepareComplete");
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtGetNotificationResourceManager(rmNt.Get(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U), { 0 }, "NtGetNotificationResourceManager");
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtPrepareComplete(enNt.Get(), nullptr), { static_cast<std::int32_t>(0x103U) }, "NtPrepareComplete");
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtGetNotificationResourceManager(rmNt.Get(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U), { 0 }, "NtGetNotificationResourceManager");
             ExpectStatusZeroOrNeg(NT::InvokeNtCommitComplete(enNt.Get(), nullptr), "NtCommitComplete[enlistment]");
             ExpectNtErr(NT::InvokeNtCommitComplete(BogusNtHandle(), nullptr), "NtCommitComplete[bogus]");
             ExpectNtErr(NT::InvokeNtGetNotificationResourceManager(BogusNtHandle(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U), "NtGetNotificationResourceManager[bogus]");
@@ -2740,10 +2740,10 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, RegistryKeysNotifyAndKtmTransactions)
                 NT::InvokeZwGetNotificationResourceManager(rmZw.Get(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U),
                 { NtStatusCode::Success, kStatusTimeout },
                 "ZwGetNotificationResourceManager[preprepare]");
-            static_cast<void>(NT::InvokeNtPrePrepareComplete(enZw.Get(), nullptr));
-            static_cast<void>(NT::InvokeZwGetNotificationResourceManager(rmZw.Get(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U));
-            static_cast<void>(NT::InvokeNtPrepareComplete(enZw.Get(), nullptr));
-            static_cast<void>(NT::InvokeZwGetNotificationResourceManager(rmZw.Get(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U));
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtPrePrepareComplete(enZw.Get(), nullptr), { static_cast<std::int32_t>(0x103U) }, "NtPrePrepareComplete");
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeZwGetNotificationResourceManager(rmZw.Get(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U), { 0 }, "ZwGetNotificationResourceManager");
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeNtPrepareComplete(enZw.Get(), nullptr), { static_cast<std::int32_t>(0x103U) }, "NtPrepareComplete");
+            ::CbNt::Testing::ExpectNtIn(NT::InvokeZwGetNotificationResourceManager(rmZw.Get(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U), { 0 }, "ZwGetNotificationResourceManager");
             ExpectStatusZeroOrNeg(NT::InvokeZwCommitComplete(enZw.Get(), nullptr), "ZwCommitComplete[enlistment]");
             ExpectNtErr(NT::InvokeZwCommitComplete(BogusNtHandle(), nullptr), "ZwCommitComplete[bogus]");
             ExpectNtErr(NT::InvokeZwGetNotificationResourceManager(BogusNtHandle(), notifBuf.data(), static_cast<std::uint32_t>(notifBuf.size()), &shortTimeout, &notifRetLen, 0U, 0U), "ZwGetNotificationResourceManager[bogus]");

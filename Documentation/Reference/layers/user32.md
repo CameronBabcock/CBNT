@@ -121,7 +121,7 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `dummy imm unlock im
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_1554(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -262,7 +262,7 @@ Updates or configures auto rotation within the USER window manager (exported by 
 | 0 | `autoRotation` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying auto rotation. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2507(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -285,7 +285,7 @@ Promotes pointer within the USER window manager (exported by ordinal `#2508`; PD
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2508(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -307,7 +307,7 @@ Acquires iam key within the USER window manager (exported by ordinal `#2509`; PD
 | 0 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2509(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -331,7 +331,7 @@ Enables iam access within the Win32 USER subsystem (exported by ordinal `#2510`;
 | 1 | `enable` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying enable. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2510(0ULL, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -355,7 +355,7 @@ Executes Security Reference Monitor `t shell special window` operation in `user3
 | 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2511(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -379,7 +379,7 @@ Retrieves display auto rotation preferences by process id within the USER window
 | 2 | `rotateScreen` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing rotate screen storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t orientationVal{};
 std::int32_t rotateScreenVal{};
@@ -404,7 +404,7 @@ Updates or configures active process for monitor within the USER window manager 
 | 1 | `monitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2513(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -428,7 +428,7 @@ Registers edgy within the Win32 USER subsystem (exported by ordinal `#2514`; PDB
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2514(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -452,7 +452,7 @@ Unregisters edgy within the Win32 USER subsystem (exported by ordinal `#2515`; P
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2515(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -476,7 +476,7 @@ Executes USER window manager `delegate capture pointers` operation in `user32.dl
 | 2 | `returnLength` | `std::uint32_t*` | `out, opt` | `8/4B` | Optional pointer receiving the number of bytes written (or required when `STATUS_BUFFER_TOO_SMALL` / `STATUS_INFO_LENGTH_MISMATCH` is returned). |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outputValueVal{};
 std::uint32_t returnLengthVal{};
@@ -500,7 +500,7 @@ Retrieves touch validation status within the USER window manager (exported by or
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2517(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -518,7 +518,7 @@ Registers natural input handler within the Win32 USER subsystem (exported by ord
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2518()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2518();
 if (res.has_value()) { /* consume *res */ }
@@ -540,7 +540,7 @@ Enables mouse input for cursor suppression within the USER window manager (expor
 | 0 | `mouseInputForCursorSuppressionEnabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mouse input for cursor suppression enabled. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2519(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -558,7 +558,7 @@ Tests whether mouse input enabled within the USER window manager (exported by or
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2520()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2520();
 if (res.has_value()) { /* consume *res */ }
@@ -580,7 +580,7 @@ Updates or configures brokered foreground within the USER window manager (export
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2522(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -627,7 +627,7 @@ Executes Win32 USER subsystem `internal enum windows` operation in `user32.dll` 
 | 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2524(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -651,7 +651,7 @@ Executes Win32 USER subsystem `internal enum child windows` operation in `user32
 | 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2525(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -675,7 +675,7 @@ Executes Win32 USER subsystem `internal enum thread windows` operation in `user3
 | 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2526(0U, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -699,7 +699,7 @@ Executes Win32 USER subsystem `internal enum desktop windows` operation in `user
 | 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2527(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -721,7 +721,7 @@ Disables immersive owner within the USER window manager (exported by ordinal `#2
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2529(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -744,7 +744,7 @@ Waits on available message ex within the USER window manager (exported by ordina
 | 1 | `length` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of length. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2530(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -792,7 +792,7 @@ Updates or configures display mapping within the USER window manager (exported b
 | 1 | `monitorHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target monitor handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2532(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -810,7 +810,7 @@ Checks whether current thread change foreground within the USER window manager (
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2533()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2533();
 if (res.has_value()) { /* consume *res */ }
@@ -845,16 +845,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2535` | **RVA:** `0x6D690` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Checks banned one core transform api within the Win32 USER subsystem (exported by ordinal `#2535`; PDB symbol `CheckBannedOneCoreTransformApi`); operates directly in `user32.dll` with `0` parameter(s).
+The ordinal resolves to CheckBannedOneCoreTransformApi. On this build it returns immediately without taking arguments or writing a result. The name alone does not establish a validation contract.
 
-- **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2535()`
+- **Internal Behavior / Modes:** The entry returns directly without an alternate path.
+- **Signature:** `void CBNT_WINAPI Ordinal_2535()`
 
-- **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** The Windows routine has no return value. The wrapper reports an export resolution failure separately.
+- **Status and boundary behavior** No status is returned on this build.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeOrdinal_2535();
-if (res.has_value()) { /* consume *res */ }
+CbNt::Layers::User32::InvokeOrdinal_2535().value();
 ```
 
 ### `user32!Ordinal_2536`
@@ -901,7 +900,7 @@ Sends event message within the USER window manager (exported by ordinal `#2537`;
 | 3 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2537(nullptr, 0U, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -923,7 +922,7 @@ Executes USER window manager `layout completed` operation in `user32.dll` (expor
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2538(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -945,7 +944,7 @@ Hides pointer contact visualization within the USER window manager (exported by 
 | 0 | `wordValue` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying word value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2539(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -968,7 +967,7 @@ Executes Security Reference Monitor `t cancel rotation delay hint window` operat
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2540(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -990,7 +989,7 @@ Retrieves queue status readonly within the USER window manager (exported by ordi
 | 0 | `queueStatusReadonly` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying queue status readonly. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2541(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1012,7 +1011,7 @@ Enables touch pad within the USER window manager (exported by ordinal `#2544`; P
 | 0 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2544(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1035,7 +1034,7 @@ Retrieves physical device rect within the USER window manager (exported by ordin
 | 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2545(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1079,7 +1078,7 @@ Retrieves precision touch pad configuration within the user32 (exported by ordin
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2548(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1101,7 +1100,7 @@ Updates or configures precision touch pad configuration within the user32 (expor
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2549(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1127,7 +1126,7 @@ Executes USER window manager `composition input sink luid from point` operation 
 | 4 | `outputBuffer3` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer3 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2550(0ULL, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1149,7 +1148,7 @@ Registers keyboard correction callout within the Win32 USER subsystem (exported 
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2552(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1227,7 +1226,7 @@ Retrieves prefix count within the Win32 USER subsystem (exported by ordinal `#25
 | 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2555(L"", 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1250,7 +1249,7 @@ Updates or configures activation filter within the USER window manager (exported
 | 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2556(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1275,7 +1274,7 @@ Transforms point within the Win32 USER subsystem (exported by ordinal `#2557`; P
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2557(0ULL, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1300,7 +1299,7 @@ Transforms rect within the Win32 USER subsystem (exported by ordinal `#2558`; PD
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2558(0ULL, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1325,7 +1324,7 @@ Retrieves owner transformed monitor rect within the USER window manager (exporte
 | 3 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2559(nullptr, nullptr, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1370,7 +1369,7 @@ Enables mouse in pointer for thread within the Win32 USER subsystem (exported by
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2561()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2561();
 if (res.has_value()) { /* consume *res */ }
@@ -1388,7 +1387,7 @@ Clears foreground within the USER window manager (exported by ordinal `#2563`; P
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2563()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2563();
 if (res.has_value()) { /* consume *res */ }
@@ -1412,7 +1411,7 @@ Registers window arrangement callout within the Win32 USER subsystem (exported b
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2564(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1430,7 +1429,7 @@ Tests whether current process gdi scaled x within the Win32 USER subsystem (expo
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2565()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2565();
 if (res.has_value()) { /* consume *res */ }
@@ -1455,7 +1454,7 @@ Executes Security Reference Monitor `t window arrangement` operation in `user32.
 | 3 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2566(0ULL, 0ULL, 0ULL, char{});
 if (res.has_value()) { /* consume *res */ }
@@ -1479,7 +1478,7 @@ Enables shell window management behavior within the Win32 USER subsystem (export
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2567(0ULL, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1502,7 +1501,7 @@ Executes Security Reference Monitor `t modern app window` operation in `user32.d
 | 1 | `windowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2568(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1525,7 +1524,7 @@ Retrieves modern app window within the Win32 USER subsystem (exported by ordinal
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2569(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1548,7 +1547,7 @@ Executes Security Reference Monitor `t thread queue merge setting` operation in 
 | 1 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2570(0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1570,7 +1569,7 @@ Tests whether core window within the Win32 USER subsystem (exported by ordinal `
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2572(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1636,7 +1635,7 @@ Executes Win32 USER subsystem `force focus based mouse wheel routing` operation 
 | 0 | `processMousewheelRoutingMode` | `std::uintptr_t` | `in` | `8/4B` | Bitmask or mode selector (`std::uintptr_t`) controlling process mousewheel routing mode behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2575(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1660,7 +1659,7 @@ Updates or configures core window partner within the USER window manager (export
 | 2 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2576(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1683,7 +1682,7 @@ Executes USER window manager `navigate focus` operation in `user32.dll` (exporte
 | 1 | `unusedArg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused arg2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2578(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1708,7 +1707,7 @@ Updates or configures window show state within the USER window manager (exported
 | 3 | `rect` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing rect storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2579(nullptr, nullptr, 0ULL, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1731,7 +1730,7 @@ Retrieves window track info async within the Win32 USER subsystem (exported by o
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2581(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1754,7 +1753,7 @@ Executes Service Control Manager `hedule dispatch notification` operation in `us
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2582(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1778,7 +1777,7 @@ Enables modern app window keyboard intercept within the Win32 USER subsystem (ex
 | 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2584(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1802,7 +1801,7 @@ Updates window tracking info within the USER window manager (exported by ordinal
 | 2 | `windowTrackingInfoInfo2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying window tracking info info2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2585(nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1825,7 +1824,7 @@ Updates or configures input service state within the USER window manager (export
 | 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2586(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1849,7 +1848,7 @@ Initializes d manip hook ex within the Win32 USER subsystem (exported by ordinal
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2587(0, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1873,7 +1872,7 @@ Acquires interactive control background access within the USER window manager (e
 | 2 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2588(0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1896,7 +1895,7 @@ Retrieves interactive control info within the USER window manager (exported by o
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2589(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1919,7 +1918,7 @@ Retrieves interactive control device info within the USER window manager (export
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2590(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1943,7 +1942,7 @@ Sends interactive control haptics report within the USER window manager (exporte
 | 2 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2591(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -1967,7 +1966,7 @@ Updates or configures interactive control focus within the USER window manager (
 | 2 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2592(0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1993,7 +1992,7 @@ Executes USER window manager `interactive control query usage` operation in `use
 | 4 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2593(0U, 0U, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2019,7 +2018,7 @@ Updates or configures interactive ctrl rotation angle within the USER window man
 | 4 | `reserved` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2594(0U, 0U, 0U, 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2043,7 +2042,7 @@ Updates or configures process interaction flags within the USER window manager (
 | 2 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2595(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2067,7 +2066,7 @@ Executes Security Reference Monitor `t cit info` operation in `user32.dll` (expo
 | 1 | `length` | `std::uintptr_t` | `in` | `8/4B` | Count or size value (`std::uintptr_t`) specifying the extent of length. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2597(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2084,7 +2083,7 @@ Disables dpi cursor scaling for process within the Win32 USER subsystem (exporte
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2598()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2598();
 if (res.has_value()) { /* consume *res */ }
@@ -2103,7 +2102,7 @@ Tests whether deferred keyboard input within the Win32 USER subsystem (exported 
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2599()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2599();
 if (res.has_value()) { /* consume *res */ }
@@ -2126,7 +2125,7 @@ Executes Win32 USER subsystem `force enable numpad translation` operation in `us
 | 0 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2600(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2148,7 +2147,7 @@ Enables software cursor for screen capture within the USER window manager (expor
 | 0 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2606(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2196,7 +2195,7 @@ Retrieves interactive ctrl supported waveforms within the USER window manager (e
 | 2 | `inputBuffer` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing input buffer storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2609(0U, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2219,7 +2218,7 @@ Executes USER window manager `composition input sink view instance id from point
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2610(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2243,7 +2242,7 @@ Enables window resize optimization within the USER window manager (exported by o
 | 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2611(nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2265,7 +2264,7 @@ Initializes thread core messaging iocp within the USER window manager (exported 
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2612(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2283,7 +2282,7 @@ Drains thread core messaging completions within the USER window manager (exporte
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2613()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2613();
 if (res.has_value()) { /* consume *res */ }
@@ -2329,7 +2328,7 @@ Enables resize layout synchronization within the USER window manager (exported b
 | 1 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2615(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2351,7 +2350,7 @@ Begins layout update within the USER window manager (exported by ordinal `#2616`
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2616(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2373,7 +2372,7 @@ Tests whether resize layout synchronization enabled within the USER window manag
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2617(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2478,7 +2477,7 @@ Executes USER window manager `confirm resize commit` operation in `user32.dll` (
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2621(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2501,7 +2500,7 @@ Updates or configures target for resource brokering within the USER window manag
 | 1 | `processId` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying process id. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2622(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2524,7 +2523,7 @@ Updates or configures bridge window child within the USER window manager (export
 | 1 | `windowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2627(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2548,7 +2547,7 @@ Creates activation object within the USER window manager (exported by ordinal `#
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2633(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2570,7 +2569,7 @@ Executes Security Reference Monitor `t tsf event state` operation in `user32.dll
 | 0 | `TSFEventState` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying tsf event state. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2634(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2617,7 +2616,7 @@ Retrieves current dpi info for window within the Win32 USER subsystem (exported 
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2636(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2641,7 +2640,7 @@ Updates or configures shell cursor state within the NT executive (exported by or
 | 2 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2637(0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2665,7 +2664,7 @@ Configures input space within the NT executive (exported by ordinal `#2638`; PDB
 | 2 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2638(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2688,7 +2687,7 @@ Updates or configures cursor input space within the NT executive (exported by or
 | 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2639(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2764,7 +2763,7 @@ Executes USER window manager `force window to dpi for test` operation in `user32
 | 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2642(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -2786,7 +2785,7 @@ Restores window dpi changes within the USER window manager (exported by ordinal 
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2643(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2808,7 +2807,7 @@ Defers window dpi changes within the USER window manager (exported by ordinal `#
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2644(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2857,7 +2856,7 @@ Configures activation object within the USER window manager (exported by ordinal
 | 4 | `activationObjectState2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying activation object state2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2647(nullptr, 0U, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -2879,7 +2878,7 @@ Destroys activation object within the USER window manager (exported by ordinal `
 | 0 | `activationObject` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying activation object input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2648(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2901,7 +2900,7 @@ Updates or configures foreground window for application within the USER window m
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2649(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -2926,7 +2925,7 @@ Retrieves input container id within the USER window manager (exported by ordinal
 | 3 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2650(nullptr, 0ULL, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2949,7 +2948,7 @@ Executes USER window manager `downlevel touchpad` operation in `user32.dll` (exp
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2651(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2972,7 +2971,7 @@ Retrieves uniform space mapping within the USER window manager (exported by ordi
 | 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2652(0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2995,7 +2994,7 @@ Retrieves pointer proprietary id within the USER window manager (exported by ord
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2653(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3018,7 +3017,7 @@ Enables mouse in pointer for window within the USER window manager (exported by 
 | 1 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2656(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3040,7 +3039,7 @@ Updates or configures process mousewheel routing mode within the USER window man
 | 0 | `processMousewheelRoutingMode` | `std::uintptr_t` | `in` | `8/4B` | Bitmask or mode selector (`std::uintptr_t`) controlling process mousewheel routing mode behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2657(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3063,7 +3062,7 @@ Updates or configures desktop visual input sink within the USER window manager (
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2658(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3083,7 +3082,7 @@ Checks banned one core transform api within the Win32 USER subsystem (exported b
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeOrdinal_2659(0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -3105,7 +3104,7 @@ Updates or configures dpi for window within the USER window manager (exported by
 | 1 | `dpi` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying dpi. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2661(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3128,7 +3127,7 @@ Initializes thread core messaging iocp2 within the USER window manager (exported
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2669(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3150,7 +3149,7 @@ Drains thread core messaging completions2 within the USER window manager (export
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2670(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3166,7 +3165,7 @@ Retrieves dialog base units96 within the Win32 USER subsystem (exported by ordin
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2700()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2700();
 if (res.has_value()) { /* consume *res */ }
@@ -3188,7 +3187,7 @@ Tests whether non client dpi scaling enabled within the USER window manager (exp
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2703(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3211,7 +3210,7 @@ Enables child window dpi message within the USER window manager (exported by ord
 | 1 | `unusedArg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused arg2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2704(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3233,7 +3232,7 @@ Tests whether child window dpi message enabled within the USER window manager (e
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2705(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3255,7 +3254,7 @@ Tests whether window broadcasting dpi to children within the USER window manager
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2706(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3301,7 +3300,7 @@ Broadcasts theme change event within the USER window manager (exported by ordina
 | 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2708(0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -3324,7 +3323,7 @@ Enables window gdi scaled dpi message within the USER window manager (exported b
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2709(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3364,7 +3363,7 @@ Retrieves active processes dpis within the USER window manager (exported by ordi
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2711()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2711();
 if (res.has_value()) { /* consume *res */ }
@@ -3404,7 +3403,7 @@ Retrieves dpi for session within the Win32 USER subsystem (exported by ordinal `
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2713()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2713();
 if (res.has_value()) { /* consume *res */ }
@@ -3423,7 +3422,7 @@ Retrieves oem checkbox size within the Win32 USER subsystem (exported by ordinal
 - **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_2714()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2714();
 if (res.has_value()) { /* consume *res */ }
@@ -3446,7 +3445,7 @@ Executes USER window manager `logical to physical dpi point for window` operatio
 | 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2715(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3469,7 +3468,7 @@ Executes USER window manager `physical to logical dpi point for window` operatio
 | 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2716(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3493,7 +3492,7 @@ Updates or configures additional power throttling process within the USER window
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOrdinal_2805(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3721,7 +3720,7 @@ Sets the input locale identifier (formerly called the keyboard layout handle) fo
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies how the input locale identifier is to be activated. This parameter can be one of the following values. |
 
 - **Returns:** Type: HKL The return value is of type HKL . If the function succeeds, the return value is the previous input locale identifier. Otherwise, it is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeActivateKeyboardLayout(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -3744,7 +3743,7 @@ Places the given window in the system-maintained clipboard format listener list.
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be placed in the clipboard format listener list. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, FALSE otherwise. Call GetLastError for additional details.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAddClipboardFormatListener(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3768,7 +3767,7 @@ Adds visual identifier within the Win32 USER subsystem; delegates to `win32u!NtU
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAddVisualIdentifier(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -3793,7 +3792,7 @@ Calculates the required size of the window rectangle, based on the desired clien
 | 2 | `bMenu` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether the window has a menu. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAdjustWindowRect(nullptr, 0U, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3819,7 +3818,7 @@ Calculates the required size of the window rectangle, based on the desired size 
 | 3 | `dwExStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The extended window style of the window whose required size is to be calculated. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAdjustWindowRectEx(nullptr, 0U, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3871,7 +3870,7 @@ Executes Win32 USER subsystem `align rects` operation in `user32.dll`; delegates
 | 3 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAlignRects(nullptr, 0U, 0U, char{});
 if (res.has_value()) { /* consume *res */ }
@@ -3888,7 +3887,7 @@ Controls permission for foreground activation within the Win32 USER subsystem; d
 - **Signature:** `std::int32_t CBNT_WINAPI AllowForegroundActivation()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAllowForegroundActivation();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3911,7 +3910,7 @@ Enables the specified process to set the foreground window using the SetForegrou
 | 0 | `dwProcessId` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the process that will be enabled to set the foreground window. If this parameter is ASFW_ANY , all processes will be enabled to set the foreground window. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The function will fail if the calling process cannot set the foreground window. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAllowSetForegroundWindow(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3953,7 +3952,7 @@ Indicates whether an owned, visible, top-level pop-up, or overlapped window exis
 - **Signature:** `std::int32_t CBNT_WINAPI AnyPopup()`
 
 - **Returns:** Type: BOOL If a pop-up window exists, the return value is nonzero, even if the pop-up window is completely covered by other windows. If a pop-up window does not exist, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAnyPopup();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -3978,7 +3977,7 @@ Appends a new item to the end of the specified menu bar, drop-down menu, submenu
 | 3 | `newItem` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAppendMenuA(nullptr, 0U, 0ULL, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4003,7 +4002,7 @@ Appends a new item to the end of the specified menu bar, drop-down menu, submenu
 | 3 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeAppendMenuW(nullptr, 0U, 0ULL, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4027,7 +4026,7 @@ Applies window action within the Win32 USER subsystem; delegates to `win32u!NtUs
 | 1 | `pAction` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing action storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeApplyWindowAction(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4074,7 +4073,7 @@ Arranges all the minimized (iconic) child windows of the specified parent window
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the parent window. |
 
 - **Returns:** Type: UINT If the function succeeds, the return value is the height of one row of icons. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeArrangeIconicWindows(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4146,7 +4145,7 @@ The BeginPaint function prepares the specified window for painting and fills a P
 | 1 | `paint` | `PAINTSTRUCT*` | `out` | `8/4B` | Pointer to the PAINTSTRUCT structure that will receive painting information. |
 
 - **Returns:** If the function succeeds, the return value is the handle to a display device context for the specified window. If the function fails, the return value is NULL , indicating that no display device context is available.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeBeginPaint(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -4169,7 +4168,7 @@ Blocks keyboard and mouse input events from reaching applications. In `user32.dl
 | 0 | `fBlockIt` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The function's purpose. If this parameter is TRUE , keyboard and mouse input events are blocked. If this parameter is FALSE , keyboard and mouse events are unblocked. Note that only the thread that blocked input can successfully unblock input. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If input is already blocked, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeBlockInput(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4217,7 +4216,7 @@ Sends a message to the specified recipients. The recipients can be applications,
 | 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: long If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t infoVal{};
 const auto res = CbNt::Layers::User32::InvokeBroadcastSystemMessage(0U, &infoVal, 0U, 0ULL, 0LL);
@@ -4243,7 +4242,7 @@ Sends a message to the specified recipients. The recipients can be applications,
 | 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: long If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t infoVal{};
 const auto res = CbNt::Layers::User32::InvokeBroadcastSystemMessageA(0U, &infoVal, 0U, 0ULL, 0LL);
@@ -4270,7 +4269,7 @@ Sends a message to the specified recipients. The recipients can be applications,
 | 5 | `pbsmInfo` | `void*` | `out, opt` | `8/4B` | Type: PBSMINFO A pointer to a BSMINFO structure that contains additional information if the request is denied and dwFlags is set to BSF_QUERY . |
 
 - **Returns:** Type: long If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t infoVal{};
 const auto res = CbNt::Layers::User32::InvokeBroadcastSystemMessageExA(0U, &infoVal, 0U, 0ULL, 0LL, nullptr);
@@ -4298,7 +4297,7 @@ Sends a message to the specified recipients. The recipients can be applications,
 | 5 | `pbsmInfo` | `void*` | `out, opt` | `8/4B` | Type: PBSMINFO A pointer to a BSMINFO structure that contains additional information if the request is denied and dwFlags is set to BSF_QUERY . |
 
 - **Returns:** Type: long If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t infoVal{};
 const auto res = CbNt::Layers::User32::InvokeBroadcastSystemMessageExW(0U, &infoVal, 0U, 0ULL, 0LL, nullptr);
@@ -4325,7 +4324,7 @@ Sends a message to the specified recipients. The recipients can be applications,
 | 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: long If the function succeeds, the return value is a positive value. If the function is unable to broadcast the message, the return value is –1.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t infoVal{};
 const auto res = CbNt::Layers::User32::InvokeBroadcastSystemMessageW(0U, &infoVal, 0U, 0ULL, 0LL);
@@ -4378,7 +4377,7 @@ Executes Win32 USER subsystem `calc menu bar` operation in `user32.dll`; delegat
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCalcMenuBar(nullptr, 0U, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4405,7 +4404,7 @@ Calculates an appropriate pop-up window position using the specified anchor poin
 | 4 | `popupWindowPosition` | `RECT*` | `out` | `8/4B` | Type: RECT * A pointer to a structure that specifies the pop-up window position. |
 
 - **Returns:** Type: BOOL If the function succeeds, it returns TRUE ; otherwise, it returns FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCalculatePopupWindowPosition(nullptr, nullptr, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4428,7 +4427,7 @@ Calls msg filter within the Win32 USER subsystem; delegates to `win32u!NtUserGet
 | 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying code. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCallMsgFilter(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4451,7 +4450,7 @@ Passes the specified message and hook code to the hook procedures associated wit
 | 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | Type: int An application-defined code used by the hook procedure to determine how to process the message. The code must not have the same value as system-defined hook codes (MSGF_ and HC_) associated with the WH_SYSMSGFILTER and WH_MSGFILTER hooks. |
 
 - **Returns:** Type: BOOL If the application should process the message further, the return value is zero. If the application should not process the message further, the return value is nonzero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCallMsgFilterA(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4475,7 +4474,7 @@ Passes the specified message and hook code to the hook procedures associated wit
 | 1 | `nCode` | `std::int32_t` | `in` | `4/4B` | Type: int An application-defined code used by the hook procedure to determine how to process the message. The code must not have the same value as system-defined hook codes (MSGF_ and HC_) associated with the WH_SYSMSGFILTER and WH_MSGFILTER hooks. |
 
 - **Returns:** Type: BOOL If the application should process the message further, the return value is zero. If the application should not process the message further, the return value is nonzero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCallMsgFilterW(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4501,7 +4500,7 @@ Passes the hook information to the next hook procedure in the current hook chain
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The lParam value passed to the current hook procedure. The meaning of this parameter depends on the type of hook associated with the current hook chain. |
 
 - **Returns:** Type: LRESULT This value is returned by the next hook procedure in the chain. The current hook procedure must also return this value. The meaning of the return value depends on the hook type. For more information, see the descriptions of the individual hook procedures.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCallNextHookEx(nullptr, 0, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -4527,7 +4526,7 @@ Passes message information to the specified window procedure. In `user32.dll`, i
 | 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. The contents of this parameter depend on the value of the Msg parameter. |
 
 - **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message sent.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCallWindowProcA(nullptr, nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -4594,7 +4593,7 @@ Executes Win32 USER subsystem `cascade child windows` operation in `user32.dll`;
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCascadeChildWindows(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -4620,7 +4619,7 @@ Cascades the specified child windows of the specified parent window.
 | 4 | `kids` | `const HWND*` | `in, opt` | `8/4B` | Type: const HWND* An array of handles to the child windows to arrange. If a specified child window is a top-level window with the style WS_EX_TOPMOST or WS_EX_TOOLWINDOW , the child window is not arranged. |
 
 - **Returns:** Type: WORD If the function succeeds, the return value is the number of windows arranged. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCascadeWindows(nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -4644,7 +4643,7 @@ Removes a specified window from the chain of clipboard viewers. In `user32.dll`,
 | 1 | `hWndNewNext` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that follows the hWndRemove window in the clipboard viewer chain. (This is the handle returned by SetClipboardViewer , unless the sequence was changed in response to a WM_CHANGECBCHAIN message.) |
 
 - **Returns:** Type: BOOL The return value indicates the result of passing the WM_CHANGECBCHAIN message to the windows in the clipboard viewer chain.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeClipboardChain(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4689,7 +4688,7 @@ The ChangeDisplaySettingsEx function changes the settings of the specified displ
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceName` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the display device whose graphics mode will change. |
-| 1 | `devMode` | `void*` | `in` | `8/4B` | A pointer to a DEVMODE structure that describes the new graphics mode. If lpDevMode is NULL , all the values currently in the registry will be used for the display setting. |
+| 1 | `devMode` | `DEVMODEA*` | `in` | `8/4B` | A pointer to a DEVMODE structure that describes the new graphics mode. If lpDevMode is NULL , all the values currently in the registry will be used for the display setting. |
 | 2 | `hwnd` | `HWND` | `in` | `8/4B` | Reserved; must be NULL . |
 | 3 | `dwflags` | `std::uint32_t` | `in` | `4/4B` | Indicates how the graphics mode should be changed. This parameter can be one of the following values. |
 | 4 | `lParam` | `void*` | `in` | `8/4B` | If dwFlags is CDS_VIDEOPARAMETERS , lParam is a pointer to a VIDEOPARAMETERS structure. Otherwise lParam must be NULL . |
@@ -4697,7 +4696,7 @@ The ChangeDisplaySettingsEx function changes the settings of the specified displ
 - **Returns:** The ChangeDisplaySettingsEx function returns one of the following values.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsExA(const char* deviceName, DEVMODEA* devMode, HWND hwnd, std::uint32_t dwflags, void* lParam);
+const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsExA("", nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4716,7 +4715,7 @@ The ChangeDisplaySettingsEx function changes the settings of the specified displ
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the display device whose graphics mode will change. |
-| 1 | `devMode` | `void*` | `in` | `8/4B` | A pointer to a DEVMODE structure that describes the new graphics mode. If lpDevMode is NULL , all the values currently in the registry will be used for the display setting. |
+| 1 | `devMode` | `DEVMODEW*` | `in` | `8/4B` | A pointer to a DEVMODE structure that describes the new graphics mode. If lpDevMode is NULL , all the values currently in the registry will be used for the display setting. |
 | 2 | `hwnd` | `HWND` | `in` | `8/4B` | Reserved; must be NULL . |
 | 3 | `dwflags` | `std::uint32_t` | `in` | `4/4B` | Indicates how the graphics mode should be changed. This parameter can be one of the following values. |
 | 4 | `lParam` | `void*` | `in` | `8/4B` | If dwFlags is CDS_VIDEOPARAMETERS , lParam is a pointer to a VIDEOPARAMETERS structure. Otherwise lParam must be NULL . |
@@ -4724,7 +4723,7 @@ The ChangeDisplaySettingsEx function changes the settings of the specified displ
 - **Returns:** The ChangeDisplaySettingsEx function returns one of the following values.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsExW(const wchar_t* deviceName, DEVMODEW* devMode, HWND hwnd, std::uint32_t dwflags, void* lParam);
+const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsExW(L"", nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4742,13 +4741,13 @@ The ChangeDisplaySettings function changes the settings of the default display d
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `devMode` | `void*` | `in` | `8/4B` | A pointer to a DEVMODE structure that describes the new graphics mode. If lpDevMode is NULL , all the values currently in the registry will be used for the display setting. |
+| 0 | `devMode` | `DEVMODEW*` | `in` | `8/4B` | A pointer to a DEVMODE structure that describes the new graphics mode. If lpDevMode is NULL , all the values currently in the registry will be used for the display setting. |
 | 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Indicates how the graphics mode should be changed. This parameter can be one of the following values. |
 
 - **Returns:** The ChangeDisplaySettings function returns one of the following values.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsW(DEVMODEW* devMode, std::uint32_t dwFlags);
+const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsW(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4771,7 +4770,7 @@ Changes menu a within the Win32 USER subsystem (ANSI narrow-character variant); 
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeMenuA(nullptr, 0U, "", 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4796,7 +4795,7 @@ Changes menu w within the Win32 USER subsystem (UTF-16 wide-character variant); 
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeMenuW(nullptr, 0U, L"", 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -4820,7 +4819,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 1 | `dwFlag` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The action to be performed. One of the following values. |
 
 - **Returns:** Type: BOOL TRUE if successful; otherwise, FALSE . To get extended error information, call GetLastError . Note A message can be successfully removed from the filter, but that is not a guarantee that the message will be blocked. See the Remarks section for more details.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChangeWindowMessageFilter(0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5098,19 +5097,20 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1566` | **RVA:** `0x5AC10` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-chartooema)
 
-Translates a string into the OEM-defined character set. Warning Do not use. See Security Considerations.
+Converts a NUL-terminated ANSI string to OEM, including its terminator. The caller supplies the output buffer and retains ownership. Returns FALSE for a null source or destination on the measured build.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Documentation difference** On Build 26340.10032 in the tested Session 0 environment, both ANSI translation tables mapped all 95 printable ASCII characters to zero. The conversion still reported success. The wide routines on the same system preserved the printable characters used in the test.
+- **Internal Behavior / Modes:** Embedded NUL followed by two more characters; Missing source; Missing destination; Printable ASCII table check in Session 0.
 - **Callers (3 across corpus):** `mfc42!CString::CharToOemA`, `user32!GetClipboardData`, `zipfldr!IsPathMappable`
 - **Signature:** `std::int32_t CBNT_WINAPI CharToOemA(const char* pSrc, char* pDst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pSrc` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The null-terminated string to be translated. |
-| 1 | `pDst` | `char*` | `out` | `8/4B` | Type: LPSTR The destination buffer, which receives the translated string. If the CharToOem function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
+| 0 | `pSrc` | `const char*` | `in` | `8/4B` | NUL-terminated ANSI input. The conversion stops after reading the first terminator. |
+| 1 | `pDst` | `char*` | `out` | `8/4B` | Caller-owned OEM buffer for the result and its terminator. Provide at least as many output characters as there are input characters. |
 
-- **Returns:** Type: BOOL The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`
+- **Returns:** Returns nonzero for a completed conversion and zero when an input or output pointer is null.
+- **Status and boundary behavior** FALSE (0) for a null pointer on Build 26340.
 ```cpp
 char pDstBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeCharToOemA("", pDstBuf);
@@ -5121,20 +5121,21 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1567` | **RVA:** `0x4FA90` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-chartooembuffa)
 
-Translates a specified number of characters in a string into the OEM-defined character set.
+Converts a counted span of ANSI text to OEM. The count is in source bytes. Embedded NULs are converted without ending the operation. Returns FALSE for a null source or destination on the measured build.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Documentation difference** On Build 26340.10032 in the tested Session 0 environment, both ANSI translation tables mapped all 95 printable ASCII characters to zero. The conversion still reported success. The wide routines on the same system preserved the printable characters used in the test.
+- **Internal Behavior / Modes:** Embedded NUL followed by two more characters; Missing source; Missing destination; Printable ASCII table check in Session 0; Zero input length with a guarded destination.
 - **Callers (11 across corpus):** `mfc140!ATL::CStringT<char,StrTraitMFC_DLL<char,ATL::ChTrait`, `mfc140d!ATL::ChTraitsCRT<char>::ConvertToOem`, `mfc140u!ATL::CStringT<char,StrTraitMFC_DLL<char,ATL::ChTrait`, `mfc140ud!ATL::ChTraitsCRT<char>::ConvertToOem`, `sdengin2!putcentral`, `sdengin2!putlocal`
 - **Signature:** `std::int32_t CBNT_WINAPI CharToOemBuffA(const char* src, char* dst, std::uint32_t cchDstLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `src` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The null-terminated string to be translated. |
-| 1 | `dst` | `char*` | `out` | `8/4B` | Type: LPSTR The buffer for the translated string. If the CharToOemBuff function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
-| 2 | `cchDstLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of characters to translate in the string identified by the lpszSrc parameter. |
+| 0 | `src` | `const char*` | `in` | `8/4B` | Source ANSI buffer. The count includes embedded NULs, and no terminator is required. |
+| 1 | `dst` | `char*` | `out` | `8/4B` | Destination for the converted OEM data. Allow an output character for each input character. |
+| 2 | `cchDstLength` | `std::uint32_t` | `in` | `4/4B` | Number of bytes to consume from the source. The conversion does not append a terminator. |
 
-- **Returns:** Type: BOOL The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`
+- **Returns:** Returns nonzero for a completed conversion and zero when an input or output pointer is null. A zero count succeeds without modifying the buffer.
+- **Status and boundary behavior** FALSE (0) for a null pointer on Build 26340.
 ```cpp
 char dstBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeCharToOemBuffA("", dstBuf, 0U);
@@ -5145,21 +5146,22 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1568` | **RVA:** `0x71750` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-chartooembuffw)
 
-Translates a specified number of characters in a string into the OEM-defined character set.
+Converts a counted span of UTF-16 text to OEM. The count is in source UTF-16 code units. Embedded NULs are converted without ending the operation. Returns FALSE for a null source or destination on the measured build.
 
-- **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Validates nullable/required pointer parameter(s) before body execution.
+- **Documentation difference** Microsoft Learn specifies ERROR_INVALID_ADDRESS when the wide input and output have the same address. On Build 26340.10032, x64 and Win32 returned FALSE, preserved all bytes and left the previous last-error value unchanged. Check the Boolean result before using the destination.
+- **Internal Behavior / Modes:** Embedded NUL followed by two more characters; Missing source; Missing destination; Same address for both buffers; Zero input length with a guarded destination.
 - **Direct Callees:** `kernelbase!WideCharToMultiByte`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI CharToOemBuffW(const wchar_t* src, char* dst, std::uint32_t cchDstLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `src` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The null-terminated string to be translated. |
-| 1 | `dst` | `char*` | `out` | `8/4B` | Type: LPSTR The buffer for the translated string. If the CharToOemBuff function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
-| 2 | `cchDstLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of characters to translate in the string identified by the lpszSrc parameter. |
+| 0 | `src` | `const wchar_t*` | `in` | `8/4B` | Source UTF-16 buffer. The count includes embedded NULs, and no terminator is required. |
+| 1 | `dst` | `char*` | `out` | `8/4B` | Destination for the converted OEM data. Allow space for two OEM bytes per input code unit. |
+| 2 | `cchDstLength` | `std::uint32_t` | `in` | `4/4B` | Number of UTF-16 code units to consume from the source. The conversion does not append a terminator. |
 
-- **Returns:** Type: BOOL The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** Returns nonzero for a completed conversion and zero when an input or output pointer is null. Passing the same address for both buffers returns FALSE. A zero count returned TRUE but left the output untouched and set ERROR_INVALID_PARAMETER (87) in the underlying conversion.
+- **Status and boundary behavior** FALSE (0) for a null pointer on Build 26340. FALSE (0) for overlapping input and output at the same address. ERROR_INVALID_PARAMETER (87) after TRUE for a zero count on Build 26340.
 ```cpp
 char dstBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeCharToOemBuffW(L"", dstBuf, 0U);
@@ -5170,20 +5172,21 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1569` | **RVA:** `0xA6C20` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-chartooemw)
 
-Translates a string into the OEM-defined character set. Warning Do not use. See Security Considerations.
+Converts a NUL-terminated UTF-16 string to OEM, including its terminator. The caller supplies the output buffer and retains ownership. Returns FALSE for a null source or destination on the measured build.
 
-- **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Validates nullable/required pointer parameter(s) before body execution.
+- **Documentation difference** Microsoft Learn specifies ERROR_INVALID_ADDRESS when the wide input and output have the same address. On Build 26340.10032, x64 and Win32 returned FALSE, preserved all bytes and left the previous last-error value unchanged. Check the Boolean result before using the destination.
+- **Internal Behavior / Modes:** Embedded NUL followed by two more characters; Missing source; Missing destination; Same address for both buffers.
 - **Direct Callees:** `kernelbase!WideCharToMultiByte`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI CharToOemW(const wchar_t* pSrc, char* pDst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pSrc` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The null-terminated string to be translated. |
-| 1 | `pDst` | `char*` | `out` | `8/4B` | Type: LPSTR The destination buffer, which receives the translated string. If the CharToOem function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
+| 0 | `pSrc` | `const wchar_t*` | `in` | `8/4B` | NUL-terminated UTF-16 input. The conversion stops after reading the first terminator. |
+| 1 | `pDst` | `char*` | `out` | `8/4B` | Caller-owned OEM buffer for the result and its terminator. Allow up to two bytes per input code unit, including the terminator. |
 
-- **Returns:** Type: BOOL The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** Returns nonzero for a completed conversion and zero when an input or output pointer is null. Passing the same address for both buffers returns FALSE.
+- **Status and boundary behavior** FALSE (0) for a null pointer on Build 26340. FALSE (0) for overlapping input and output at the same address.
 ```cpp
 char pDstBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeCharToOemW(L"", pDstBuf);
@@ -5302,7 +5305,7 @@ Checks banned one core transform api within the Win32 USER subsystem; operates d
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeCheckBannedOneCoreTransformApi(0ULL); !res.has_value()) { /* handle load error */ }
 ```
@@ -5318,7 +5321,7 @@ Checks dbcs enabled ext within the Win32 USER subsystem; invoked by `kernelbase!
 - **Signature:** `std::int32_t CBNT_WINAPI CheckDBCSEnabledExt()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCheckDBCSEnabledExt();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5367,7 +5370,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 2 | `uCheck` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The flags that control the interpretation of the uIDCheckItem parameter and the state of the menu item's check-mark attribute. This parameter can be a combination of either MF_BYCOMMAND , or MF_BYPOSITION and MF_CHECKED or MF_UNCHECKED . |
 
 - **Returns:** Type: DWORD The return value specifies the previous state of the menu item (either MF_CHECKED or MF_UNCHECKED ). If the menu item does not exist, the return value is UINT_MAX.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCheckMenuItem(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -5393,7 +5396,7 @@ Checks a specified menu item and makes it a radio item. At the same time, the fu
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates the meaning of idFirst , idLast , and idCheck . If this parameter is MF_BYCOMMAND , the other parameters specify menu item identifiers. If it is MF_BYPOSITION , the other parameters specify the menu item positions. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCheckMenuRadioItem(nullptr, 0U, 0U, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5441,7 +5444,7 @@ Checks process session within the Win32 USER subsystem; delegates to `win32u!NtU
 | 0 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCheckProcessSession(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5491,7 +5494,7 @@ Checks window thread desktop within the Win32 USER subsystem; delegates to `win3
 | 1 | `threadId` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target thread id. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCheckWindowThreadDesktop(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5515,7 +5518,7 @@ Determines which, if any, of the child windows belonging to a parent window cont
 | 1 | `point` | `POINT` | `in` | `8/8B` | Type: POINT A structure that defines the client coordinates, relative to hWndParent , of the point to be checked. |
 
 - **Returns:** Type: HWND The return value is a handle to the child window that contains the point, even if the child window is hidden or disabled.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChildWindowFromPoint(nullptr, POINT{});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5540,7 +5543,7 @@ Determines which, if any, of the child windows belonging to the specified parent
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The child windows to be skipped. This parameter can be one or more of the following values. |
 
 - **Returns:** Type: HWND The return value is a handle to the first child window that contains the point and meets the criteria specified by uFlags .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeChildWindowFromPointEx(nullptr, POINT{}, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -5565,7 +5568,7 @@ Executes Win32 USER subsystem `cli imm set hot key` operation in `user32.dll`; d
 | 3 | `item` | `HKL` | `in` | `8/4B` | Value parameter (`HKL`) specifying item. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCliImmSetHotKey(0U, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -5632,7 +5635,7 @@ Confines the cursor to a rectangular area on the screen. If a subsequent cursor 
 | 0 | `rect` | `const RECT*` | `in, opt` | `8/4B` | Type: const RECT * A pointer to the structure that contains the screen coordinates of the upper-left and lower-right corners of the confining rectangle. If this parameter is NULL , the cursor is free to move anywhere on the screen. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeClipCursor(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5651,7 +5654,7 @@ Closes the clipboard. In `user32.dll`, it takes no parameters; transitions via `
 - **Signature:** `std::int32_t CBNT_WINAPI CloseClipboard()`
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCloseClipboard();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5674,7 +5677,7 @@ Closes an open handle to a desktop object. In `user32.dll`, it accepts 1 paramet
 | 0 | `hDesktop` | `HDESK` | `in` | `8/4B` | A handle to the desktop to be closed. This can be a handle returned by the CreateDesktop , OpenDesktop , or OpenInputDesktop functions. Do not specify the handle returned by the GetThreadDesktop function. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCloseDesktop(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5745,7 +5748,7 @@ Minimizes (but does not destroy) the specified window. In `user32.dll`, it accep
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be minimized. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCloseWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5768,7 +5771,7 @@ Closes an open window station handle. In `user32.dll`, it accepts 1 parameter(s)
 | 0 | `hWinSta` | `HWINSTA` | `in` | `8/4B` | A handle to the window station to be closed. This handle is returned by the CreateWindowStation or OpenWindowStation function. Do not specify the handle returned by the GetProcessWindowStation function. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError . Windows Server 2003 and Windows XP/2000: This function does not set the last error code on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCloseWindowStation(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5857,7 +5860,7 @@ Executes COM runtime `nvert to intercept window` operation in `user32.dll`; dele
 | 0 | `topLevelWindow` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target top level window. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeConvertToInterceptWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5907,7 +5910,7 @@ Copies the specified accelerator table. This function is used to obtain the acce
 | 2 | `cAccelEntries` | `std::int32_t` | `in` | `4/4B` | Type: int The number of ACCEL structures to copy to the buffer pointed to by the lpAccelDst parameter. |
 
 - **Returns:** Type: int If lpAccelDst is NULL , the return value specifies the number of accelerator-table entries in the original table. Otherwise, it specifies the number of accelerator-table entries that were copied.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCopyAcceleratorTableW(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5979,7 +5982,7 @@ The CopyRect function copies the coordinates of one rectangle to another.
 | 1 | `src` | `const RECT*` | `in` | `8/4B` | Pointer to the RECT structure whose coordinates are to be copied in logical units. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCopyRect(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -5998,7 +6001,7 @@ Retrieves the number of different data formats currently on the clipboard.
 - **Signature:** `std::int32_t CBNT_WINAPI CountClipboardFormats()`
 
 - **Returns:** Type: int If the function succeeds, the return value is the number of different data formats currently on the clipboard. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCountClipboardFormats();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6046,7 +6049,7 @@ Creates an accelerator table. In `user32.dll`, it accepts 2 parameter(s) (`pacce
 | 1 | `cAccel` | `std::int32_t` | `in` | `4/4B` | Type: int The number of ACCEL structures in the array. This must be within the range 1 to 32767 or the function will fail. |
 
 - **Returns:** Type: HACCEL If the function succeeds, the return value is the handle to the created accelerator table; otherwise, it is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateAcceleratorTableW(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -6072,7 +6075,7 @@ Creates a new shape for the system caret and assigns ownership of the caret to t
 | 3 | `nHeight` | `std::int32_t` | `in` | `4/4B` | Type: int The height of the caret, in logical units. If this parameter is zero, the height is set to the system-defined window border height. If hBitmap is a bitmap handle, CreateCaret ignores this parameter. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateCaret(nullptr, nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6100,7 +6103,7 @@ Creates a monochrome cursor having the specified size, bit patterns, and hot spo
 | 6 | `pvXORPlane` | `const void*` | `in` | `8/4B` | Type: const VOID* An array of bytes that contains the bit values for the XOR mask of the cursor, as in a monochrome bitmap. See remarks. |
 
 - **Returns:** Type: HCURSOR If the function succeeds, the return value is a handle to the cursor. If the function fails, the return value is NULL. To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateCursor(nullptr, 0, 0, 0, 0, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6174,7 +6177,7 @@ Creates a new desktop with the specified heap, associates it with the current wi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `desktop` | `const char*` | `in` | `8/4B` | The name of the desktop to be created. Desktop names are case-insensitive and may not contain backslash characters (\\). |
 | 1 | `device` | `const char*` | `in` | `8/4B` | This parameter is reserved and must be NULL. |
-| 2 | `pDevmode` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL. |
+| 2 | `pDevmode` | `DEVMODEA*` | `in` | `8/4B` | This parameter is reserved and must be NULL. |
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be zero or the following value. |
 | 4 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The requested access to the desktop. For a list of values, see Desktop Security and Access Rights . This parameter must include the DESKTOP_CREATEWINDOW access right, because internally CreateDesktop uses the handle to create a window. |
 | 5 | `securityAttributes` | `SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to a SECURITY_ATTRIBUTES structure that determines whether the returned handle can be inherited by child processes. |
@@ -6184,7 +6187,7 @@ Creates a new desktop with the specified heap, associates it with the current wi
 - **Returns:** If the function succeeds, the return value is a handle to the newly created desktop.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCreateDesktopExA(const char* desktop, const char* device, DEVMODEA* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t ulHeapSize, void* pvoid);
+const auto res = CbNt::Layers::User32::InvokeCreateDesktopExA("", "", nullptr, 0U, 0U, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -6203,7 +6206,7 @@ Creates a new desktop with the specified heap, associates it with the current wi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `desktop` | `const wchar_t*` | `in` | `8/4B` | The name of the desktop to be created. Desktop names are case-insensitive and may not contain backslash characters (\\). |
 | 1 | `device` | `const wchar_t*` | `in` | `8/4B` | This parameter is reserved and must be NULL. |
-| 2 | `pDevmode` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL. |
+| 2 | `pDevmode` | `DEVMODEW*` | `in` | `8/4B` | This parameter is reserved and must be NULL. |
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be zero or the following value. |
 | 4 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The requested access to the desktop. For a list of values, see Desktop Security and Access Rights . This parameter must include the DESKTOP_CREATEWINDOW access right, because internally CreateDesktop uses the handle to create a window. |
 | 5 | `securityAttributes` | `SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to a SECURITY_ATTRIBUTES structure that determines whether the returned handle can be inherited by child processes. |
@@ -6211,9 +6214,9 @@ Creates a new desktop with the specified heap, associates it with the current wi
 | 7 | `pvoid` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the newly created desktop.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCreateDesktopExW(const wchar_t* desktop, const wchar_t* device, DEVMODEW* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t ulHeapSize, void* pvoid);
+const auto res = CbNt::Layers::User32::InvokeCreateDesktopExW(L"", L"", nullptr, 0U, 0U, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -6232,15 +6235,15 @@ Creates a new desktop, associates it with the current window station of the call
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `desktop` | `const wchar_t*` | `in` | `8/4B` | The name of the desktop to be created. Desktop names are case-insensitive and may not contain backslash characters (\\). |
 | 1 | `device` | `const wchar_t*` | `in` | `8/4B` | Reserved; must be NULL . |
-| 2 | `pDevmode` | `void*` | `in` | `8/4B` | Reserved; must be NULL . |
+| 2 | `pDevmode` | `DEVMODEW*` | `in` | `8/4B` | Reserved; must be NULL . |
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be zero or the following value. |
 | 4 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The access to the desktop. For a list of values, see Desktop Security and Access Rights . This parameter must include the DESKTOP_CREATEWINDOW access right, because internally CreateDesktop uses the handle to create a window. |
 | 5 | `securityAttributes` | `SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to a SECURITY_ATTRIBUTES structure that determines whether the returned handle can be inherited by child processes. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the newly created desktop.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCreateDesktopW(const wchar_t* desktop, const wchar_t* device, DEVMODEW* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes);
+const auto res = CbNt::Layers::User32::InvokeCreateDesktopW(L"", L"", nullptr, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -6264,7 +6267,7 @@ Creates a modeless dialog box from a dialog box template in memory. Before displ
 | 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
 - **Returns:** Type: HWND If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateDialogIndirectParamA(nullptr, nullptr, nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6291,7 +6294,7 @@ Creates dialog indirect param aor w within the Win32 USER subsystem (UTF-16 wide
 | 5 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateDialogIndirectParamAorW(nullptr, nullptr, nullptr, nullptr, nullptr, char{});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6317,7 +6320,7 @@ Creates a modeless dialog box from a dialog box template in memory. Before displ
 | 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
 - **Returns:** Type: HWND If the function succeeds, the return value is the window handle to the dialog box. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateDialogIndirectParamW(nullptr, nullptr, nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6399,7 +6402,7 @@ Creates an icon that has the specified size, colors, and bit patterns. To create
 | 6 | `XORbits` | `const std::uint8_t*` | `in` | `8/4B` | Type: const BYTE* An array of bytes that contains the bit values for the XOR bitmask of the icon. This bitmask describes a monochrome or color bitmap. See remarks. |
 
 - **Returns:** Type: HICON If the function succeeds, the return value is a handle to an icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateIcon(nullptr, 0, 0, 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6424,7 +6427,7 @@ Creates an icon or cursor from resource bits describing the icon. To specify a d
 | 3 | `dwVer` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The version number of the icon or cursor format for the resource bits pointed to by the presbits parameter. The value must be greater than or equal to 0x00020000 and less than or equal to 0x00030000. This parameter is generally set to 0x00030000. |
 
 - **Returns:** Type: HICON If the function succeeds, the return value is a handle to the icon or cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateIconFromResource(nullptr, 0U, 0, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6453,7 +6456,7 @@ Creates an icon or cursor from resource bits describing the icon. In `user32.dll
 | 6 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A combination of the following values. |
 
 - **Returns:** Type: HICON If the function succeeds, the return value is a handle to the icon or cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateIconFromResourceEx(nullptr, 0U, 0, 0U, 0, 0, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6500,7 +6503,7 @@ Creates layout sync for hwnd within the Win32 USER subsystem; delegates to `win3
 | 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateLayoutSyncForHwnd(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6530,7 +6533,7 @@ Creates a multiple-document interface (MDI) child window. In `user32.dll`, it ac
 | 9 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM An application-defined value. |
 
 - **Returns:** Type: HWND If the function succeeds, the return value is the handle to the created window. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateMDIWindowA("", "", 0U, 0, 0, 0, 0, nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6579,7 +6582,7 @@ Creates a menu. The menu is initially empty, but it can be filled with menu item
 - **Signature:** `HMENU CBNT_WINAPI CreateMenu()`
 
 - **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the newly created menu. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateMenu();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6598,7 +6601,7 @@ Creates a drop-down menu, submenu, or shortcut menu. The menu is initially empty
 - **Signature:** `HMENU CBNT_WINAPI CreatePopupMenu()`
 
 - **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the newly created menu. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreatePopupMenu();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6666,7 +6669,7 @@ Creates system threads within the Win32 USER subsystem; delegates to `win32u!NtU
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateSystemThreads(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -6699,7 +6702,7 @@ Creates an overlapped, pop-up, or child window with an extended window style; ot
 | 11 | `param` | `void*` | `in, opt` | `8/4B` | Type: LPVOID Pointer to a value to be passed to the window through the CREATESTRUCT structure ( lpCreateParams member) pointed to by the lParam param of the WM_CREATE message. |
 
 - **Returns:** Type: HWND If the function succeeds, the return value is a handle to the new window.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateWindowExA(0U, "", "", 0U, 0, 0, 0, 0, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -6873,7 +6876,7 @@ Creates a window station object, associates it with the calling process, and ass
 | 3 | `securityAttributes` | `SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | A pointer to a SECURITY_ATTRIBUTES structure that determines whether the returned handle can be inherited by child processes. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the newly created window station.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCreateWindowStationW(L"", 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -6919,7 +6922,7 @@ Executes Win32 USER subsystem `ctx init user32` operation in `user32.dll`; deleg
 - **Signature:** `std::int32_t CBNT_WINAPI CtxInitUser32()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeCtxInitUser32();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7049,7 +7052,7 @@ Compares the values of two string handles. The value of a string handle is not r
 | 1 | `hsz2` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the second string. |
 
 - **Returns:** Type: int The return value can be one of the following values.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeCmpStringHandles(HSZ{}, HSZ{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7073,12 +7076,12 @@ Establishes a conversation with a server application that supports the specified
 | 0 | `idInst` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The application instance identifier obtained by a previous call to the DdeInitialize function. |
 | 1 | `hszService` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string that specifies the service name of the server application with which a conversation is to be established. |
 | 2 | `hszTopic` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string that specifies the name of the topic on which a conversation is to be established. |
-| 3 | `pCC` | `const void*` | `in, opt` | `8/4B` | Type: PCONVCONTEXT A pointer to the CONVCONTEXT structure that contains conversation context information. If this parameter is NULL , the server receives the default CONVCONTEXT structure during the XTYP_CONNECT or XTYP_WILDCONNECT transaction. |
+| 3 | `pCC` | `const CONVCONTEXT*` | `in, opt` | `8/4B` | Type: PCONVCONTEXT A pointer to the CONVCONTEXT structure that contains conversation context information. If this parameter is NULL , the server receives the default CONVCONTEXT structure during the XTYP_CONNECT or XTYP_WILDCONNECT transaction. |
 
 - **Returns:** Type: HCONV If the function succeeds, the return value is the handle to the established conversation. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeDdeConnect(std::uint32_t idInst, HSZ hszService, HSZ hszTopic, const CONVCONTEXT* pCC);
+const auto res = CbNt::Layers::User32::InvokeDdeConnect(0U, HSZ{}, HSZ{}, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7100,12 +7103,12 @@ Establishes a conversation with all server applications that support the specifi
 | 1 | `hszService` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string that specifies the service name of the server application with which a conversation is to be established. |
 | 2 | `hszTopic` | `HSZ` | `in` | `8/4B` | Type: HSZ A handle to the string that specifies the name of the topic on which a conversation is to be established. |
 | 3 | `hConvList` | `HCONVLIST` | `in` | `8/4B` | Type: HCONVLIST A handle to the conversation list to be enumerated. This parameter should be 0L if a new conversation list is to be established. |
-| 4 | `pCC` | `const void*` | `in, opt` | `8/4B` | Type: PCONVCONTEXT A pointer to the CONVCONTEXT structure that contains conversation-context information. If this parameter is NULL , the server receives the default CONVCONTEXT structure during the XTYP_CONNECT or XTYP_WILDCONNECT transaction. |
+| 4 | `pCC` | `const CONVCONTEXT*` | `in, opt` | `8/4B` | Type: PCONVCONTEXT A pointer to the CONVCONTEXT structure that contains conversation-context information. If this parameter is NULL , the server receives the default CONVCONTEXT structure during the XTYP_CONNECT or XTYP_WILDCONNECT transaction. |
 
 - **Returns:** Type: HCONVLIST If the function succeeds, the return value is the handle to a new conversation list.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeDdeConnectList(std::uint32_t idInst, HSZ hszService, HSZ hszTopic, HCONVLIST hConvList, const CONVCONTEXT* pCC);
+const auto res = CbNt::Layers::User32::InvokeDdeConnectList(0U, HSZ{}, HSZ{}, HCONVLIST{}, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7156,7 +7159,7 @@ Creates a handle that identifies the specified string. A Dynamic Data Exchange (
 | 2 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page to be used to render the string. This value should be either CP_WINANSI (the default code page) or CP_WINUNICODE, depending on whether the ANSI or Unicode version of DdeInitialize was called by the client application. |
 
 - **Returns:** Type: HSZ If the function succeeds, the return value is a string handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeCreateStringHandleA(0U, "", 0);
 if (res.has_value()) { /* consume *res */ }
@@ -7180,7 +7183,7 @@ Creates a handle that identifies the specified string. A Dynamic Data Exchange (
 | 2 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page to be used to render the string. This value should be either CP_WINANSI (the default code page) or CP_WINUNICODE, depending on whether the ANSI or Unicode version of DdeInitialize was called by the client application. |
 
 - **Returns:** Type: HSZ If the function succeeds, the return value is a string handle. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeCreateStringHandleW(0U, L"", 0);
 if (res.has_value()) { /* consume *res */ }
@@ -7374,7 +7377,7 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `dde get quality of 
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeGetQualityOfService(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7599,7 +7602,7 @@ Copies text associated with a string handle into a buffer. In `user32.dll`, it a
 | 4 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page used to render the string. This value should be either CP_WINANSI or CP_WINUNICODE . |
 
 - **Returns:** Type: DWORD If the psz parameter specified a valid pointer, the return value is the length, in characters, of the returned text (not including the terminating null character).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char pszBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDdeQueryStringA(0U, HSZ{}, pszBuf, 0U, 0);
@@ -7626,7 +7629,7 @@ Copies text associated with a string handle into a buffer. In `user32.dll`, it a
 | 4 | `iCodePage` | `std::int32_t` | `in` | `4/4B` | Type: int The code page used to render the string. This value should be either CP_WINANSI or CP_WINUNICODE . |
 
 - **Returns:** Type: DWORD If the psz parameter specified a valid pointer, the return value is the length, in characters, of the returned text (not including the terminating null character).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDdeQueryStringW(0U, HSZ{}, pszBuf, 0U, 0);
@@ -7672,7 +7675,7 @@ Specifies the quality of service (QOS) a raw Dynamic Data Exchange (DDE) applica
 | 2 | `pqosPrev` | `void*` | `out, opt` | `8/4B` | Type: PSECURITY_QUALITY_OF_SERVICE A pointer to a SECURITY_QUALITY_OF_SERVICE structure that receives the previous quality of service values associated with the window identified by hwndClient . |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDdeSetQualityOfService(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -7821,7 +7824,7 @@ Provides default processing for any window messages that the window procedure of
 | 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message. If the hWndMDIClient parameter is NULL , the return value is the same as for the DefWindowProc function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefFrameProcA(nullptr, nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -7847,7 +7850,7 @@ Provides default processing for any window messages that the window procedure of
 | 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message. If the hWndMDIClient parameter is NULL , the return value is the same as for the DefWindowProc function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefFrameProcW(nullptr, nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -7872,7 +7875,7 @@ Provides default processing for any window message that the window procedure of 
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefMDIChildProcA(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -7897,7 +7900,7 @@ Provides default processing for any window message that the window procedure of 
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefMDIChildProcW(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -7919,7 +7922,7 @@ Unlike DefWindowProcA and DefWindowProcW , this function doesn't do any processi
 | 2 | `cbSizeHeader` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in bytes, of the RAWINPUTHEADER structure. |
 
 - **Returns:** Type: LRESULT If successful, the function returns 0 . Otherwise it returns -1 .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDefRawInputProc(nullptr, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -7999,7 +8002,7 @@ Updates the specified multiple-window – position structure for the specified w
 | 7 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A combination of the following values that affect the size and position of the window. |
 
 - **Returns:** Type: HDWP The return value identifies the updated multiple-window – position structure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDeferWindowPos(nullptr, nullptr, nullptr, 0, 0, 0, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -8029,7 +8032,7 @@ Defers window pos and band within the Win32 USER subsystem; delegates to `win32u
 | 8 | `value5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value5. |
 
 - **Returns:** Returns `HDWP`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDeferWindowPosAndBand(0ULL, 0ULL, 0ULL, 0ULL, 0, 0, 0, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -8057,7 +8060,7 @@ Executes Win32 USER subsystem `delegate input` operation in `user32.dll`; delega
 | 5 | `reserved` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDelegateInput(0U, 0ULL, 0ULL, nullptr, 0U, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8082,7 +8085,7 @@ Deletes an item from the specified menu. If the menu item opens a menu or submen
 | 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uPosition parameter is interpreted. This parameter must be one of the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDeleteMenu(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8105,7 +8108,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be unregistered. The window was registered with a call to the RegisterShellHookWindow function. |
 
 - **Returns:** Type: BOOL TRUE if the function succeeds; FALSE if the function fails.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDeregisterShellHookWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8148,7 +8151,7 @@ Destroys the caret's current shape, frees the caret from the window, and removes
 - **Signature:** `std::int32_t CBNT_WINAPI DestroyCaret()`
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDestroyCaret();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8171,7 +8174,7 @@ Destroys a cursor and frees any memory the cursor occupied. Do not use this func
 | 0 | `hCursor` | `HCURSOR` | `in` | `8/4B` | Type: HCURSOR A handle to the cursor to be destroyed. The cursor must not be in use. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDestroyCursor(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8218,7 +8221,7 @@ Destroys an icon and frees any memory the icon occupied. In `user32.dll`, it acc
 | 0 | `hIcon` | `HICON` | `in` | `8/4B` | Type: HICON A handle to the icon to be destroyed. The icon must not be in use. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDestroyIcon(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8241,7 +8244,7 @@ Destroys the specified menu and frees any memory that the menu occupies.
 | 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be destroyed. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDestroyMenu(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8284,12 +8287,12 @@ Destroys the specified pointer injection device. In `user32.dll`, it accepts 1 p
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `device` | `void*` | `in` | `8/4B` | A handle to the pointer injection device. |
+| 0 | `device` | `HSYNTHETICPOINTERDEVICE` | `in` | `8/4B` | A handle to the pointer injection device. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
-if (auto res = CbNt::Layers::User32::InvokeDestroySyntheticPointerDevice(HSYNTHETICPOINTERDEVICE device); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::User32::InvokeDestroySyntheticPointerDevice(nullptr); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `user32!DestroyWindow`
@@ -8309,7 +8312,7 @@ Destroys the specified window. The function sends WM_DESTROY and WM_NCDESTROY me
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be destroyed. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDestroyWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8335,7 +8338,7 @@ Creates a modal dialog box from a dialog box template in memory. Before displayi
 | 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
 - **Returns:** Type: INT_PTR If the function succeeds, the return value is the nResult parameter specified in the call to the EndDialog function that was used to terminate the dialog box.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDialogBoxIndirectParamA(nullptr, nullptr, nullptr, nullptr, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -8362,7 +8365,7 @@ Executes Win32 USER subsystem `dialog box indirect param aor w` operation in `us
 | 5 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDialogBoxIndirectParamAorW(nullptr, nullptr, nullptr, nullptr, nullptr, char{});
 if (res.has_value()) { /* consume *res */ }
@@ -8388,7 +8391,7 @@ Creates a modal dialog box from a dialog box template in memory. Before displayi
 | 4 | `dwInitParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to pass to the dialog box in the lParam parameter of the WM_INITDIALOG message. |
 
 - **Returns:** Type: INT_PTR If the function succeeds, the return value is the nResult parameter specified in the call to the EndDialog function that was used to terminate the dialog box.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDialogBoxIndirectParamW(nullptr, nullptr, nullptr, nullptr, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -8460,7 +8463,7 @@ Disables the window ghosting feature for the calling GUI process. Window ghostin
 - **Signature:** `void CBNT_WINAPI DisableProcessWindowsGhosting()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeDisableProcessWindowsGhosting(); !res.has_value()) { /* handle load error */ }
 ```
@@ -8481,7 +8484,7 @@ Dispatches a message to a window procedure. It is typically used to dispatch a m
 | 0 | `msg` | `const MSG*` | `in` | `8/4B` | Type: const MSG * A pointer to a structure that contains the message. |
 
 - **Returns:** Type: LRESULT The return value specifies the value returned by the window procedure. Although its meaning depends on the message being dispatched, the return value generally is ignored.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDispatchMessageA(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8503,7 +8506,7 @@ Dispatches a message to a window procedure. It is typically used to dispatch a m
 | 0 | `msg` | `const MSG*` | `in` | `8/4B` | Type: const MSG * A pointer to a structure that contains the message. |
 
 - **Returns:** Type: LRESULT The return value specifies the value returned by the window procedure. Although its meaning depends on the message being dispatched, the return value generally is ignored.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDispatchMessageW(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8654,7 +8657,7 @@ Replaces the contents of a combo box with the names of the subdirectories and fi
 | 4 | `uFiletype` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A set of bit flags that specifies the attributes of the files or directories to be added to the combo box. This parameter can be a combination of the following values. |
 
 - **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For example, if the string specified by lpPathSpec is not a valid path, the function fails. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pathSpecBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDlgDirListComboBoxW(nullptr, pathSpecBuf, 0, 0, 0U);
@@ -8681,7 +8684,7 @@ Replaces the contents of a list box with the names of the subdirectories and fil
 | 4 | `uFileType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies the attributes of the files or directories to be added to the list box. This parameter can be one or more of the following values. |
 
 - **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. For example, if the string specified by lpPathSpec is not a valid path, the function fails. To get extended error information, call .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pathSpecBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDlgDirListW(nullptr, pathSpecBuf, 0, 0, 0U);
@@ -8828,7 +8831,7 @@ Executes Win32 USER subsystem `do sound disconnect` operation in `user32.dll`; d
 - **Signature:** `std::uintptr_t CBNT_WINAPI DoSoundDisconnect()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDoSoundDisconnect();
 if (res.has_value()) { /* consume *res */ }
@@ -8852,7 +8855,7 @@ Captures the mouse and tracks its movement until the user releases the left butt
 | 1 | `pt` | `POINT` | `in` | `8/8B` | Type: POINT Initial position of the mouse, in screen coordinates. The function determines the coordinates of the drag rectangle by using this point. |
 
 - **Returns:** Type: BOOL If the user moved the mouse outside of the drag rectangle while holding down the left button, the return value is nonzero. If the user did not move the mouse outside of the drag rectangle while holding down the left button, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDragDetect(nullptr, POINT{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8878,7 +8881,7 @@ Executes Win32 USER subsystem `drag object` operation in `user32.dll`; delegates
 | 4 | `hcur` | `HCURSOR` | `in` | `8/4B` | Handle (`HCURSOR`) identifying the target hcur. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDragObject(nullptr, nullptr, 0U, 0ULL, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -8904,7 +8907,7 @@ Animates the caption of a window to indicate the opening of an icon or the minim
 | 3 | `to` | `const RECT*` | `in` | `8/4B` | A pointer to a RECT structure specifying the location and size of the restored window. Coordinates are relative to the clipping window hwnd . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawAnimatedRects(nullptr, 0, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -8930,7 +8933,7 @@ The DrawCaption function draws a window caption. In `user32.dll`, it accepts 4 p
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | The drawing options. This parameter can be zero or more of the following values. If DC_SMALLCAP is specified, the function draws a normal window caption. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawCaption(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9012,7 +9015,7 @@ The DrawEdge function draws one or more edges of rectangle. In `user32.dll`, it 
 | 3 | `grfFlags` | `std::uint32_t` | `in` | `4/4B` | The type of border. This parameter can be a combination of the following values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawEdge(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9035,7 +9038,7 @@ The DrawFocusRect function draws a rectangle in the style used to indicate that 
 | 1 | `rect` | `const RECT*` | `in` | `8/4B` | A pointer to a RECT structure that specifies the logical coordinates of the rectangle. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawFocusRect(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9060,7 +9063,7 @@ Draws frame within the Win32 USER subsystem; delegates to `gdi32!PolyPatBlt`.
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawFrame(nullptr, nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -9086,7 +9089,7 @@ The DrawFrameControl function draws a frame control of the specified type and st
 | 3 | `uState` | `std::uint32_t` | `in` | `4/4B` | The initial state of the frame control. If uType is DFC_BUTTON, uState can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawFrameControl(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9167,7 +9170,7 @@ Redraws the menu bar of the specified window. If the menu bar changes after the 
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose menu bar is to be redrawn. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawMenuBar(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9193,7 +9196,7 @@ Draws menu bar temp within the Win32 USER subsystem; delegates to `user32!AreUse
 | 4 | `font` | `HFONT` | `in` | `8/4B` | Handle (`HFONT`) identifying the target font. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawMenuBarTemp(nullptr, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -9341,7 +9344,7 @@ The DrawTextEx function draws formatted text in the specified rectangle.
 | 5 | `dtp` | `void*` | `in` | `8/4B` | A pointer to a DRAWTEXTPARAMS structure that specifies additional formatting options. This parameter can be NULL . |
 
 - **Returns:** If the function succeeds, the return value is the text height in logical units. If DT_VCENTER or DT_BOTTOM is specified, the return value is the offset from lprc-&gt;top to the bottom of the drawn text. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t textBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeDrawTextExW(nullptr, textBuf, 0, nullptr, 0U, nullptr);
@@ -9368,7 +9371,7 @@ The DrawText function draws formatted text in the specified rectangle. It format
 | 4 | `format` | `std::uint32_t` | `in` | `4/4B` | The method of formatting the text. This parameter can be one or more of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the height of the text in logical units. If DT_VCENTER or DT_BOTTOM is specified, the return value is the offset from lpRect-&gt;top to the bottom of the drawn text If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDrawTextW(nullptr, L"", 0, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9390,7 +9393,7 @@ Build 26340 `Desktop Window Manager` constant-return stub for `get dx rgn` in `u
 | 2 | `unused3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDwmGetDxRgn(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9442,7 +9445,7 @@ Retrieves remote session occlusion event within the Desktop Window Manager; dele
 - **Signature:** `std::uintptr_t CBNT_WINAPI DwmGetRemoteSessionOcclusionEvent()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDwmGetRemoteSessionOcclusionEvent();
 if (res.has_value()) { /* consume *res */ }
@@ -9461,7 +9464,7 @@ Retrieves remote session occlusion state within the Desktop Window Manager; dele
 - **Signature:** `std::uintptr_t CBNT_WINAPI DwmGetRemoteSessionOcclusionState()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDwmGetRemoteSessionOcclusionState();
 if (res.has_value()) { /* consume *res */ }
@@ -9479,7 +9482,7 @@ Executes Desktop Window Manager `kernel shutdown` operation in `user32.dll`; del
 - **Signature:** `std::uintptr_t CBNT_WINAPI DwmKernelShutdown()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDwmKernelShutdown();
 if (res.has_value()) { /* consume *res */ }
@@ -9497,7 +9500,7 @@ Executes Desktop Window Manager `kernel startup` operation in `user32.dll`; dele
 - **Signature:** `std::uintptr_t CBNT_WINAPI DwmKernelStartup()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDwmKernelStartup();
 if (res.has_value()) { /* consume *res */ }
@@ -9520,7 +9523,7 @@ Locks screen updates within the Desktop Window Manager; delegates to `win32u!NtU
 | 0 | `lockUpdates` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying lock updates. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDwmLockScreenUpdates(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -9544,7 +9547,7 @@ Validates window within the Desktop Window Manager; delegates to `win32u!NtUserD
 | 1 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDwmValidateWindow(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -9566,7 +9569,7 @@ Executes Desktop Window Manager `window notifications enabled` operation in `use
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeDwmWindowNotificationsEnabled(0);
 if (res.has_value()) { /* consume *res */ }
@@ -9593,7 +9596,7 @@ Executes Win32 USER subsystem `edit wnd proc` operation in `user32.dll`; delegat
 | 4 | `isAnsi` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying is ansi. |
 
 - **Returns:** Returns `std::intptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEditWndProc(nullptr, 0U, 0ULL, 0LL, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -9612,7 +9615,7 @@ Empties the clipboard and frees handles to data in the clipboard. The function t
 - **Signature:** `std::int32_t CBNT_WINAPI EmptyClipboard()`
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEmptyClipboard();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9636,7 +9639,7 @@ Enables, disables, or grays the specified menu item. In `user32.dll`, it accepts
 | 2 | `uEnable` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the interpretation of the uIDEnableItem parameter and indicate whether the menu item is enabled, disabled, or grayed. This parameter must be a combination of the following values. |
 
 - **Returns:** Type: BOOL The return value specifies the previous state of the menu item (it is either MF_DISABLED , MF_ENABLED , or MF_GRAYED ). If the menu item does not exist, the return value is -1.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnableMenuItem(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9658,7 +9661,7 @@ Enables the mouse to act as a pointer input device and send WM_POINTER messages.
 | 0 | `fEnable` | `std::int32_t` | `in` | `4/4B` | TRUE to turn on mouse input support in WM_POINTER . |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnableMouseInPointer(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9680,7 +9683,7 @@ In high-DPI displays, enables automatic display scaling of the non-client area p
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | The window that should have automatic scaling enabled. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnableNonClientDpiScaling(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9699,7 +9702,7 @@ Enables one core transform mode within the Win32 USER subsystem; delegates to `w
 - **Signature:** `std::uintptr_t CBNT_WINAPI EnableOneCoreTransformMode()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnableOneCoreTransformMode();
 if (res.has_value()) { /* consume *res */ }
@@ -9724,7 +9727,7 @@ The EnableScrollBar function enables or disables one or both scroll bar arrows.
 | 2 | `wArrows` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies whether the scroll bar arrows are enabled or disabled and indicates which arrows are enabled or disabled. This parameter can be one of the following values. |
 
 - **Returns:** Type: BOOL If the arrows are enabled or disabled as specified, the return value is nonzero. If the arrows are already in the requested state or an error occurs, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnableScrollBar(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9746,7 +9749,7 @@ Enables session for mmcss within the Win32 USER subsystem; delegates to `win32u!
 | 0 | `enable` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying enable. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnableSessionForMMCSS(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -9768,7 +9771,7 @@ Enables synchronized layout within the Win32 USER subsystem; delegates to `win32
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnableSynchronizedLayout(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9792,7 +9795,7 @@ Enables or disables mouse and keyboard input to the specified window or control.
 | 1 | `bEnable` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether to enable or disable the window. If this parameter is TRUE , the window is enabled. If the parameter is FALSE , the window is disabled. |
 
 - **Returns:** Type: BOOL If the window was previously disabled, the return value is nonzero. If the window was not previously disabled, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnableWindow(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9817,7 +9820,7 @@ Enables window shell window management behavior within the Win32 USER subsystem;
 | 2 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnableWindowShellWindowManagementBehavior(nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9840,7 +9843,7 @@ Simultaneously updates the position and size of one or more windows in a single 
 | 0 | `hWinPosInfo` | `HDWP` | `in` | `8/4B` | Type: HDWP A handle to a multiple-window – position structure that contains size and position information for one or more windows. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEndDeferWindowPos(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9863,7 +9866,7 @@ Completes defer window pos ex within the Win32 USER subsystem; delegates to `win
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEndDeferWindowPosEx(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9906,7 +9909,7 @@ Ends the calling thread's active menu. In `user32.dll`, it takes no parameters; 
 - **Signature:** `std::int32_t CBNT_WINAPI EndMenu()`
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEndMenu();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9930,7 +9933,7 @@ The EndPaint function marks the end of painting in the specified window. This fu
 | 1 | `paint` | `const PAINTSTRUCT*` | `in` | `8/4B` | Pointer to a PAINTSTRUCT structure that contains the painting information retrieved by BeginPaint . |
 
 - **Returns:** The return value is always nonzero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEndPaint(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -9979,7 +9982,7 @@ Enters move size loop within the Win32 USER subsystem; delegates to `win32u!NtUs
 | 2 | `moveSizeCode` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of move size code. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnterMoveSizeLoop(nullptr, POINT{}, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10001,7 +10004,7 @@ Enters reader mode helper within the Win32 USER subsystem; delegates to `user32!
 | 0 | `window` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target window. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnterReaderModeHelper(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10097,7 +10100,7 @@ Enumerates all desktops associated with the specified window station of the call
 | 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | An application-defined value to be passed to the callback function. |
 
 - **Returns:** If the function succeeds, it returns the nonzero value returned by the callback function that was pointed to by lpEnumFunc .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumDesktopsA(nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10121,7 +10124,7 @@ Enumerates all desktops associated with the specified window station of the call
 | 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | An application-defined value to be passed to the callback function. |
 
 - **Returns:** If the function succeeds, it returns the nonzero value returned by the callback function that was pointed to by lpEnumFunc .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumDesktopsW(nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10143,13 +10146,13 @@ The EnumDisplayDevices function lets you obtain information about the display de
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `device` | `const char*` | `in` | `8/4B` | A pointer to the device name. If NULL , function returns information for the display adapter(s) on the machine, based on iDevNum . For more information, see Remarks. |
 | 1 | `iDevNum` | `std::uint32_t` | `in` | `4/4B` | An index value that specifies the display device of interest. The operating system identifies each display device in the current session with an index value. |
-| 2 | `displayDevice` | `void*` | `out` | `8/4B` | A pointer to a DISPLAY_DEVICE structure that receives information about the display device specified by iDevNum . Before calling EnumDisplayDevices , you must initialize the cb member of DISPLAY_DEVICE to the size, in bytes, of DISPLAY_DEVICE . |
+| 2 | `displayDevice` | `DISPLAY_DEVICEA*` | `out` | `8/4B` | A pointer to a DISPLAY_DEVICE structure that receives information about the display device specified by iDevNum . Before calling EnumDisplayDevices , you must initialize the cb member of DISPLAY_DEVICE to the size, in bytes, of DISPLAY_DEVICE . |
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Set this flag to EDD_GET_DEVICE_INTERFACE_NAME (0x00000001) to retrieve the device interface name for GUID_DEVINTERFACE_MONITOR, which is registered by the operating system on a per monitor basis. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The function fails if iDevNum is greater than the largest device index.
 - **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_2`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnumDisplayDevicesA(const char* device, std::uint32_t iDevNum, DISPLAY_DEVICEA* displayDevice, std::uint32_t dwFlags);
+const auto res = CbNt::Layers::User32::InvokeEnumDisplayDevicesA("", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10169,13 +10172,13 @@ The EnumDisplayDevices function lets you obtain information about the display de
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `device` | `const wchar_t*` | `in` | `8/4B` | A pointer to the device name. If NULL , function returns information for the display adapter(s) on the machine, based on iDevNum . For more information, see Remarks. |
 | 1 | `iDevNum` | `std::uint32_t` | `in` | `4/4B` | An index value that specifies the display device of interest. The operating system identifies each display device in the current session with an index value. |
-| 2 | `displayDevice` | `void*` | `out` | `8/4B` | A pointer to a DISPLAY_DEVICE structure that receives information about the display device specified by iDevNum . Before calling EnumDisplayDevices , you must initialize the cb member of DISPLAY_DEVICE to the size, in bytes, of DISPLAY_DEVICE . |
+| 2 | `displayDevice` | `DISPLAY_DEVICEW*` | `out` | `8/4B` | A pointer to a DISPLAY_DEVICE structure that receives information about the display device specified by iDevNum . Before calling EnumDisplayDevices , you must initialize the cb member of DISPLAY_DEVICE to the size, in bytes, of DISPLAY_DEVICE . |
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Set this flag to EDD_GET_DEVICE_INTERFACE_NAME (0x00000001) to retrieve the device interface name for GUID_DEVINTERFACE_MONITOR, which is registered by the operating system on a per monitor basis. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The function fails if iDevNum is greater than the largest device index.
 - **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnumDisplayDevicesW(const wchar_t* device, std::uint32_t iDevNum, DISPLAY_DEVICEW* displayDevice, std::uint32_t dwFlags);
+const auto res = CbNt::Layers::User32::InvokeEnumDisplayDevicesW(L"", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10199,7 +10202,7 @@ The EnumDisplayMonitors function enumerates display monitors (including invisibl
 | 3 | `dwData` | `std::intptr_t` | `in` | `8/4B` | Application-defined data that EnumDisplayMonitors passes directly to the MonitorEnumProc function. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumDisplayMonitors(nullptr, nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10246,13 +10249,13 @@ The EnumDisplaySettingsEx function retrieves information about one of the graphi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceName` | `const char*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the display device about which graphics mode the function will obtain information. |
 | 1 | `iModeNum` | `std::uint32_t` | `in` | `4/4B` | Indicates the type of information to be retrieved. This value can be a graphics mode index or one of the following values. |
-| 2 | `devMode` | `void*` | `out` | `8/4B` | A pointer to a DEVMODE structure into which the function stores information about the specified graphics mode. |
+| 2 | `devMode` | `DEVMODEA*` | `out` | `8/4B` | A pointer to a DEVMODE structure into which the function stores information about the specified graphics mode. |
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be the following value. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsExA(const char* deviceName, std::uint32_t iModeNum, DEVMODEA* devMode, std::uint32_t dwFlags);
+const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsExA("", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10272,13 +10275,13 @@ The EnumDisplaySettingsEx function retrieves information about one of the graphi
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the display device about which graphics mode the function will obtain information. |
 | 1 | `iModeNum` | `std::uint32_t` | `in` | `4/4B` | Indicates the type of information to be retrieved. This value can be a graphics mode index or one of the following values. |
-| 2 | `devMode` | `void*` | `out` | `8/4B` | A pointer to a DEVMODE structure into which the function stores information about the specified graphics mode. |
+| 2 | `devMode` | `DEVMODEW*` | `out` | `8/4B` | A pointer to a DEVMODE structure into which the function stores information about the specified graphics mode. |
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be the following value. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsExW(const wchar_t* deviceName, std::uint32_t iModeNum, DEVMODEW* devMode, std::uint32_t dwFlags);
+const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsExW(L"", 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10298,12 +10301,12 @@ The EnumDisplaySettings function retrieves information about one of the graphics
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `deviceName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that specifies the display device about whose graphics mode the function will obtain information. |
 | 1 | `iModeNum` | `std::uint32_t` | `in` | `4/4B` | The type of information to be retrieved. This value can be a graphics mode index or one of the following values. |
-| 2 | `devMode` | `void*` | `out` | `8/4B` | A pointer to a DEVMODE structure into which the function stores information about the specified graphics mode. |
+| 2 | `devMode` | `DEVMODEW*` | `out` | `8/4B` | A pointer to a DEVMODE structure into which the function stores information about the specified graphics mode. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsW(const wchar_t* deviceName, std::uint32_t iModeNum, DEVMODEW* devMode);
+const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsW(L"", 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10324,7 +10327,7 @@ Enumerates all entries in the property list of a window by passing them, one by 
 | 1 | `enumFunc` | `void*` | `in` | `8/4B` | Type: PROPENUMPROC A pointer to the callback function. For more information about the callback function, see the PropEnumProc function. |
 
 - **Returns:** Type: int The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumPropsA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10348,7 +10351,7 @@ Enumerates all entries in the property list of a window by passing them, one by 
 | 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Application-defined data to be passed to the callback function. |
 
 - **Returns:** Type: int The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumPropsExA(nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10372,7 +10375,7 @@ Enumerates all entries in the property list of a window by passing them, one by 
 | 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Application-defined data to be passed to the callback function. |
 
 - **Returns:** Type: int The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumPropsExW(nullptr, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10395,7 +10398,7 @@ Enumerates all entries in the property list of a window by passing them, one by 
 | 1 | `enumFunc` | `void*` | `in` | `8/4B` | Type: PROPENUMPROC A pointer to the callback function. For more information about the callback function, see the PropEnumProc function. |
 
 - **Returns:** Type: int The return value specifies the last value returned by the callback function. It is -1 if the function did not find a property for enumeration.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumPropsW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10419,7 +10422,7 @@ Enumerates all nonchild windows associated with a thread by passing the handle t
 | 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM An application-defined value to be passed to the callback function. |
 
 - **Returns:** Type: BOOL If the callback function returns TRUE for all windows in the thread specified by dwThreadId , the return value is TRUE . If the callback function returns FALSE on any enumerated window, or if there are no windows found in the thread specified by dwThreadId , the return value is FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumThreadWindows(0U, nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10441,7 +10444,7 @@ Enumerates all window stations in the current session. The function passes the n
 | 1 | `lParam` | `std::intptr_t` | `in` | `8/4B` | An application-defined value to be passed to the callback function. |
 
 - **Returns:** If the function succeeds, it returns the nonzero value returned by the callback function that was pointed to by lpEnumFunc .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumWindowStationsA(nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10464,7 +10467,7 @@ Enumerates all window stations in the current session. The function passes the n
 | 1 | `lParam` | `std::intptr_t` | `in` | `8/4B` | An application-defined value to be passed to the callback function. |
 
 - **Returns:** If the function succeeds, it returns the nonzero value returned by the callback function that was pointed to by lpEnumFunc .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEnumWindowStationsW(nullptr, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10511,7 +10514,7 @@ The EqualRect function determines whether the two specified rectangles are equal
 | 1 | `rect2` | `const RECT*` | `in` | `8/4B` | Pointer to a RECT structure that contains the logical coordinates of the second rectangle. |
 
 - **Returns:** If the two rectangles are identical, the return value is nonzero. If the two rectangles are not identical, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeEqualRect(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10533,13 +10536,13 @@ Returns the score of a polygon as the probable touch target (compared to all oth
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `numVertices` | `std::uint32_t` | `in` | `4/4B` | The number of vertices in the polygon. This value must be greater than or equal to 3. This value indicates the size of the array, as specified by the controlPolygon parameter. |
 | 1 | `controlPolygon` | `const POINT*` | `in` | `8/4B` | The array of x-y screen coordinates that define the shape of the UI element. The numVertices parameter specifies the number of coordinates. |
-| 2 | `pHitTestingInput` | `const void*` | `in` | `8/4B` | The TOUCH_HIT_TESTING_INPUT structure that holds the data for the touch contact area. |
+| 2 | `pHitTestingInput` | `const TOUCH_HIT_TESTING_INPUT*` | `in` | `8/4B` | The TOUCH_HIT_TESTING_INPUT structure that holds the data for the touch contact area. |
 | 3 | `pProximityEval` | `void*` | `out` | `8/4B` | The TOUCH_HIT_TESTING_PROXIMITY_EVALUATION structure that holds the score and adjusted touch-point data. |
 
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
 - **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEvaluateProximityToPolygon(std::uint32_t numVertices, const POINT* controlPolygon, const TOUCH_HIT_TESTING_INPUT* pHitTestingInput, void* pProximityEval);
+const auto res = CbNt::Layers::User32::InvokeEvaluateProximityToPolygon(0U, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10558,13 +10561,13 @@ Returns the score of a rectangle as the probable touch target, compared to all o
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `controlBoundingBox` | `const RECT*` | `in` | `8/4B` | The RECT structure that defines the bounding box of the UI element. |
-| 1 | `pHitTestingInput` | `const void*` | `in` | `8/4B` | The TOUCH_HIT_TESTING_INPUT structure that holds the data for the touch contact area. |
+| 1 | `pHitTestingInput` | `const TOUCH_HIT_TESTING_INPUT*` | `in` | `8/4B` | The TOUCH_HIT_TESTING_INPUT structure that holds the data for the touch contact area. |
 | 2 | `pProximityEval` | `void*` | `out` | `8/4B` | The TOUCH_HIT_TESTING_PROXIMITY_EVALUATION structure that holds the score and adjusted touch-point data. |
 
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
 - **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEvaluateProximityToRect(const RECT* controlBoundingBox, const TOUCH_HIT_TESTING_INPUT* pHitTestingInput, void* pProximityEval);
+const auto res = CbNt::Layers::User32::InvokeEvaluateProximityToRect(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10586,7 +10589,7 @@ The ExcludeUpdateRgn function prevents drawing within invalid areas of a window 
 | 1 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window to update. |
 
 - **Returns:** The return value specifies the complexity of the excluded region; it can be any one of the following values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeExcludeUpdateRgn(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10634,7 +10637,7 @@ The FillRect function fills a rectangle by using the specified brush. This funct
 | 2 | `hbr` | `HBRUSH` | `in` | `8/4B` | A handle to the brush used to fill the rectangle. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeFillRect(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10657,7 +10660,7 @@ Retrieves a handle to the top-level window whose class name and window name matc
 | 1 | `windowName` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The window name (the window's title). If this parameter is NULL , all window names match. |
 
 - **Returns:** Type: HWND If the function succeeds, the return value is a handle to the window that has the specified class name and window name. If the function fails, the return value is NULL . This function does not modify the last error value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeFindWindowA("", "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10756,7 +10759,7 @@ Flashes the specified window one time. It does not change the active state of th
 | 1 | `bInvert` | `std::int32_t` | `in` | `4/4B` | If this parameter is TRUE , the window is flashed from one state to the other. If it is FALSE , the window is returned to its original state (either active or inactive). |
 
 - **Returns:** The return value specifies the window's state before the call to the FlashWindow function. If the window caption was drawn as active before the call, the return value is nonzero. Otherwise, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeFlashWindow(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10779,7 +10782,7 @@ Flashes the specified window. It does not change the active state of the window.
 | 0 | `pfwi` | `void*` | `in` | `8/4B` | A pointer to a FLASHWINFO structure. |
 
 - **Returns:** The return value specifies the window's state before the call to the FlashWindowEx function. If the window caption was drawn as active before the call, the return value is nonzero. Otherwise, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeFlashWindowEx(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10803,7 +10806,7 @@ The FrameRect function draws a border around the specified rectangle by using th
 | 2 | `hbr` | `HBRUSH` | `in` | `8/4B` | A handle to the brush used to draw the border. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeFrameRect(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -10850,7 +10853,7 @@ Executes Win32 USER subsystem `frost crashed window` operation in `user32.dll`; 
 | 1 | `windowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeFrostCrashedWindow(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -10867,7 +10870,7 @@ Retrieves the window handle to the active window attached to the calling thread'
 - **Signature:** `HWND CBNT_WINAPI GetActiveWindow()`
 
 - **Returns:** Type: HWND The return value is the handle to the active window attached to the calling thread's message queue. Otherwise, the return value is NULL .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetActiveWindow();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10915,7 +10918,7 @@ Retrieves status information for the specified window if it is the application-s
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window for which status information will be retrieved. This window must be the application-switching window. |
 | 1 | `iItem` | `std::int32_t` | `in` | `4/4B` | Type: int The index of the icon in the application-switching window. If the pszItemText parameter is not NULL , the name of the item is copied to the pszItemText string. If this parameter is –1, the name of the item is not copied. |
-| 2 | `pati` | `void*` | `inout` | `8/4B` | Type: PALTTABINFO A pointer to an ALTTABINFO structure to receive the status information. Note that you must set the csSize member to sizeof(ALTTABINFO) before calling this function. |
+| 2 | `pati` | `ALTTABINFO*` | `inout` | `8/4B` | Type: PALTTABINFO A pointer to an ALTTABINFO structure to receive the status information. Note that you must set the csSize member to sizeof(ALTTABINFO) before calling this function. |
 | 3 | `pszItemText` | `char*` | `out, opt` | `8/4B` | Type: LPTSTR The name of the item. If this parameter is NULL , the name of the item is not copied. |
 | 4 | `cchItemText` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in characters, of the pszItemText buffer. |
 
@@ -10923,7 +10926,7 @@ Retrieves status information for the specified window if it is the application-s
 - **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszItemTextBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetAltTabInfoA(HWND hwnd, std::int32_t iItem, ALTTABINFO* pati, char* pszItemText, std::uint32_t cchItemText);
+const auto res = CbNt::Layers::User32::InvokeGetAltTabInfoA(nullptr, 0, nullptr, pszItemTextBuf, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10942,7 +10945,7 @@ Retrieves status information for the specified window if it is the application-s
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window for which status information will be retrieved. This window must be the application-switching window. |
 | 1 | `iItem` | `std::int32_t` | `in` | `4/4B` | Type: int The index of the icon in the application-switching window. If the pszItemText parameter is not NULL , the name of the item is copied to the pszItemText string. If this parameter is –1, the name of the item is not copied. |
-| 2 | `pati` | `void*` | `inout` | `8/4B` | Type: PALTTABINFO A pointer to an ALTTABINFO structure to receive the status information. Note that you must set the csSize member to sizeof(ALTTABINFO) before calling this function. |
+| 2 | `pati` | `ALTTABINFO*` | `inout` | `8/4B` | Type: PALTTABINFO A pointer to an ALTTABINFO structure to receive the status information. Note that you must set the csSize member to sizeof(ALTTABINFO) before calling this function. |
 | 3 | `pszItemText` | `wchar_t*` | `out, opt` | `8/4B` | Type: LPTSTR The name of the item. If this parameter is NULL , the name of the item is not copied. |
 | 4 | `cchItemText` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in characters, of the pszItemText buffer. |
 
@@ -10950,7 +10953,7 @@ Retrieves status information for the specified window if it is the application-s
 - **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t pszItemTextBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetAltTabInfoW(HWND hwnd, std::int32_t iItem, ALTTABINFO* pati, wchar_t* pszItemText, std::uint32_t cchItemText);
+const auto res = CbNt::Layers::User32::InvokeGetAltTabInfoW(nullptr, 0, nullptr, pszItemTextBuf, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10972,7 +10975,7 @@ Retrieves the handle to the ancestor of the specified window. In `user32.dll`, i
 | 1 | `gaFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The ancestor to be retrieved. This parameter can be one of the following values. |
 
 - **Returns:** Type: HWND The return value is the handle to the ancestor window. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetAncestor(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -10996,7 +10999,7 @@ Retrieves app compat flags within the Win32 USER subsystem; delegates to `win32u
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetAppCompatFlags(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -11019,7 +11022,7 @@ Retrieves app compat flags2 within the Win32 USER subsystem; delegates to `win32
 | 0 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetAppCompatFlags2(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -11065,7 +11068,7 @@ Retrieves an AR_STATE value containing the state of screen auto-rotation for the
 | 0 | `pState` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a location in memory that will receive the current state of auto-rotation for the system. |
 
 - **Returns:** TRUE if the method succeeds, otherwise FALSE. See GetDisplayAutoRotationPreferences for an example of using this function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pStateVal{};
 const auto res = CbNt::Layers::User32::InvokeGetAutoRotationState(&pStateVal);
@@ -11131,7 +11134,7 @@ Retrieves a handle to the window (if any) that has captured the mouse. Only one 
 - **Signature:** `HWND CBNT_WINAPI GetCapture()`
 
 - **Returns:** Type: HWND The return value is a handle to the capture window associated with the current thread. If no window in the thread has captured the mouse, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCapture();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11150,7 +11153,7 @@ Retrieves the time required to invert the caret's pixels. The user can set this 
 - **Signature:** `std::uint32_t CBNT_WINAPI GetCaretBlinkTime()`
 
 - **Returns:** Type: UINT If the function succeeds, the return value is the blink time, in milliseconds. A return value of INFINITE indicates that the caret does not blink. A return value is zero indicates that the function has failed. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCaretBlinkTime();
 if (res.has_value()) { /* consume *res */ }
@@ -11173,7 +11176,7 @@ Copies the caret's position to the specified POINT structure. In `user32.dll`, i
 | 0 | `point` | `POINT*` | `out` | `8/4B` | Type: LPPOINT A pointer to the POINT structure that is to receive the client coordinates of the caret. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCaretPos(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11393,7 +11396,7 @@ Retrieves the name of the class to which the specified window belongs.
 | 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The length of the *lpClassName* buffer, in characters. The buffer must be large enough to include the terminating null character; otherwise, the class name string is truncated to nMaxCount-1 characters. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char classNameBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetClassNameA(nullptr, classNameBuf, 0);
@@ -11419,7 +11422,7 @@ Retrieves the name of the class to which the specified window belongs.
 | 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The length of the *lpClassName* buffer, in characters. The buffer must be large enough to include the terminating null character; otherwise, the class name string is truncated to nMaxCount-1 characters. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t classNameBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetClassNameW(nullptr, classNameBuf, 0);
@@ -11491,7 +11494,7 @@ Retrieves the screen coordinates of the rectangular area to which the cursor is 
 | 0 | `rect` | `RECT*` | `out` | `8/4B` | Type: LPRECT A pointer to a RECT structure that receives the screen coordinates of the confining rectangle. The structure receives the dimensions of the screen if the cursor is not confined to a rectangle. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipCursor(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11515,7 +11518,7 @@ Retrieves clipboard access token within the Win32 USER subsystem; delegates to `
 | 1 | `desiredAccess` | `std::uint32_t` | `in` | `4/4B` | Bitmask of `ACCESS_MASK` rights requested for the operation. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipboardAccessToken(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -11590,7 +11593,7 @@ Retrieves from the clipboard the name of the specified registered format. The fu
 | 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied to the buffer. If the name exceeds this limit, it is truncated. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the string copied to the buffer. If the function fails, the return value is zero, indicating that the requested format does not exist or is predefined. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t formatNameBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetClipboardFormatNameW(0U, formatNameBuf, 0);
@@ -11615,7 +11618,7 @@ Retrieves clipboard metadata within the Win32 USER subsystem; delegates to `win3
 | 1 | `metadata` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing metadata storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipboardMetadata(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11634,7 +11637,7 @@ Retrieves the window handle of the current owner of the clipboard. In `user32.dl
 - **Signature:** `HWND CBNT_WINAPI GetClipboardOwner()`
 
 - **Returns:** Type: HWND If the function succeeds, the return value is the handle to the window that owns the clipboard. If the clipboard is not owned, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipboardOwner();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11653,7 +11656,7 @@ Retrieves the clipboard sequence number for the current window station.
 - **Signature:** `std::uint32_t CBNT_WINAPI GetClipboardSequenceNumber()`
 
 - **Returns:** Type: DWORD The return value is the clipboard sequence number. If you do not have WINSTA_ACCESSCLIPBOARD access to the window station, the function returns zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipboardSequenceNumber();
 if (res.has_value()) { /* consume *res */ }
@@ -11672,7 +11675,7 @@ Retrieves the handle to the first window in the clipboard viewer chain.
 - **Signature:** `HWND CBNT_WINAPI GetClipboardViewer()`
 
 - **Returns:** Type: HWND If the function succeeds, the return value is the handle to the first window in the clipboard viewer chain. If there is no clipboard viewer, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetClipboardViewer();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11693,12 +11696,12 @@ Retrieves information about the specified combo box. In `user32.dll`, it accepts
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwndCombo` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the combo box. |
-| 1 | `pcbi` | `const void*` | `out` | `8/4B` | Type: PCOMBOBOXINFO A pointer to a COMBOBOXINFO structure that receives the information. You must set COMBOBOXINFO.cbSize before calling this function. |
+| 1 | `pcbi` | `COMBOBOXINFO*` | `out` | `8/4B` | Type: PCOMBOBOXINFO A pointer to a COMBOBOXINFO structure that receives the information. You must set COMBOBOXINFO.cbSize before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetComboBoxInfo(HWND hwndCombo, COMBOBOXINFO* pcbi);
+const auto res = CbNt::Layers::User32::InvokeGetComboBoxInfo(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -11719,7 +11722,7 @@ Retrieves the source of the input message. In `user32.dll`, it accepts 1 paramet
 | 0 | `inputMessageSource` | `void*` | `out` | `8/4B` | The INPUT_MESSAGE_SOURCE structure that holds the device type and the ID of the input message source. |
 
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCurrentInputMessageSource(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11736,7 +11739,7 @@ Retrieves current monitor topology id within the Win32 USER subsystem; delegates
 - **Signature:** `std::uint32_t CBNT_WINAPI GetCurrentMonitorTopologyId()`
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCurrentMonitorTopologyId();
 if (res.has_value()) { /* consume *res */ }
@@ -11755,7 +11758,7 @@ Retrieves a handle to the current cursor. To get information on the global curso
 - **Signature:** `HCURSOR CBNT_WINAPI GetCursor()`
 
 - **Returns:** Type: HCURSOR The return value is the handle to the current cursor. If there is no cursor, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCursor();
 if (res.has_value()) { /* consume *res */ }
@@ -11782,7 +11785,7 @@ Retrieves cursor frame info within the Win32 USER subsystem; delegates to `user3
 | 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCursorFrameInfo(0ULL, 0ULL, 0U, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -11802,12 +11805,12 @@ Retrieves information about the global cursor. In `user32.dll`, it accepts 1 par
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pci` | `const void*` | `inout` | `8/4B` | Type: PCURSORINFO A pointer to a CURSORINFO structure that receives the information. Note that you must set the cbSize member to sizeof(CURSORINFO) before calling this function. |
+| 0 | `pci` | `CURSORINFO*` | `inout` | `8/4B` | Type: PCURSORINFO A pointer to a CURSORINFO structure that receives the information. Note that you must set the cbSize member to sizeof(CURSORINFO) before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetCursorInfo(CURSORINFO* pci);
+const auto res = CbNt::Layers::User32::InvokeGetCursorInfo(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -11828,7 +11831,7 @@ Retrieves the position of the mouse cursor, in screen coordinates. In `user32.dl
 | 0 | `point` | `POINT*` | `out` | `8/4B` | Type: LPPOINT A pointer to a POINT structure that receives the screen coordinates of the cursor. |
 
 - **Returns:** Type: BOOL Returns nonzero if successful or zero otherwise. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetCursorPos(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -11851,7 +11854,7 @@ The GetDC function retrieves a handle to a device context (DC) for the client ar
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose DC is to be retrieved. If this value is NULL , GetDC retrieves the DC for the entire screen. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the DC for the specified window's client area. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11876,7 +11879,7 @@ The GetDCEx function retrieves a handle to a device context (DC) for the client 
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies how the DC is created. This parameter can be one or more of the following values. |
 
 - **Returns:** If the function succeeds, the return value is the handle to the DC for the specified window. If the function fails, the return value is NULL . An invalid value for the hWnd parameter will cause the function to fail.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDCEx(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11924,7 +11927,7 @@ Retrieves desktop id within the Win32 USER subsystem; delegates to `win32u!NtUse
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDesktopID(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -11943,7 +11946,7 @@ Retrieves a handle to the desktop window. The desktop window covers the entire s
 - **Signature:** `HWND CBNT_WINAPI GetDesktopWindow()`
 
 - **Returns:** Type: HWND The return value is a handle to the desktop window.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDesktopWindow();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -11961,7 +11964,7 @@ Retrieves the system's dialog base units, which are the average width and height
 - **Signature:** `std::int32_t CBNT_WINAPI GetDialogBaseUnits()`
 
 - **Returns:** Type: LONG The function returns the dialog base units. The low-order word of the return value contains the horizontal dialog box base unit, and the high-order word contains the vertical dialog box base unit.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDialogBaseUnits();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12026,7 +12029,7 @@ Retrieves the screen auto-rotation preferences for the current process.
 | 0 | `pOrientation` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a location in memory that will receive the current orientation preference setting for the calling process. |
 
 - **Returns:** TRUE if the method succeeds, otherwise FALSE.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pOrientationVal{};
 const auto res = CbNt::Layers::User32::InvokeGetDisplayAutoRotationPreferences(&pOrientationVal);
@@ -12201,7 +12204,7 @@ Retrieves the current double-click time for the mouse. A double-click is a serie
 - **Signature:** `std::uint32_t CBNT_WINAPI GetDoubleClickTime()`
 
 - **Returns:** Type: UINT The return value specifies the current double-click time, in milliseconds. The maximum return value is 5000 milliseconds.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDoubleClickTime();
 if (res.has_value()) { /* consume *res */ }
@@ -12223,7 +12226,7 @@ Retrieves dpi awareness context for process within the Win32 USER subsystem; del
 | 0 | `hProcess` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target process. |
 
 - **Returns:** Returns `DPI_AWARENESS_CONTEXT`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDpiAwarenessContextForProcess(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12270,7 +12273,7 @@ Returns the system DPI. In `user32.dll`, it takes no parameters; transitions via
 - **Signature:** `std::uint32_t CBNT_WINAPI GetDpiForSystem()`
 
 - **Returns:** The system DPI value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDpiForSystem();
 if (res.has_value()) { /* consume *res */ }
@@ -12314,7 +12317,7 @@ Retrieves the DPI from a given DPI_AWARENESS_CONTEXT handle. This enables you to
 | 0 | `value` | `DPI_AWARENESS_CONTEXT` | `in` | `8/4B` | The DPI_AWARENESS_CONTEXT handle to examine. |
 
 - **Returns:** The DPI value associated with the DPI_AWARENESS_CONTEXT handle.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetDpiFromDpiAwarenessContext(DPI_AWARENESS_CONTEXT{});
 if (res.has_value()) { /* consume *res */ }
@@ -12337,7 +12340,7 @@ Retrieves extended pointer device property within the Win32 USER subsystem; dele
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetExtendedPointerDeviceProperty(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12354,7 +12357,7 @@ Retrieves the handle to the window that has the keyboard focus, if the window is
 - **Signature:** `HWND CBNT_WINAPI GetFocus()`
 
 - **Returns:** Type: HWND The return value is the handle to the window with the keyboard focus. If the calling thread's message queue does not have an associated window with the keyboard focus, the return value is NULL .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetFocus();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12373,7 +12376,7 @@ Retrieves a handle to the foreground window (the window with which the user is c
 - **Signature:** `HWND CBNT_WINAPI GetForegroundWindow()`
 
 - **Returns:** Type: HWND The return value is a handle to the foreground window. The foreground window can be NULL in certain circumstances, such as when a window is losing activation.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetForegroundWindow();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -12397,7 +12400,7 @@ Retrieves information about the active window or a specified GUI thread.
 | 1 | `pgui` | `void*` | `inout` | `8/4B` | Type: LPGUITHREADINFO A pointer to a GUITHREADINFO structure that receives information describing the thread. Note that you must set the cbSize member to sizeof(GUITHREADINFO) before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetGUIThreadInfo(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12421,14 +12424,14 @@ Retrieves the configuration for which Windows Touch gesture messages are sent fr
 | 1 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | This value is reserved and must be set to 0. |
 | 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A gesture command flag value indicating options for retrieving the gesture configuration. See Remarks for additional information and supported values. |
 | 3 | `pcIDs` | `std::uint32_t*` | `in` | `8/4B` | The size, in number of gesture configuration structures, that is in the pGestureConfig buffer. |
-| 4 | `pGestureConfig` | `void*` | `inout` | `8/4B` | An array of gesture configuration structures that specify the gesture configuration. |
+| 4 | `pGestureConfig` | `GESTURECONFIG*` | `inout` | `8/4B` | An array of gesture configuration structures that specify the gesture configuration. |
 | 5 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | The size of the gesture configuration ( GESTURECONFIG ) structure. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 std::uint32_t pcIDsVal{};
-const auto res = CbNt::Layers::User32::InvokeGetGestureConfig(HWND hwnd, std::uint32_t dwReserved, std::uint32_t dwFlags, std::uint32_t* pcIDs, GESTURECONFIG* pGestureConfig, std::uint32_t cbSize);
+const auto res = CbNt::Layers::User32::InvokeGetGestureConfig(nullptr, 0U, 0U, &pcIDsVal, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12499,7 +12502,7 @@ Retrieves gui resources within the Win32 USER subsystem; delegates to `win32u!Nt
 | 1 | `uiFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling ui flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetGuiResources(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12523,7 +12526,7 @@ Retrieves information about the specified icon or cursor. In `user32.dll`, it ac
 | 1 | `piconinfo` | `ICONINFO*` | `out` | `8/4B` | Type: PICONINFO A pointer to an ICONINFO structure. The function fills in the structure's members. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero and the function fills in the members of the specified ICONINFO structure. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetIconInfo(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12588,7 +12591,7 @@ Retrieves input desktop within the Win32 USER subsystem; delegates to `win32u!Nt
 - **Signature:** `HDESK CBNT_WINAPI GetInputDesktop()`
 
 - **Returns:** Returns `HDESK`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetInputDesktop();
 if (res.has_value()) { /* consume *res */ }
@@ -12612,7 +12615,7 @@ Retrieves input locale info within the Win32 USER subsystem; delegates to `win32
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetInputLocaleInfo(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12631,7 +12634,7 @@ Determines whether there are mouse-button or keyboard messages in the calling th
 - **Signature:** `std::int32_t CBNT_WINAPI GetInputState()`
 
 - **Returns:** Type: BOOL If the queue contains one or more new mouse-button or keyboard messages, the return value is nonzero. If there are no new mouse-button or keyboard messages in the queue, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetInputState();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12655,7 +12658,7 @@ Retrieves internal window pos within the Win32 USER subsystem; delegates to `win
 | 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetInternalWindowPos(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -12672,7 +12675,7 @@ Retrieves the current code page. Note This function is provided only for compati
 - **Signature:** `std::uint32_t CBNT_WINAPI GetKBCodePage()`
 
 - **Returns:** Type: UINT The return value is an OEM code-page identifier, or it is the default identifier if the registry value is not readable. For a list of OEM code-page identifiers, see Code Page Identifiers .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKBCodePage();
 if (res.has_value()) { /* consume *res */ }
@@ -12723,7 +12726,7 @@ Retrieves a string that represents the name of a key. In `user32.dll`, it accept
 | 2 | `cchSize` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the key name, including the terminating null character. (This parameter should be equal to the size of the buffer pointed to by the lpString parameter.) |
 
 - **Returns:** Type: int If the function succeeds, a null-terminated string is copied into the specified buffer, and the return value is the length of the string, in characters, not counting the terminating null character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t stringBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetKeyNameTextW(0, stringBuf, 0);
@@ -12747,7 +12750,7 @@ Retrieves the status of the specified virtual key. The status specifies whether 
 | 0 | `nVirtKey` | `std::int32_t` | `in` | `4/4B` | Type: int A virtual key. If the desired virtual key is a letter or digit (A through Z, a through z, or 0 through 9), nVirtKey must be set to the ASCII value of that character. |
 
 - **Returns:** Type: SHORT The return value specifies the status of the specified virtual key, as follows: If the high-order bit is 1, the key is down; otherwise, it is up.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKeyState(0);
 if (res.has_value()) { /* consume *res */ }
@@ -12770,7 +12773,7 @@ Retrieves the active input locale identifier (formerly called the keyboard layou
 | 0 | `idThread` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier of the thread to query, or 0 for the current thread. |
 
 - **Returns:** Type: HKL The return value is the input locale identifier for the thread. The low word contains a Language Identifier for the input language and the high word contains a device handle to the physical layout of the keyboard.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKeyboardLayout(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -12794,7 +12797,7 @@ Retrieves the input locale identifiers (formerly called keyboard layout handles)
 | 1 | `list` | `void*` | `out` | `8/4B` | Type: HKL* A pointer to the buffer that receives the array of input locale identifiers. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the number of input locale identifiers copied to the buffer or, if nBuff is zero, the return value is the size, in array elements, of the buffer needed to receive all current input locale identifiers.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKeyboardLayoutList(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12841,7 +12844,7 @@ Retrieves the name of the active input locale identifier (formerly called the ke
 | 0 | `pwszKLID` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer (of at least KL_NAMELENGTH characters in length) that receives the name of the input locale identifier, including the terminating null character. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pwszKLIDBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetKeyboardLayoutNameW(pwszKLIDBuf);
@@ -12865,7 +12868,7 @@ Copies the status of the 256 virtual keys to the specified buffer. In `user32.dl
 | 0 | `keyState` | `std::uint8_t*` | `out` | `8/4B` | Type: PBYTE The 256-byte array that receives the status data for each virtual key. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKeyboardState(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12888,7 +12891,7 @@ Retrieves information about the current keyboard. In `user32.dll`, it accepts 1 
 | 0 | `nTypeFlag` | `std::int32_t` | `in` | `4/4B` | Type: int The type of keyboard information to be retrieved. This parameter can be one of the following values. |
 
 - **Returns:** Type: int If the function succeeds, the return value specifies the requested information. If the function fails and nTypeFlag is not 1, the return value is 0; 0 is a valid return value when nTypeFlag is 1 (keyboard subtype). To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetKeyboardType(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -12931,12 +12934,12 @@ Retrieves the time of the last input event. In `user32.dll`, it accepts 1 parame
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `plii` | `void*` | `out` | `8/4B` | Type: PLASTINPUTINFO A pointer to a LASTINPUTINFO structure that receives the time of the last input event. |
+| 0 | `plii` | `LASTINPUTINFO*` | `out` | `8/4B` | Type: PLASTINPUTINFO A pointer to a LASTINPUTINFO structure that receives the time of the last input event. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetLastInputInfo(LASTINPUTINFO* plii);
+const auto res = CbNt::Layers::User32::InvokeGetLastInputInfo(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12960,7 +12963,7 @@ Retrieves the opacity and transparency color key of a layered window.
 | 3 | `pdwFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: DWORD* A layering flag. This parameter can be NULL if the value is not needed. The layering flag can be one or more of the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pcrKeyVal{};
 std::uint32_t pdwFlagsVal{};
@@ -12984,7 +12987,7 @@ Retrieves the number of items per column in a specified list box. In `user32.dll
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the list box whose number of items per column is to be retrieved. |
 
 - **Returns:** Type: DWORD The return value is the number of items per column.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetListBoxInfo(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13162,7 +13165,7 @@ Retrieves a handle to the menu assigned to the specified window. In `user32.dll`
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose menu handle is to be retrieved. |
 
 - **Returns:** Type: HMENU The return value is a handle to the menu. If the specified window has no menu, the return value is NULL . If the window is a child window, the return value is undefined.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenu(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13185,12 +13188,12 @@ Retrieves information about the specified menu bar. In `user32.dll`, it accepts 
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window (menu bar) whose information is to be retrieved. |
 | 1 | `idObject` | `std::int32_t` | `in` | `4/4B` | Type: LONG The menu object. This parameter can be one of the following values. |
 | 2 | `idItem` | `std::int32_t` | `in` | `4/4B` | Type: LONG The item for which to retrieve information. If this parameter is zero, the function retrieves information about the menu itself. If this parameter is 1, the function retrieves information about the first item on the menu, and so on. |
-| 3 | `pmbi` | `void*` | `inout` | `8/4B` | Type: PMENUBARINFO A pointer to a MENUBARINFO structure that receives the information. Note that you must set the cbSize member to sizeof(MENUBARINFO) before calling this function. |
+| 3 | `pmbi` | `MENUBARINFO*` | `inout` | `8/4B` | Type: PMENUBARINFO A pointer to a MENUBARINFO structure that receives the information. Note that you must set the cbSize member to sizeof(MENUBARINFO) before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuBarInfo(HWND hwnd, std::int32_t idObject, std::int32_t idItem, MENUBARINFO* pmbi);
+const auto res = CbNt::Layers::User32::InvokeGetMenuBarInfo(nullptr, 0, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -13207,7 +13210,7 @@ Retrieves the dimensions of the default check-mark bitmap. The system displays t
 - **Signature:** `std::int32_t CBNT_WINAPI GetMenuCheckMarkDimensions()`
 
 - **Returns:** Type: LONG The return value specifies the height and width, in pixels, of the default check-mark bitmap. The high-order word contains the height; the low-order word contains the width.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenuCheckMarkDimensions();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13254,7 +13257,7 @@ Determines the default menu item on the specified menu. In `user32.dll`, it acce
 | 2 | `gmdiFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the function should search for menu items. This parameter can be zero or more of the following values. |
 
 - **Returns:** Type: UINT If the function succeeds, the return value is the identifier or position of the menu item. If the function fails, the return value is -1. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenuDefaultItem(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13277,7 +13280,7 @@ Retrieves information about a specified menu. In `user32.dll`, it accepts 2 para
 | 1 | `context` | `void*` | `inout` | `8/4B` | Type: LPMENUINFO A pointer to a MENUINFO structure containing information for the menu. Note that you must set the cbSize member to sizeof(MENUINFO) before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenuInfo(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13299,7 +13302,7 @@ Determines the number of items in the specified menu. In `user32.dll`, it accept
 | 0 | `hMenu` | `HMENU` | `in, opt` | `8/4B` | Type: HMENU A handle to the menu to be examined. |
 
 - **Returns:** Type: int If the function succeeds, the return value specifies the number of items in the menu. If the function fails, the return value is -1. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenuItemCount(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13322,7 +13325,7 @@ Retrieves the menu item identifier of a menu item located at the specified posit
 | 1 | `nPos` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based relative position of the menu item whose identifier is to be retrieved. |
 
 - **Returns:** Type: UINT The return value is the identifier of the specified menu item. If the menu item identifier is NULL or if the specified item opens a submenu, the return value is -1.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenuItemID(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -13347,7 +13350,7 @@ Retrieves information about a menu item. In `user32.dll`, it accepts 4 parameter
 | 3 | `mii` | `MENUITEMINFOA*` | `inout` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that specifies the information to retrieve and receives information about the menu item. Note that you must set the cbSize member to sizeof(MENUITEMINFO) before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenuItemInfoA(nullptr, 0U, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13372,7 +13375,7 @@ Retrieves information about a menu item. In `user32.dll`, it accepts 4 parameter
 | 3 | `mii` | `MENUITEMINFOW*` | `inout` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that specifies the information to retrieve and receives information about the menu item. Note that you must set the cbSize member to sizeof(MENUITEMINFO) before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenuItemInfoW(nullptr, 0U, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13398,7 +13401,7 @@ Retrieves the bounding rectangle for the specified menu item. In `user32.dll`, i
 | 3 | `item` | `RECT*` | `in` | `8/4B` | Type: UINT The zero-based position of the menu item. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenuItemRect(nullptr, nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13422,7 +13425,7 @@ Retrieves the menu flags associated with the specified menu item. If the menu it
 | 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uId parameter is interpreted. This parameter can be one of the following values. |
 
 - **Returns:** Type: UINT If the specified item does not exist, the return value is -1. If the menu item opens a submenu, the low-order byte of the return value contains the menu flags associated with the item, and the high-order byte contains the number of items in the submenu opened by the item.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMenuState(nullptr, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -13448,7 +13451,7 @@ Copies the text string of the specified menu item into the specified buffer. Not
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uIDItem parameter is interpreted. This parameter must be one of the following values. |
 
 - **Returns:** Type: int If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. If the specified item is not of type MIIM_STRING or MFT_STRING , then the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char stringBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetMenuStringA(nullptr, 0U, stringBuf, 0, 0U);
@@ -13475,7 +13478,7 @@ Copies the text string of the specified menu item into the specified buffer. Not
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uIDItem parameter is interpreted. This parameter must be one of the following values. |
 
 - **Returns:** Type: int If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. If the specified item is not of type MIIM_STRING or MFT_STRING , then the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t stringBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeGetMenuStringW(nullptr, 0U, stringBuf, 0, 0U);
@@ -13521,7 +13524,7 @@ Retrieves the extra message information for the current thread. Extra message in
 - **Signature:** `std::intptr_t CBNT_WINAPI GetMessageExtraInfo()`
 
 - **Returns:** Type: LPARAM The return value specifies the extra information. The meaning of the extra information is device specific.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMessageExtraInfo();
 if (res.has_value()) { /* consume *res */ }
@@ -13540,7 +13543,7 @@ Retrieves the cursor position for the last message retrieved by the GetMessage f
 - **Signature:** `std::uint32_t CBNT_WINAPI GetMessagePos()`
 
 - **Returns:** Type: DWORD The return value specifies the x- and y-coordinates of the cursor position. The x-coordinate is the low order short and the y-coordinate is the high-order short .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMessagePos();
 if (res.has_value()) { /* consume *res */ }
@@ -13559,7 +13562,7 @@ Retrieves the message time for the last message retrieved by the GetMessage func
 - **Signature:** `std::int32_t CBNT_WINAPI GetMessageTime()`
 
 - **Returns:** Type: LONG The return value specifies the message time.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMessageTime();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13659,7 +13662,7 @@ Retrieves a history of up to 64 previous coordinates of the mouse or pen.
 | 4 | `resolution` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The resolution desired. This parameter can be one of the following values. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the number of points in the buffer. Otherwise, the function returns –1. For extended error information, your application can call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetMouseMovePointsEx(0U, nullptr, nullptr, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13683,7 +13686,7 @@ Retrieves a handle to the first control in a group of controls that precedes (or
 | 2 | `bPrevious` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates how the function is to search the group of controls in the dialog box. If this parameter is TRUE , the function searches for the previous control in the group. If it is FALSE , the function searches for the next control in the group. |
 
 - **Returns:** Type: HWND If the function succeeds, the return value is a handle to the previous (or next) control in the group of controls. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetNextDlgGroupItem(nullptr, nullptr, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13707,7 +13710,7 @@ Retrieves a handle to the first control that has the WS_TABSTOP style that prece
 | 2 | `bPrevious` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates how the function is to search the dialog box. If this parameter is TRUE , the function searches for the previous control in the dialog box. If this parameter is FALSE , the function searches for the next control in the dialog box. |
 
 - **Returns:** Type: HWND If the function succeeds, the return value is the window handle of the previous (or next) control that has the WS_TABSTOP style set. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetNextDlgTabItem(nullptr, nullptr, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13726,7 +13729,7 @@ Retrieves the handle to the window that currently has the clipboard open.
 - **Signature:** `HWND CBNT_WINAPI GetOpenClipboardWindow()`
 
 - **Returns:** Type: HWND If the function succeeds, the return value is the handle to the window that has the clipboard open. If no window has the clipboard open, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetOpenClipboardWindow();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -13772,7 +13775,7 @@ Retrieves the position of the cursor in physical coordinates. In `user32.dll`, i
 | 0 | `point` | `POINT*` | `out` | `8/4B` | Type: LPPOINT The position of the cursor, in physical coordinates. |
 
 - **Returns:** Type: BOOL TRUE if successful; otherwise FALSE . GetLastError can be called to get more information about any error that is generated.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetPhysicalCursorPos(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13796,7 +13799,7 @@ Retrieves the cursor identifier associated with the specified pointer.
 | 1 | `cursorId` | `std::uint32_t*` | `out` | `8/4B` | An address of a UINT32 to receive the tablet cursor identifier, if any, associated with the specified pointer. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t cursorIdVal{};
 const auto res = CbNt::Layers::User32::InvokeGetPointerCursorId(0U, &cursorIdVal);
@@ -13821,7 +13824,7 @@ Gets information about the pointer device. In `user32.dll`, it accepts 2 paramet
 | 1 | `pointerDevice` | `void*` | `out` | `8/4B` | A POINTER_DEVICE_INFO structure that contains information about the pointer device. |
 
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetPointerDevice(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13846,7 +13849,7 @@ Gets the cursor IDs that are mapped to the cursors associated with a pointer dev
 | 2 | `deviceCursors` | `void*` | `out, opt` | `8/4B` | An array of POINTER_DEVICE_CURSOR_INFO structures that contain info about the cursors. If NULL, cursorCount returns the number of cursors associated with the pointer device. |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE. If the function fails, call the GetLastError function for more information.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t cursorCountVal{};
 const auto res = CbNt::Layers::User32::InvokeGetPointerDeviceCursors(nullptr, &cursorCountVal, nullptr);
@@ -13871,7 +13874,7 @@ Retrieves pointer device input space within the Win32 USER subsystem; delegates 
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetPointerDeviceInputSpace(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13895,7 +13898,7 @@ Retrieves pointer device orientation within the Win32 USER subsystem; delegates 
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetPointerDeviceOrientation(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -13920,7 +13923,7 @@ Gets device properties that aren't included in the POINTER_DEVICE_INFO structure
 | 2 | `pointerProperties` | `void*` | `out, opt` | `8/4B` | The array of properties. |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE. If the function fails, call the GetLastError function for more information.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t propertyCountVal{};
 const auto res = CbNt::Layers::User32::InvokeGetPointerDeviceProperties(nullptr, &propertyCountVal, nullptr);
@@ -13946,7 +13949,7 @@ Gets the x and y range for the pointer device (in himetric) and the x and y rang
 | 2 | `displayRect` | `RECT*` | `out` | `8/4B` | The structure for retrieving the display resolution. |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE. If the function fails, call the GetLastError function for more information.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetPointerDeviceRects(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -13970,7 +13973,7 @@ Gets information about the pointer devices attached to the system. In `user32.dl
 | 1 | `pointerDevices` | `void*` | `out, opt` | `8/4B` | Array of POINTER_DEVICE_INFO structures for the pointer devices attached to the system. If NULL, the total number of attached pointer devices is returned in deviceCount . |
 
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t deviceCountVal{};
 const auto res = CbNt::Layers::User32::InvokeGetPointerDevices(&deviceCountVal, nullptr);
@@ -14019,13 +14022,13 @@ Gets the entire frame of information for the specified pointers associated with 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | An identifier of the pointer for which to retrieve frame information. |
 | 1 | `pointerCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of structures in the buffer to which pointerInfo points. If GetPointerFrameInfo succeeds, pointerCount is updated with the total count of pointers in the frame. |
-| 2 | `pointerInfo` | `void*` | `out` | `8/4B` | Address of an array of POINTER_INFO structures to receive the pointer information. This parameter can be NULL if *pointerCount is zero. |
+| 2 | `pointerInfo` | `POINTER_INFO*` | `out` | `8/4B` | Address of an array of POINTER_INFO structures to receive the pointer information. This parameter can be NULL if *pointerCount is zero. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`
 ```cpp
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_INFO* pointerInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameInfo(0U, &pointerCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14046,14 +14049,14 @@ Gets the entire frame of information (including coalesced input frames) for the 
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | An identifier of the pointer for which to retrieve frame information. |
 | 1 | `entriesCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of rows in the two-dimensional array to which pointerInfo points. If GetPointerFrameInfoHistory succeeds, entriesCount is updated with the total count of frames available in the history. |
 | 2 | `pointerCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of columns in the two-dimensional array to which pointerInfo points. If GetPointerFrameInfoHistory succeeds, pointerCount is updated with the total count of pointers in each frame. |
-| 3 | `pointerInfo` | `void*` | `out, opt` | `8/4B` | Address of a two-dimensional array of POINTER_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount and *pointerCount are both zero. This array is interpreted as POINTER_INFO[*entriesCount][*pointerCount] . |
+| 3 | `pointerInfo` | `POINTER_INFO*` | `out, opt` | `8/4B` | Address of a two-dimensional array of POINTER_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount and *pointerCount are both zero. This array is interpreted as POINTER_INFO[*entriesCount][*pointerCount] . |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`
 ```cpp
 std::uint32_t entriesCountVal{};
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, POINTER_INFO* pointerInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameInfoHistory(0U, &entriesCountVal, &pointerCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14072,13 +14075,13 @@ Gets the entire frame of pen-based information for the specified pointers (of ty
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | An identifier of the pointer for which to retrieve frame information. |
 | 1 | `pointerCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of structures in the buffer to which penInfo points. If GetPointerFramePenInfo succeeds, pointerCount is updated with the total count of pointers in the frame. |
-| 2 | `penInfo` | `void*` | `out, opt` | `8/4B` | Address of an array of POINTER_PEN_INFO structures to receive the pointer information. This parameter can be NULL if *pointerCount is zero. |
+| 2 | `penInfo` | `POINTER_PEN_INFO*` | `out, opt` | `8/4B` | Address of an array of POINTER_PEN_INFO structures to receive the pointer information. This parameter can be NULL if *pointerCount is zero. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFramePenInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_PEN_INFO* penInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFramePenInfo(0U, &pointerCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14098,14 +14101,14 @@ Gets the entire frame of pen-based information (including coalesced input frames
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | The identifier of the pointer for which to retrieve frame information. |
 | 1 | `entriesCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of rows in the two-dimensional array to which penInfo points. If GetPointerFramePenInfoHistory succeeds, entriesCount is updated with the total count of frames available in the history. |
 | 2 | `pointerCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of columns in the two-dimensional array to which penInfo points. If GetPointerFramePenInfoHistory succeeds, pointerCount is updated with the total count of pointers in each frame. |
-| 3 | `penInfo` | `void*` | `out, opt` | `8/4B` | Address of a two-dimensional array of POINTER_PEN_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount and *pointerCount are both zero. This array is interpreted as POINTER_PEN_INFO[*entriesCount][*pointerCount]. |
+| 3 | `penInfo` | `POINTER_PEN_INFO*` | `out, opt` | `8/4B` | Address of a two-dimensional array of POINTER_PEN_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount and *pointerCount are both zero. This array is interpreted as POINTER_PEN_INFO[*entriesCount][*pointerCount]. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
 std::uint32_t entriesCountVal{};
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFramePenInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, POINTER_PEN_INFO* penInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFramePenInfoHistory(0U, &entriesCountVal, &pointerCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14128,7 +14131,7 @@ Retrieves pointer frame times within the Win32 USER subsystem; delegates to `win
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTimes(0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14150,13 +14153,13 @@ Gets the entire frame of touch-based information for the specified pointers (of 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | An identifier of the pointer for which to retrieve frame information. |
 | 1 | `pointerCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of structures in the buffer to which touchInfo points. If GetPointerFrameTouchInfo succeeds, pointerCount is updated with the total count of pointers in the frame. |
-| 2 | `touchInfo` | `void*` | `out, opt` | `8/4B` | Address of an array of POINTER_TOUCH_INFO structures to receive the pointer information. This parameter can be NULL if *pointerCount is zero. |
+| 2 | `touchInfo` | `POINTER_TOUCH_INFO*` | `out, opt` | `8/4B` | Address of an array of POINTER_TOUCH_INFO structures to receive the pointer information. This parameter can be NULL if *pointerCount is zero. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_TOUCH_INFO* touchInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchInfo(0U, &pointerCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14177,14 +14180,14 @@ Gets the entire frame of touch-based information (including coalesced input fram
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | An identifier of the pointer for which to retrieve frame information. |
 | 1 | `entriesCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to variable that specifies the count of rows in the two-dimensional array to which touchInfo points. If GetPointerFrameTouchInfoHistory succeeds, entriesCount is updated with the total count of frames available in the history. |
 | 2 | `pointerCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of columns in the two-dimensional array to which touchInfo points. If GetPointerFrameTouchInfoHistory succeeds, pointerCount is updated with the total count of pointers in each frame. |
-| 3 | `touchInfo` | `void*` | `out, opt` | `8/4B` | Address of a two-dimensional array of POINTER_TOUCH_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount and *pointerCount are both zero. This array is interpreted as POINTER_TOUCH_INFO[*entriesCount][*pointerCount] . |
+| 3 | `touchInfo` | `POINTER_TOUCH_INFO*` | `out, opt` | `8/4B` | Address of a two-dimensional array of POINTER_TOUCH_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount and *pointerCount are both zero. This array is interpreted as POINTER_TOUCH_INFO[*entriesCount][*pointerCount] . |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
 std::uint32_t entriesCountVal{};
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, POINTER_TOUCH_INFO* touchInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchInfoHistory(0U, &entriesCountVal, &pointerCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14203,13 +14206,13 @@ Retrieves pointer frame touchpad info within the Win32 USER subsystem; delegates
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying pointer id. |
 | 1 | `pointerCount` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing pointer count storage. |
-| 2 | `touchpadInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing touchpad info storage. |
+| 2 | `touchpadInfo` | `POINTER_TOUCH_INFO*` | `inout` | `8/4B` | Pointer (`void*`) referencing touchpad info storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchpadInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_TOUCH_INFO* touchpadInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchpadInfo(0U, &pointerCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14230,12 +14233,12 @@ Retrieves pointer frame touchpad info history within the Win32 USER subsystem; d
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 | 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 | 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
-| 3 | `address` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying address. |
+| 3 | `address` | `POINTER_TOUCH_INFO*` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying address. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchpadInfoHistory(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, POINTER_TOUCH_INFO* address);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchpadInfoHistory(0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -14254,12 +14257,12 @@ Gets the information for the specified pointer associated with the current messa
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | The pointer identifier. |
-| 1 | `pointerInfo` | `void*` | `out` | `8/4B` | Address of a POINTER_INFO structure that receives the pointer information. |
+| 1 | `pointerInfo` | `POINTER_INFO*` | `out` | `8/4B` | Address of a POINTER_INFO structure that receives the pointer information. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetPointerInfo(std::uint32_t pointerId, POINTER_INFO* pointerInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerInfo(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14279,13 +14282,13 @@ Gets the information associated with the individual inputs, if any, that were co
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | An identifier of the pointer for which to retrieve information. |
 | 1 | `entriesCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of structures in the buffer to which pointerInfo points. |
-| 2 | `pointerInfo` | `void*` | `out, opt` | `8/4B` | Address of an array of POINTER_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount is zero. |
+| 2 | `pointerInfo` | `POINTER_INFO*` | `out, opt` | `8/4B` | Address of an array of POINTER_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount is zero. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`
 ```cpp
 std::uint32_t entriesCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_INFO* pointerInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerInfoHistory(0U, &entriesCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14329,12 +14332,12 @@ Gets the pen-based information for the specified pointer (of type PT_PEN ) assoc
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | An identifier of the pointer for which to retrieve information. |
-| 1 | `penInfo` | `void*` | `out` | `8/4B` | Address of a POINTER_PEN_INFO structure to receive the pen-specific pointer information. |
+| 1 | `penInfo` | `POINTER_PEN_INFO*` | `out` | `8/4B` | Address of a POINTER_PEN_INFO structure to receive the pen-specific pointer information. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetPointerPenInfo(std::uint32_t pointerId, POINTER_PEN_INFO* penInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerPenInfo(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14354,13 +14357,13 @@ Gets the pen-based information associated with the individual inputs, if any, th
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | An identifier of the pointer for which to retrieve information. |
 | 1 | `entriesCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of structures in the buffer to which penInfo points. |
-| 2 | `penInfo` | `void*` | `out, opt` | `8/4B` | Address of an array of POINTER_PEN_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount is zero. |
+| 2 | `penInfo` | `POINTER_PEN_INFO*` | `out, opt` | `8/4B` | Address of an array of POINTER_PEN_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount is zero. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
 std::uint32_t entriesCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerPenInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_PEN_INFO* penInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerPenInfoHistory(0U, &entriesCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14379,12 +14382,12 @@ Gets the touch-based information for the specified pointer (of type PT_TOUCH ) a
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | An identifier of the pointer for which to retrieve information. |
-| 1 | `touchInfo` | `void*` | `out` | `8/4B` | Address of a POINTER_TOUCH_INFO structure to receive the touch-specific pointer information. |
+| 1 | `touchInfo` | `POINTER_TOUCH_INFO*` | `out` | `8/4B` | Address of a POINTER_TOUCH_INFO structure to receive the touch-specific pointer information. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetPointerTouchInfo(std::uint32_t pointerId, POINTER_TOUCH_INFO* touchInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerTouchInfo(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14404,13 +14407,13 @@ Gets the touch-based information associated with the individual inputs, if any, 
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | An identifier of the pointer for which to retrieve information. |
 | 1 | `entriesCount` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to a variable that specifies the count of structures in the buffer to which touchInfo points. |
-| 2 | `touchInfo` | `void*` | `out, opt` | `8/4B` | Address of an array of POINTER_TOUCH_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount is zero. |
+| 2 | `touchInfo` | `POINTER_TOUCH_INFO*` | `out, opt` | `8/4B` | Address of an array of POINTER_TOUCH_INFO structures to receive the pointer information. This parameter can be NULL if *entriesCount is zero. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
 std::uint32_t entriesCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerTouchInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_TOUCH_INFO* touchInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerTouchInfoHistory(0U, &entriesCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14432,7 +14435,7 @@ Retrieves pointer touchpad info within the Win32 USER subsystem; delegates to `w
 | 1 | `touchpadInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing touchpad info storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetPointerTouchpadInfo(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14454,13 +14457,13 @@ Retrieves pointer touchpad info history within the Win32 USER subsystem; delegat
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pointerId` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying pointer id. |
 | 1 | `entriesCount` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing entries count storage. |
-| 2 | `touchpadInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing touchpad info storage. |
+| 2 | `touchpadInfo` | `POINTER_TOUCH_INFO*` | `inout` | `8/4B` | Pointer (`void*`) referencing touchpad info storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t entriesCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerTouchpadInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_TOUCH_INFO* touchpadInfo);
+const auto res = CbNt::Layers::User32::InvokeGetPointerTouchpadInfoHistory(0U, &entriesCountVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14482,7 +14485,7 @@ Retrieves the pointer type for a specified pointer. In `user32.dll`, it accepts 
 | 1 | `pointerType` | `void*` | `out` | `8/4B` | An address of a POINTER_INPUT_TYPE type to receive a pointer input type. |
 
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetPointerType(0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -14505,7 +14508,7 @@ Retrieves the first available clipboard format in the specified list.
 | 1 | `cFormats` | `std::int32_t` | `in` | `4/4B` | Type: int The number of entries in the paFormatPriorityList array. This value must not be greater than the number of entries in the list. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the first clipboard format in the list for which data is available.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t paFormatPriorityListVal{};
 const auto res = CbNt::Layers::User32::InvokeGetPriorityClipboardFormat(&paFormatPriorityListVal, 0);
@@ -14529,7 +14532,7 @@ Retrieves the default layout that is used when windows are created with no paren
 | 0 | `pdwDefaultLayout` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* The current default process layout. For a list of values, see SetProcessDefaultLayout . |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwDefaultLayoutVal{};
 const auto res = CbNt::Layers::User32::InvokeGetProcessDefaultLayout(&pdwDefaultLayoutVal);
@@ -14579,7 +14582,7 @@ Retrieves process ui context information within the Win32 USER subsystem; delega
 | 1 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetProcessUIContextInformation(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -14598,7 +14601,7 @@ Retrieves a handle to the current window station for the calling process.
 - **Signature:** `HWINSTA CBNT_WINAPI GetProcessWindowStation()`
 
 - **Returns:** If the function succeeds, the return value is a handle to the window station. If the function fails, the return value is NULL. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetProcessWindowStation();
 if (res.has_value()) { /* consume *res */ }
@@ -14616,7 +14619,7 @@ Retrieves progman window within the Win32 USER subsystem; delegates to `win32u!N
 - **Signature:** `std::uintptr_t CBNT_WINAPI GetProgmanWindow()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetProgmanWindow();
 if (res.has_value()) { /* consume *res */ }
@@ -14739,7 +14742,7 @@ Retrieves the raw input from the specified device. In `user32.dll`, it accepts 5
 | 4 | `cbSizeHeader` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in bytes, of the RAWINPUTHEADER structure. |
 
 - **Returns:** Type: UINT If pData is NULL and the function is successful, the return value is 0. If pData is not NULL and the function is successful, the return value is the number of bytes copied into pData. If there is an error, the return value is ( UINT )-1.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pcbSizeVal{};
 const auto res = CbNt::Layers::User32::InvokeGetRawInputData(HRAWINPUT{}, 0U, nullptr, &pcbSizeVal, 0U);
@@ -14792,7 +14795,7 @@ Retrieves information about the raw input device. In `user32.dll`, it accepts 4 
 | 3 | `pcbSize` | `std::uint32_t*` | `inout` | `8/4B` | Type: PUINT The size, in bytes, of the data in pData . |
 
 - **Returns:** Type: UINT If successful, this function returns a non-negative number indicating the number of bytes copied to pData .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pcbSizeVal{};
 const auto res = CbNt::Layers::User32::InvokeGetRawInputDeviceInfoW(nullptr, 0U, nullptr, &pcbSizeVal);
@@ -14813,7 +14816,7 @@ Enumerates the raw input devices attached to the system. In `user32.dll`, it acc
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pRawInputDeviceList` | `void*` | `out, opt` | `8/4B` | Type: PRAWINPUTDEVICELIST An array of RAWINPUTDEVICELIST structures for the devices attached to the system. Pointer should be aligned on a DWORD (32-bit) boundary. If NULL , the number of devices are returned in * puiNumDevices . |
+| 0 | `pRawInputDeviceList` | `RAWINPUTDEVICELIST*` | `out, opt` | `8/4B` | Type: PRAWINPUTDEVICELIST An array of RAWINPUTDEVICELIST structures for the devices attached to the system. Pointer should be aligned on a DWORD (32-bit) boundary. If NULL , the number of devices are returned in * puiNumDevices . |
 | 1 | `puiNumDevices` | `std::uint32_t*` | `inout` | `8/4B` | Type: PUINT If pRawInputDeviceList is NULL , the function populates this variable with the number of devices attached to the system; otherwise, this variable specifies the number of RAWINPUTDEVICELIST structures that can be contained in the buffer to which... |
 | 2 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size of a RAWINPUTDEVICELIST structure, in bytes. |
 
@@ -14821,7 +14824,7 @@ Enumerates the raw input devices attached to the system. In `user32.dll`, it acc
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`
 ```cpp
 std::uint32_t puiNumDevicesVal{};
-const auto res = CbNt::Layers::User32::InvokeGetRawInputDeviceList(RAWINPUTDEVICELIST* pRawInputDeviceList, std::uint32_t* puiNumDevices, std::uint32_t cbSize);
+const auto res = CbNt::Layers::User32::InvokeGetRawInputDeviceList(nullptr, &puiNumDevicesVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -14846,7 +14849,7 @@ Gets the raw input data from the pointer device. In `user32.dll`, it accepts 5 p
 | 4 | `pValues` | `std::int32_t*` | `out` | `8/4B` | The values for pProperties . |
 
 - **Returns:** TRUE if the function succeeds; otherwise, FALSE. If the function fails, call the GetLastError function for more information.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t pValuesVal{};
 const auto res = CbNt::Layers::User32::InvokeGetRawPointerDeviceData(0U, 0U, 0U, nullptr, &pValuesVal);
@@ -14892,7 +14895,7 @@ Retrieves the information about the raw input devices for the current applicatio
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pRawInputDevices` | `void*` | `out, opt` | `8/4B` | Type: PRAWINPUTDEVICE An array of RAWINPUTDEVICE structures for the application. Pointer should be aligned on a DWORD (32-bit) boundary. |
+| 0 | `pRawInputDevices` | `RAWINPUTDEVICE*` | `out, opt` | `8/4B` | Type: PRAWINPUTDEVICE An array of RAWINPUTDEVICE structures for the application. Pointer should be aligned on a DWORD (32-bit) boundary. |
 | 1 | `puiNumDevices` | `std::uint32_t*` | `inout` | `8/4B` | Type: PUINT The number of RAWINPUTDEVICE structures in * pRawInputDevices . |
 | 2 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The size, in bytes, of a RAWINPUTDEVICE structure. |
 
@@ -14900,7 +14903,7 @@ Retrieves the information about the raw input devices for the current applicatio
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`
 ```cpp
 std::uint32_t puiNumDevicesVal{};
-const auto res = CbNt::Layers::User32::InvokeGetRegisteredRawInputDevices(RAWINPUTDEVICE* pRawInputDevices, std::uint32_t* puiNumDevices, std::uint32_t cbSize);
+const auto res = CbNt::Layers::User32::InvokeGetRegisteredRawInputDevices(nullptr, &puiNumDevicesVal, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -14920,12 +14923,12 @@ The GetScrollBarInfo function retrieves information about the specified scroll b
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to a window associated with the scroll bar whose information is to be retrieved. |
 | 1 | `idObject` | `std::int32_t` | `in` | `4/4B` | Type: LONG Specifies the scroll bar object. This parameter can be one of the following values. |
-| 2 | `psbi` | `void*` | `out` | `8/4B` | Type: PSCROLLBARINFO Pointer to a SCROLLBARINFO structure to receive the information. Before calling GetScrollBarInfo , set the cbSize member to sizeof ( SCROLLBARINFO ). |
+| 2 | `psbi` | `SCROLLBARINFO*` | `out` | `8/4B` | Type: PSCROLLBARINFO Pointer to a SCROLLBARINFO structure to receive the information. Before calling GetScrollBarInfo , set the cbSize member to sizeof ( SCROLLBARINFO ). |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetScrollBarInfo(HWND hwnd, std::int32_t idObject, SCROLLBARINFO* psbi);
+const auto res = CbNt::Layers::User32::InvokeGetScrollBarInfo(nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14948,7 +14951,7 @@ The GetScrollInfo function retrieves the parameters of a scroll bar, including t
 | 2 | `scrollInfo` | `SCROLLINFO*` | `inout` | `8/4B` | Type: LPSCROLLINFO Pointer to a SCROLLINFO structure. Before calling GetScrollInfo , set the cbSize member to sizeof ( SCROLLINFO ), and set the fMask member to specify the scroll bar parameters to retrieve. |
 
 - **Returns:** Type: BOOL If the function retrieved any values, the return value is nonzero. If the function does not retrieve any values, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetScrollInfo(nullptr, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15022,7 +15025,7 @@ Retrieves send message receiver within the Win32 USER subsystem; delegates to `w
 | 0 | `threadIdSender` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying thread id sender. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetSendMessageReceiver(0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -15041,7 +15044,7 @@ Retrieves shell change notify window within the Win32 USER subsystem; delegates 
 - **Signature:** `HWND CBNT_WINAPI GetShellChangeNotifyWindow()`
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetShellChangeNotifyWindow();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -15060,7 +15063,7 @@ Retrieves a handle to the Shell's desktop window. In `user32.dll`, it takes no p
 - **Signature:** `HWND CBNT_WINAPI GetShellWindow()`
 
 - **Returns:** Type: HWND The return value is the handle of the Shell's desktop window. If no Shell process is present, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetShellWindow();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -15083,7 +15086,7 @@ Retrieves a handle to the drop-down menu or submenu activated by the specified m
 | 1 | `nPos` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based relative position in the specified menu of an item that activates a drop-down menu or submenu. |
 
 - **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the drop-down menu or submenu activated by the menu item. If the menu item does not activate a drop-down menu or submenu, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetSubMenu(nullptr, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -15127,7 +15130,7 @@ The GetSysColorBrush function retrieves a handle identifying a logical brush tha
 | 0 | `nIndex` | `std::int32_t` | `in` | `4/4B` | A color index. This value corresponds to the color used to paint one of the window elements. See GetSysColor for system color index values. |
 
 - **Returns:** The return value identifies a logical brush if the nIndex parameter is supported by the current platform. Otherwise, it returns NULL .
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetSysColorBrush(0);
 if (res.has_value()) { /* consume *res */ }
@@ -15149,7 +15152,7 @@ Retrieves the system DPI associated with a given process. This is useful for avo
 | 0 | `hProcess` | `HANDLE` | `in` | `8/4B` | The handle for the process to examine. If this value is null, this API behaves identically to GetDpiForSystem . |
 
 - **Returns:** The process's system DPI value.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetSystemDpiForProcess(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15173,7 +15176,7 @@ Enables the application to access the window menu (also known as the system menu
 | 1 | `bRevert` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The action to be taken. If this parameter is FALSE , GetSystemMenu returns a handle to the copy of the window menu currently in use. |
 
 - **Returns:** Type: HMENU If the bRevert parameter is FALSE , the return value is a handle to a copy of the window menu. If the bRevert parameter is TRUE , the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetSystemMenu(nullptr, 0);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -15197,7 +15200,7 @@ Retrieves the specified system metric or system configuration setting. Note that
 | 0 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The system metric or configuration setting to be retrieved. This parameter can be one of the following values. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the requested system metric or configuration setting. If the function fails, the return value is 0. GetLastError does not provide extended error information.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetSystemMetrics(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15222,7 +15225,7 @@ Retrieves the specified system metric or system configuration setting taking int
 | 1 | `dpi` | `std::uint32_t` | `in` | `4/4B` | The DPI to use for scaling the metric. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetSystemMetricsForDpi(0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15275,7 +15278,7 @@ The GetTabbedTextExtent function computes the width and height of a character st
 | 4 | `tabStopPositions` | `const std::int32_t*` | `in` | `8/4B` | A pointer to an array containing the tab-stop positions, in device units. The tab stops must be sorted in increasing order; the smallest x-value should be the first item in the array. |
 
 - **Returns:** If the function succeeds, the return value is the dimensions of the string in logical units. The height is in the high-order word and the width is in the low-order word. If the function fails, the return value is 0. GetTabbedTextExtent will fail if hDC is invalid and if nTabPositions is less than 0.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetTabbedTextExtentW(nullptr, L"", 0, 0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15294,7 +15297,7 @@ Retrieves taskman window within the Win32 USER subsystem; delegates to `win32u!N
 - **Signature:** `std::uintptr_t CBNT_WINAPI GetTaskmanWindow()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetTaskmanWindow();
 if (res.has_value()) { /* consume *res */ }
@@ -15317,7 +15320,7 @@ Retrieves a handle to the desktop assigned to the specified thread. In `user32.d
 | 0 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | The thread identifier. The GetCurrentThreadId and CreateProcess functions return thread identifiers. |
 
 - **Returns:** If the function succeeds, the return value is a handle to the desktop associated with the specified thread. You do not need to call the CloseDesktop function to close the returned handle. If the function fails, the return value is NULL. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetThreadDesktop(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -15336,7 +15339,7 @@ Gets the DPI_AWARENESS_CONTEXT for the current thread. In `user32.dll`, it takes
 - **Signature:** `DPI_AWARENESS_CONTEXT CBNT_WINAPI GetThreadDpiAwarenessContext()`
 
 - **Returns:** The current DPI_AWARENESS_CONTEXT for the thread.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetThreadDpiAwarenessContext();
 if (res.has_value()) { /* consume *res */ }
@@ -15375,12 +15378,12 @@ Retrieves information about the specified title bar. In `user32.dll`, it accepts
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the title bar whose information is to be retrieved. |
-| 1 | `pti` | `void*` | `inout` | `8/4B` | Type: PTITLEBARINFO A pointer to a TITLEBARINFO structure to receive the information. Note that you must set the cbSize member to sizeof(TITLEBARINFO) before calling this function. |
+| 1 | `pti` | `TITLEBARINFO*` | `inout` | `8/4B` | Type: PTITLEBARINFO A pointer to a TITLEBARINFO structure to receive the information. Note that you must set the cbSize member to sizeof(TITLEBARINFO) before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetTitleBarInfo(HWND hwnd, TITLEBARINFO* pti);
+const auto res = CbNt::Layers::User32::InvokeGetTitleBarInfo(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -15400,7 +15403,7 @@ Retrieves top level window within the Win32 USER subsystem; delegates to `win32u
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetTopLevelWindow(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15466,7 +15469,7 @@ Gets pointer data before it has gone through touch prediction processing.
 - **Signature:** `std::uint32_t CBNT_WINAPI GetUnpredictedMessagePos()`
 
 - **Returns:** The screen location of the pointer input.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetUnpredictedMessagePos();
 if (res.has_value()) { /* consume *res */ }
@@ -15491,7 +15494,7 @@ The GetUpdateRect function retrieves the coordinates of the smallest rectangle t
 | 2 | `bErase` | `std::int32_t` | `in` | `4/4B` | Specifies whether the background in the update region is to be erased. If this parameter is TRUE and the update region is not empty, GetUpdateRect sends a WM_ERASEBKGND message to the specified window to erase the background. |
 
 - **Returns:** If the update region is not empty, the return value is nonzero. If there is no update region, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetUpdateRect(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -15540,7 +15543,7 @@ Retrieves the currently supported clipboard formats. In `user32.dll`, it accepts
 | 2 | `pcFormatsOut` | `std::uint32_t*` | `out` | `8/4B` | Type: PUINT The actual number of clipboard formats in the array pointed to by lpuiFormats . |
 
 - **Returns:** Type: BOOL The function returns TRUE if successful; otherwise, FALSE . Call GetLastError for additional details.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t formatsVal{};
 std::uint32_t pcFormatsOutVal{};
@@ -15597,7 +15600,7 @@ Retrieves information about the specified window station or desktop object.
 | 4 | `lengthNeeded` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable receiving the number of bytes required to store the requested information. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t lengthNeededVal{};
 const auto res = CbNt::Layers::User32::InvokeGetUserObjectInformationW(nullptr, 0, nullptr, 0U, &lengthNeededVal);
@@ -15648,7 +15651,7 @@ Retrieves win station info within the Win32 USER subsystem; delegates to `win32u
 | 0 | `winStationInfo` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying win station info. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWinStationInfo(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -15766,7 +15769,7 @@ Retrieves the Help context identifier, if any, associated with the specified win
 | 0 | `window` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window for which the Help context identifier is to be retrieved. |
 
 - **Returns:** Type: DWORD Returns the Help context identifier if the window has one, or zero otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowContextHelpId(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -15789,7 +15792,7 @@ The GetWindowDC function retrieves the device context (DC) for the entire window
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window with a device context that is to be retrieved. If this value is NULL , GetWindowDC retrieves the device context for the entire screen. |
 
 - **Returns:** If the function succeeds, the return value is a handle to a device context for the specified window. If the function fails, the return value is NULL , indicating an error or an invalid hWnd parameter.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -15813,7 +15816,7 @@ Retrieves the current display affinity setting, from any process, for a given wi
 | 1 | `pdwAffinity` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* A pointer to a variable that receives the display affinity setting. See SetWindowDisplayAffinity for a list of affinity settings and their meanings. |
 
 - **Returns:** Type: BOOL This function succeeds only when the window is layered and Desktop Windows Manager is composing the desktop. If this function succeeds, it returns TRUE ; otherwise, it returns FALSE . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwAffinityVal{};
 const auto res = CbNt::Layers::User32::InvokeGetWindowDisplayAffinity(nullptr, &pdwAffinityVal);
@@ -15886,7 +15889,7 @@ Retrieves the feedback configuration for a window. In `user32.dll`, it accepts 5
 | 4 | `config` | `void*` | `out, opt` | `8/4B` | The configuration data. The config parameter must point to a value of type BOOL. |
 
 - **Returns:** Returns TRUE if the specified feedback setting is configured on the specified window. Otherwise, it returns FALSE (and config won't be modified).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pSizeVal{};
 const auto res = CbNt::Layers::User32::InvokeGetWindowFeedbackSetting(nullptr, 0U, 0U, &pSizeVal, nullptr);
@@ -15908,12 +15911,12 @@ Retrieves information about the specified window. In `user32.dll`, it accepts 2 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose information is to be retrieved. |
-| 1 | `pwi` | `void*` | `inout` | `8/4B` | Type: PWINDOWINFO A pointer to a WINDOWINFO structure to receive the information. Note that you must set the cbSize member to sizeof(WINDOWINFO) before calling this function. |
+| 1 | `pwi` | `WINDOWINFO*` | `inout` | `8/4B` | Type: PWINDOWINFO A pointer to a WINDOWINFO structure to receive the information. Note that you must set the cbSize member to sizeof(WINDOWINFO) before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowInfo(HWND hwnd, WINDOWINFO* pwi);
+const auto res = CbNt::Layers::User32::InvokeGetWindowInfo(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -16031,7 +16034,7 @@ Retrieves window minimize rect within the Win32 USER subsystem; delegates to `wi
 | 1 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowMinimizeRect(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16130,7 +16133,7 @@ Retrieves the show state and the restored, minimized, and maximized positions of
 | 1 | `windowPlacement` | `void*` | `inout` | `8/4B` | Type: WINDOWPLACEMENT * A pointer to the WINDOWPLACEMENT structure that receives the show state and position information. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowPlacement(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16202,7 +16205,7 @@ The GetWindowRgn function obtains a copy of the window region of a window. The w
 | 1 | `hRgn` | `HRGN` | `in` | `8/4B` | Handle to the region which will be modified to represent the window region. |
 
 - **Returns:** The return value specifies the type of the region that the function obtains. It can be one of the following values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowRgn(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16226,7 +16229,7 @@ The GetWindowRgnBox function retrieves the dimensions of the tightest bounding r
 | 1 | `rect` | `RECT*` | `out` | `8/4B` | Pointer to a RECT structure that receives the rectangle dimensions, in device units relative to the upper-left corner of the window. |
 
 - **Returns:** The return value specifies the type of the region that the function obtains. It can be one of the following values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowRgnBox(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16298,7 +16301,7 @@ Retrieves the length, in characters, of the specified window's title bar text (i
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the text.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowTextLengthA(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16320,7 +16323,7 @@ Retrieves the length, in characters, of the specified window's title bar text (i
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the text.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowTextLengthW(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16394,7 +16397,7 @@ Retrieves window word within the Win32 USER subsystem; delegates to `user32!Vali
 | 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying index. |
 
 - **Returns:** Returns `std::uint16_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGetWindowWord(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -16417,7 +16420,7 @@ Executes Win32 USER subsystem `ghost window from hung window` operation in `user
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGhostWindowFromHungWindow(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -16447,7 +16450,7 @@ The GrayString function draws gray text at the specified location. The function 
 | 8 | `nHeight` | `std::int32_t` | `in` | `4/4B` | The height, in device units, of the rectangle that encloses the string. If this parameter is zero, GrayString calculates the height of the area, assuming lpData is a pointer to the string. |
 
 - **Returns:** If the string is drawn, the return value is nonzero. If either the TextOut function or the application-defined output function returned zero, or there was insufficient memory to create a memory bitmap for graying, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGrayStringA(nullptr, nullptr, nullptr, 0LL, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16477,7 +16480,7 @@ The GrayString function draws gray text at the specified location. The function 
 | 8 | `nHeight` | `std::int32_t` | `in` | `4/4B` | The height, in device units, of the rectangle that encloses the string. If this parameter is zero, GrayString calculates the height of the area, assuming lpData is a pointer to the string. |
 
 - **Returns:** If the string is drawn, the return value is nonzero. If either the TextOut function or the application-defined output function returned zero, or there was insufficient memory to create a memory bitmap for graying, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeGrayStringW(nullptr, nullptr, nullptr, 0LL, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16501,7 +16504,7 @@ Handles delegated input within the Win32 USER subsystem; delegates to `win32u!Nt
 | 1 | `hdioption` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying hdioption. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeHandleDelegatedInput(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -16524,7 +16527,7 @@ Removes the caret from the screen. Hiding a caret does not destroy its current s
 | 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the caret. If this parameter is NULL , HideCaret searches the current task for the window that owns the caret. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeHideCaret(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16550,7 +16553,7 @@ Adds or removes highlighting from an item in a menu bar. In `user32.dll`, it acc
 | 3 | `uHilite` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the interpretation of the uItemHilite parameter and indicates whether the menu item is highlighted. This parameter must be a combination of either MF_BYCOMMAND or MF_BYPOSITION and MF_HILITE or MF_UNHILITE . |
 
 - **Returns:** Type: BOOL If the menu item is set to the specified highlight state, the return value is nonzero. If the menu item is not set to the specified highlight state, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeHiliteMenuItem(nullptr, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16573,7 +16576,7 @@ Executes Win32 USER subsystem `hung window from ghost window` operation in `user
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeHungWindowFromGhostWindow(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -16594,7 +16597,7 @@ Executes Win32 USER subsystem `imp get imea` operation in `user32.dll`; operates
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIMPGetIMEA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16615,7 +16618,7 @@ Executes Win32 USER subsystem `imp get imew` operation in `user32.dll`; operates
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIMPGetIMEW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16635,7 +16638,7 @@ Executes Win32 USER subsystem `imp query imea` operation in `user32.dll`; operat
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIMPQueryIMEA(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16655,7 +16658,7 @@ Executes Win32 USER subsystem `imp query imew` operation in `user32.dll`; operat
 | 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIMPQueryIMEW(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16676,7 +16679,7 @@ Executes Win32 USER subsystem `imp set imea` operation in `user32.dll`; operates
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIMPSetIMEA(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16697,7 +16700,7 @@ Executes Win32 USER subsystem `imp set imew` operation in `user32.dll`; operates
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIMPSetIMEW(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16720,7 +16723,7 @@ Enables a Dynamic Data Exchange (DDE) server application to impersonate a DDE cl
 | 1 | `hWndServer` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the DDE server window. An application must create the server window before calling this function. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeImpersonateDdeClientWindow(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16739,7 +16742,7 @@ Determines whether the current window procedure is processing a message that was
 - **Signature:** `std::int32_t CBNT_WINAPI InSendMessage()`
 
 - **Returns:** Type: BOOL If the window procedure is processing a message sent to it from another thread using the SendMessage function, the return value is nonzero. If the window procedure is not processing a message sent to it from another thread using the SendMessage function, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInSendMessage();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16762,7 +16765,7 @@ Determines whether the current window procedure is processing a message that was
 | 0 | `reserved` | `void*` | `in` | `8/4B` | Type: LPVOID Reserved; must be NULL . |
 
 - **Returns:** Type: DWORD If the message was not sent, the return value is ISMEX_NOSEND (0x00000000). Otherwise, the return value is one or more of the following values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInSendMessageEx(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -16785,7 +16788,7 @@ The InflateRect function increases or decreases the width and height of the spec
 | 2 | `dy` | `std::int32_t` | `in` | `4/4B` | The amount to increase or decrease the rectangle height. This parameter must be negative to decrease the height. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInflateRect(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16809,7 +16812,7 @@ Executes Win32 USER subsystem `inherit window monitor` operation in `user32.dll`
 | 1 | `hwndInherit` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd inherit. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInheritWindowMonitor(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -16903,7 +16906,7 @@ Initializes lpk hooks within the Win32 USER subsystem; invoked by `gdi32full!Gdi
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInitializeLpkHooks(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -16983,7 +16986,7 @@ Configures the touch injection context for the calling application and initializ
 | 1 | `dwMode` | `std::uint32_t` | `in` | `4/4B` | The contact visualization mode. The dwMode parameter must be TOUCH_FEEDBACK_DEFAULT , TOUCH_FEEDBACK_INDIRECT , or TOUCH_FEEDBACK_NONE . |
 
 - **Returns:** If the function succeeds, the return value is TRUE. If the function fails, the return value is FALSE. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInitializeTouchInjection(0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17033,7 +17036,7 @@ Executes Win32 USER subsystem `inject generic hid input` operation in `user32.dl
 | 2 | `length` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInjectGenericHidInput(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -17126,14 +17129,14 @@ Simulates pointer input (pen or touch). In `user32.dll`, it accepts 3 parameter(
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `device` | `void*` | `in` | `8/4B` | A handle to the pointer injection device created by CreateSyntheticPointerDevice . |
+| 0 | `device` | `HSYNTHETICPOINTERDEVICE` | `in` | `8/4B` | A handle to the pointer injection device created by CreateSyntheticPointerDevice . |
 | 1 | `pointerInfo` | `const void*` | `in` | `8/4B` | An array of POINTER_TYPE_INFO structures represneting the injected pointers. The type must match the pointerType parameter of the CreateSyntheticPointerDevice call that created the injection device. |
 | 2 | `count` | `std::uint32_t` | `in` | `4/4B` | The number of contacts. For PT_TOUCH this value must be greater than 0 and less than or equal to MAX_TOUCH_COUNT . For PT_PEN this value must be 1. |
 
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeInjectSyntheticPointerInput(HSYNTHETICPOINTERDEVICE device, const void* pointerInfo, std::uint32_t count);
+const auto res = CbNt::Layers::User32::InvokeInjectSyntheticPointerInput(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -17174,13 +17177,13 @@ Executes Win32 USER subsystem `inject touchpad action` operation in `user32.dll`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDevice` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing device storage. |
+| 0 | `hDevice` | `HSYNTHETICPOINTERDEVICE` | `in` | `8/4B` | Pointer (`void*`) referencing device storage. |
 | 1 | `action` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying action. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeInjectTouchpadAction(HSYNTHETICPOINTERDEVICE hDevice, std::uint32_t action);
+const auto res = CbNt::Layers::User32::InvokeInjectTouchpadAction(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -17203,7 +17206,7 @@ Executes Win32 USER subsystem `input space region from point` operation in `user
 | 2 | `regionOut` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving region out on output. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInputSpaceRegionFromPoint(LUID{}, POINT{}, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17229,7 +17232,7 @@ Inserts a new menu item into a menu, moving other items down the menu. Note The 
 | 4 | `newItem` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag, as follows. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInsertMenuA(nullptr, 0U, 0U, 0ULL, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17254,7 +17257,7 @@ Inserts a new menu item at the specified position in a menu. In `user32.dll`, it
 | 3 | `mi` | `const MENUITEMINFOA*` | `in` | `8/4B` | Type: LPCMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the new menu item. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInsertMenuItemA(nullptr, 0U, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17279,7 +17282,7 @@ Inserts a new menu item at the specified position in a menu. In `user32.dll`, it
 | 3 | `mi` | `const MENUITEMINFOW*` | `in` | `8/4B` | Type: LPCMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the new menu item. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInsertMenuItemW(nullptr, 0U, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17305,7 +17308,7 @@ Inserts a new menu item into a menu, moving other items down the menu. Note The 
 | 4 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag, as follows. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInsertMenuW(nullptr, 0U, 0U, 0ULL, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17329,7 +17332,7 @@ Executes Win32 USER subsystem `internal get window icon` operation in `user32.dl
 | 1 | `iconType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying icon type. |
 
 - **Returns:** Returns `HICON`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInternalGetWindowIcon(nullptr, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17354,7 +17357,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 | 2 | `cchMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of characters to be copied to the buffer, including the null character. If the text exceeds this limit, it is truncated. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the copied string, not including the terminating null character.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pStringBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeInternalGetWindowText(nullptr, pStringBuf, 0);
@@ -17378,7 +17381,7 @@ The IntersectRect function calculates the intersection of two source rectangles 
 | 2 | `src2` | `const RECT*` | `in` | `8/4B` | A pointer to the RECT structure that contains the second source rectangle. |
 
 - **Returns:** If the rectangles intersect, the return value is nonzero. If the rectangles do not intersect, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIntersectRect(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17403,7 +17406,7 @@ The InvalidateRect function adds a rectangle to the specified window's update re
 | 2 | `bErase` | `std::int32_t` | `in` | `4/4B` | Specifies whether the background within the update region is to be erased when the update region is processed. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInvalidateRect(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17428,7 +17431,7 @@ The InvalidateRgn function invalidates the client area within the specified regi
 | 2 | `bErase` | `std::int32_t` | `in` | `4/4B` | Specifies whether the background within the update region should be erased when the update region is processed. |
 
 - **Returns:** The return value is always nonzero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInvalidateRgn(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17451,7 +17454,7 @@ The InvertRect function inverts a rectangle in a window by performing a logical 
 | 1 | `rect` | `const RECT*` | `in` | `8/4B` | A pointer to a RECT structure that contains the logical coordinates of the rectangle to be inverted. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeInvertRect(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17516,7 +17519,7 @@ Determines whether a character is either an alphabetical or a numeric character.
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
 
 - **Returns:** Type: BOOL If the character is alphanumeric, the return value is nonzero. If the character is not alphanumeric, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsCharAlphaNumericW(wchar_t{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17538,7 +17541,7 @@ Determines whether a character is an alphabetical character. This determination 
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
 
 - **Returns:** Type: BOOL If the character is alphabetical, the return value is nonzero. If the character is not alphabetical, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsCharAlphaW(wchar_t{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17583,7 +17586,7 @@ Tests whether char lower w within the Win32 USER subsystem (UTF-16 wide-characte
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Value parameter (`wchar_t`) specifying ch. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsCharLowerW(wchar_t{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17626,7 +17629,7 @@ Determines whether a character is uppercase. This determination is based on the 
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be tested. |
 
 - **Returns:** Type: BOOL If the character is uppercase, the return value is nonzero. If the character is not uppercase, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsCharUpperW(wchar_t{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17673,7 +17676,7 @@ Determines whether the clipboard contains data in the specified format.
 | 0 | `format` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A standard or registered clipboard format. For a description of the standard clipboard formats, see Standard Clipboard Formats . |
 
 - **Returns:** Type: BOOL If the clipboard format is available, the return value is nonzero. If the clipboard format is not available, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsClipboardFormatAvailable(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17815,7 +17818,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be tested. |
 
 - **Returns:** Type: BOOL The return value is TRUE if the window stops responding; otherwise, it is FALSE . Ghost windows always return TRUE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsHungAppWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17861,7 +17864,7 @@ Determines whether the process belongs to a Windows Store app. In `user32.dll`, 
 | 0 | `hProcess` | `HANDLE` | `in` | `8/4B` | Target process handle. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsImmersiveProcess(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17883,7 +17886,7 @@ Tests whether in desktop window band within the Win32 USER subsystem; delegates 
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsInDesktopWindowBand(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -17906,7 +17909,7 @@ Tests whether intercept window within the Win32 USER subsystem; delegates to `wi
 | 1 | `isIntercept` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing is intercept storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t isInterceptVal{};
 const auto res = CbNt::Layers::User32::InvokeIsInterceptWindow(nullptr, &isInterceptVal);
@@ -17929,7 +17932,7 @@ Determines whether a handle is a menu handle. In `user32.dll`, it accepts 1 para
 | 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to be tested. |
 
 - **Returns:** Type: BOOL If the handle is a menu handle, the return value is nonzero. If the handle is not a menu handle, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsMenu(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17947,7 +17950,7 @@ Indicates whether EnableMouseInPointer is set for the mouse to act as a pointer 
 - **Signature:** `std::int32_t CBNT_WINAPI IsMouseInPointerEnabled()`
 
 - **Returns:** If EnableMouseInPointer is set, the return value is nonzero. If EnableMouseInPointer is not set, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsMouseInPointerEnabled();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -17966,7 +17969,7 @@ Tests whether one core transform mode within the Win32 USER subsystem; delegates
 - **Signature:** `std::uintptr_t CBNT_WINAPI IsOneCoreTransformMode()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsOneCoreTransformMode();
 if (res.has_value()) { /* consume *res */ }
@@ -17985,7 +17988,7 @@ if (res.has_value()) { /* consume *res */ }
 - **Signature:** `std::int32_t CBNT_WINAPI IsProcessDPIAware()`
 
 - **Returns:** Type: BOOL TRUE if the process is dpi aware; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsProcessDPIAware();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18006,7 +18009,7 @@ The IsRectEmpty function determines whether the specified rectangle is empty. An
 | 0 | `rect` | `const RECT*` | `in` | `8/4B` | Pointer to a RECT structure that contains the logical coordinates of the rectangle. |
 
 - **Returns:** If the rectangle is empty, the return value is nonzero. If the rectangle is not empty, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsRectEmpty(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18047,7 +18050,7 @@ Tests whether server side window within the Win32 USER subsystem; delegates to `
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsServerSideWindow(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -18066,7 +18069,7 @@ Tests whether thread desktop composited within the Win32 USER subsystem; delegat
 - **Signature:** `std::int32_t CBNT_WINAPI IsThreadDesktopComposited()`
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsThreadDesktopComposited();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18089,7 +18092,7 @@ Tests whether thread message queue attached within the Win32 USER subsystem; del
 | 0 | `threadId` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying thread id. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsThreadMessageQueueAttached(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -18111,7 +18114,7 @@ Tests whether thread tsf event aware within the Win32 USER subsystem; delegates 
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsThreadTSFEventAware(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18134,7 +18137,7 @@ Tests whether top level window within the Win32 USER subsystem; delegates to `wi
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsTopLevelWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18158,7 +18161,7 @@ Checks whether a specified window is touch-capable and, optionally, retrieves th
 | 1 | `pulFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | The address of the ULONG variable to receive the modifier flags for the specified window's touch capability. |
 
 - **Returns:** Returns TRUE if the window supports Windows Touch; returns FALSE if the window does not support Windows Touch.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pulFlagsVal{};
 const auto res = CbNt::Layers::User32::InvokeIsTouchWindow(nullptr, &pulFlagsVal);
@@ -18204,7 +18207,7 @@ Determines whether there is an installed WinEvent hook that might be notified of
 | 0 | `event` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The event constant that hooks might be notified of. The function checks whether there is an installed hook for this event constant. |
 
 - **Returns:** Type: BOOL If there is a hook to be notified of the specified event, the return value is TRUE . If there are no hooks to be notified of the specified event, the return value is FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsWinEventHookInstalled(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18227,7 +18230,7 @@ Determines whether the specified window handle identifies an existing window.
 | 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window to be tested. |
 
 - **Returns:** Type: BOOL If the window handle identifies an existing window, the return value is nonzero. If the window handle does not identify an existing window, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18272,7 +18275,7 @@ Tests whether window display change suppressed within the Win32 USER subsystem; 
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsWindowDisplayChangeSuppressed(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18317,7 +18320,7 @@ Tests whether window in destroy within the Win32 USER subsystem; delegates to `u
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsWindowInDestroy(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -18339,7 +18342,7 @@ Tests whether window redirected for print within the Win32 USER subsystem; deleg
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsWindowRedirectedForPrint(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18361,7 +18364,7 @@ Determines whether the specified window is a native Unicode window. In `user32.d
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be tested. |
 
 - **Returns:** Type: BOOL If the window is a native Unicode window, the return value is nonzero. If the window is not a native Unicode window, the return value is zero. The window is a native ANSI window.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsWindowUnicode(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18400,7 +18403,7 @@ Determines whether the last message read from the current thread's queue origina
 - **Signature:** `std::int32_t CBNT_WINAPI IsWow64Message()`
 
 - **Returns:** The function returns TRUE if the last message read from the current thread's queue originated from a WOW64 process, and FALSE otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeIsWow64Message();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18447,7 +18450,7 @@ Destroys the specified timer. In `user32.dll`, it accepts 2 parameter(s) (`hWnd`
 | 1 | `uIDEvent` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The timer to be destroyed. If the window handle passed to SetTimer is valid, this parameter must be the same as the nIDEvent value passed to SetTimer . |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeKillTimer(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -18542,7 +18545,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `bitmapName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated string that contains the name of the bitmap resource to be loaded. |
 
 - **Returns:** If the function succeeds, the return value is the handle to the specified bitmap. If the function fails, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadBitmapW(nullptr, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -18634,7 +18637,7 @@ Loads the specified cursor resource from the executable (.exe) file associated w
 | 1 | `cursorName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR If hInstance is non- NULL , lpCursorName specifies the cursor resource either by name or ordinal. |
 
 - **Returns:** Type: HCURSOR If the function succeeds, the return value is the handle to the newly loaded cursor. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadCursorW(nullptr, L"");
 if (res.has_value()) { /* consume *res */ }
@@ -18681,7 +18684,7 @@ Loads the specified icon resource from the executable (.exe) file associated wit
 | 1 | `iconName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR If hInstance is non- NULL , lpIconName specifies the icon resource either by name or ordinal. |
 
 - **Returns:** Type: HICON If the function succeeds, the return value is a handle to the newly loaded icon. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadIconW(nullptr, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -18736,7 +18739,7 @@ Loads an icon, cursor, animated cursor, or bitmap. In `user32.dll`, it accepts 6
 | 5 | `fuLoad` | `std::uint32_t` | `in` | `4/4B` | Type: UINT This parameter can be one or more of the following values. |
 
 - **Returns:** Type: HANDLE If the function succeeds, the return value is the handle of the newly loaded image. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadImageW(nullptr, L"", 0U, 0, 0, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -18782,7 +18785,7 @@ Loads keyboard layout ex within the Win32 USER subsystem; delegates to `user32!L
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `HKL`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 char bufferBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeLoadKeyboardLayoutEx(nullptr, bufferBuf, 0U);
@@ -18806,7 +18809,7 @@ Loads a new input locale identifier (formerly called the keyboard layout) into t
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies how the input locale identifier is to be loaded. This parameter can be one of the following values. |
 
 - **Returns:** Type: HKL If the function succeeds, the return value is the input locale identifier corresponding to the name specified in pwszKLID .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadKeyboardLayoutW(L"", 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -18825,7 +18828,7 @@ Loads local fonts within the Win32 USER subsystem; delegates to `win32u!NtUserLW
 - **Signature:** `std::uint32_t CBNT_WINAPI LoadLocalFonts()`
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadLocalFonts();
 if (res.has_value()) { /* consume *res */ }
@@ -18871,7 +18874,7 @@ Loads the specified menu template in memory. In `user32.dll`, it accepts 1 param
 | 0 | `menuTemplate` | `const void*` | `in` | `8/4B` | Type: const MENUTEMPLATE* A pointer to a menu template or an extended menu template. |
 
 - **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the menu. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadMenuIndirectA(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -18893,7 +18896,7 @@ Loads the specified menu template in memory. In `user32.dll`, it accepts 1 param
 | 0 | `menuTemplate` | `const void*` | `in` | `8/4B` | Type: const MENUTEMPLATE* A pointer to a menu template or an extended menu template. |
 
 - **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the menu. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadMenuIndirectW(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -18936,7 +18939,7 @@ Loads remote fonts within the Win32 USER subsystem; delegates to `win32u!NtUserL
 - **Signature:** `std::uintptr_t CBNT_WINAPI LoadRemoteFonts()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLoadRemoteFonts();
 if (res.has_value()) { /* consume *res */ }
@@ -19013,7 +19016,7 @@ The foreground process can call the LockSetForegroundWindow function to disable 
 | 0 | `uLockCode` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies whether to enable or disable calls to SetForegroundWindow . This parameter can be one of the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLockSetForegroundWindow(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19035,7 +19038,7 @@ Locks window station within the Win32 USER subsystem; delegates to `win32u!NtUse
 | 0 | `windowStationHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target window station handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLockWindowStation(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19058,7 +19061,7 @@ The LockWindowUpdate function disables or enables drawing in the specified windo
 | 0 | `hWndLock` | `HWND` | `in` | `8/4B` | The window in which drawing will be disabled. If this parameter is NULL , drawing in the locked window is enabled. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero, indicating that an error occurred or another window was already locked.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLockWindowUpdate(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19077,7 +19080,7 @@ Locks the workstation's display. Locking a workstation protects it from unauthor
 - **Signature:** `std::int32_t CBNT_WINAPI LockWorkStation()`
 
 - **Returns:** If the function succeeds, the return value is nonzero. Because the function executes asynchronously, a nonzero return value indicates that the operation has been initiated.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLockWorkStation();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19101,7 +19104,7 @@ Converts the logical coordinates of a point in a window to physical coordinates.
 | 1 | `point` | `POINT*` | `inout` | `8/4B` | Type: LPPOINT A pointer to a POINT structure that specifies the logical coordinates to be converted. The new physical coordinates are copied into this structure if the function succeeds. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLogicalToPhysicalPoint(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19125,7 +19128,7 @@ Converts a point in a window from logical coordinates into physical coordinates,
 | 1 | `point` | `POINT*` | `inout` | `8/4B` | A pointer to a POINT structure that specifies the logical coordinates to be converted. The new physical coordinates are copied into this structure if the function succeeds. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLogicalToPhysicalPointForPerMonitorDPI(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19149,7 +19152,7 @@ Searches through icon ( RT_GROUP_ICON ) or cursor ( RT_GROUP_CURSOR ) resource d
 | 1 | `fIcon` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether an icon or a cursor is sought. If this parameter is TRUE , the function is searching for an icon; if the parameter is FALSE , the function is searching for a cursor. |
 
 - **Returns:** Type: int If the function succeeds, the return value is an integer resource identifier for the icon ( RT_ICON ) or cursor ( RT_CURSOR ) that best fits the current display device. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLookupIconIdFromDirectory(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19176,7 +19179,7 @@ Searches through icon ( RT_GROUP_ICON ) or cursor ( RT_GROUP_CURSOR ) resource d
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A combination of the following values. |
 
 - **Returns:** Type: int If the function succeeds, the return value is an integer resource identifier for the icon ( RT_ICON ) or cursor ( RT_CURSOR ) that best fits the current display device. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeLookupIconIdFromDirectoryEx(nullptr, 0, 0, 0, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19253,7 +19256,7 @@ Executes Win32 USER subsystem `mb get string` operation in `user32.dll`; invoked
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMB_GetString(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19272,7 +19275,7 @@ Executes Win32 USER subsystem `mit get cursor update handle` operation in `user3
 - **Signature:** `void* CBNT_WINAPI MITGetCursorUpdateHandle()`
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMITGetCursorUpdateHandle();
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -19295,7 +19298,7 @@ Executes Win32 USER subsystem `mit set last input recipient` operation in `user3
 | 0 | `threadId` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target thread id. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMITSetLastInputRecipient(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19318,7 +19321,7 @@ Executes Win32 USER subsystem `mit synthesize touch input` operation in `user32.
 | 0 | `inputData` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input data input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMITSynthesizeTouchInput(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19341,7 +19344,7 @@ Constructs thread tsf event aware within the Win32 USER subsystem; delegates to 
 | 0 | `stateFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling state flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMakeThreadTSFEventAware(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19364,7 +19367,7 @@ Converts the specified dialog box units to screen units (pixels). The function r
 | 1 | `rect` | `RECT*` | `inout` | `8/4B` | Type: LPRECT A pointer to a RECT structure that contains the dialog box coordinates to be converted. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMapDialogRect(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19465,7 +19468,7 @@ Translates (maps) a virtual-key code into a scan code or character value, or tra
 | 2 | `dwhkl` | `HKL` | `inout, opt` | `8/4B` | Type: HKL Input locale identifier to use for translating the specified code. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
 
 - **Returns:** Type: UINT The return value is either a scan code, a virtual-key code, or a character value, depending on the value of *uCode* and *uMapType*. If there is no translation, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMapVirtualKeyExW(0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -19489,7 +19492,7 @@ Translates (maps) a virtual-key code into a scan code or character value, or tra
 | 1 | `uMapType` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The translation to be performed. The value of this parameter depends on the value of the *uCode* parameter. |
 
 - **Returns:** Type: UINT The return value is either a scan code, a virtual-key code, or a character value, depending on the value of *uCode* and *uMapType*. If there is no translation, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMapVirtualKeyW(0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -19518,7 +19521,7 @@ Maps visual relative points within the Win32 USER subsystem; delegates to `win32
 | 6 | `reserved2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMapVisualRelativePoints(nullptr, nullptr, 0U, nullptr, nullptr, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19569,7 +19572,7 @@ Determines which menu item, if any, is at the specified location. In `user32.dll
 | 2 | `ptScreen` | `POINT` | `in` | `8/8B` | Type: POINT A structure that specifies the location to test. If hMenu specifies a menu bar, this parameter is in window coordinates. Otherwise, it is in client coordinates. |
 
 - **Returns:** Type: int Returns the zero-based position of the menu item at the specified location or -1 if no menu item is at the specified location.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMenuItemFromPoint(nullptr, nullptr, POINT{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19595,7 +19598,7 @@ Executes Win32 USER subsystem `menu window proc a` operation in `user32.dll` (AN
 | 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMenuWindowProcA(0ULL, 0ULL, 0U, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19621,7 +19624,7 @@ Executes Win32 USER subsystem `menu window proc w` operation in `user32.dll` (UT
 | 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMenuWindowProcW(0ULL, 0ULL, 0U, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -19644,7 +19647,7 @@ Plays a waveform sound. The waveform sound for each sound type is identified by 
 | 0 | `uType` | `std::uint32_t` | `in` | `4/4B` | The sound to be played. The sounds are set by the user through the Sound control panel application, and then stored in the registry. This parameter can be one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMessageBeep(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19771,7 +19774,7 @@ Creates, displays, and operates a message box. The message box contains applicat
 | 0 | `mbp` | `const void*` | `in` | `8/4B` | Type: const LPMSGBOXPARAMS A pointer to a MSGBOXPARAMS structure that contains information used to display the message box. |
 
 - **Returns:** Type: int If the function succeeds, the return value is one of the following menu-item values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMessageBoxIndirectW(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19882,7 +19885,7 @@ Changes an existing menu item. This function is used to specify the content, app
 | 4 | `newItem` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The contents of the changed menu item. The interpretation of this parameter depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeModifyMenuA(nullptr, 0U, 0U, 0ULL, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -19908,7 +19911,7 @@ Changes an existing menu item. This function is used to specify the content, app
 | 4 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The contents of the changed menu item. The interpretation of this parameter depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeModifyMenuW(nullptr, 0U, 0U, 0ULL, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20008,7 +20011,7 @@ Changes the position and dimensions of the specified window. For a top-level win
 | 5 | `bRepaint` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether the window is to be repainted. If this parameter is TRUE , the window receives a message. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeMoveWindow(nullptr, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20088,7 +20091,7 @@ Delivers notification for overlay window within the Win32 USER subsystem; delega
 | 1 | `enable` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying enable. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeNotifyOverlayWindow(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20114,7 +20117,7 @@ Signals the system that a predefined event occurred. If any client applications 
 | 3 | `idChild` | `std::int32_t` | `in` | `4/4B` | Type: LONG Identifies whether the event was generated by an object or by a child element of the object. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeNotifyWinEvent(0U, nullptr, 0, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -20146,19 +20149,20 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2173` | **RVA:** `0x5E430` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-oemtochara)
 
-Translates a string from the OEM-defined character set into either an ANSI or a wide-character string. Warning Do not use. See Security Considerations.
+Converts a NUL-terminated OEM string to ANSI, including its terminator. The caller supplies the output buffer and retains ownership. Returns FALSE for a null source or destination on the measured build.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Documentation difference** On Build 26340.10032 in the tested Session 0 environment, both ANSI translation tables mapped all 95 printable ASCII characters to zero. The conversion still reported success. The wide routines on the same system preserved the printable characters used in the test.
+- **Internal Behavior / Modes:** Embedded NUL followed by two more characters; Missing source; Missing destination; Printable ASCII table check in Session 0.
 - **Callers (3 across corpus):** `advpack!RegisterOCXs`, `ieadvpack!sub_18000A424`, `user32!GetClipboardData`
 - **Signature:** `std::int32_t CBNT_WINAPI OemToCharA(const char* pSrc, char* pDst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pSrc` | `const char*` | `in` | `8/4B` | Type: LPCSTR A null-terminated string of characters from the OEM-defined character set. |
-| 1 | `pDst` | `char*` | `out` | `8/4B` | Type: LPTSTR The destination buffer, which receives the translated string. If the OemToChar function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
+| 0 | `pSrc` | `const char*` | `in` | `8/4B` | NUL-terminated OEM input. The conversion stops after reading the first terminator. |
+| 1 | `pDst` | `char*` | `out` | `8/4B` | Caller-owned ANSI buffer for the result and its terminator. Provide at least as many output characters as there are input characters. |
 
-- **Returns:** Type: BOOL The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`
+- **Returns:** Returns nonzero for a completed conversion and zero when an input or output pointer is null.
+- **Status and boundary behavior** FALSE (0) for a null pointer on Build 26340.
 ```cpp
 char pDstBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeOemToCharA("", pDstBuf);
@@ -20169,20 +20173,21 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2174` | **RVA:** `0x511E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-oemtocharbuffa)
 
-Translates a specified number of characters in a string from the OEM-defined character set into either an ANSI or a wide-character string.
+Converts a counted span of OEM text to ANSI. The count is in source bytes. Embedded NULs are converted without ending the operation. Returns FALSE for a null source or destination on the measured build.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Documentation difference** On Build 26340.10032 in the tested Session 0 environment, both ANSI translation tables mapped all 95 printable ASCII characters to zero. The conversion still reported success. The wide routines on the same system preserved the printable characters used in the test.
+- **Internal Behavior / Modes:** Embedded NUL followed by two more characters; Missing source; Missing destination; Printable ASCII table check in Session 0; Zero input length with a guarded destination.
 - **Callers (12 across corpus):** `mfc140!ATL::CStringT<char,StrTraitMFC_DLL<char,ATL::ChTrait`, `mfc140d!ATL::ChTraitsCRT<char>::ConvertToAnsi`, `mfc140u!ATL::CStringT<char,StrTraitMFC_DLL<char,ATL::ChTrait`, `mfc140ud!ATL::ChTraitsCRT<char>::ConvertToAnsi`, `mfc42!CString::OemToCharA`, `sdengin2!GetCDirFilename`
 - **Signature:** `std::int32_t CBNT_WINAPI OemToCharBuffA(const char* src, char* dst, std::uint32_t cchDstLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `src` | `const char*` | `in` | `8/4B` | Type: LPCSTR One or more characters from the OEM-defined character set. |
-| 1 | `dst` | `char*` | `out` | `8/4B` | Type: LPTSTR The destination buffer, which receives the translated string. If the OemToCharBuff function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
-| 2 | `cchDstLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of characters to be translated in the buffer identified by the lpszSrc parameter. |
+| 0 | `src` | `const char*` | `in` | `8/4B` | Source OEM buffer. The count includes embedded NULs, and no terminator is required. |
+| 1 | `dst` | `char*` | `out` | `8/4B` | Destination for the converted ANSI data. Allow an output character for each input character. |
+| 2 | `cchDstLength` | `std::uint32_t` | `in` | `4/4B` | Number of bytes to consume from the source. The conversion does not append a terminator. |
 
-- **Returns:** Type: BOOL The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`
+- **Returns:** Returns nonzero for a completed conversion and zero when an input or output pointer is null. A zero count succeeds without modifying the buffer.
+- **Status and boundary behavior** FALSE (0) for a null pointer on Build 26340.
 ```cpp
 char dstBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeOemToCharBuffA("", dstBuf, 0U);
@@ -20193,9 +20198,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2175` | **RVA:** `0x5AF80` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-oemtocharbuffw)
 
-Translates a specified number of characters in a string from the OEM-defined character set into either an ANSI or a wide-character string.
+Converts a counted span of OEM text to UTF-16. The count is in source bytes. Embedded NULs are converted without ending the operation. Returns FALSE for a null source or destination on the measured build.
 
-- **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion.
+- **Documentation difference** Microsoft Learn specifies ERROR_INVALID_ADDRESS when the wide input and output have the same address. On Build 26340.10032, x64 and Win32 returned FALSE, preserved all bytes and left the previous last-error value unchanged. Check the Boolean result before using the destination.
+- **Internal Behavior / Modes:** Embedded NUL followed by two more characters; Missing source; Missing destination; Same address for both buffers; Zero input length with a guarded destination.
 - **Direct Callees:** `kernelbase!MultiByteToWideChar`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `user32!OemKeyScan`
@@ -20203,12 +20209,12 @@ Translates a specified number of characters in a string from the OEM-defined cha
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `src` | `const char*` | `in` | `8/4B` | Type: LPCSTR One or more characters from the OEM-defined character set. |
-| 1 | `dst` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The destination buffer, which receives the translated string. If the OemToCharBuff function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
-| 2 | `cchDstLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The number of characters to be translated in the buffer identified by the lpszSrc parameter. |
+| 0 | `src` | `const char*` | `in` | `8/4B` | Source OEM buffer. The count includes embedded NULs, and no terminator is required. |
+| 1 | `dst` | `wchar_t*` | `out` | `8/4B` | Destination for the converted UTF-16 data. Allow an output character for each input character. |
+| 2 | `cchDstLength` | `std::uint32_t` | `in` | `4/4B` | Number of bytes to consume from the source. The conversion does not append a terminator. |
 
-- **Returns:** Type: BOOL The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns nonzero for a completed conversion and zero when an input or output pointer is null. Passing the same address for both buffers returns FALSE. A zero count returns FALSE and sets ERROR_INVALID_PARAMETER (87).
+- **Status and boundary behavior** FALSE (0) for a null pointer on Build 26340. FALSE (0) for overlapping input and output at the same address. ERROR_INVALID_PARAMETER (87) for an empty span.
 ```cpp
 wchar_t dstBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeOemToCharBuffW("", dstBuf, 0U);
@@ -20219,20 +20225,21 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2176` | **RVA:** `0x5AA40` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-oemtocharw)
 
-Translates a string from the OEM-defined character set into either an ANSI or a wide-character string. Warning Do not use. See Security Considerations.
+Converts a NUL-terminated OEM string to UTF-16, including its terminator. The caller supplies the output buffer and retains ownership. Returns FALSE for a null source or destination on the measured build.
 
-- **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Validates nullable/required pointer parameter(s) before body execution.
+- **Documentation difference** Microsoft Learn specifies ERROR_INVALID_ADDRESS when the wide input and output have the same address. On Build 26340.10032, x64 and Win32 returned FALSE, preserved all bytes and left the previous last-error value unchanged. Check the Boolean result before using the destination.
+- **Internal Behavior / Modes:** Embedded NUL followed by two more characters; Missing source; Missing destination; Same address for both buffers.
 - **Direct Callees:** `kernelbase!MultiByteToWideChar`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Signature:** `std::int32_t CBNT_WINAPI OemToCharW(const char* pSrc, wchar_t* pDst)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pSrc` | `const char*` | `in` | `8/4B` | Type: LPCSTR A null-terminated string of characters from the OEM-defined character set. |
-| 1 | `pDst` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The destination buffer, which receives the translated string. If the OemToChar function is being used as an ANSI function, the string can be translated in place by setting the lpszDst parameter to the same address as the lpszSrc parameter. |
+| 0 | `pSrc` | `const char*` | `in` | `8/4B` | NUL-terminated OEM input. The conversion stops after reading the first terminator. |
+| 1 | `pDst` | `wchar_t*` | `out` | `8/4B` | Caller-owned UTF-16 buffer for the result and its terminator. Provide at least as many output characters as there are input characters. |
 
-- **Returns:** Type: BOOL The return value is always nonzero except when you pass the same address to lpszSrc and lpszDst in the wide-character version of the function. In this case the function returns zero and GetLastError returns ERROR_INVALID_ADDRESS .
-- **Possible Error / Status Codes:** `ERROR_INVALID_ADDRESS`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** Returns nonzero for a completed conversion and zero when an input or output pointer is null. Passing the same address for both buffers returns FALSE.
+- **Status and boundary behavior** FALSE (0) for a null pointer on Build 26340. FALSE (0) for overlapping input and output at the same address.
 ```cpp
 wchar_t pDstBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeOemToCharW("", pDstBuf);
@@ -20256,7 +20263,7 @@ The OffsetRect function moves the specified rectangle by the specified offsets.
 | 2 | `dy` | `std::int32_t` | `in` | `4/4B` | Specifies the amount to move the rectangle up or down. This parameter must be a negative value to move the rectangle up. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOffsetRect(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20328,7 +20335,7 @@ Opens the specified desktop object. In `user32.dll`, it accepts 4 parameter(s) (
 | 3 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The access to the desktop. For a list of access rights, see Desktop Security and Access Rights . |
 
 - **Returns:** If the function succeeds, the return value is a handle to the opened desktop. When you are finished using the handle, call the CloseDesktop function to close it. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOpenDesktopW(L"", 0U, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20351,7 +20358,7 @@ Restores a minimized (iconic) window to its previous size and position; it then 
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be restored and activated. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOpenIcon(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20376,7 +20383,7 @@ Opens the desktop that receives user input. In `user32.dll`, it accepts 3 parame
 | 2 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The access to the desktop. For a list of access rights, see Desktop Security and Access Rights . |
 
 - **Returns:** If the function succeeds, the return value is a handle to the desktop that receives user input. When you are finished using the handle, call the CloseDesktop function to close it. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOpenInputDesktop(0U, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20402,7 +20409,7 @@ Opens a handle or reference to thread desktop within the Win32 USER subsystem; d
 | 3 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOpenThreadDesktop(nullptr, 0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20449,7 +20456,7 @@ Opens the specified window station. In `user32.dll`, it accepts 3 parameter(s) (
 | 2 | `dwDesiredAccess` | `std::uint32_t` | `in` | `4/4B` | The access to the window station. For a list of access rights, see Window Station Security and Access Rights . |
 
 - **Returns:** If the function succeeds, the return value is the handle to the specified window station. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeOpenWindowStationW(L"", 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20492,13 +20499,13 @@ Returns the proximity evaluation score and the adjusted touch-point coordinates 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pHitTestingInput` | `const void*` | `in` | `8/4B` | The TOUCH_HIT_TESTING_INPUT structure that holds the data for the touch contact area. |
+| 0 | `pHitTestingInput` | `const TOUCH_HIT_TESTING_INPUT*` | `in` | `8/4B` | The TOUCH_HIT_TESTING_INPUT structure that holds the data for the touch contact area. |
 | 1 | `pProximityEval` | `const void*` | `in` | `8/4B` | The TOUCH_HIT_TESTING_PROXIMITY_EVALUATION structure that holds the score and adjusted touch-point data that the EvaluateProximityToPolygon or EvaluateProximityToRect function returns. |
 
 - **Returns:** If this function succeeds, it returns the score and adjustedPoint values from TOUCH_HIT_TESTING_PROXIMITY_EVALUATION as an LRESULT. To retrieve extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokePackTouchHitTestingProximityEvaluation(const TOUCH_HIT_TESTING_INPUT* pHitTestingInput, const void* pProximityEval);
+const auto res = CbNt::Layers::User32::InvokePackTouchHitTestingProximityEvaluation(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -20546,7 +20553,7 @@ Paints menu bar within the Win32 USER subsystem; delegates to `user32!AreUserMod
 | 5 | `flags3` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags3 behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePaintMenuBar(nullptr, nullptr, 0U, 0U, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -20570,7 +20577,7 @@ Paints monitor within the Win32 USER subsystem; delegates to `win32u!NtUserPaint
 | 2 | `monitorData` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying monitor data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePaintMonitor(nullptr, nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -20647,7 +20654,7 @@ Converts the physical coordinates of a point in a window to logical coordinates.
 | 1 | `point` | `POINT*` | `inout` | `8/4B` | Type: LPPOINT A pointer to a POINT structure that specifies the physical/screen coordinates to be converted. The new logical coordinates are copied into this structure if the function succeeds. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePhysicalToLogicalPoint(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20671,7 +20678,7 @@ Converts a point in a window from physical coordinates into logical coordinates,
 | 1 | `point` | `POINT*` | `inout` | `8/4B` | A pointer to a POINT structure that specifies the physical/screen coordinates to be converted. The new logical coordinates are copied into this structure if the function succeeds. |
 
 - **Returns:** Returns TRUE if successful, or FALSE otherwise.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePhysicalToLogicalPointForPerMonitorDPI(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20746,7 +20753,7 @@ Indicates to the system that a thread has made a request to terminate (quit). It
 | 0 | `nExitCode` | `std::int32_t` | `in` | `4/4B` | Type: int The application exit code. This value is used as the wParam parameter of the WM_QUIT message. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokePostQuitMessage(0); !res.has_value()) { /* handle load error */ }
 ```
@@ -20822,7 +20829,7 @@ The PrintWindow function copies a visual window into the specified device contex
 | 2 | `nFlags` | `std::uint32_t` | `in` | `4/4B` | The drawing options. It can be one of the following values. |
 
 - **Returns:** If the function succeeds, it returns a nonzero value. If the function fails, it returns zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePrintWindow(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20956,7 +20963,7 @@ Executes Win32 USER subsystem `private register ics proc` operation in `user32.d
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePrivateRegisterICSProc(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20978,7 +20985,7 @@ The PtInRect function determines whether the specified point lies within the spe
 | 1 | `pt` | `POINT` | `in` | `8/8B` | A POINT structure that contains the specified point. |
 
 - **Returns:** If the specified point lies within the rectangle, the return value is nonzero. If the specified point does not lie within the rectangle, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokePtInRect(nullptr, POINT{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -20996,7 +21003,7 @@ Queries bsdr window within the Win32 USER subsystem; delegates to `win32u!NtUser
 - **Signature:** `std::uintptr_t CBNT_WINAPI QueryBSDRWindow()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeQueryBSDRWindow();
 if (res.has_value()) { /* consume *res */ }
@@ -21046,7 +21053,7 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `query send message`
 | 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused1. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeQuerySendMessage(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21154,7 +21161,7 @@ Executes Win32 USER subsystem `rim enable monitor mapping for device` operation 
 | 2 | `unusedArg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused arg3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMEnableMonitorMappingForDevice(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21178,7 +21185,7 @@ Executes Win32 USER subsystem `rim free input buffer` operation in `user32.dll`;
 | 1 | `address` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing address storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMFreeInputBuffer(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21204,7 +21211,7 @@ Executes Win32 USER subsystem `rim get device preparsed data` operation in `user
 | 3 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMGetDevicePreparsedData(nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21228,7 +21235,7 @@ Executes Win32 USER subsystem `rim get device preparsed data lockfree` operation
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMGetDevicePreparsedDataLockfree(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21253,7 +21260,7 @@ Executes Win32 USER subsystem `rim get device properties` operation in `user32.d
 | 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMGetDeviceProperties(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21276,7 +21283,7 @@ Executes Win32 USER subsystem `rim get device properties lockfree` operation in 
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMGetDevicePropertiesLockfree(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21324,7 +21331,7 @@ Executes Win32 USER subsystem `rim get source process id` operation in `user32.d
 | 2 | `outputBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output buffer on output. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMGetSourceProcessId(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21346,7 +21353,7 @@ Executes Win32 USER subsystem `rim observe next input` operation in `user32.dll`
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMObserveNextInput(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21369,7 +21376,7 @@ Executes Win32 USER subsystem `rim on async pnp work notification` operation in 
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMOnAsyncPnpWorkNotification(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21392,7 +21399,7 @@ Executes Win32 USER subsystem `rim on pnp notification` operation in `user32.dll
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMOnPnpNotification(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21414,7 +21421,7 @@ Executes Win32 USER subsystem `rim on timer notification` operation in `user32.d
 | 0 | `rawInputManagerHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target raw input manager handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMOnTimerNotification(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21466,7 +21473,7 @@ Executes Win32 USER subsystem `rim read input` operation in `user32.dll`; delega
 | 6 | `reserved` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t inputTypeReadVal{};
 const auto res = CbNt::Layers::User32::InvokeRIMReadInput(nullptr, nullptr, 0U, nullptr, &inputTypeReadVal, nullptr, 0ULL);
@@ -21551,7 +21558,7 @@ Executes Win32 USER subsystem `rim remove input observer` operation in `user32.d
 | 0 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMRemoveInputObserver(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21621,7 +21628,7 @@ Executes Win32 USER subsystem `rim unregister for input` operation in `user32.dl
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRIMUnregisterForInput(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21670,7 +21677,7 @@ Raises lower shell window within the Win32 USER subsystem; delegates to `win32u!
 | 1 | `setWithOptions` | `std::uint8_t` | `in` | `1/1B` | Bitmask or mode selector (`std::uint8_t`) controlling set with options behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRaiseLowerShellWindow(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21694,7 +21701,7 @@ Retrieves a handle to the child window at the specified point. The search is res
 | 1 | `ptParentClientCoords` | `POINT` | `in` | `8/8B` | Type: POINT A POINT structure that defines the client coordinates of the point to be checked. |
 
 - **Returns:** Type: HWND The return value is a handle to the child window that contains the specified point.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRealChildWindowFromPoint(nullptr, POINT{});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -21769,7 +21776,7 @@ Retrieves a string that specifies the window type. In `user32.dll`, it accepts 3
 | 2 | `cchClassNameMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The length, in characters, of the buffer pointed to by the pszType parameter. |
 
 - **Returns:** Type: UINT If the function succeeds, the return value is the number of characters copied to the specified buffer. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t ptszClassNameBuf[64]{};
 const auto res = CbNt::Layers::User32::InvokeRealGetWindowClassW(nullptr, ptszClassNameBuf, 0U);
@@ -21791,7 +21798,7 @@ Executes Win32 USER subsystem `reason code needs bug id` operation in `user32.dl
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReasonCodeNeedsBugID(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21812,7 +21819,7 @@ Executes Win32 USER subsystem `reason code needs comment` operation in `user32.d
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReasonCodeNeedsComment(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21862,7 +21869,7 @@ The RedrawWindow function updates the specified rectangle or region in a window'
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | One or more redraw flags. This parameter can be used to invalidate or validate a window, control repainting, and control which windows are affected by RedrawWindow . |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRedrawWindow(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21886,7 +21893,7 @@ Registers bsdr window within the Win32 USER subsystem; delegates to `win32u!NtUs
 | 1 | `optionValue` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option value. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterBSDRWindow(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -21908,7 +21915,7 @@ Registers a window class for subsequent use in calls to the CreateWindow or Crea
 | 0 | `wndClass` | `const WNDCLASSA*` | `in` | `8/4B` | Type: const WNDCLASS* A pointer to a WNDCLASS structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
 
 - **Returns:** Type: ATOM If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterClassA(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -21976,7 +21983,7 @@ Registers a window class for subsequent use in calls to the CreateWindow or Crea
 | 0 | `wndClass` | `const WNDCLASSW*` | `in` | `8/4B` | Type: const WNDCLASS* A pointer to a WNDCLASS structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
 
 - **Returns:** Type: ATOM If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterClassW(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22045,7 +22052,7 @@ Registers cloaked notification within the Win32 USER subsystem; delegates to `wi
 | 1 | `fRegister` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying register. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterCloakedNotification(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22064,7 +22071,7 @@ Registers d manip hook within the Win32 USER subsystem; delegates to `win32u!NtU
 - **Signature:** `std::uintptr_t CBNT_WINAPI RegisterDManipHook()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterDManipHook();
 if (res.has_value()) { /* consume *res */ }
@@ -22137,7 +22144,7 @@ Registers error reporting dialog within the Win32 USER subsystem; delegates to `
 | 1 | `parameter` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterErrorReportingDialog(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22160,7 +22167,7 @@ Registers for custom dock targets within the Win32 USER subsystem; delegates to 
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterForCustomDockTargets(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22183,7 +22190,7 @@ Registers for tooltip dismiss notification within the Win32 USER subsystem; dele
 | 1 | `tdFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling td flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterForTooltipDismissNotification(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22207,7 +22214,7 @@ Registers frost window within the Win32 USER subsystem; delegates to `win32u!NtU
 | 1 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterFrostWindow(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22231,7 +22238,7 @@ Registers ghost window within the Win32 USER subsystem; delegates to `win32u!NtU
 | 1 | `hung` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hung. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterGhostWindow(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22257,7 +22264,7 @@ Defines a system-wide hot key. In `user32.dll`, it accepts 4 parameter(s) (`hWnd
 | 3 | `vk` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The virtual-key code of the hot key. See Virtual Key Codes . |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterHotKey(nullptr, 0, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22281,7 +22288,7 @@ Registers logon process within the Win32 USER subsystem; delegates to `win32u!Nt
 | 1 | `luidConnect` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing luid connect storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterLogonProcess(0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22328,7 +22335,7 @@ Registers a window to process the WM_POINTERDEVICECHANGE , WM_POINTERDEVICEINRAN
 | 1 | `notifyRange` | `std::int32_t` | `in` | `4/4B` | If set to TRUE, process the WM_POINTERDEVICEINRANGE and WM_POINTERDEVICEOUTOFRANGE messages. If set to FALSE, these messages aren't processed. |
 
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterPointerDeviceNotifications(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22449,7 +22456,7 @@ Registers services process within the Win32 USER subsystem; delegates to `win32u
 | 0 | `servicesProcessContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying services process context. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterServicesProcess(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22472,7 +22479,7 @@ Registers session port within the Win32 USER subsystem; delegates to `win32u!NtU
 | 0 | `portHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target port handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterSessionPort(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22495,7 +22502,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to register for Shell hook messages. |
 
 - **Returns:** Type: BOOL TRUE if the function succeeds; otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterShellHookWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22543,7 +22550,7 @@ Registers system thread within the Win32 USER subsystem; delegates to `win32u!Nt
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterSystemThread(0U, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -22565,7 +22572,7 @@ Registers tasklist within the Win32 USER subsystem; delegates to `win32u!NtUserR
 | 0 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterTasklist(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22589,7 +22596,7 @@ Registers a window to process the WM_TOUCHHITTESTING notification. In `user32.dl
 | 1 | `value` | `std::uint32_t` | `in` | `4/4B` | One of the following values: TOUCH_HIT_TESTING_CLIENT : Send WM_TOUCHHITTESTING messages to the target window. |
 
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterTouchHitTestingWindow(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22613,7 +22620,7 @@ Registers a window as being touch-capable. In `user32.dll`, it accepts 2 paramet
 | 1 | `ulFlags` | `std::uint32_t` | `in, opt` | `4/4B` | A set of bit flags that specify optional modifications. This field may contain 0 or one of the following values. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterTouchWindow(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22658,7 +22665,7 @@ Registers touchpad capable window within the Win32 USER subsystem; delegates to 
 | 1 | `fEnable` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying enable. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterTouchpadCapableWindow(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22681,7 +22688,7 @@ Registers user api hook within the Win32 USER subsystem; delegates to `ntdll!Rtl
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRegisterUserApiHook(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -22746,7 +22753,7 @@ Releases the mouse capture from a window in the current thread and restores norm
 - **Signature:** `std::int32_t CBNT_WINAPI ReleaseCapture()`
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReleaseCapture();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22770,7 +22777,7 @@ The ReleaseDC function releases a device context (DC), freeing it for use by oth
 | 1 | `hDC` | `HDC` | `in` | `8/4B` | A handle to the DC to be released. |
 
 - **Returns:** The return value indicates whether the DC was released. If the DC was released, the return value is 1. If the DC was not released, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReleaseDC(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22788,7 +22795,7 @@ Releases dwm hit test waiters within the Win32 USER subsystem; delegates to `win
 - **Signature:** `std::uintptr_t CBNT_WINAPI ReleaseDwmHitTestWaiters()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReleaseDwmHitTestWaiters();
 if (res.has_value()) { /* consume *res */ }
@@ -22811,7 +22818,7 @@ Removes the given window from the system-maintained clipboard format listener li
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to remove from the clipboard format listener list. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, FALSE otherwise. Call GetLastError for additional details.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRemoveClipboardFormatListener(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22834,7 +22841,7 @@ Removes injection device within the Win32 USER subsystem; delegates to `win32u!N
 | 0 | `objectHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRemoveInjectionDevice(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -22859,7 +22866,7 @@ Deletes a menu item or detaches a submenu from the specified menu. If the menu i
 | 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uPosition parameter is interpreted. This parameter must be one of the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRemoveMenu(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -22883,7 +22890,7 @@ Removes an entry from the property list of the specified window. The specified c
 | 1 | `string` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated character string or an atom that identifies a string. |
 
 - **Returns:** Type: HANDLE The return value identifies the specified data. If the data cannot be found in the specified property list, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRemovePropA(nullptr, "");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -22907,7 +22914,7 @@ Removes an entry from the property list of the specified window. The specified c
 | 1 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated character string or an atom that identifies a string. |
 
 - **Returns:** Type: HANDLE The return value identifies the specified data. If the data cannot be found in the specified property list, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRemovePropW(nullptr, L"");
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -22930,7 +22937,7 @@ Removes thread tsf event awareness within the Win32 USER subsystem; delegates to
 | 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeRemoveThreadTSFEventAwareness(0);
 if (res.has_value()) { /* consume *res */ }
@@ -22975,7 +22982,7 @@ Replies to a message sent from another thread by the SendMessage function.
 | 0 | `lResult` | `std::intptr_t` | `in` | `8/4B` | Type: LRESULT The result of the message processing. The possible values are based on the message sent. |
 
 - **Returns:** Type: BOOL If the calling thread was processing a message sent from another thread or process, the return value is nonzero. If the calling thread was not processing a message sent from another thread or process, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReplyMessage(0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23002,7 +23009,7 @@ Reports inertia within the Win32 USER subsystem; delegates to `win32u!NtUserRepo
 | 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReportInertia(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -23025,7 +23032,7 @@ Reports window content inertia within the Win32 USER subsystem; delegates to `wi
 | 1 | `bStartInertia` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying start inertia. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeReportWindowContentInertia(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23121,7 +23128,7 @@ Executes Service Control Manager `roll children` operation in `user32.dll`; dele
 | 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeScrollChildren(nullptr, 0, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -23149,7 +23156,7 @@ The ScrollDC function scrolls a rectangle of bits horizontally and vertically.
 | 6 | `update` | `RECT*` | `out` | `8/4B` | Type: LPRECT Pointer to a RECT structure that receives the coordinates of the rectangle bounding the scrolling update region. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeScrollDC(nullptr, 0, 0, nullptr, nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23176,7 +23183,7 @@ The ScrollWindow function scrolls the contents of the specified window's client 
 | 4 | `clipRect` | `const RECT*` | `in` | `8/4B` | Type: const RECT * Pointer to the RECT structure containing the coordinates of the clipping rectangle. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeScrollWindow(nullptr, 0, 0, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23206,7 +23213,7 @@ The ScrollWindowEx function scrolls the contents of the specified window's clien
 | 7 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies flags that control scrolling. This parameter can be a combination of the following values. |
 
 - **Returns:** Type: int If the function succeeds, the return value is SIMPLEREGION (rectangular invalidated region), COMPLEXREGION (nonrectangular invalidated region; overlapping rectangles), or NULLREGION (no invalidated region).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeScrollWindowEx(nullptr, 0, 0, nullptr, nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23281,7 +23288,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `aram` | `std::intptr_t` | `in` | `8/4B` | A DWORD value in which the low-order word specifies a handle to the global memory that contains an IMESTRUCT structure. |
 
 - **Returns:** The result of processing of the subfunction. If the result is not success, one of the following error codes is stored into the wParam of the IMESTRUCT structure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendIMEMessageExA(nullptr, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -23302,7 +23309,7 @@ if (res.has_value()) { /* consume *res */ }
 | 1 | `aram` | `std::intptr_t` | `in` | `8/4B` | A DWORD value in which the low-order word specifies a handle to the global memory that contains an IMESTRUCT structure. |
 
 - **Returns:** The result of processing of the subfunction. If the result is not success, one of the following error codes is stored into the wParam of the IMESTRUCT structure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendIMEMessageExW(nullptr, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -23323,13 +23330,13 @@ Synthesizes keystrokes, mouse motions, and button clicks. In `user32.dll`, it ac
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `cInputs` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of structures in the pInputs array. |
-| 1 | `pInputs` | `void*` | `in` | `8/4B` | Type: LPINPUT An array of INPUT structures. Each structure represents an event to be inserted into the keyboard or mouse input stream. |
+| 1 | `pInputs` | `INPUT*` | `in` | `8/4B` | Type: LPINPUT An array of INPUT structures. Each structure represents an event to be inserted into the keyboard or mouse input stream. |
 | 2 | `cbSize` | `std::int32_t` | `in` | `4/4B` | Type: int The size, in bytes, of an INPUT structure. If cbSize is not the size of an INPUT structure, the function fails. |
 
 - **Returns:** Type: UINT The function returns the number of events that it successfully inserted into the keyboard or mouse input stream.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSendInput(std::uint32_t cInputs, INPUT* pInputs, std::int32_t cbSize);
+const auto res = CbNt::Layers::User32::InvokeSendInput(0U, nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -23380,7 +23387,7 @@ Sends the specified message to a window or windows. It calls the window procedur
 | 5 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR An application-defined value to be sent to the callback function pointed to by the lpCallBack parameter. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendMessageCallbackA(nullptr, 0U, 0ULL, 0LL, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23408,7 +23415,7 @@ Sends the specified message to a window or windows. It calls the window procedur
 | 5 | `dwData` | `std::uintptr_t` | `in` | `8/4B` | Type: ULONG_PTR An application-defined value to be sent to the callback function pointed to by the lpCallBack parameter. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendMessageCallbackW(nullptr, 0U, 0ULL, 0LL, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23519,7 +23526,7 @@ Sends the specified message to a window or windows. If the window was created by
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendNotifyMessageA(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23545,7 +23552,7 @@ Sends the specified message to a window or windows. If the window was created by
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSendNotifyMessageW(nullptr, 0U, 0ULL, 0LL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23568,7 +23575,7 @@ Activates a window. The window must be attached to the calling thread's message 
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the top-level window to be activated. |
 
 - **Returns:** Type: HWND If the function succeeds, the return value is the handle to the window that was previously active. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetActiveWindow(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -23592,7 +23599,7 @@ Executes Security Reference Monitor `t additional foreground boost processes` op
 | 2 | `processHandleArray` | `HANDLE*` | `inout` | `8/4B` | Pointer (`HANDLE*`) referencing process handle array storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 HANDLE processHandleArrayVal{};
 const auto res = CbNt::Layers::User32::InvokeSetAdditionalForegroundBoostProcesses(nullptr, 0U, &processHandleArrayVal);
@@ -23616,7 +23623,7 @@ Sets the mouse capture to the specified window belonging to the current thread. 
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window in the current thread that is to capture the mouse. |
 
 - **Returns:** Type: HWND The return value is a handle to the window that had previously captured the mouse. If there is no such window, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCapture(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -23639,7 +23646,7 @@ Sets the caret blink time to the specified number of milliseconds. The blink tim
 | 0 | `uMSeconds` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The new blink time, in milliseconds. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCaretBlinkTime(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23663,7 +23670,7 @@ Moves the caret to the specified coordinates. If the window that owns the caret 
 | 1 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The new y-coordinate of the caret. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCaretPos(0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23687,7 +23694,7 @@ Replaces the specified 32-bit ( long ) value at the specified offset into the ex
 | 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | Type: LONG The replacement value. |
 
 - **Returns:** Type: DWORD If the function succeeds, the return value is the previous value of the specified 32-bit integer. If the value was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetClassLongA(nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -23762,7 +23769,7 @@ Replaces the specified 32-bit ( long ) value at the specified offset into the ex
 | 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | Type: LONG The replacement value. |
 
 - **Returns:** Type: DWORD If the function succeeds, the return value is the previous value of the specified 32-bit integer. If the value was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetClassLongW(nullptr, 0, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -23786,7 +23793,7 @@ Replaces the 16-bit ( WORD ) value at the specified offset into the extra class 
 | 2 | `wNewWord` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The replacement value. |
 
 - **Returns:** Type: WORD If the function succeeds, the return value is the previous value of the specified 16-bit integer. If the value was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetClassWord(nullptr, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23834,7 +23841,7 @@ Adds the specified window to the chain of clipboard viewers. Clipboard viewer wi
 | 0 | `hWndNewViewer` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be added to the clipboard chain. |
 
 - **Returns:** Type: HWND If the function succeeds, the return value identifies the next window in the clipboard viewer chain. If an error occurs or there are no other windows in the clipboard viewer chain, the return value is NULL. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetClipboardViewer(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -23861,7 +23868,7 @@ Creates a timer with the specified time-out value and coalescing tolerance delay
 | 4 | `uToleranceDelay` | `std::uint32_t` | `in` | `4/4B` | Type: ULONG It can be one of the following values: |
 
 - **Returns:** Type: UINT_PTR If the function succeeds and the hWnd parameter is NULL , the return value is an integer identifying the new timer.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCoalescableTimer(nullptr, 0ULL, 0U, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -23884,7 +23891,7 @@ Executes Security Reference Monitor `t core window` operation in `user32.dll`; d
 | 1 | `windowsNetworkingNetworkOperatorsUiccAppKind` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing windows networking network operators uicc app kind storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCoreWindow(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23908,7 +23915,7 @@ Executes Security Reference Monitor `t covered window states` operation in `user
 | 2 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCoveredWindowStates(nullptr, nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23931,7 +23938,7 @@ Sets the cursor shape. In `user32.dll`, it accepts 1 parameter(s) (`hCursor`); t
 | 0 | `hCursor` | `HCURSOR` | `in, opt` | `8/4B` | Type: HCURSOR A handle to the cursor. The cursor must have been created by either the CreateCursor or the CreateIconIndirect function, or loaded by either the LoadCursor or the LoadImage function. |
 
 - **Returns:** Type: HCURSOR The return value is the handle to the previous cursor, if there was one. If there was no previous cursor, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCursor(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -23952,7 +23959,7 @@ Build 26340 `Security Reference Monitor` constant-return stub for `t cursor cont
 | 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCursorContents(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23976,7 +23983,7 @@ Moves the cursor to the specified screen coordinates. If the new coordinates are
 | 1 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The new y-coordinate of the cursor, in screen coordinates. |
 
 - **Returns:** Type: BOOL Returns nonzero if successful or zero otherwise. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetCursorPos(0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -23996,7 +24003,7 @@ Executes Security Reference Monitor `t debug error level` operation in `user32.d
 | 0 | `dwLevel` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying level. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeSetDebugErrorLevel(0U); !res.has_value()) { /* handle load error */ }
 ```
@@ -24017,7 +24024,7 @@ Executes Security Reference Monitor `t desk wallpaper` operation in `user32.dll`
 | 0 | `pvParam` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pv param storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetDeskWallpaper(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24040,7 +24047,7 @@ Executes Security Reference Monitor `t desktop color transform` operation in `us
 | 0 | `desktopHandle` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying desktop handle input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetDesktopColorTransform(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24112,7 +24119,7 @@ Sets the screen auto-rotation preferences for the current process. In `user32.dl
 | 0 | `orientation` | `std::uint32_t` | `in` | `4/4B` | Pointer to a location in memory with the screen orientation preferences to set for the calling process. |
 
 - **Returns:** TRUE if the method succeeds, otherwise FALSE. See GetDisplayAutoRotationPreferences for an example of using this function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetDisplayAutoRotationPreferences(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24237,7 +24244,7 @@ Sets the double-click time for the mouse. A double-click is a series of two clic
 | 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of milliseconds that may occur between the first and second clicks of a double-click. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetDoubleClickTime(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24308,7 +24315,7 @@ Executes Security Reference Monitor `t foreground redirection for activation obj
 | 1 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetForegroundRedirectionForActivationObject(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24331,7 +24338,7 @@ Brings the thread that created the specified window into the foreground and acti
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that should be activated and brought to the foreground. |
 
 - **Returns:** Type: BOOL If the window was brought to the foreground, the return value is nonzero. If the window was not brought to the foreground, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetForegroundWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24355,7 +24362,7 @@ Executes Security Reference Monitor `t fullscreen magnifier offsets dwm updated`
 | 2 | `parameter3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter3. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetFullscreenMagnifierOffsetsDWMUpdated(0ULL, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24382,7 +24389,7 @@ Configures the messages that are sent from a window for Windows Touch gestures.
 | 4 | `cbSize` | `std::uint32_t` | `in` | `4/4B` | The size of the gesture configuration ( GESTURECONFIG ) structure. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetGestureConfig(nullptr, 0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24407,7 +24414,7 @@ Executes Security Reference Monitor `t internal window pos` operation in `user32
 | 3 | `internalWindowPosData2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying internal window pos data2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetInternalWindowPos(nullptr, 0U, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24430,7 +24437,7 @@ Copies an array of keyboard key states into the calling thread's keyboard input-
 | 0 | `keyState` | `std::uint8_t*` | `in` | `8/4B` | Type: LPBYTE A pointer to a 256-byte array that contains keyboard key states. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetKeyboardState(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24479,7 +24486,7 @@ Sets the opacity and transparency color key of a layered window. In `user32.dll`
 | 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD An action to be taken. This parameter can be one or more of the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetLayeredWindowAttributes(nullptr, 0U, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24549,7 +24556,7 @@ Executes Security Reference Monitor `t magnification desktop magnifier offsets d
 | 0 | `offsets` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying offsets input data. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMagnificationDesktopMagnifierOffsetsDWMUpdated(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24694,7 +24701,7 @@ Assigns a new menu to the specified window. In `user32.dll`, it accepts 2 parame
 | 1 | `hMenu` | `HMENU` | `in, opt` | `8/4B` | Type: HMENU A handle to the new menu. If this parameter is NULL , the window's current menu is removed. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMenu(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24718,7 +24725,7 @@ Associates a Help context identifier with a menu. In `user32.dll`, it accepts 2 
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The help context identifier. |
 
 - **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMenuContextHelpId(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24743,7 +24750,7 @@ Sets the default menu item for the specified menu. In `user32.dll`, it accepts 3
 | 2 | `fByPos` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The meaning of uItem . If this parameter is FALSE , uItem is a menu item identifier. Otherwise, it is a menu item position. See About Menus for more information. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMenuDefaultItem(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24767,7 +24774,7 @@ Sets information for a specified menu. In `user32.dll`, it accepts 2 parameter(s
 | 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Type: LPCMENUINFO A pointer to a MENUINFO structure for the menu. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMenuInfo(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24793,7 +24800,7 @@ Associates the specified bitmap with a menu item. Whether the menu item is selec
 | 4 | `hBitmapChecked` | `HBITMAP` | `in, opt` | `8/4B` | Type: HBITMAP A handle to the bitmap displayed when the menu item is selected. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMenuItemBitmaps(nullptr, 0U, 0U, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24818,7 +24825,7 @@ Changes information about a menu item. In `user32.dll`, it accepts 4 parameter(s
 | 3 | `mii` | `const MENUITEMINFOA*` | `in` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the menu item and specifies which menu item attributes to change. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMenuItemInfoA(nullptr, 0U, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24843,7 +24850,7 @@ Changes information about a menu item. In `user32.dll`, it accepts 4 parameter(s
 | 3 | `mii` | `const MENUITEMINFOW*` | `in` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the menu item and specifies which menu item attributes to change. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMenuItemInfoW(nullptr, 0U, 0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24866,7 +24873,7 @@ Sets the extra message information for the current thread. Extra message informa
 | 0 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The value to be associated with the current thread. |
 
 - **Returns:** Type: LPARAM The return value is the previous value associated with the current thread.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMessageExtraInfo(0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -24886,7 +24893,7 @@ Build 26340 `Security Reference Monitor` constant-return stub for `t message que
 | 0 | `cMessagesMax` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying c messages max. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMessageQueue(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24910,7 +24917,7 @@ Executes Security Reference Monitor `t mirror rendering` operation in `user32.dl
 | 1 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetMirrorRendering(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24958,7 +24965,7 @@ Sets the position of the cursor in physical coordinates. In `user32.dll`, it acc
 | 1 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The new y-coordinate of the cursor, in physical coordinates. |
 
 - **Returns:** Type: BOOL TRUE if successful; otherwise FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetPhysicalCursorPos(0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -24983,7 +24990,7 @@ Executes Security Reference Monitor `t pointer device input space` operation in 
 | 2 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetPointerDeviceInputSpace(nullptr, nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -25025,7 +25032,7 @@ Changes the default layout when windows are created with no parent or owner only
 | 0 | `dwDefaultLayout` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The default process layout. This parameter can be 0 or the following value. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetProcessDefaultLayout(0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25095,7 +25102,7 @@ Executes Security Reference Monitor `t process launch foreground policy` operati
 | 1 | `flags` | `std::uintptr_t` | `in` | `8/4B` | Bitmask or mode selector (`std::uintptr_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetProcessLaunchForegroundPolicy(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25140,7 +25147,7 @@ Assigns the specified window station to the calling process. This enables the pr
 | 0 | `hWinSta` | `HWINSTA` | `in` | `8/4B` | A handle to the window station. This can be a handle returned by the CreateWindowStation , OpenWindowStation , or GetProcessWindowStation function. This window station must be associated with the current session. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetProcessWindowStation(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25163,7 +25170,7 @@ Executes Security Reference Monitor `t progman window` operation in `user32.dll`
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetProgmanWindow(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -25238,7 +25245,7 @@ The SetRect function sets the coordinates of the specified rectangle. This is eq
 | 4 | `yBottom` | `std::int32_t` | `in` | `4/4B` | Specifies the y-coordinate of the rectangle's lower-right corner. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetRect(nullptr, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25259,7 +25266,7 @@ The SetRectEmpty function creates an empty rectangle in which all coordinates ar
 | 0 | `rect` | `RECT*` | `out` | `8/4B` | Pointer to the RECT structure that contains the coordinates of the rectangle. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetRectEmpty(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25285,7 +25292,7 @@ The SetScrollInfo function sets the parameters of a scroll bar, including the mi
 | 3 | `redraw` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Specifies whether the scroll bar is redrawn to reflect the changes to the scroll bar. If this parameter is TRUE , the scroll bar is redrawn, otherwise, it is not redrawn. |
 
 - **Returns:** Type: int The return value is the current position of the scroll box.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetScrollInfo(nullptr, 0, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25311,7 +25318,7 @@ The SetScrollPos function sets the position of the scroll box (thumb) in the spe
 | 3 | `bRedraw` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Specifies whether the scroll bar is redrawn to reflect the new scroll box position. If this parameter is TRUE , the scroll bar is redrawn. If it is FALSE , the scroll bar is not redrawn. |
 
 - **Returns:** Type: int If the function succeeds, the return value is the previous position of the scroll box. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetScrollPos(nullptr, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25361,7 +25368,7 @@ Executes Security Reference Monitor `t shell change notify window` operation in 
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetShellChangeNotifyWindow(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -25384,7 +25391,7 @@ Executes Security Reference Monitor `t shell window` operation in `user32.dll`; 
 | 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetShellWindow(0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -25407,7 +25414,7 @@ Executes Security Reference Monitor `t shell window ex` operation in `user32.dll
 | 1 | `unusedArg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying unused arg2. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetShellWindowEx(nullptr, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25479,7 +25486,7 @@ Enables an application to customize the system cursors. It replaces the contents
 | 1 | `id` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The system cursor to replace with the contents of hcur . This parameter can be one of the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetSystemCursor(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25502,7 +25509,7 @@ Executes Security Reference Monitor `t system menu` operation in `user32.dll`; d
 | 1 | `menuHandle` | `HMENU` | `in` | `8/4B` | Handle (`HMENU`) identifying the target menu handle. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetSystemMenu(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25525,7 +25532,7 @@ Executes Security Reference Monitor `t taskman window` operation in `user32.dll`
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetTaskmanWindow(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -25570,7 +25577,7 @@ Assigns the specified desktop to the calling thread. All subsequent operations o
 | 0 | `hDesktop` | `HDESK` | `in` | `8/4B` | A handle to the desktop to be assigned to the calling thread. This handle is returned by the CreateDesktop , GetThreadDesktop , OpenDesktop , or OpenInputDesktop function. This desktop must be associated with the current window station for the process. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetThreadDesktop(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25639,7 +25646,7 @@ Executes Security Reference Monitor `t thread input blocked` operation in `user3
 | 1 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetThreadInputBlocked(0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25665,7 +25672,7 @@ Creates a timer with the specified time-out value. In `user32.dll`, it accepts 4
 | 3 | `timerFunc` | `void*` | `in, opt` | `8/4B` | Type: TIMERPROC A pointer to the function to be notified when the time-out value elapses. |
 
 - **Returns:** Type: UINT_PTR If the function succeeds and the hWnd parameter is NULL , the return value is an integer identifying the new timer.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetTimer(nullptr, 0ULL, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -25691,7 +25698,7 @@ Executes Security Reference Monitor `t user object capability` operation in `use
 | 3 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetUserObjectCapability(nullptr, 0U, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25824,7 +25831,7 @@ Executes Security Reference Monitor `t window band` operation in `user32.dll`; d
 | 2 | `zbid` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying zbid. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowBand(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25901,7 +25908,7 @@ Associates a Help context identifier with the specified window. In `user32.dll`,
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The Help context identifier. |
 
 - **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowContextHelpId(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25925,7 +25932,7 @@ Specifies where the content of the window can be displayed. In `user32.dll`, it 
 | 1 | `dwAffinity` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The display affinity setting that specifies where the content of the window can be displayed. This parameter can be one of the following values. |
 
 - **Returns:** Type: BOOL If the function succeeds, it returns TRUE ; otherwise, it returns FALSE when, for example, the function call is made on a non top-level window. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowDisplayAffinity(nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25952,7 +25959,7 @@ Sets the feedback configuration for a window. In `user32.dll`, it accepts 5 para
 | 4 | `configuration` | `const void*` | `in, opt` | `8/4B` | The configuration data. Must be BOOL or NULL if the feedback setting is being reset. |
 
 - **Returns:** Returns TRUE if successful; otherwise, returns FALSE.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowFeedbackSetting(nullptr, 0U, 0U, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -25976,7 +25983,7 @@ Changes an attribute of the specified window. The function also sets the 32-bit 
 | 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | Type: LONG The replacement value. |
 
 - **Returns:** Type: LONG If the function succeeds, the return value is the previous value of the specified 32-bit integer.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowLongA(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26000,7 +26007,7 @@ Changes an attribute of the specified window. The function also sets a value at 
 | 2 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | Type: LONG_PTR The replacement value. |
 
 - **Returns:** Type: LONG_PTR If the function succeeds, the return value is the previous value of the specified offset.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowLongPtrA(nullptr, 0, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -26024,7 +26031,7 @@ Changes an attribute of the specified window. The function also sets a value at 
 | 2 | `dwNewLong` | `std::intptr_t` | `in` | `8/4B` | Type: LONG_PTR The replacement value. |
 
 - **Returns:** Type: LONG_PTR If the function succeeds, the return value is the previous value of the specified offset.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowLongPtrW(nullptr, 0, 0LL);
 if (res.has_value()) { /* consume *res */ }
@@ -26074,7 +26081,7 @@ Executes Security Reference Monitor `t window message capability` operation in `
 | 3 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowMessageCapability(nullptr, 0U, 0ULL, 0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26098,7 +26105,7 @@ Sets the show state and the restored, minimized, and maximized positions of the 
 | 1 | `windowPlacement` | `const WINDOWPLACEMENT*` | `in` | `8/4B` | Type: const WINDOWPLACEMENT * A pointer to a WINDOWPLACEMENT structure that specifies the new show state and window positions. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowPlacement(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26152,7 +26159,7 @@ The SetWindowRgn function sets the window region of a window. The window region 
 | 2 | `bRedraw` | `std::int32_t` | `in` | `4/4B` | Specifies whether the system redraws the window after setting the window region. If bRedraw is TRUE , the system does so; otherwise, it does not. Typically, you set bRedraw to TRUE if the window is visible. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowRgn(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26176,7 +26183,7 @@ Executes Security Reference Monitor `t window rgn ex` operation in `user32.dll`;
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowRgnEx(nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26202,7 +26209,7 @@ Executes Security Reference Monitor `t window station user` operation in `user32
 | 3 | `userSidLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of user sid length. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowStationUser(nullptr, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26225,7 +26232,7 @@ Changes the text of the specified window's title bar (if it has one). If the spe
 | 1 | `string` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The new title or control text. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowTextA(nullptr, "");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26248,7 +26255,7 @@ Changes the text of the specified window's title bar (if it has one). If the spe
 | 1 | `string` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR The new title or control text. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowTextW(nullptr, L"");
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26273,7 +26280,7 @@ Executes Security Reference Monitor `t window word` operation in `user32.dll`; d
 | 2 | `wNewWord` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying new word. |
 
 - **Returns:** Returns `std::uint16_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowWord(nullptr, 0, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26296,7 +26303,7 @@ Executes Security Reference Monitor `t windows hook a` operation in `user32.dll`
 | 1 | `pfnFilterProc` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing filter proc storage. |
 
 - **Returns:** Returns `HHOOK`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowsHookA(0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26398,7 +26405,7 @@ Executes Security Reference Monitor `t windows hook w` operation in `user32.dll`
 | 1 | `pfnFilterProc` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing filter proc storage. |
 
 - **Returns:** Returns `HHOOK`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSetWindowsHookW(0, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26422,7 +26429,7 @@ Executes Win32 USER subsystem `shell foreground boost process` operation in `use
 | 1 | `windowHandle` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle. |
 
 - **Returns:** `HWND`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShellForegroundBoostProcess(nullptr, nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -26447,7 +26454,7 @@ Executes Win32 USER subsystem `shell handwriting delegate input` operation in `u
 | 2 | `parameter2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying parameter2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShellHandwritingDelegateInput(0ULL, 0ULL, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -26471,7 +26478,7 @@ Executes Win32 USER subsystem `shell handwriting handle delegated input` operati
 | 1 | `hdioption` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying hdioption. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShellHandwritingHandleDelegatedInput(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26495,7 +26502,7 @@ Executes Win32 USER subsystem `shell handwriting undelegate input` operation in 
 | 1 | `hdioption` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying hdioption. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShellHandwritingUndelegateInput(0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26519,7 +26526,7 @@ Executes Win32 USER subsystem `shell migrate window` operation in `user32.dll`; 
 | 2 | `value` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShellMigrateWindow(nullptr, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26546,7 +26553,7 @@ Executes Win32 USER subsystem `shell register hot key` operation in `user32.dll`
 | 4 | `windowHandle2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window handle2. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShellRegisterHotKey(nullptr, 0, 0U, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -26574,7 +26581,7 @@ Executes Win32 USER subsystem `shell set window pos` operation in `user32.dll`; 
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShellSetWindowPos(nullptr, nullptr, 0ULL, 0U, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26597,7 +26604,7 @@ Makes the caret visible on the screen at the caret's current position. When the 
 | 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window that owns the caret. If this parameter is NULL , ShowCaret searches the current task for the window that owns the caret. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowCaret(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26620,7 +26627,7 @@ Displays or hides the cursor. In `user32.dll`, it accepts 1 parameter(s) (`bShow
 | 0 | `bShow` | `std::int32_t` | `in` | `4/4B` | Type: BOOL If bShow is TRUE , the display count is incremented by one. If bShow is FALSE , the display count is decremented by one. |
 
 - **Returns:** Type: int The return value specifies the new display counter.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowCursor(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26644,7 +26651,7 @@ Shows or hides all pop-up windows owned by the specified window. In `user32.dll`
 | 1 | `fShow` | `std::int32_t` | `in` | `4/4B` | Type: BOOL If this parameter is TRUE , all hidden pop-up windows are shown. If this parameter is FALSE , all visible pop-up windows are hidden. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowOwnedPopups(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26669,7 +26676,7 @@ The ShowScrollBar function shows or hides the specified scroll bar. In `user32.d
 | 2 | `bShow` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Specifies whether the scroll bar is shown or hidden. If this parameter is TRUE , the scroll bar is shown; otherwise, it is hidden. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowScrollBar(nullptr, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26691,7 +26698,7 @@ Shows start glass within the Win32 USER subsystem; delegates to `win32u!NtUserSh
 | 0 | `timeout` | `std::uint32_t` | `in, opt` | `4/4B` | Optional pointer/value specifying the timeout interval (NT relative timeouts use negative 100-nanosecond units; null waits indefinitely). |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowStartGlass(0U);
 if (res.has_value()) { /* consume *res */ }
@@ -26714,7 +26721,7 @@ Shows system cursor within the Win32 USER subsystem; delegates to `win32u!NtUser
 | 0 | `systemCursorContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying system cursor context. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowSystemCursor(0ULL);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26738,7 +26745,7 @@ Sets the specified window's show state. In `user32.dll`, it accepts 2 parameter(
 | 1 | `nCmdShow` | `std::int32_t` | `in` | `4/4B` | Type: int Controls how the window is to be shown. This parameter is ignored the first time an application calls ShowWindow , if the program that launched the application provides a STARTUPINFO structure. |
 
 - **Returns:** Type: BOOL If the window was previously visible, the return value is nonzero. If the window was previously hidden, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowWindow(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26762,7 +26769,7 @@ Sets the show state of a window without waiting for the operation to complete.
 | 1 | `nCmdShow` | `std::int32_t` | `in` | `4/4B` | Type: int Controls how the window is to be shown. For a list of possible values, see the description of the ShowWindow function. |
 
 - **Returns:** Type: BOOL If the operation was successfully started, the return value is nonzero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeShowWindowAsync(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26919,7 +26926,7 @@ Triggers a visual signal to indicate that a sound is playing. In `user32.dll`, i
 - **Signature:** `std::int32_t CBNT_WINAPI SoundSentry()`
 
 - **Returns:** Type: BOOL This function returns one of the following values.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSoundSentry();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26942,7 +26949,7 @@ The SubtractRect function determines the coordinates of a rectangle formed by su
 | 2 | `src2` | `const RECT*` | `in` | `8/4B` | A pointer to a RECT structure that the function subtracts from the rectangle pointed to by lprcSrc1 . |
 
 - **Returns:** If the resulting rectangle is empty, the return value is zero. If the resulting rectangle is not empty, the return value is nonzero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSubtractRect(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -26966,7 +26973,7 @@ Executes Win32 USER subsystem `suppress window display change` operation in `use
 | 1 | `enabled` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying enabled. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSuppressWindowDisplayChange(nullptr, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -26988,7 +26995,7 @@ Reverses or restores the meaning of the left and right mouse buttons.
 | 0 | `fSwap` | `std::int32_t` | `in` | `4/4B` | Type: BOOL If this parameter is TRUE , the left button generates right-button messages and the right button generates left-button messages. If this parameter is FALSE , the buttons are restored to their original meanings. |
 
 - **Returns:** Type: BOOL If the meaning of the mouse buttons was reversed previously, before the function was called, the return value is nonzero. If the meaning of the mouse buttons was not reversed, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSwapMouseButton(0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27011,7 +27018,7 @@ Makes the specified desktop visible and activates it. This enables the desktop t
 | 0 | `hDesktop` | `HDESK` | `in` | `8/4B` | A handle to the desktop. This handle is returned by the CreateDesktop and OpenDesktop functions. This desktop must be associated with the current window station for the process. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSwitchDesktop(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27035,7 +27042,7 @@ Switches desktop with fade within the Win32 USER subsystem; delegates to `win32u
 | 2 | `fadeTime` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying fade time. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSwitchDesktopWithFade(nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27059,7 +27066,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 | 1 | `fUnknown` | `std::int32_t` | `in` | `4/4B` | Type: BOOL A TRUE for this parameter indicates that the window is being switched to using the Alt/Ctl+Tab key sequence. This parameter should be FALSE otherwise. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeSwitchToThisWindow(nullptr, 0); !res.has_value()) { /* handle load error */ }
 ```
@@ -27084,7 +27091,7 @@ Retrieves or sets the value of one of the system-wide parameters. This function 
 | 3 | `fWinIni` | `std::uint32_t` | `in` | `4/4B` | Type: UINT If a system parameter is being set, specifies whether the user profile is to be updated, and if so, whether the WM_SETTINGCHANGE message is to be broadcast to all top-level windows to notify them of the change. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSystemParametersInfoA(0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27111,7 +27118,7 @@ Retrieves the value of one of the system-wide parameters, taking into account th
 | 4 | `dpi` | `std::uint32_t` | `in` | `4/4B` | The DPI to use for scaling the metric. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSystemParametersInfoForDpi(0U, 0U, nullptr, 0U, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27137,7 +27144,7 @@ Retrieves or sets the value of one of the system-wide parameters. This function 
 | 3 | `fWinIni` | `std::uint32_t` | `in` | `4/4B` | Type: UINT If a system parameter is being set, specifies whether the user profile is to be updated, and if so, whether the WM_SETTINGCHANGE message is to be broadcast to all top-level windows to notify them of the change. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeSystemParametersInfoW(0U, 0U, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27196,7 +27203,7 @@ The TabbedTextOut function writes a character string at a specified location, ex
 | 7 | `nTabOrigin` | `std::int32_t` | `in` | `4/4B` | The x-coordinate of the starting position from which tabs are expanded, in logical units. |
 
 - **Returns:** If the function succeeds, the return value is the dimensions, in logical units, of the string. The height is in the high-order word and the width is in the low-order word. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTabbedTextOutW(nullptr, 0, 0, L"", 0, 0, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27218,7 +27225,7 @@ Executes Win32 USER subsystem `tile child windows` operation in `user32.dll`; de
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTileChildWindows(nullptr, 0);
 if (res.has_value()) { /* consume *res */ }
@@ -27244,7 +27251,7 @@ Tiles the specified child windows of the specified parent window. In `user32.dll
 | 4 | `kids` | `const HWND*` | `in, opt` | `8/4B` | Type: const HWND* An array of handles to the child windows to arrange. If a specified child window is a top-level window with the style WS_EX_TOPMOST or WS_EX_TOOLWINDOW , the child window is not arranged. |
 
 - **Returns:** Type: WORD If the function succeeds, the return value is the number of windows arranged. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTileWindows(nullptr, 0U, nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -27378,12 +27385,12 @@ Posts messages when the mouse pointer leaves a window or hovers over a window fo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `eventTrack` | `void*` | `inout` | `8/4B` | Type: LPTRACKMOUSEEVENT A pointer to a TRACKMOUSEEVENT structure that contains tracking information. |
+| 0 | `eventTrack` | `TRACKMOUSEEVENT*` | `inout` | `8/4B` | Type: LPTRACKMOUSEEVENT A pointer to a TRACKMOUSEEVENT structure that contains tracking information. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero . If the function fails, return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeTrackMouseEvent(TRACKMOUSEEVENT* eventTrack);
+const auto res = CbNt::Layers::User32::InvokeTrackMouseEvent(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -27410,7 +27417,7 @@ Displays a shortcut menu at the specified location and tracks the selection of i
 | 6 | `prcRect` | `const RECT*` | `in, opt` | `8/4B` | Type: const RECT* Ignored. |
 
 - **Returns:** Type: BOOL If you specify TPM_RETURNCMD in the uFlags parameter, the return value is the menu-item identifier of the item that the user selected.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTrackPopupMenu(nullptr, 0U, 0, 0, 0, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27438,7 +27445,7 @@ Displays a shortcut menu at the specified location and tracks the selection of i
 | 5 | `trackPopupParams` | `void*` | `in, opt` | `8/4B` | Type: LPTPMPARAMS A pointer to a TPMPARAMS structure that specifies an area of the screen the menu should not overlap. This parameter can be NULL . |
 
 - **Returns:** Type: BOOL If you specify TPM_RETURNCMD in the fuFlags parameter, the return value is the menu-item identifier of the item that the user selected.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTrackPopupMenuEx(nullptr, 0U, 0, 0, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27463,7 +27470,7 @@ Translates accelerator within the Win32 USER subsystem; delegates to `user32!Rtl
 | 2 | `msg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing msg storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTranslateAccelerator(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27488,7 +27495,7 @@ Processes accelerator keys for menu commands. The function translates a WM_KEYDO
 | 2 | `msg` | `MSG*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue using the GetMessage or PeekMessage function. |
 
 - **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTranslateAcceleratorA(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27513,7 +27520,7 @@ Processes accelerator keys for menu commands. The function translates a WM_KEYDO
 | 2 | `msg` | `MSG*` | `in` | `8/4B` | Type: LPMSG A pointer to an MSG structure that contains message information retrieved from the calling thread's message queue using the GetMessage or PeekMessage function. |
 
 - **Returns:** Type: int If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeTranslateAcceleratorW(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27607,7 +27614,7 @@ Executes Win32 USER subsystem `undelegate input` operation in `user32.dll`; dele
 | 1 | `hdioption` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying hdioption. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUndelegateInput(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -27630,7 +27637,7 @@ Removes an event hook function created by a previous call to SetWinEventHook .
 | 0 | `hWinEventHook` | `HWINEVENTHOOK` | `in` | `8/4B` | Type: HWINEVENTHOOK Handle to the event hook returned in the previous call to SetWinEventHook . |
 
 - **Returns:** Type: BOOL If successful, returns TRUE ; otherwise, returns FALSE . Three common errors cause this function to fail: The hWinEventHook parameter is NULL or not valid.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnhookWinEvent(HWINEVENTHOOK{});
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27653,7 +27660,7 @@ Unhooks windows hook within the Win32 USER subsystem; delegates to `win32u!NtUse
 | 1 | `pfnFilterProc` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing filter proc storage. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnhookWindowsHook(0, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27676,7 +27683,7 @@ Removes a hook procedure installed in a hook chain by the SetWindowsHookEx funct
 | 0 | `hhk` | `HHOOK` | `in` | `8/4B` | Type: HHOOK A handle to the hook to be removed. This parameter is a hook handle obtained by a previous call to SetWindowsHookEx . |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnhookWindowsHookEx(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27699,7 +27706,7 @@ The UnionRect function creates the union of two rectangles. The union is the sma
 | 2 | `src2` | `const RECT*` | `in` | `8/4B` | A pointer to the RECT structure that contains the second source rectangle. |
 
 - **Returns:** If the specified structure contains a nonempty rectangle, the return value is nonzero. If the specified structure does not contain a nonempty rectangle, the return value is zero.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnionRect(nullptr, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27722,7 +27729,7 @@ Unloads an input locale identifier (formerly called a keyboard layout).
 | 0 | `hkl` | `HKL` | `in` | `8/4B` | Type: HKL The input locale identifier to be unloaded. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnloadKeyboardLayout(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27744,7 +27751,7 @@ Unlocks window station within the Win32 USER subsystem; delegates to `win32u!NtU
 | 0 | `windowStationHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target window station handle. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnlockWindowStation(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -27765,13 +27772,13 @@ Unpacks a Dynamic Data Exchange (DDE) lParam value received from a posted DDE me
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The posted DDE message. |
 | 1 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM The lParam parameter of the posted DDE message that was received. The application must free the memory object specified by the lParam parameter by calling the FreeDDElParam function. |
-| 2 | `puiLo` | `void*` | `out` | `8/4B` | Type: PUINT_PTR A pointer to a variable that receives the low-order word of lParam . |
-| 3 | `puiHi` | `void*` | `out` | `8/4B` | Type: PUINT_PTR A pointer to a variable that receives the high-order word of lParam . |
+| 2 | `puiLo` | `std::uintptr_t*` | `out` | `8/4B` | Type: PUINT_PTR A pointer to a variable that receives the low-order word of lParam . |
+| 3 | `puiHi` | `std::uintptr_t*` | `out` | `8/4B` | Type: PUINT_PTR A pointer to a variable that receives the high-order word of lParam . |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeUnpackDDElParam(std::uint32_t msg, std::intptr_t lParam, std::uintptr_t* puiLo, std::uintptr_t* puiHi);
+const auto res = CbNt::Layers::User32::InvokeUnpackDDElParam(0U, 0LL, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -27864,7 +27871,7 @@ Frees a hot key previously registered by the calling thread. In `user32.dll`, it
 | 1 | `id` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the hot key to be freed. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnregisterHotKey(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -27972,7 +27979,7 @@ Unregisters session port within the Win32 USER subsystem; delegates to `win32u!N
 - **Signature:** `std::uintptr_t CBNT_WINAPI UnregisterSessionPort()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnregisterSessionPort();
 if (res.has_value()) { /* consume *res */ }
@@ -28017,7 +28024,7 @@ Registers a window as no longer being touch-capable. In `user32.dll`, it accepts
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | The handle of the window. The function fails with ERROR_ACCESS_DENIED if the calling thread does not own the specified window. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnregisterTouchWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28035,7 +28042,7 @@ Unregisters user api hook within the Win32 USER subsystem; delegates to `win32u!
 - **Signature:** `std::uintptr_t CBNT_WINAPI UnregisterUserApiHook()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUnregisterUserApiHook();
 if (res.has_value()) { /* consume *res */ }
@@ -28093,7 +28100,7 @@ Updates the position, size, shape, content, and translucency of a layered window
 | 8 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD This parameter can be one of the following values. If hdcSrc is NULL , dwFlags should be zero. |
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pblendVal{};
 const auto res = CbNt::Layers::User32::InvokeUpdateLayeredWindow(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &pblendVal, 0U);
@@ -28164,7 +28171,7 @@ The UpdateWindow function updates the client area of the specified window by sen
 | 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window to be updated. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUpdateWindow(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28234,7 +28241,7 @@ Executes USER window manager `client dll initialize` operation in `user32.dll`; 
 | 2 | `reserved` | `void*` | `in, opt` | `8/4B` | Reserved ABI parameter (`void*`); ignored by the retired stub. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUserClientDllInitialize(nullptr, 0U, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28258,7 +28265,7 @@ Grants or denies access to a handle to a User object to a job that has a user-in
 | 2 | `bGrant` | `std::int32_t` | `in` | `4/4B` | If this parameter is TRUE, all processes associated with the job can recognize and use the handle. If the parameter is FALSE, the processes cannot use the handle. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUserHandleGrantAccess(nullptr, nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28317,7 +28324,7 @@ Executes USER window manager `lpk tabbed text out` operation in `user32.dll`; de
 | 11 | `layoutFlags` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling layout flags behavior. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUserLpkTabbedTextOut(nullptr, 0, 0, L"", 0, 0, nullptr, 0, 0, 0, 0, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28340,7 +28347,7 @@ Executes USER window manager `realize palette` operation in `user32.dll`; delega
 | 0 | `hdc` | `HDC` | `in` | `8/4B` | Handle (`HDC`) identifying the target hdc. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeUserRealizePalette(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28350,21 +28357,20 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `RetiredStub` | **Ordinal:** `2485` | **RVA:** `0xB4920` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retired constant-return stub `user32!UserRegisterWowHandlers` (`AbiSource::RetiredStubOracleVerified`): returns `STATUS_ACCESS_DENIED` without executing removed legacy logic (preserving exact x86 stack cleanup `8B`).
+On Build 26340, this entry does not register compatibility callbacks with the window manager. The entry returns immediately and ignores its inputs. Returns STATUS_ACCESS_DENIED (0xC0000022) before inspecting either argument.
 
-- **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_ACCESS_DENIED`.
+- **Internal Behavior / Modes:** The Win32 epilogue removes 8 bytes from the argument stack.; The x64 and Win32 entry paths were compared with the same image inventory..
 - **Signature:** `std::int32_t CBNT_WINAPI UserRegisterWowHandlers(std::uintptr_t unused1, std::uintptr_t unused2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
-| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 0 | `unused1` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 1 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
+| 1 | `unused2` | `std::uintptr_t` | `in` | `8/4B` | Legacy argument 2 of 2, passed in the caller's argument stack on Win32. The inspected implementation ignores this position. No historical input type is inferred. |
 
-- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
-- **Possible Error / Status Codes:** `CONST(STATUS_ACCESS_DENIED)`
+- **Returns:** Returns STATUS_ACCESS_DENIED (0xC0000022) before inspecting either argument.
+- **Status and boundary behavior** Returns STATUS_ACCESS_DENIED (0xC0000022) before inspecting either argument.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeUserRegisterWowHandlers(0ULL, 0ULL);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Layers::User32::ResolveUserRegisterWowHandlers();
 ```
 
 ### `user32!VRipOutput`
@@ -28377,7 +28383,7 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `v rip output` in `u
 - **Signature:** `void __cdecl VRipOutput()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeVRipOutput(); !res.has_value()) { /* handle load error */ }
 ```
@@ -28392,7 +28398,7 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `v tag output` in `u
 - **Signature:** `void __cdecl VTagOutput()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::User32::InvokeVTagOutput(); !res.has_value()) { /* handle load error */ }
 ```
@@ -28415,7 +28421,7 @@ The ValidateRect function validates the client area within a rectangle by removi
 | 1 | `rect` | `const RECT*` | `in` | `8/4B` | Pointer to a RECT structure that contains the client coordinates of the rectangle to be removed from the update region. If this parameter is NULL , the entire client area is removed. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeValidateRect(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28439,7 +28445,7 @@ The ValidateRgn function validates the client area within a region by removing t
 | 1 | `hRgn` | `HRGN` | `in` | `8/4B` | Handle to a region that defines the area to be removed from the update region. If this parameter is NULL , the entire client area is removed. |
 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeValidateRgn(nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28509,7 +28515,7 @@ Translates a character to the corresponding virtual-key code and shift state. Th
 | 1 | `dwhkl` | `HKL` | `in` | `8/4B` | Type: HKL Input locale identifier used to translate the character. This parameter can be any input locale identifier previously returned by the LoadKeyboardLayout function. |
 
 - **Returns:** Type: SHORT If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeVkKeyScanExW(wchar_t{}, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28532,7 +28538,7 @@ if (res.has_value()) { /* consume *res */ }
 | 0 | `ch` | `wchar_t` | `in` | `2/2B` | Type: TCHAR The character to be translated into a virtual-key code. |
 
 - **Returns:** Type: SHORT If the function succeeds, the low-order byte of the return value contains the virtual-key code and the high-order byte contains the shift state, which can be a combination of the following flag bits.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeVkKeyScanW(wchar_t{});
 if (res.has_value()) { /* consume *res */ }
@@ -28581,7 +28587,7 @@ Temporarily enables or disables an Input Method Editor (IME) and, at the same ti
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | TRUE to enable the IME; FALSE to disable. |
 
 - **Returns:** The previous state of the IME. TRUE if it was enabled before this call, otherwise, FALSE .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWINNLSEnableIME(nullptr, 0);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28601,7 +28607,7 @@ Executes Win32 USER subsystem `winnls get enable status` operation in `user32.dl
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 
 - **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWINNLSGetEnableStatus(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28621,7 +28627,7 @@ Build 26340 `Win32 USER subsystem` constant-return stub for `winnls get ime hotk
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWINNLSGetIMEHotkey(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -28663,7 +28669,7 @@ Waits on for redirection start complete within the Win32 USER subsystem; delegat
 - **Signature:** `std::uintptr_t CBNT_WINAPI WaitForRedirectionStartComplete()`
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWaitForRedirectionStartComplete();
 if (res.has_value()) { /* consume *res */ }
@@ -28682,7 +28688,7 @@ Blocks thread execution until the thread needs to process a new message. The new
 - **Signature:** `std::int32_t CBNT_WINAPI WaitMessage()`
 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWaitMessage();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -28757,7 +28763,7 @@ The WindowFromDC function returns a handle to the window associated with the spe
 | 0 | `hDC` | `HDC` | `in` | `8/4B` | Handle to the device context from which a handle to the associated window is to be retrieved. |
 
 - **Returns:** The return value is a handle to the window associated with the specified DC. If no window is associated with the specified DC, the return value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWindowFromDC(nullptr);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -28780,7 +28786,7 @@ Retrieves a handle to the window that contains the specified physical point.
 | 0 | `point` | `POINT` | `in` | `8/8B` | Type: POINT The physical coordinates of the point. |
 
 - **Returns:** Type: HWND A handle to the window that contains the given physical point. If no window exists at the point, this value is NULL .
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWindowFromPhysicalPoint(POINT{});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -28803,7 +28809,7 @@ Retrieves a handle to the window that contains the specified point. In `user32.d
 | 0 | `point` | `POINT` | `in` | `8/8B` | Type: POINT The point to be checked. |
 
 - **Returns:** Type: HWND The return value is a handle to the window that contains the point. If no window exists at the given point, the return value is NULL . If the point is over a static text control, the return value is a handle to the window under the static text control.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::User32::InvokeWindowFromPoint(POINT{});
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -28837,28 +28843,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `DataExport` | **Ordinal:** `2580` | **RVA:** `0xE93A0`
 
-Exported data global `user32!gSharedInfo` (ordinal `#2580`). Not a callable function entry point.
+Exposes user-interface state shared with the window manager. Its contents depend on the interactive session and the state of the GUI subsystem.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `user32.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** The first pointer-sized span is compared across two reads. The rest of the layout is private to the build..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::User32::kExports, 2580U);
+const auto address = CbNt::Layers::User32::ResolvegSharedInfoData().value();
 ```
 
 ### `user32!gapfnScSendMessage`
 
 **Kind:** `DataExport` | **Ordinal:** `2583` | **RVA:** `0xC2230`
 
-Exported data global `user32!gapfnScSendMessage` (ordinal `#2583`). Not a callable function entry point.
+Locates the dispatch table used for sending window messages. A slot in the table is an implementation detail of message dispatch.
 
-- **Internal Behavior / Modes:** Exported static data symbol in `user32.dll` (non-callable memory address)..
+- **Internal Behavior / Modes:** The test compares the first pointer-sized slot without executing the stored target..
 
-- **Returns:** Address of exported data symbol.
-- **Possible Error / Status Codes:** `None (non-callable data export)`
+- **Returns:** Resolution yields a borrowed address valid while the exporting module remains loaded. The object has no call result.
+- **Status and boundary behavior** ExportNotFound if the symbol cannot be resolved.
 ```cpp
-const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::User32::kExports, 2583U);
+const auto address = CbNt::Layers::User32::ResolvegapfnScSendMessageData().value();
 ```
 
 ### `user32!keybd_event`

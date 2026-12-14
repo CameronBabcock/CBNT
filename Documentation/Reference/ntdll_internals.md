@@ -76,7 +76,7 @@ Performs `RTL_BINARY_ARRAY` `chunk allocate` operation in `ntdll.dll`; delegates
 | 1 | `value` | `unsigned long` | `in` | `4/4B` | Value parameter (`unsigned long`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("?ChunkAllocate@?$RTL_BINARY_ARRAY@URTLP_FLS_CALLBACK_ENTRY@@$07$03@@SAPEAURTL_BINARY_ARRAY_CHUNK@1@PEAU1@K@Z");
@@ -99,7 +99,7 @@ Cleans up the target RTL_BINARY_ARRAY state or object; delegates to `ntdll!RtlpF
 | 0 | `rTLBINARYARRAY` | `__m128i**` | `out` | `8/4B` | Address of a pointer variable (`__m128i**`) that receives the returned r tlbinaryarray. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("?Cleanup@?$RTL_BINARY_ARRAY@URTLP_FLS_SLOT@@$07$03@@SAXPEAU1@@Z");
@@ -120,7 +120,7 @@ Performs `NtWnf` `sb filter procedure rtl` operation in `ntdll.dll`.
 | 0 | `contextBuffer` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing context buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("?SbFilterProcedure_RTL@@YAPEAXPEAX@Z");
@@ -145,7 +145,7 @@ Performs `RTL_BINARY_ARRAY` `slot free` operation in `ntdll.dll`; invoked by `nt
 | 3 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("?SlotFree@?$RTL_BINARY_ARRAY@URTLP_FLS_CALLBACK_ENTRY@@$07$03@@SAXPEAU1@K@Z");
@@ -361,7 +361,7 @@ Executes NtExportsMisc `a vrfp clear verified exports` operation in `ntdll.dll`;
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("AVrfpClearVerifiedExports");
@@ -467,7 +467,7 @@ Executes NtExportsMisc `a vrfp enable heap verifier` operation in `ntdll.dll`; i
 - **Signature:** `LONG_PTR AVrfpEnableHeapVerifier()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("AVrfpEnableHeapVerifier");
@@ -555,7 +555,7 @@ Executes NtExportsMisc `a vrfp is verifier provider dll` operation in `ntdll.dll
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("AVrfpIsVerifierProviderDll");
@@ -702,7 +702,7 @@ Acquires debug privilege within the NtExportsMisc; delegates to `ntdll!RtlAcquir
 | 0 | `ReturnedState` | `PVOID*` | `out` | `8/4B` | Pointer (`PVOID*`) to caller-supplied storage receiving returned state on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("AcquireDebugPrivilege");
@@ -723,7 +723,7 @@ Executes NtExportsMisc `align workspace` operation in `ntdll.dll`; invoked by `n
 | 0 | `outValue64` | `ULONGLONG*` | `out` | `8/4B` | Pointer (`ULONGLONG*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("AlignWorkspace");
@@ -897,7 +897,7 @@ Executes NtWnf `api set resolve to host` operation in `ntdll.dll`; delegates to 
 | 4 | `Src` | `__int128*` | `out` | `8/4B` | Pointer (`__int128*`) to caller-supplied storage receiving src on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetResolveToHost");
@@ -971,7 +971,7 @@ Executes NtWnf `api setp evaluate contract` operation in `ntdll.dll`; delegates 
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpEvaluateContract");
@@ -996,7 +996,7 @@ Executes NtWnf `api setp find hashtable index and verify v7` operation in `ntdll
 | 4 | `outputData` | `SHORT*` | `out` | `8/4B` | Pointer (`SHORT*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpFindHashtableIndexAndVerify_V7");
@@ -1020,7 +1020,7 @@ Executes NtWnf `api setp get contract key info` operation in `ntdll.dll`; invoke
 | 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpGetContractKeyInfo");
@@ -1045,7 +1045,7 @@ Executes NtWnf `api setp get extension name key info` operation in `ntdll.dll`; 
 | 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpGetExtensionNameKeyInfo");
@@ -1071,7 +1071,7 @@ Executes NtWnf `api setp get search key hash pair` operation in `ntdll.dll`; inv
 | 5 | `outValueSecondary` | `int*` | `out` | `8/4B` | Pointer (`int*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpGetSearchKeyHashPair");
@@ -1093,7 +1093,7 @@ Executes NtWnf `api setp is feature enabled` operation in `ntdll.dll`; delegates
 | 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpIsFeatureEnabled");
@@ -1121,7 +1121,7 @@ Executes NtWnf `api setp resolve host` operation in `ntdll.dll`; delegates to `n
 | 6 | `Src` | `__int128*` | `out` | `8/4B` | Pointer (`__int128*`) to caller-supplied storage receiving src on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpResolveHost");
@@ -1144,7 +1144,7 @@ Executes NtWnf `api setp search for api set` operation in `ntdll.dll`; invoked b
 | 2 | `value` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpSearchForApiSet");
@@ -1167,7 +1167,7 @@ Executes NtWnf `api setp search for api set a` operation in `ntdll.dll` (ANSI na
 | 2 | `value` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpSearchForApiSetA");
@@ -1191,7 +1191,7 @@ Executes NtWnf `api setp search for api set host` operation in `ntdll.dll`; invo
 | 3 | `ApiSetMap` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying api set map. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpSearchForApiSetHost");
@@ -1217,7 +1217,7 @@ Executes NtWnf `api setp search for host override index v7` operation in `ntdll.
 | 4 | `String1Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of string1 length. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpSearchForHostOverrideIndex_V7");
@@ -1242,7 +1242,7 @@ Executes NtWnf `api setp search for section index v7` operation in `ntdll.dll`; 
 | 3 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ApiSetpSearchForSectionIndex_V7");
@@ -1292,7 +1292,7 @@ Checks whether compose hangul within the NtExportsMisc; delegates to `ntdll!IsHa
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("CanComposeHangul");
@@ -1309,7 +1309,7 @@ Executes NtExportsMisc `cast guard telemetry init once` operation in `ntdll.dll`
 - **Signature:** `LONG_PTR CastGuardTelemetryInitOnce()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("CastGuardTelemetryInitOnce");
@@ -1325,7 +1325,7 @@ Saves nv context within the Kernel Cache Manager. In `ntdll.dll`, it takes no pa
 - **Signature:** `VOID CcSaveNVContext()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("CcSaveNVContext");
@@ -1341,7 +1341,7 @@ Saves nv context2 within the Kernel Cache Manager. In `ntdll.dll`, it takes no p
 - **Signature:** `VOID CcSaveNVContext2()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("CcSaveNVContext2");
@@ -1363,7 +1363,7 @@ Executes NtExportsMisc `cfg address to bit state` operation in `ntdll.dll`; invo
 | 1 | `inputValue64` | `const LONGLONG*` | `in` | `8/4B` | Read-only pointer (`const LONGLONG*`) supplying input value64 input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("CfgAddressToBitState");
@@ -1385,7 +1385,7 @@ Checks one bit valid flag within the NtExportsMisc; invoked by `ntdll!LdrResGetR
 | 1 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("CheckOneBitValidFlag");
@@ -1408,7 +1408,7 @@ Executes NtExportsMisc `chk sum` operation in `ntdll.dll`; invoked by `ntdll!Ldr
 | 2 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ChkSum");
@@ -1431,7 +1431,7 @@ Executes COM runtime `mpare names case sensitive` operation in `ntdll.dll`; dele
 | 1 | `FullName` | `PSTRING` | `in` | `8/4B` | Pointer (`PSTRING`) referencing full name storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("CompareNamesCaseSensitive");
@@ -1477,7 +1477,7 @@ Executes COM runtime `mpose hangul lv` operation in `ntdll.dll`; invoked by `ntd
 | 1 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ComposeHangulLV");
@@ -1500,7 +1500,7 @@ Executes COM runtime `mpose hangul lvt` operation in `ntdll.dll`; delegates to `
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ComposeHangulLVT");
@@ -1518,7 +1518,7 @@ Executes COM runtime `mpute name length` operation in `ntdll.dll`; delegates to 
 - **Signature:** `LONG_PTR ComputeNameLength()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ComputeNameLength");
@@ -1637,7 +1637,7 @@ Executes Debug Support `break point with status` operation in `ntdll.dll`; invok
 | 0 | `Status` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying status. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("DbgBreakPointWithStatus");
@@ -1653,7 +1653,7 @@ Executes Debug Support `break point with status end` operation in `ntdll.dll`.
 - **Signature:** `VOID DbgBreakPointWithStatusEnd()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("DbgBreakPointWithStatusEnd");
@@ -1695,7 +1695,7 @@ Executes NtExportsMisc `debug print` operation in `ntdll.dll`; invoked by `ntdll
 - **Signature:** `LONG_PTR DebugPrint()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("DebugPrint");
@@ -1712,7 +1712,7 @@ Executes NtExportsMisc `debug prompt` operation in `ntdll.dll`; invoked by `ntdl
 - **Signature:** `LONG_PTR DebugPrompt()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("DebugPrompt");
@@ -1735,7 +1735,7 @@ Deletes node from tree within the NtExportsMisc; delegates to `ntdll!RebalanceNo
 | 1 | `NodeOrParent` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying node or parent. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("DeleteNodeFromTree");
@@ -1962,7 +1962,7 @@ Adds relogged header extension events within the ETW event tracing; delegates to
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpAddReloggedHeaderExtensionEvents");
@@ -2146,7 +2146,7 @@ Creates reg guids context within the ETW event tracing; delegates to `ntdll!RtlA
 | 4 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpCreateRegGuidsContext");
@@ -2193,7 +2193,7 @@ Dequeues free buffer within the ETW event tracing; invoked by `ntdll!EtwpGetFree
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpDequeueFreeBuffer");
@@ -2397,7 +2397,7 @@ Searches for and lock buffer for flushing within the ETW event tracing; invoked 
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpFindAndLockBufferForFlushing");
@@ -2570,7 +2570,7 @@ Releases registration within the ETW event tracing; delegates to `ntdll!RtlpInte
 | 0 | `ListEntry` | `PSLIST_ENTRY` | `inout` | `8/4B` | Pointer (`PSLIST_ENTRY`) referencing list entry storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpFreeRegistration");
@@ -2592,7 +2592,7 @@ Releases stream index map within the ETW event tracing; delegates to `ntdll!RtlF
 | 0 | `Heap` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying heap. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpFreeStreamIndexMap");
@@ -2827,7 +2827,7 @@ Retrieves um logger info from context within the ETW event tracing; invoked by `
 | 2 | `wideBuffer` | `USHORT*` | `inout` | `8/4B` | Pointer (`USHORT*`) referencing wide buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpGetUmLoggerInfoFromContext");
@@ -3089,7 +3089,7 @@ Processes internal notification within the ETW event tracing; invoked by `ntdll!
 | 1 | `Notification` | `PETW_NOTIFICATION_HEADER` | `in` | `8/4B` | Pointer (`PETW_NOTIFICATION_HEADER`) referencing notification storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpProcessInternalNotification");
@@ -3247,7 +3247,7 @@ Increments reference count for um guid entry within the ETW event tracing; invok
 | 0 | `GuidEntry` | `PRTL_BALANCED_NODE` | `in` | `8/4B` | Pointer (`PRTL_BALANCED_NODE`) referencing guid entry storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpReferenceUmGuidEntry");
@@ -3341,7 +3341,7 @@ Executes ETW event tracing `registration compare` operation in `ntdll.dll`; dele
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpRegistrationCompare");
@@ -3364,7 +3364,7 @@ Releases private buffers within the ETW event tracing; invoked by `ntdll!EtwEven
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpReleasePrivateBuffers");
@@ -3411,7 +3411,7 @@ Executes ETW event tracing `relog event$fin$0` operation in `ntdll.dll`.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpRelogEvent$fin$0");
@@ -3733,7 +3733,7 @@ Records trace telemetry for um event$fin$0 within the ETW event tracing.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpTraceUmEvent$fin$0");
@@ -3755,7 +3755,7 @@ Records trace telemetry for um event$fin$1 within the ETW event tracing.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpTraceUmEvent$fin$1");
@@ -3805,7 +3805,7 @@ Records trace telemetry for um message$fin$0 within the ETW event tracing.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpTraceUmMessage$fin$0");
@@ -3827,7 +3827,7 @@ Records trace telemetry for um message$fin$1 within the ETW event tracing.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpTraceUmMessage$fin$1");
@@ -3851,7 +3851,7 @@ Tracks binary for session within the ETW event tracing; delegates to `ntdll!RtlC
 | 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpTrackBinaryForSession");
@@ -3875,7 +3875,7 @@ Tracks debug id for session within the ETW event tracing; delegates to `ntdll!Rt
 | 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpTrackDebugIdForSession");
@@ -3968,7 +3968,7 @@ Updates private enable info within the ETW event tracing; invoked by `ntdll!Etwp
 | 0 | `NextRegistration` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying next registration. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpUpdatePrivateEnableInfo");
@@ -4041,7 +4041,7 @@ Validates logger info within the ETW event tracing; delegates to `ntdll!memcmp` 
 | 0 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EtwpValidateLoggerInfo");
@@ -4224,7 +4224,7 @@ Executes NtEtw `evt int report event worker$fin$0` operation in `ntdll.dll`; del
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("EvtIntReportEventWorker$fin$0");
@@ -4241,7 +4241,7 @@ Executes Kernel Executive `ecute hotpatch test runtime function` operation in `n
 - **Signature:** `LONG_PTR ExecuteHotpatchTestRuntimeFunction()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ExecuteHotpatchTestRuntimeFunction");
@@ -4263,7 +4263,7 @@ Executes NtExportsMisc `feature 3172701498  private is enabled device usage no i
 | 0 | `feature` | `Feature_3172701498` | `in` | `4/4B` | Value parameter (`Feature_3172701498`) specifying feature. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_3172701498__private_IsEnabledDeviceUsageNoInline");
@@ -4285,7 +4285,7 @@ Executes NtExportsMisc `feature 3172701498  private is enabled fallback` operati
 | 0 | `feature` | `Feature_3172701498` | `in` | `4/4B` | Value parameter (`Feature_3172701498`) specifying feature. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_3172701498__private_IsEnabledFallback");
@@ -4307,7 +4307,7 @@ Executes NtExportsMisc `feature 573990203  private is enabled device usage no in
 | 0 | `feature` | `Feature_573990203` | `in` | `4/4B` | Value parameter (`Feature_573990203`) specifying feature. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_573990203__private_IsEnabledDeviceUsageNoInline");
@@ -4329,7 +4329,7 @@ Executes NtExportsMisc `feature 573990203  private is enabled fallback` operatio
 | 0 | `feature` | `Feature_573990203` | `in` | `4/4B` | Value parameter (`Feature_573990203`) specifying feature. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_573990203__private_IsEnabledFallback");
@@ -4351,7 +4351,7 @@ Executes NtExportsMisc `feature faster crc32  private is enabled device usage no
 | 0 | `featureFastercrc32` | `Feature_FasterCrc32` | `in` | `4/4B` | Value parameter (`Feature_FasterCrc32`) specifying feature fastercrc32. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_FasterCrc32__private_IsEnabledDeviceUsageNoInline");
@@ -4373,7 +4373,7 @@ Executes NtExportsMisc `feature faster crc32  private is enabled fallback` opera
 | 0 | `featureFastercrc32` | `Feature_FasterCrc32` | `in` | `4/4B` | Value parameter (`Feature_FasterCrc32`) specifying feature fastercrc32. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_FasterCrc32__private_IsEnabledFallback");
@@ -4395,7 +4395,7 @@ Executes NtExportsMisc `feature get preferred thread language watson access viol
 | 0 | `watsonAccessviolationBugfix` | `Feature_GetPreferredThreadLanguage_Watson_AccessViolation_BugFix` | `in` | `4/4B` | Value parameter (`Feature_GetPreferredThreadLanguage_Watson_AccessViolation_BugFix`) specifying watson accessviolation bugfix. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_GetPreferredThreadLanguage_Watson_AccessViolation_BugFix__private_IsEnabledDeviceUsageNoInline");
@@ -4417,7 +4417,7 @@ Executes NtExportsMisc `feature get preferred thread language watson access viol
 | 0 | `watsonAccessviolationBugfix` | `Feature_GetPreferredThreadLanguage_Watson_AccessViolation_BugFix` | `in` | `4/4B` | Value parameter (`Feature_GetPreferredThreadLanguage_Watson_AccessViolation_BugFix`) specifying watson accessviolation bugfix. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_GetPreferredThreadLanguage_Watson_AccessViolation_BugFix__private_IsEnabledFallback");
@@ -4439,7 +4439,7 @@ Executes NtExportsMisc `feature learning mode trace service with options  privat
 | 0 | `featureLearningmodetraceservicew` | `Feature_LearningModeTraceServiceWithOptions` | `in` | `4/4B` | Bitmask or mode selector (`Feature_LearningModeTraceServiceWithOptions`) controlling feature learningmodetraceservicew behavior. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_LearningModeTraceServiceWithOptions__private_IsEnabledDeviceUsageNoInline");
@@ -4461,7 +4461,7 @@ Executes NtExportsMisc `feature learning mode trace service with options  privat
 | 0 | `featureLearningmodetraceservicew` | `Feature_LearningModeTraceServiceWithOptions` | `in` | `4/4B` | Bitmask or mode selector (`Feature_LearningModeTraceServiceWithOptions`) controlling feature learningmodetraceservicew behavior. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_LearningModeTraceServiceWithOptions__private_IsEnabledFallback");
@@ -4483,7 +4483,7 @@ Executes NtExportsMisc `feature learning mode trace service  private is enabled 
 | 0 | `featureLearningmodetraceservice` | `Feature_LearningModeTraceService` | `in` | `4/4B` | Bitmask or mode selector (`Feature_LearningModeTraceService`) controlling feature learningmodetraceservice behavior. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_LearningModeTraceService__private_IsEnabledDeviceUsageNoInline");
@@ -4505,7 +4505,7 @@ Executes NtExportsMisc `feature learning mode trace service  private is enabled 
 | 0 | `featureLearningmodetraceservice` | `Feature_LearningModeTraceService` | `in` | `4/4B` | Bitmask or mode selector (`Feature_LearningModeTraceService`) controlling feature learningmodetraceservice behavior. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_LearningModeTraceService__private_IsEnabledFallback");
@@ -4527,7 +4527,7 @@ Executes NtExportsMisc `feature packaged com elevation support v2  private is en
 | 0 | `featurePackagedcomelevationsuppo` | `Feature_PackagedComElevationSupport_v2` | `in` | `4/4B` | Value parameter (`Feature_PackagedComElevationSupport_v2`) specifying feature packagedcomelevationsuppo. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_PackagedComElevationSupport_v2__private_IsEnabledFallback");
@@ -4549,7 +4549,7 @@ Executes NtExportsMisc `feature packaged com elevation support v2  private is en
 | 0 | `featurePackagedcomelevationsuppo` | `Feature_PackagedComElevationSupport_v2` | `in` | `4/4B` | Value parameter (`Feature_PackagedComElevationSupport_v2`) specifying feature packagedcomelevationsuppo. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_PackagedComElevationSupport_v2__private_IsEnabledNoReportingNoInline");
@@ -4571,7 +4571,7 @@ Executes NtExportsMisc `feature project tessera create process in sandbox  priva
 | 0 | `featureProjecttesseraCreateproce` | `Feature_ProjectTessera_CreateProcessInSandbox` | `in` | `4/4B` | Value parameter (`Feature_ProjectTessera_CreateProcessInSandbox`) specifying feature projecttessera createproce. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_ProjectTessera_CreateProcessInSandbox__private_IsEnabledDeviceUsageNoInline");
@@ -4593,7 +4593,7 @@ Executes NtExportsMisc `feature project tessera create process in sandbox  priva
 | 0 | `featureProjecttesseraCreateproce` | `Feature_ProjectTessera_CreateProcessInSandbox` | `in` | `4/4B` | Value parameter (`Feature_ProjectTessera_CreateProcessInSandbox`) specifying feature projecttessera createproce. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_ProjectTessera_CreateProcessInSandbox__private_IsEnabledFallback");
@@ -4615,7 +4615,7 @@ Executes NtExportsMisc `feature project tessera sandbox policy enforcement  priv
 | 0 | `featureProjecttesseraSandboxpoli` | `Feature_ProjectTessera_SandboxPolicyEnforcement` | `in` | `4/4B` | Value parameter (`Feature_ProjectTessera_SandboxPolicyEnforcement`) specifying feature projecttessera sandboxpoli. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_ProjectTessera_SandboxPolicyEnforcement__private_IsEnabledDeviceUsageNoInline");
@@ -4637,7 +4637,7 @@ Executes NtExportsMisc `feature project tessera sandbox policy enforcement  priv
 | 0 | `featureProjecttesseraSandboxpoli` | `Feature_ProjectTessera_SandboxPolicyEnforcement` | `in` | `4/4B` | Value parameter (`Feature_ProjectTessera_SandboxPolicyEnforcement`) specifying feature projecttessera sandboxpoli. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_ProjectTessera_SandboxPolicyEnforcement__private_IsEnabledFallback");
@@ -4659,7 +4659,7 @@ Executes NtExportsMisc `feature servicing loader snaps buffer  private is enable
 | 0 | `featureServicingLoadersnapsbuffe` | `Feature_Servicing_LoaderSnapsBuffer` | `in` | `4/4B` | Value parameter (`Feature_Servicing_LoaderSnapsBuffer`) specifying feature servicing loadersnapsbuffe. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_Servicing_LoaderSnapsBuffer__private_IsEnabledDeviceUsageNoInline");
@@ -4681,7 +4681,7 @@ Executes NtExportsMisc `feature servicing loader snaps buffer  private is enable
 | 0 | `featureServicingLoadersnapsbuffe` | `Feature_Servicing_LoaderSnapsBuffer` | `in` | `4/4B` | Value parameter (`Feature_Servicing_LoaderSnapsBuffer`) specifying feature servicing loadersnapsbuffe. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_Servicing_LoaderSnapsBuffer__private_IsEnabledFallback");
@@ -4703,7 +4703,7 @@ Executes NtExportsMisc `feature suspend thread2  private is enabled fallback` op
 | 0 | `featureSuspendthread2` | `Feature_SuspendThread2` | `in` | `4/4B` | Value parameter (`Feature_SuspendThread2`) specifying feature suspendthread2. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_SuspendThread2__private_IsEnabledFallback");
@@ -4725,7 +4725,7 @@ Executes NtExportsMisc `feature suspend thread2  private is enabled no reporting
 | 0 | `featureSuspendthread2` | `Feature_SuspendThread2` | `in` | `4/4B` | Value parameter (`Feature_SuspendThread2`) specifying feature suspendthread2. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_SuspendThread2__private_IsEnabledNoReportingNoInline");
@@ -4747,7 +4747,7 @@ Executes NtExportsMisc `feature treat dos device paths as normal files  private 
 | 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Feature_TreatDosDevicePathsAsNormalFiles__private_ReportUsageFallback");
@@ -4769,7 +4769,7 @@ Searches for email at within the NtExportsMisc; invoked by `ntdll!RtlpNameprepAs
 | 1 | `SourceStringLength` | `unsigned int` | `in` | `4/4B` | Count or size value (`unsigned int`) specifying the extent of source string length. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("FindEmailAt");
@@ -4792,7 +4792,7 @@ Searches for label end within the NtExportsMisc; invoked by `ntdll!punycode_enco
 | 2 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("FindLabelEnd");
@@ -4816,7 +4816,7 @@ Searches for node or parent within the NtExportsMisc; delegates to `ntdll!RtlCom
 | 2 | `outPointer` | `PVOID**` | `out` | `8/4B` | Address of a pointer variable (`PVOID**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("FindNodeOrParent");
@@ -4834,7 +4834,7 @@ Retrieves globalization user model type within the NtExportsMisc; delegates to `
 - **Signature:** `LONG_PTR GetGlobalizationUserModelType()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("GetGlobalizationUserModelType");
@@ -4851,7 +4851,7 @@ Retrieves hotpatch test runtime function state within the NtExportsMisc; invoked
 - **Signature:** `LONG_PTR GetHotpatchTestRuntimeFunctionState()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("GetHotpatchTestRuntimeFunctionState");
@@ -4877,7 +4877,7 @@ Retrieves image tuple within the NtExportsMisc; delegates to `ntdll!GetModuleFul
 | 4 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("GetImageTuple");
@@ -5026,7 +5026,7 @@ Retrieves next wchar within the NtExportsMisc; delegates to `ntdll!RtlIsValidOem
 | 3 | `AllowExtendedCharacters` | `BOOLEAN` | `in, opt` | `1/1B` | Value parameter (`BOOLEAN`) specifying allow extended characters. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("GetNextWchar");
@@ -5140,7 +5140,7 @@ Retrieves t input fn l within the NtExportsMisc; invoked by `ntdll!sscanf`.
 - **Signature:** `LONG_PTR GetTInputFnL()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("GetTInputFnL");
@@ -5163,7 +5163,7 @@ Retrieves uc bytes within the NtExportsMisc; invoked by `ntdll!RtlpLogHeapContra
 | 2 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("GetUCBytes");
@@ -5184,7 +5184,7 @@ Retrieves utf32 within the NtExportsMisc; invoked by `ntdll!punycode_encode`.
 | 0 | `String1` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string1. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("GetUTF32");
@@ -5225,7 +5225,7 @@ Executes NtExportsMisc `idna mem alloc` operation in `ntdll.dll`; delegates to `
 | 0 | `Size` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("IdnaMemAlloc");
@@ -5266,7 +5266,7 @@ Imports tablep free module sorted within the NtExportsMisc; delegates to `ntdll!
 | 0 | `BaseAddress` | `UINT64**` | `out, opt` | `8/4B` | Address of a pointer variable (`UINT64**`) that receives the returned base address. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ImportTablepFreeModuleSorted");
@@ -5313,7 +5313,7 @@ Imports tablep insert function sorted within the NtExportsMisc; delegates to `nt
 | 1 | `outPointer` | `INT64***` | `out` | `8/4B` | Address of a pointer variable (`INT64***`) that receives the returned out pointer. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ImportTablepInsertFunctionSorted");
@@ -5399,7 +5399,7 @@ Tests whether feature enabled within the NtExportsMisc; delegates to `ntdll!Feat
 | 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("IsFeatureEnabled");
@@ -5420,7 +5420,7 @@ Tests whether hangul lv within the NtExportsMisc; invoked by `ntdll!CanComposeHa
 | 0 | `LastChar` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying last char. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("IsHangulLV");
@@ -5465,7 +5465,7 @@ Executes Kernel Dispatcher `user call forwarder` operation in `ntdll.dll`; deleg
 | 1 | `hashTableEnumerator` | `struct _RTL_DYNAMIC_HASH_TABLE_ENUMERATOR*` | `in` | `8/4B` | Pointer (`struct _RTL_DYNAMIC_HASH_TABLE_ENUMERATOR*`) referencing hash table enumerator storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("KiUserCallForwarder");
@@ -5481,7 +5481,7 @@ Executes Kernel Dispatcher `user callback dispatcher continue` operation in `ntd
 - **Signature:** `VOID KiUserCallbackDispatcherContinue()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("KiUserCallbackDispatcherContinue");
@@ -5528,7 +5528,7 @@ Executes NtExportsMisc `lz4 hc count pattern` operation in `ntdll.dll`; invoked 
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4HC_countPattern");
@@ -5550,7 +5550,7 @@ Executes NtExportsMisc `lz4 hc get c level params` operation in `ntdll.dll`; inv
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4HC_getCLevelParams");
@@ -5596,7 +5596,7 @@ Executes NtExportsMisc `lz4 hc reverse count pattern` operation in `ntdll.dll`; 
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4HC_reverseCountPattern");
@@ -5618,7 +5618,7 @@ Executes NtExportsMisc `lz4 hc rotate pattern` operation in `ntdll.dll`; invoked
 | 1 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4HC_rotatePattern");
@@ -5645,7 +5645,7 @@ Executes NtExportsMisc `lz4 hc search ext dict` operation in `ntdll.dll`; invoke
 | 6 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4HC_searchExtDict");
@@ -5667,7 +5667,7 @@ Executes NtExportsMisc `lz4 hc set external dict` operation in `ntdll.dll`; invo
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4HC_setExternalDict");
@@ -5695,7 +5695,7 @@ Executes NtExportsMisc `lz4 mid compress` operation in `ntdll.dll`; delegates to
 | 6 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4MID_compress");
@@ -5720,7 +5720,7 @@ Executes NtExportsMisc `lz4 mid search ext dict` operation in `ntdll.dll`.
 | 5 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4MID_searchExtDict");
@@ -5746,7 +5746,7 @@ Executes NtExportsMisc `lz4 mid search hc dict` operation in `ntdll.dll`; delega
 | 5 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4MID_searchHCDict");
@@ -5767,7 +5767,7 @@ Executes NtExportsMisc `lz4 nb common bytes` operation in `ntdll.dll`; invoked b
 | 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4_NbCommonBytes");
@@ -5788,7 +5788,7 @@ Executes NtExportsMisc `lz4 compress bound` operation in `ntdll.dll`; invoked by
 | 0 | `value` | `signed int` | `in` | `4/4B` | Value parameter (`signed int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4_compressBound");
@@ -5841,7 +5841,7 @@ Executes NtExportsMisc `lz4 compress fast ext state` operation in `ntdll.dll`; d
 | 4 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4_compress_fast_extState");
@@ -5863,7 +5863,7 @@ Executes NtExportsMisc `lz4 init stream` operation in `ntdll.dll`; invoked by `n
 | 0 | `Dst` | `char*` | `inout, opt` | `8/4B` | Pointer to a writable narrow character buffer for dst. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4_initStream");
@@ -5885,7 +5885,7 @@ Executes NtExportsMisc `lz4 init stream hc` operation in `ntdll.dll`; invoked by
 | 0 | `Dst` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying dst. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4_initStreamHC");
@@ -5907,7 +5907,7 @@ Executes NtExportsMisc `lz4 reset stream hc fast` operation in `ntdll.dll`; dele
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4_resetStreamHC_fast");
@@ -5929,7 +5929,7 @@ Executes NtExportsMisc `lz4 write le16` operation in `ntdll.dll`; invoked by `nt
 | 1 | `value` | `SHORT` | `in` | `2/2B` | Value parameter (`SHORT`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZ4_writeLE16");
@@ -5993,7 +5993,7 @@ Executes NtExportsMisc `lznt1 find match maximum` operation in `ntdll.dll`.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZNT1FindMatchMaximum");
@@ -6014,7 +6014,7 @@ Executes NtExportsMisc `lznt1 find match standard` operation in `ntdll.dll`.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LZNT1FindMatchStandard");
@@ -6069,7 +6069,7 @@ Executes PE image loader `control flow guard enforced with export suppression` o
 - **Signature:** `LONG_PTR LdrControlFlowGuardEnforcedWithExportSuppression()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrControlFlowGuardEnforcedWithExportSuppression");
@@ -6284,7 +6284,7 @@ Initializes per thread rng within the PE image loader; delegates to `ntdll!RtlIn
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrInitializePerThreadRng");
@@ -6373,7 +6373,7 @@ Locks loader lock$filt$0 within the PE image loader; delegates to `ntdll!LdrpGen
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrLockLoaderLock$filt$0");
@@ -6396,7 +6396,7 @@ Logs new data dll load within the PE image loader; delegates to `ntdll!LdrpLogNe
 | 1 | `Src` | `const WCHAR*` | `in` | `8/4B` | Read-only pointer (`const WCHAR*`) supplying src input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrLogNewDataDllLoad");
@@ -6421,7 +6421,7 @@ Processes relocation block long long within the PE image loader; delegates to `n
 | 3 | `Delta` | `LONGLONG` | `in` | `8/8B` | Value parameter (`LONGLONG`) specifying delta. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrProcessRelocationBlockLongLong");
@@ -6569,7 +6569,7 @@ Queries module info local loader lock within the PE image loader; delegates to `
 - **Signature:** `LONG_PTR LdrQueryModuleInfoLocalLoaderLock()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrQueryModuleInfoLocalLoaderLock");
@@ -6587,7 +6587,7 @@ Queries module info local loader unlock within the PE image loader; delegates to
 - **Signature:** `LONG_PTR LdrQueryModuleInfoLocalLoaderUnlock()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrQueryModuleInfoLocalLoaderUnlock");
@@ -6831,7 +6831,7 @@ Resolves delay loaded api$fin$0 within the PE image loader; delegates to `ntdll!
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrResolveDelayLoadedAPI$fin$0");
@@ -6981,7 +6981,7 @@ Unlocks loader lock$filt$0 within the PE image loader; delegates to `ntdll!LdrpG
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrUnlockLoaderLock$filt$0");
@@ -7002,7 +7002,7 @@ Verifies image matches checksum ex$filt$0 within the PE image loader; delegates 
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrVerifyImageMatchesChecksumEx$filt$0");
@@ -7023,7 +7023,7 @@ Verifies image matches checksum ex$filt$1 within the PE image loader; delegates 
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrVerifyImageMatchesChecksumEx$filt$1");
@@ -7236,7 +7236,7 @@ Adds node service tag within the PE image loader; delegates to `ntdll!RtlAllocat
 | 1 | `SubProcessTag` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying sub process tag. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpAddNodeServiceTag");
@@ -7398,7 +7398,7 @@ Allocates tls$filt$0 within the PE image loader; delegates to `ntdll!LdrpGeneric
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpAllocateTls$filt$0");
@@ -7446,7 +7446,7 @@ Allocates tls entry$filt$0 within the PE image loader; delegates to `ntdll!LdrpG
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpAllocateTlsEntry$filt$0");
@@ -7495,7 +7495,7 @@ Executes PE image loader `app compat redirect` operation in `ntdll.dll`; delegat
 | 4 | `status` | `NTSTATUS` | `in` | `4/4B` | Value parameter (`NTSTATUS`) specifying status. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpAppCompatRedirect");
@@ -7709,7 +7709,7 @@ Executes PE image loader `arm process relocation` operation in `ntdll.dll`; invo
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpArmProcessRelocation");
@@ -7860,7 +7860,7 @@ Calls init routine internal within the PE image loader; invoked by `ntdll!LdrpCa
 - **Signature:** `LONG_PTR LdrpCallInitRoutineInternal()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCallInitRoutineInternal");
@@ -7945,7 +7945,7 @@ Executes PE image loader `cfg check routine callback` operation in `ntdll.dll`; 
 - **Signature:** `LONG_PTR LdrpCfgCheckRoutineCallback()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCfgCheckRoutineCallback");
@@ -7963,7 +7963,7 @@ Executes PE image loader `cfg dispatch routine callback` operation in `ntdll.dll
 - **Signature:** `LONG_PTR LdrpCfgDispatchRoutineCallback()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCfgDispatchRoutineCallback");
@@ -8032,7 +8032,7 @@ Executes PE image loader `cg routine callback` operation in `ntdll.dll`.
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCgRoutineCallback");
@@ -8149,7 +8149,7 @@ Checks known dll full path within the PE image loader; invoked by `ntdll!LdrpLoa
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCheckKnownDllFullPath");
@@ -8220,7 +8220,7 @@ Checks redirection within the PE image loader; delegates to `ntdll!LdrpHashAscii
 | 2 | `Heap` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for heap. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCheckRedirection");
@@ -8311,7 +8311,7 @@ Executes PE image loader `code authz check dll allowed` operation in `ntdll.dll`
 | 1 | `FileHandle` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying file handle. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCodeAuthzCheckDllAllowed");
@@ -8376,7 +8376,7 @@ Compares module name within the PE image loader; delegates to `ntdll!RtlCompareU
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCompareModuleName");
@@ -8399,7 +8399,7 @@ Compares redirected function within the PE image loader; delegates to `ntdll!Rtl
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCompareRedirectedFunction");
@@ -8426,7 +8426,7 @@ Compares resource names with validation within the PE image loader; delegates to
 | 5 | `outValueSecondary` | `ULONG*` | `out` | `8/4B` | Pointer (`ULONG*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCompareResourceNamesWithValidation");
@@ -8449,7 +8449,7 @@ Compares service checksum within the PE image loader; delegates to `ntdll!LdrpGe
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCompareServiceChecksum");
@@ -8544,7 +8544,7 @@ Executes PE image loader `condense graph` operation in `ntdll.dll`; delegates to
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCondenseGraph");
@@ -8833,7 +8833,7 @@ Creates pending enclave module within the PE image loader; delegates to `ntdll!L
 | 7 | `status` | `NTSTATUS*` | `in` | `8/4B` | Pointer (`NTSTATUS*`) referencing status storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpCreatePendingEnclaveModule");
@@ -8929,7 +8929,7 @@ Executes PE image loader `dependency exist` operation in `ntdll.dll`; invoked by
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpDependencyExist");
@@ -8952,7 +8952,7 @@ Decrements reference count for enclave within the PE image loader; delegates to 
 | 0 | `BaseAddress` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying base address. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpDereferenceEnclave");
@@ -8998,7 +8998,7 @@ Destroys node within the PE image loader; delegates to `ntdll!RtlFreeHeap`.
 | 0 | `BaseAddress` | `UINT64*` | `in, opt` | `8/4B` | Pointer (`UINT64*`) referencing base address storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpDestroyNode");
@@ -9296,7 +9296,7 @@ Executes PE image loader `enclave free module` operation in `ntdll.dll`; delegat
 | 0 | `BaseAddress` | `LDR_DATA_TABLE_ENTRY*` | `in` | `8/4B` | Pointer (`LDR_DATA_TABLE_ENTRY*`) referencing base address storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpEnclaveFreeModule");
@@ -9443,7 +9443,7 @@ Searches for delayloaded method in descriptor within the PE image loader; invoke
 | 2 | `ProcedureName` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying procedure name. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpFindDelayloadedMethodInDescriptor");
@@ -9864,7 +9864,7 @@ Searches for tls entry within the PE image loader; invoked by `ntdll!LdrpHandleT
 | 0 | `ldrDataTableEntry` | `LDR_DATA_TABLE_ENTRY*` | `inout` | `8/4B` | Pointer (`LDR_DATA_TABLE_ENTRY*`) referencing ldr data table entry storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpFindTlsEntry");
@@ -9910,7 +9910,7 @@ Releases load context of node within the PE image loader; delegates to `ntdll!Ld
 | 1 | `status` | `NTSTATUS*` | `in` | `8/4B` | Pointer (`NTSTATUS*`) referencing status storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpFreeLoadContextOfNode");
@@ -9975,7 +9975,7 @@ Releases unicode string within the PE image loader; delegates to `ntdll!RtlpSysV
 | 0 | `pUnicodeString` | `UNICODE_STRING*` | `inout` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpFreeUnicodeString");
@@ -10016,7 +10016,7 @@ Executes PE image loader `gen random` operation in `ntdll.dll`; invoked by `ntdl
 - **Signature:** `LONG_PTR LdrpGenRandom()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpGenRandom");
@@ -10160,7 +10160,7 @@ Retrieves base name from full name within the PE image loader; invoked by `ntdll
 | 1 | `pUnicodeString2` | `UNICODE_STRING*` | `inout` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string2. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpGetBaseNameFromFullName");
@@ -10546,7 +10546,7 @@ Retrieves new tls vector within the PE image loader; delegates to `ntdll!RtlAllo
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpGetNewTlsVector");
@@ -10755,7 +10755,7 @@ Handles pending module replaced within the PE image loader; delegates to `ntdll!
 | 0 | `BaseAddress` | `UNICODE_STRING*` | `in` | `8/4B` | Pointer (`UNICODE_STRING*`) referencing base address storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpHandlePendingModuleReplaced");
@@ -10818,7 +10818,7 @@ Handles replaced module within the PE image loader; invoked by `ntdll!LdrpHandle
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpHandleReplacedModule");
@@ -10923,7 +10923,7 @@ Computes a cryptographic hash for asciiz string within the PE image loader; invo
 | 0 | `charBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for char buffer. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpHashAsciizString");
@@ -10944,7 +10944,7 @@ Computes a cryptographic hash for unicode string within the PE image loader; inv
 | 0 | `pUnicodeString` | `UNICODE_STRING*` | `inout, opt` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpHashUnicodeString");
@@ -10981,7 +10981,7 @@ Executes PE image loader `include alternate forwarders` operation in `ntdll.dll`
 - **Signature:** `LONG_PTR LdrpIncludeAlternateForwarders()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpIncludeAlternateForwarders");
@@ -11877,7 +11877,7 @@ Inserts data table entry within the PE image loader; delegates to `ntdll!LdrpHas
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpInsertDataTableEntry");
@@ -11925,7 +11925,7 @@ Inserts module to index lock held within the PE image loader; delegates to `ntdl
 | 1 | `pimageNtHeaders` | `PIMAGE_NT_HEADERS` | `in` | `8/4B` | Pointer (`PIMAGE_NT_HEADERS`) referencing pimage nt headers storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpInsertModuleToIndexLockHeld");
@@ -12014,7 +12014,7 @@ Tests whether image address within the PE image loader; delegates to `ntdll!NpQu
 | 1 | `pimageNtHeaders` | `PIMAGE_NT_HEADERS*` | `in` | `8/4B` | Pointer (`PIMAGE_NT_HEADERS*`) referencing pimage nt headers storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpIsImageAddress");
@@ -12036,7 +12036,7 @@ Tests whether module under system32 within the PE image loader; delegates to `nt
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpIsModuleUnderSystem32");
@@ -12077,7 +12077,7 @@ Tests whether security etw logging enabled within the PE image loader; delegates
 - **Signature:** `LONG_PTR LdrpIsSecurityEtwLoggingEnabled()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpIsSecurityEtwLoggingEnabled");
@@ -12717,7 +12717,7 @@ Logs dll state within the PE image loader; delegates to `ntdll!RtlGetCurrentServ
 | 2 | `value` | `SHORT` | `in` | `2/2B` | Value parameter (`SHORT`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpLogDllState");
@@ -12742,7 +12742,7 @@ Logs dll state ex2 within the PE image loader; delegates to `ntdll!RtlGetCurrent
 | 3 | `value` | `SHORT` | `in` | `2/2B` | Value parameter (`SHORT`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpLogDllStateEx2");
@@ -12767,7 +12767,7 @@ Logs error within the PE image loader; delegates to `ntdll!RtlGetCurrentServiceS
 | 3 | `Source` | `UNICODE_STRING*` | `in` | `8/4B` | Pointer (`UNICODE_STRING*`) referencing source storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpLogError");
@@ -13053,7 +13053,7 @@ Logs new dll load within the PE image loader; delegates to `ntdll!RtlGetCurrentS
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpLogNewDllLoad");
@@ -13276,7 +13276,7 @@ Constructs permanent image commit within the PE image loader; invoked by `ntdll!
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpMakePermanentImageCommit");
@@ -13702,7 +13702,7 @@ Executes PE image loader `payload restriction mitigations enabled` operation in 
 - **Signature:** `LONG_PTR LdrpPayloadRestrictionMitigationsEnabled()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpPayloadRestrictionMitigationsEnabled");
@@ -13748,7 +13748,7 @@ Pins node recurse within the PE image loader; delegates to `ntdll!LdrpPinNodeRec
 | 0 | `pValue` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying value input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpPinNodeRecurse");
@@ -14060,7 +14060,7 @@ Executes PE image loader `protected copy memory` operation in `ntdll.dll`; deleg
 | 4 | `m128` | `__m128*` | `in` | `8/4B` | Pointer (`__m128*`) referencing m128 storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpProtectedCopyMemory");
@@ -14153,7 +14153,7 @@ Queries illegal cwd devices within the PE image loader; delegates to `ntdll!RtlQ
 | 0 | `KeyHandle` | `HANDLE` | `in, opt` | `8/4B` | Handle (`HANDLE`) identifying the target key handle. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpQueryIllegalCWDDevices");
@@ -14516,7 +14516,7 @@ Removes alternate module cache item within the PE image loader; invoked by `ntdl
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpRemoveAlternateModuleCacheItem");
@@ -14537,7 +14537,7 @@ Removes data table entry within the PE image loader; invoked by `ntdll!LdrpUnloa
 | 0 | `pValue` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying value input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpRemoveDataTableEntry");
@@ -14617,7 +14617,7 @@ Executes PE image loader `res compare service checksum` operation in `ntdll.dll`
 | 3 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpResCompareServiceChecksum");
@@ -15066,7 +15066,7 @@ Saves locations searched within the PE image loader; invoked by `ntdll!LdrpSearc
 | 2 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpSaveLocationsSearched");
@@ -15150,7 +15150,7 @@ Executes PE image loader `section table from virtual address` operation in `ntdl
 | 5 | `bFlag` | `bool` | `in` | `1/1B` | Value parameter (`bool`) specifying flag. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpSectionTableFromVirtualAddress");
@@ -15217,7 +15217,7 @@ Sends shim engine initial notifications within the PE image loader; delegates to
 - **Signature:** `LONG_PTR LdrpSendShimEngineInitialNotifications()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpSendShimEngineInitialNotifications");
@@ -15446,7 +15446,7 @@ Sorts load config fptrs within the PE image loader. In `ntdll.dll`, it accepts 2
 | 1 | `pValue` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying value input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpSortLoadConfigFptrs");
@@ -15492,7 +15492,7 @@ Executes PE image loader `target compare` operation in `ntdll.dll`. In `ntdll.dl
 | 2 | `outValueExtra` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value extra on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpTargetCompare");
@@ -15577,7 +15577,7 @@ Executes PE image loader `thumb process relocation` operation in `ntdll.dll`; de
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpThumbProcessRelocation");
@@ -15822,7 +15822,7 @@ Updates statistics within the PE image loader; invoked by `ntdll!LdrpDrainWorkQu
 - **Signature:** `LONG_PTR LdrpUpdateStatistics()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("LdrpUpdateStatistics");
@@ -16053,7 +16053,7 @@ Executes NtExportsMisc `may be locale name` operation in `ntdll.dll`; invoked by
 | 0 | `String1` | `UINT16*` | `in` | `8/4B` | Pointer (`UINT16*`) referencing string1 storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("MayBeLocaleName");
@@ -16099,7 +16099,7 @@ Executes NtExportsMisc `nls downcase` operation in `ntdll.dll`; invoked by `ntdl
 | 1 | `SourceCharacter` | `WCHAR` | `in` | `2/2B` | Value parameter (`WCHAR`) specifying source character. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NLS_DOWNCASE");
@@ -16121,7 +16121,7 @@ Executes NtExportsMisc `nls upcase` operation in `ntdll.dll`; invoked by `ntdll!
 | 1 | `value` | `wchar_t` | `in` | `2/2B` | Value parameter (`wchar_t`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NLS_UPCASE");
@@ -16143,7 +16143,7 @@ Executes NtExportsMisc `norm buffer  append` operation in `ntdll.dll`; invoked b
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__Append");
@@ -16166,7 +16166,7 @@ Executes NtExportsMisc `norm buffer  append and sort decomposed` operation in `n
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__AppendAndSortDecomposed");
@@ -16191,7 +16191,7 @@ Executes NtExportsMisc `norm buffer  append ex` operation in `ntdll.dll`; delega
 | 3 | `valueExtra` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__AppendEx");
@@ -16213,7 +16213,7 @@ Executes NtExportsMisc `norm buffer  get current output char` operation in `ntdl
 | 1 | `outPointer` | `USHORT**` | `out` | `8/4B` | Address of a pointer variable (`USHORT**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__GetCurrentOutputChar");
@@ -16234,7 +16234,7 @@ Executes NtExportsMisc `norm buffer  get last char` operation in `ntdll.dll`; in
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__GetLastChar");
@@ -16258,7 +16258,7 @@ Executes NtExportsMisc `norm buffer  insert` operation in `ntdll.dll`; delegates
 | 2 | `outputData` | `SHORT*` | `out` | `8/4B` | Pointer (`SHORT*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__Insert");
@@ -16283,7 +16283,7 @@ Executes NtExportsMisc `norm buffer  insert at blocked location` operation in `n
 | 3 | `valueExtra` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__InsertAtBlockedLocation");
@@ -16305,7 +16305,7 @@ Executes NtExportsMisc `norm buffer  is blocked` operation in `ntdll.dll`; deleg
 | 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__IsBlocked");
@@ -16327,7 +16327,7 @@ Executes NtExportsMisc `norm buffer  last start base` operation in `ntdll.dll`; 
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__LastStartBase");
@@ -16349,7 +16349,7 @@ Executes NtExportsMisc `norm buffer  last start base pair` operation in `ntdll.d
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__LastStartBasePair");
@@ -16371,7 +16371,7 @@ Executes NtExportsMisc `norm buffer  recheck start combinations` operation in `n
 | 0 | `wideBuffer` | `USHORT*` | `inout` | `8/4B` | Pointer (`USHORT*`) referencing wide buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__RecheckStartCombinations");
@@ -16396,7 +16396,7 @@ Executes NtExportsMisc `norm buffer  replace last start base` operation in `ntdl
 | 3 | `valueExtra` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__ReplaceLastStartBase");
@@ -16421,7 +16421,7 @@ Executes NtExportsMisc `norm buffer  replace last start base pair` operation in 
 | 3 | `valueSecondary` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__ReplaceLastStartBasePair");
@@ -16442,7 +16442,7 @@ Executes NtExportsMisc `norm buffer  rewind output character` operation in `ntdl
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__RewindOutputCharacter");
@@ -16465,7 +16465,7 @@ Executes NtExportsMisc `norm buffer  sort before same class` operation in `ntdll
 | 1 | `value` | `UCHAR` | `in` | `1/1B` | Value parameter (`UCHAR`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormBuffer__SortBeforeSameClass");
@@ -16486,7 +16486,7 @@ Executes NtExportsMisc `normalization list  lookup` operation in `ntdll.dll`; in
 | 0 | `NormForm` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying norm form. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NormalizationList__Lookup");
@@ -16510,7 +16510,7 @@ Executes NtExportsMisc `normalization  append decomposed char` operation in `ntd
 | 2 | `pwszInput` | `PCWSTR*` | `in` | `8/4B` | Read-only pointer (`PCWSTR*`) supplying pwsz input input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Normalization__AppendDecomposedChar");
@@ -16533,7 +16533,7 @@ Executes NtExportsMisc `normalization  can combinable characters combine` operat
 | 2 | `SecondDecomposedCharPlane0` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying second decomposed char plane0. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Normalization__CanCombinableCharactersCombine");
@@ -16559,7 +16559,7 @@ Executes NtExportsMisc `normalization  can combine with start first pair` operat
 | 4 | `SecondDecomposedCharPlane0` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying second decomposed char plane0. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Normalization__CanCombineWithStartFirstPair");
@@ -16581,7 +16581,7 @@ Executes NtExportsMisc `normalization  get first decomposed char plane0` operati
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Normalization__GetFirstDecomposedCharPlane0");
@@ -16605,7 +16605,7 @@ Executes NtExportsMisc `normalization  get second and third decomposed char plan
 | 3 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Normalization__GetSecondAndThirdDecomposedCharPlane0");
@@ -16627,7 +16627,7 @@ Executes NtExportsMisc `normalization  get second decomposed char plane0` operat
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Normalization__GetSecondDecomposedCharPlane0");
@@ -16649,7 +16649,7 @@ Executes NtExportsMisc `normalization  guess char count by size` operation in `n
 | 1 | `SourceStringLength` | `int` | `in` | `4/4B` | Count or size value (`int`) specifying the extent of source string length. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Normalization__GuessCharCountBySize");
@@ -16695,7 +16695,7 @@ Executes NtExportsMisc `normalization  load class map exceptions` operation in `
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Normalization__LoadClassMapExceptions");
@@ -16789,7 +16789,7 @@ Executes NtExportsMisc `np allocate virtual memory ex` operation in `ntdll.dll`;
 - **Signature:** `LONG_PTR NpAllocateVirtualMemoryEx()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpAllocateVirtualMemoryEx");
@@ -16806,7 +16806,7 @@ Executes NtExportsMisc `np change thread state` operation in `ntdll.dll`; invoke
 - **Signature:** `LONG_PTR NpChangeThreadState()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpChangeThreadState");
@@ -16823,7 +16823,7 @@ Executes NtExportsMisc `np close` operation in `ntdll.dll`; invoked by `ntdll!Ld
 - **Signature:** `LONG_PTR NpClose()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpClose");
@@ -16839,7 +16839,7 @@ Executes NtExportsMisc `np create section` operation in `ntdll.dll`.
 - **Signature:** `LONG_PTR NpCreateSection()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpCreateSection");
@@ -16856,7 +16856,7 @@ Executes NtExportsMisc `np create thread state change` operation in `ntdll.dll`;
 - **Signature:** `LONG_PTR NpCreateThreadStateChange()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpCreateThreadStateChange");
@@ -16873,7 +16873,7 @@ Executes NtExportsMisc `np flush process write buffers` operation in `ntdll.dll`
 - **Signature:** `LONG_PTR NpFlushProcessWriteBuffers()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpFlushProcessWriteBuffers");
@@ -16890,7 +16890,7 @@ Executes NtExportsMisc `np free virtual memory` operation in `ntdll.dll`; invoke
 - **Signature:** `LONG_PTR NpFreeVirtualMemory()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpFreeVirtualMemory");
@@ -16907,7 +16907,7 @@ Executes NtExportsMisc `np get context thread` operation in `ntdll.dll`; invoked
 - **Signature:** `LONG_PTR NpGetContextThread()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpGetContextThread");
@@ -16924,7 +16924,7 @@ Executes NtExportsMisc `np map view of section` operation in `ntdll.dll`; invoke
 - **Signature:** `LONG_PTR NpMapViewOfSection()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpMapViewOfSection");
@@ -16940,7 +16940,7 @@ Executes NtExportsMisc `np open file` operation in `ntdll.dll`. In `ntdll.dll`, 
 - **Signature:** `LONG_PTR NpOpenFile()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpOpenFile");
@@ -16957,7 +16957,7 @@ Executes NtExportsMisc `np open thread` operation in `ntdll.dll`; invoked by `nt
 - **Signature:** `LONG_PTR NpOpenThread()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpOpenThread");
@@ -16974,7 +16974,7 @@ Executes NtExportsMisc `np query information process` operation in `ntdll.dll`; 
 - **Signature:** `LONG_PTR NpQueryInformationProcess()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpQueryInformationProcess");
@@ -16991,7 +16991,7 @@ Executes NtExportsMisc `np query information thread` operation in `ntdll.dll`; i
 - **Signature:** `LONG_PTR NpQueryInformationThread()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpQueryInformationThread");
@@ -17008,7 +17008,7 @@ Executes NtExportsMisc `np query system information ex` operation in `ntdll.dll`
 - **Signature:** `LONG_PTR NpQuerySystemInformationEx()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpQuerySystemInformationEx");
@@ -17024,7 +17024,7 @@ Executes NtExportsMisc `np query value key` operation in `ntdll.dll`.
 - **Signature:** `LONG_PTR NpQueryValueKey()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpQueryValueKey");
@@ -17041,7 +17041,7 @@ Executes NtExportsMisc `np query virtual memory` operation in `ntdll.dll`; invok
 - **Signature:** `LONG_PTR NpQueryVirtualMemory()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpQueryVirtualMemory");
@@ -17058,7 +17058,7 @@ Executes NtExportsMisc `np resume thread` operation in `ntdll.dll`; invoked by `
 - **Signature:** `LONG_PTR NpResumeThread()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpResumeThread");
@@ -17075,7 +17075,7 @@ Executes NtExportsMisc `np set information virtual memory` operation in `ntdll.d
 - **Signature:** `LONG_PTR NpSetInformationVirtualMemory()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpSetInformationVirtualMemory");
@@ -17092,7 +17092,7 @@ Executes NtExportsMisc `np suspend thread` operation in `ntdll.dll`; invoked by 
 - **Signature:** `LONG_PTR NpSuspendThread()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpSuspendThread");
@@ -17109,7 +17109,7 @@ Executes NtExportsMisc `np unmap view of section` operation in `ntdll.dll`; invo
 - **Signature:** `LONG_PTR NpUnmapViewOfSection()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NpUnmapViewOfSection");
@@ -18158,7 +18158,7 @@ Executes NT executive `dllp reallocate string routine` operation in `ntdll.dll`;
 | 1 | `Ptr` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ptr storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("NtdllpReallocateStringRoutine");
@@ -18277,7 +18277,7 @@ Promotes node within the NtExportsMisc; invoked by `ntdll!RebalanceNode`.
 | 0 | `outPointer` | `INT64**` | `out` | `8/4B` | Address of a pointer variable (`INT64**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("PromoteNode");
@@ -18325,7 +18325,7 @@ Executes NtExportsMisc `provider handle lookup` operation in `ntdll.dll`; invoke
 | 1 | `hObject` | `REGHANDLE` | `in` | `4/4B` | Value parameter (`REGHANDLE`) specifying object. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ProviderHandleLookup");
@@ -18895,7 +18895,7 @@ Executes Kernel Process/Thread Manager `sp handle dumper` operation in `ntdll.dl
 | 8 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("PsspHandleDumper");
@@ -18923,7 +18923,7 @@ Executes Kernel Process/Thread Manager `sp handle stream size calculator` operat
 | 8 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("PsspHandleStreamSizeCalculator");
@@ -18969,7 +18969,7 @@ Executes Kernel Process/Thread Manager `sp query info class pss query process in
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("PsspQueryInfoClass_PSS_QUERY_PROCESS_INFORMATION");
@@ -19205,7 +19205,7 @@ Executes NtExportsMisc `rc continue exit` operation in `ntdll.dll`. In `ntdll.dl
 - **Signature:** `VOID RcContinueExit()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RcContinueExit");
@@ -19478,7 +19478,7 @@ Executes NtExportsMisc `real predecessor` operation in `ntdll.dll`; invoked by `
 | 0 | `NodeOrParent` | `PVOID*` | `in` | `8/4B` | Pointer (`PVOID*`) referencing node or parent storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RealPredecessor");
@@ -19499,7 +19499,7 @@ Executes NtExportsMisc `real successor` operation in `ntdll.dll`; invoked by `nt
 | 0 | `RestartKey` | `PVOID*` | `in, opt` | `8/4B` | Pointer (`PVOID*`) referencing restart key storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RealSuccessor");
@@ -19521,7 +19521,7 @@ Executes NtExportsMisc `rebalance node` operation in `ntdll.dll`; delegates to `
 | 0 | `NodeOrParent` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying node or parent. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RebalanceNode");
@@ -19595,7 +19595,7 @@ Executes NT runtime library `ab pre acquire` operation in `ntdll.dll`; invoked b
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlAbPreAcquire");
@@ -19689,7 +19689,7 @@ Executes NT runtime library `ansi string to unicode string$fin$0` operation in `
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlAnsiStringToUnicodeString$fin$0");
@@ -19710,7 +19710,7 @@ Executes NT runtime library `backoff` operation in `ntdll.dll`; invoked by `ntdl
 | 0 | `outValue` | `unsigned int*` | `out` | `8/4B` | Pointer (`unsigned int*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlBackoff");
@@ -19731,7 +19731,7 @@ Begins read tick lock within the NT runtime library; invoked by `ntdll!RtlGetMul
 | 0 | `pValue` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying value input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlBeginReadTickLock");
@@ -19776,7 +19776,7 @@ Executes NT runtime library `c sparse bitmap bitmask read` operation in `ntdll.d
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlCSparseBitmapBitmaskRead");
@@ -19874,7 +19874,7 @@ Executes NT runtime library `c sparse bitmap initialize` operation in `ntdll.dll
 | 1 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlCSparseBitmapInitialize");
@@ -20353,7 +20353,7 @@ Compresses deflate init compression stream within the NT runtime library; delega
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlCompressDeflateInitCompressionStream");
@@ -20375,7 +20375,7 @@ Compresses work space size deflate within the NT runtime library. In `ntdll.dll`
 | 2 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlCompressWorkSpaceSizeDeflate");
@@ -20507,7 +20507,7 @@ Computes lfn checksum within the NT runtime library; invoked by `ntdll!RtlGenera
 | 0 | `wideBuffer` | `USHORT*` | `inout` | `8/4B` | Pointer (`USHORT*`) referencing wide buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlComputeLfnChecksum");
@@ -20730,7 +20730,7 @@ Creates unicode string$fin$0 within the NT runtime library; delegates to `ntdll!
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlCreateUnicodeString$fin$0");
@@ -20746,7 +20746,7 @@ Build 26340 `NT runtime library` constant-return stub for `create user stack$fil
 - **Signature:** `LONG_PTR RtlCreateUserStack$filt$0()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlCreateUserStack$filt$0");
@@ -20762,7 +20762,7 @@ Build 26340 `NT runtime library` constant-return stub for `create user stack$fil
 - **Signature:** `LONG_PTR RtlCreateUserStack$filt$1()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlCreateUserStack$filt$1");
@@ -22072,7 +22072,7 @@ Executes NT runtime library `determine dos path name type ustr` operation in `nt
 | 0 | `wideBuffer` | `USHORT*` | `inout` | `8/4B` | Pointer (`USHORT*`) referencing wide buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlDetermineDosPathNameType_Ustr");
@@ -22143,7 +22143,7 @@ Executes NT runtime library `does file exists u ex` operation in `ntdll.dll`; de
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlDoesFileExists_UEx");
@@ -22189,7 +22189,7 @@ Executes NT runtime library `downcase unicode string$fin$0` operation in `ntdll.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlDowncaseUnicodeString$fin$0");
@@ -22211,7 +22211,7 @@ Duplicates unicode string$fin$0 within the NT runtime library; delegates to `ntd
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlDuplicateUnicodeString$fin$0");
@@ -22233,7 +22233,7 @@ Enables heap gc within the NT runtime library; delegates to `ntdll!Feature_Suspe
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlEnableHeapGC");
@@ -22278,7 +22278,7 @@ Executes NT runtime library `extended magic divide` operation in `ntdll.dll`; in
 | 2 | `ShiftCount` | `CCHAR` | `in` | `4/4B` | Count or size value (`CCHAR`) specifying the extent of shift count. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlExtendedMagicDivide");
@@ -22299,7 +22299,7 @@ Executes NT runtime library `fail fast2` operation in `ntdll.dll`; invoked by `n
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlFailFast2");
@@ -22315,7 +22315,7 @@ const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByNam
 - **Signature:** `LONG_PTR RtlFailFast2_RetPad()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlFailFast2_RetPad");
@@ -22335,7 +22335,7 @@ Executes NT runtime library `fail fast3` operation in `ntdll.dll`. In `ntdll.dll
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlFailFast3");
@@ -22351,7 +22351,7 @@ const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByNam
 - **Signature:** `LONG_PTR RtlFailFast3_RetPad()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlFailFast3_RetPad");
@@ -22373,7 +22373,7 @@ Executes NT runtime library `fcp compare feature id to feature` operation in `nt
 | 1 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlFcpCompareFeatureIdToFeature");
@@ -22395,7 +22395,7 @@ Executes NT runtime library `fcp compare feature to feature` operation in `ntdll
 | 1 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlFcpCompareFeatureToFeature");
@@ -22413,7 +22413,7 @@ Searches for lower bound in sorted array within the NT runtime library; delegate
 - **Signature:** `LONG_PTR RtlFindLowerBoundInSortedArray()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlFindLowerBoundInSortedArray");
@@ -22456,7 +22456,7 @@ Executes NT runtime library `fx to fn frame` operation in `ntdll.dll`; invoked b
 | 1 | `wideBuffer` | `USHORT*` | `inout` | `8/4B` | Pointer (`USHORT*`) referencing wide buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlFxToFnFrame");
@@ -22676,7 +22676,7 @@ Retrieves process heaps callback within the NT runtime library. In `ntdll.dll`, 
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlGetProcessHeapsCallback");
@@ -22693,7 +22693,7 @@ Retrieves tick count within the NT runtime library; invoked by `ntdll!NtGetTickC
 - **Signature:** `LONG_PTR RtlGetTickCount()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlGetTickCount");
@@ -22851,7 +22851,7 @@ Executes NT runtime library `guard is valid stack pointer` operation in `ntdll.d
 | 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlGuardIsValidStackPointer");
@@ -22873,7 +22873,7 @@ Executes NT runtime library `heap zero` operation in `ntdll.dll`; invoked by `nt
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlHeapZero");
@@ -22935,7 +22935,7 @@ Executes NT runtime library `hp heap manager initialize` operation in `ntdll.dll
 | 1 | `pValue` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying value input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlHpHeapManagerInitialize");
@@ -23025,7 +23025,7 @@ Executes NT runtime library `image nt header ex$filt$0` operation in `ntdll.dll`
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlImageNtHeaderEx$filt$0");
@@ -23046,7 +23046,7 @@ Executes NT runtime library `image nt header ex exception filter` operation in `
 | 0 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlImageNtHeaderEx_ExceptionFilter");
@@ -23064,7 +23064,7 @@ Initializes exception log within the NT runtime library; delegates to `ntdll!Rtl
 - **Signature:** `LONG_PTR RtlInitializeExceptionLog()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlInitializeExceptionLog");
@@ -23153,7 +23153,7 @@ Initializes t rng within the NT runtime library; invoked by `ntdll!LdrInitialize
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlInitializeTRng");
@@ -23221,7 +23221,7 @@ Tests whether any debugger present within the NT runtime library; invoked by `nt
 - **Signature:** `LONG_PTR RtlIsAnyDebuggerPresent()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlIsAnyDebuggerPresent");
@@ -23243,7 +23243,7 @@ Tests whether name in expression$fin$0 within the NT runtime library; delegates 
 | 1 | `ansiString` | `ANSI_STRING*` | `in` | `8/4B` | Pointer (`ANSI_STRING*`) referencing ansi string storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlIsNameInExpression$fin$0");
@@ -23265,7 +23265,7 @@ Tests whether name in un upcased expression$fin$0 within the NT runtime library;
 | 1 | `ansiString` | `ANSI_STRING*` | `in` | `8/4B` | Pointer (`ANSI_STRING*`) referencing ansi string storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlIsNameInUnUpcasedExpression$fin$0");
@@ -23310,7 +23310,7 @@ Tests whether valid oem character within the NT runtime library; delegates to `n
 | 0 | `Char` | `PWCHAR` | `in` | `8/4B` | Pointer (`PWCHAR`) referencing char storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlIsValidOemCharacter");
@@ -23328,7 +23328,7 @@ Executes NT runtime library `lz4 malloc` operation in `ntdll.dll`; delegates to 
 - **Signature:** `LONG_PTR RtlLZ4_malloc()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlLZ4_malloc");
@@ -23488,7 +23488,7 @@ Executes NT runtime library `oem string to unicode string$fin$0` operation in `n
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlOemStringToUnicodeString$fin$0");
@@ -23583,7 +23583,7 @@ Executes NT runtime library `prefetch memory non temporal` operation in `ntdll.d
 | 1 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlPrefetchMemoryNonTemporal");
@@ -23692,7 +23692,7 @@ Queries information activation context$fin$0 within the NT runtime library; dele
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlQueryInformationActivationContext$fin$0");
@@ -23745,7 +23745,7 @@ Queries process back trace information$fin$0 within the NT runtime library.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlQueryProcessBackTraceInformation$fin$0");
@@ -23828,7 +23828,7 @@ Build 26340 `NT runtime library` constant-return stub for `query system time` in
 | 0 | `SystemTime` | `PLARGE_INTEGER` | `in` | `8/4B` | Pointer (`PLARGE_INTEGER`) referencing system time storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlQuerySystemTime");
@@ -24291,7 +24291,7 @@ Executes NT runtime library `section table from virtual address` operation in `n
 | 2 | `VirtualAddress` | `ULONG` | `in` | `4/4B` | Value parameter (`ULONG`) specifying virtual address. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlSectionTableFromVirtualAddress");
@@ -24609,7 +24609,7 @@ Executes NT runtime library `stack db context cleanup` operation in `ntdll.dll`;
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlStackDbContextCleanup");
@@ -24701,7 +24701,7 @@ Executes NT runtime library `stack trace hash function` operation in `ntdll.dll`
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlStackTraceHashFunction");
@@ -25220,7 +25220,7 @@ Executes NT runtime library `string ex handle fill behind null w` operation in `
 | 2 | `dwFlags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlStringExHandleFillBehindNullW");
@@ -25247,7 +25247,7 @@ Executes NT runtime library `string ex handle other flags w` operation in `ntdll
 | 5 | `dwFlags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlStringExHandleOtherFlagsW");
@@ -25479,7 +25479,7 @@ Executes NT runtime library `unicode string to ansi string$fin$0` operation in `
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlUnicodeStringToAnsiString$fin$0");
@@ -25501,7 +25501,7 @@ Executes NT runtime library `unicode string to counted oem string$fin$0` operati
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlUnicodeStringToCountedOemString$fin$0");
@@ -25547,7 +25547,7 @@ Executes NT runtime library `unicode string to oem string$fin$0` operation in `n
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlUnicodeStringToOemString$fin$0");
@@ -25574,7 +25574,7 @@ Executes NT runtime library `unicode string validate dest worker` operation in `
 | 5 | `dwFlags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlUnicodeStringValidateDestWorker");
@@ -25688,7 +25688,7 @@ Executes NT runtime library `upcase unicode string$fin$0` operation in `ntdll.dl
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlUpcaseUnicodeString$fin$0");
@@ -25710,7 +25710,7 @@ Executes NT runtime library `upcase unicode string to ansi string$fin$0` operati
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlUpcaseUnicodeStringToAnsiString$fin$0");
@@ -25732,7 +25732,7 @@ Executes NT runtime library `upcase unicode string to oem string$fin$0` operatio
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlUpcaseUnicodeStringToOemString$fin$0");
@@ -25776,7 +25776,7 @@ Updates swap reference within the NT runtime library; delegates to `ntdll!RtlpWa
 | 1 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlUpdateSwapReference");
@@ -26177,7 +26177,7 @@ Adds forwarder path within the NT runtime library; delegates to `ntdll!RtlpAddSy
 | 1 | `Dst` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for dst. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpAddForwarderPath");
@@ -26312,7 +26312,7 @@ Adds system path within the NT runtime library; delegates to `ntdll!memmove` (co
 | 2 | `Dst` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for dst. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpAddSystemPath");
@@ -26435,7 +26435,7 @@ Allocates atom within the NT runtime library; delegates to `ntdll!RtlAllocateHea
 | 0 | `Size` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpAllocateAtom");
@@ -26457,7 +26457,7 @@ Allocates env block within the NT runtime library; delegates to `ntdll!RtlAlloca
 | 0 | `Size` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpAllocateEnvBlock");
@@ -26479,7 +26479,7 @@ Allocates environment hash table within the NT runtime library; delegates to `nt
 | 0 | `Size` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpAllocateEnvironmentHashTable");
@@ -26603,7 +26603,7 @@ Allocates list lookup within the NT runtime library; delegates to `ntdll!RtlAllo
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpAllocateListLookup");
@@ -26651,7 +26651,7 @@ Allocates second level dir within the NT runtime library; delegates to `ntdll!Rt
 | 0 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpAllocateSecondLevelDir");
@@ -26786,7 +26786,7 @@ Executes NT runtime library `arch context flag from machine` operation in `ntdll
 | 0 | `value` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpArchContextFlagFromMachine");
@@ -26852,7 +26852,7 @@ Executes NT runtime library `atom map atom to handle entry` operation in `ntdll.
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpAtomMapAtomToHandleEntry");
@@ -26899,7 +26899,7 @@ Executes NT runtime library `base64 encode` operation in `ntdll.dll`; invoked by
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpBase64Encode");
@@ -26916,7 +26916,7 @@ Executes NT runtime library `break point heap` operation in `ntdll.dll`; invoked
 - **Signature:** `LONG_PTR RtlpBreakPointHeap()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpBreakPointHeap");
@@ -27040,7 +27040,7 @@ Calculates subsegment size index within the NT runtime library; invoked by `ntdl
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpCalculateSubsegmentSizeIndex");
@@ -27194,7 +27194,7 @@ Captures context within the NT runtime library; delegates to `ntdll!RtlCaptureCo
 | 0 | `ContextRecord` | `PCONTEXT` | `in, opt` | `8/4B` | Read-only pointer (`PCONTEXT`) supplying context record input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpCaptureContext");
@@ -27402,7 +27402,7 @@ Clears environment hash table within the NT runtime library; delegates to `ntdll
 - **Signature:** `LONG_PTR RtlpClearEnvironmentHashTable()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpClearEnvironmentHashTable");
@@ -27600,7 +27600,7 @@ Compares activation context data toc entry by id within the NT runtime library.
 | 1 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpCompareActivationContextDataTOCEntryById");
@@ -27672,7 +27672,7 @@ Compares protected policy entry within the NT runtime library; delegates to `ntd
 | 1 | `Buf2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying buf2 input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpCompareProtectedPolicyEntry");
@@ -27694,7 +27694,7 @@ Computes backup index within the NT runtime library; delegates to `ntdll!RtlDete
 | 0 | `wideBuffer` | `USHORT*` | `inout` | `8/4B` | Pointer (`USHORT*`) referencing wide buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpComputeBackupIndex");
@@ -27718,7 +27718,7 @@ Computes crc internal within the NT runtime library; invoked by `ntdll!RtlCrc32`
 | 3 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpComputeCrcInternal");
@@ -28097,7 +28097,7 @@ Copies bit map tail to head within the NT runtime library; delegates to `ntdll!m
 | 3 | `SizeOfBitMap` | `unsigned int` | `in` | `4/4B` | Count or size value (`unsigned int`) specifying the extent of size of bit map. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpCopyBitMapTailToHead");
@@ -28119,7 +28119,7 @@ Copies context within the NT runtime library; invoked by `ntdll!RtlDispatchExcep
 | 1 | `ContextRecord` | `PCONTEXT` | `in, opt` | `8/4B` | Read-only pointer (`PCONTEXT`) supplying context record input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpCopyContext");
@@ -28354,7 +28354,7 @@ Copies mapped memory ex within the NT runtime library; delegates to `ntdll!memmo
 | 3 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpCopyMappedMemoryEx");
@@ -28429,7 +28429,7 @@ Copies proc string within the NT runtime library; delegates to `ntdll!memmove` (
 | 3 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpCopyProcString");
@@ -28534,7 +28534,7 @@ Executes NT runtime library `crc32c` operation in `ntdll.dll`; invoked by `ntdll
 | 2 | `InitialCrc` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying initial crc. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpCrc32c");
@@ -28608,7 +28608,7 @@ Creates hash table within the NT runtime library; delegates to `ntdll!RtlAllocat
 | 3 | `Flags` | `int` | `in` | `4/4B` | Bitmask or mode selector (`int`) controlling flags behavior. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpCreateHashTable");
@@ -29037,7 +29037,7 @@ Executes NT runtime library `de commit query debug info` operation in `ntdll.dll
 | 2 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpDeCommitQueryDebugInfo");
@@ -29058,7 +29058,7 @@ Executes NT runtime library `debug page heap create` operation in `ntdll.dll`.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpDebugPageHeapCreate");
@@ -29075,7 +29075,7 @@ Executes NT runtime library `debug page heap destroy` operation in `ntdll.dll`; 
 - **Signature:** `LONG_PTR RtlpDebugPageHeapDestroy()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpDebugPageHeapDestroy");
@@ -29147,7 +29147,7 @@ Deletes data within the NT runtime library; invoked by `ntdll!RtlDeleteAce`.
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpDeleteData");
@@ -29194,7 +29194,7 @@ Decrements reference count for atom within the NT runtime library; delegates to 
 | 2 | `AtomTableHandle` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying atom table handle. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpDereferenceAtom");
@@ -29337,7 +29337,7 @@ Executes NT runtime library `did unicode to oem work` operation in `ntdll.dll`; 
 | 0 | `DestinationString` | `POEM_STRING` | `inout` | `8/4B` | Pointer (`POEM_STRING`) referencing destination string storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpDidUnicodeToOemWork");
@@ -29480,7 +29480,7 @@ Executes NT runtime library `ec read policy state` operation in `ntdll.dll`; del
 | 0 | `bFlag` | `bool*` | `out` | `8/4B` | Pointer (`bool*`) to caller-supplied storage receiving flag on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpEcReadPolicyState");
@@ -29496,7 +29496,7 @@ Executes NT runtime library `enclave call dispatch filter` operation in `ntdll.d
 - **Signature:** `LONG_PTR RtlpEnclaveCallDispatchFilter()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpEnclaveCallDispatchFilter");
@@ -29556,7 +29556,7 @@ Executes NT runtime library `ensure seg heap locked for walk` operation in `ntdl
 | 0 | `HeapHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target heap handle. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpEnsureSegHeapLockedForWalk");
@@ -29667,7 +29667,7 @@ Executes NT runtime library `estimate allocated size` operation in `ntdll.dll`; 
 | 0 | `Src` | `PVOID*` | `in` | `8/4B` | Pointer (`PVOID*`) referencing src storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpEstimateAllocatedSize");
@@ -29767,7 +29767,7 @@ Executes NT runtime library `exception handler` operation in `ntdll.dll`.
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpExceptionHandler");
@@ -29791,7 +29791,7 @@ Executes handler for exception within the NT runtime library; invoked by `ntdll!
 | 3 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpExecuteHandlerForException");
@@ -29815,7 +29815,7 @@ Executes handler for unwind within the NT runtime library; invoked by `ntdll!Rtl
 | 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpExecuteHandlerForUnwind");
@@ -30051,7 +30051,7 @@ Executes NT runtime library `fc buffer manager update buffers` operation in `ntd
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFcBufferManagerUpdateBuffers");
@@ -30121,7 +30121,7 @@ Executes NT runtime library `fc compare feature id to governed feature` operatio
 | 1 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFcCompareFeatureIdToGovernedFeature");
@@ -30142,7 +30142,7 @@ Executes NT runtime library `fc configuration type to buffer type` operation in 
 | 0 | `ConfigurationType` | `RTL_FEATURE_CONFIGURATION_TYPE` | `in` | `4/4B` | Value parameter (`RTL_FEATURE_CONFIGURATION_TYPE`) specifying configuration type. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFcConfigurationTypeToBufferType");
@@ -30165,7 +30165,7 @@ Executes NT runtime library `fc convert feature configurations internal to exter
 | 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFcConvertFeatureConfigurationsInternalToExternal");
@@ -30832,7 +30832,7 @@ Filters sacl within the NT runtime library; delegates to `ntdll!memmove` (copies
 | 3 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFilterSacl");
@@ -30960,7 +30960,7 @@ Searches for environment hash entry within the NT runtime library; invoked by `n
 | 2 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFindEnvironmentHashEntry");
@@ -31086,7 +31086,7 @@ Searches for wnf name subscription within the NT runtime library; delegates to `
 | 1 | `Buf1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying buf1 input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFindWnfNameSubscription");
@@ -31332,7 +31332,7 @@ Flushes heaps callback within the NT runtime library; delegates to `ntdll!RtlpHp
 | 0 | `HeapHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target heap handle. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFlushHeapsCallback");
@@ -31402,7 +31402,7 @@ Releases all atom within the NT runtime library; delegates to `ntdll!RtlpFreeHan
 | 1 | `AtomTableHandle` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying atom table handle. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFreeAllAtom");
@@ -31424,7 +31424,7 @@ Releases debug info within the NT runtime library; delegates to `ntdll!RtlpInter
 | 0 | `BaseAddress` | `PSLIST_ENTRY` | `in` | `8/4B` | Pointer (`PSLIST_ENTRY`) referencing base address storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFreeDebugInfo");
@@ -31447,7 +31447,7 @@ Releases handle for atom within the NT runtime library; delegates to `ntdll!RtlI
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFreeHandleForAtom");
@@ -31660,7 +31660,7 @@ Executes NT runtime library `ft feature config change callback` operation in `nt
 - **Signature:** `LONG_PTR RtlpFtFeatureConfigChangeCallback()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFtFeatureConfigChangeCallback");
@@ -31763,7 +31763,7 @@ Executes NT runtime library `function address table entry` operation in `ntdll.d
 - **Signature:** `LONG_PTR RtlpFunctionAddressTableEntry()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpFunctionAddressTableEntry");
@@ -31852,7 +31852,7 @@ Retrieves alternate code page within the NT runtime library; delegates to `ntdll
 | 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetAlternateCodePage");
@@ -31899,7 +31899,7 @@ Retrieves block info within the NT runtime library; invoked by `ntdll!RtlpGetHea
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetBlockInfo");
@@ -31921,7 +31921,7 @@ Retrieves block size ex within the NT runtime library; invoked by `ntdll!RtlCrea
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetBlockSizeEx");
@@ -31986,7 +31986,7 @@ Retrieves chain head within the NT runtime library; invoked by `ntdll!RtlContrac
 | 1 | `BucketIndex` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying bucket index. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetChainHead");
@@ -32039,7 +32039,7 @@ Retrieves containing range within the NT runtime library; invoked by `ntdll!Rtlp
 | 5 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetContainingRange");
@@ -32060,7 +32060,7 @@ Retrieves correlation vector buffer length within the NT runtime library; invoke
 | 0 | `Vector` | `PCORRELATION_VECTOR` | `in` | `8/4B` | Read-only pointer (`PCORRELATION_VECTOR`) supplying vector input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetCorrelationVectorBufferLength");
@@ -32082,7 +32082,7 @@ Retrieves correlation vector end position within the NT runtime library; delegat
 | 0 | `CorrelationVector` | `PCORRELATION_VECTOR` | `in` | `8/4B` | Read-only pointer (`PCORRELATION_VECTOR`) supplying correlation vector input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetCorrelationVectorEndPosition");
@@ -32104,7 +32104,7 @@ Retrieves correlation vector last dot position within the NT runtime library; de
 | 0 | `CorrelationVector` | `PCORRELATION_VECTOR` | `in` | `8/4B` | Read-only pointer (`PCORRELATION_VECTOR`) supplying correlation vector input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetCorrelationVectorLastDotPosition");
@@ -32139,7 +32139,7 @@ Retrieves current processor number initialize within the NT runtime library; inv
 - **Signature:** `LONG_PTR RtlpGetCurrentProcessorNumberInitialize()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetCurrentProcessorNumberInitialize");
@@ -32161,7 +32161,7 @@ Retrieves current processor number remapping required within the NT runtime libr
 | 1 | `Mask` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying mask. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetCurrentProcessorNumberRemappingRequired");
@@ -32358,7 +32358,7 @@ Retrieves dir path within the NT runtime library; delegates to `ntdll!wcschr`, `
 | 1 | `Size` | `UINT64*` | `inout` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving size on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetDirPath");
@@ -32404,7 +32404,7 @@ Retrieves entire x state area length2 within the NT runtime library; invoked by 
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetEntireXStateAreaLength2");
@@ -32425,7 +32425,7 @@ Retrieves extra stuff pointer within the NT runtime library; invoked by `ntdll!R
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetExtraStuffPointer");
@@ -32471,7 +32471,7 @@ Retrieves first block address within the NT runtime library; invoked by `ntdll!R
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetFirstBlockAddress");
@@ -32488,7 +32488,7 @@ Retrieves first wnf name subscription within the NT runtime library; invoked by 
 - **Signature:** `LONG_PTR RtlpGetFirstWnfNameSubscription()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetFirstWnfNameSubscription");
@@ -32512,7 +32512,7 @@ Retrieves free block inside page boundaries within the NT runtime library; invok
 | 3 | `outValue64Secondary` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetFreeBlockInsidePageBoundaries");
@@ -32534,7 +32534,7 @@ Retrieves heap block within the NT runtime library; delegates to `ntdll!RtlpGetB
 | 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetHeapBlock");
@@ -32551,7 +32551,7 @@ Retrieves heap interceptor index within the NT runtime library; invoked by `ntdl
 - **Signature:** `LONG_PTR RtlpGetHeapInterceptorIndex()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetHeapInterceptorIndex");
@@ -32619,7 +32619,7 @@ Retrieves heap walk entry overhead bytes within the NT runtime library; invoked 
 | 0 | `phOutHandle` | `HANDLE*` | `out` | `8/4B` | Pointer (`HANDLE*`) to caller-supplied storage receiving ph out handle on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetHeapWalkEntryOverheadBytes");
@@ -32690,7 +32690,7 @@ Retrieves last contiguos base64 position within the NT runtime library; delegate
 | 0 | `Vector` | `CORRELATION_VECTOR*` | `in` | `8/4B` | Pointer (`CORRELATION_VECTOR*`) referencing vector storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetLastContiguosBase64Position");
@@ -32819,7 +32819,7 @@ Retrieves memory flag within the NT runtime library; invoked by `ntdll!RtlpScanP
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetMemoryFlag");
@@ -32882,7 +32882,7 @@ Retrieves next process heap descriptor within the NT runtime library; invoked by
 | 0 | `outPointer` | `INT64**` | `out` | `8/4B` | Address of a pointer variable (`INT64**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetNextProcessHeapDescriptor");
@@ -32903,7 +32903,7 @@ Retrieves next wnf name subscription within the NT runtime library; invoked by `
 | 0 | `FirstWnfNameSubscription` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying first wnf name subscription. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetNextWnfNameSubscription");
@@ -33021,7 +33021,7 @@ Retrieves previous process heap descriptor within the NT runtime library; invoke
 | 0 | `PreviousProcessHeapDescriptor` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying previous process heap descriptor. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetPreviousProcessHeapDescriptor");
@@ -33094,7 +33094,7 @@ Retrieves reserved block size within the NT runtime library; invoked by `ntdll!R
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetReservedBlockSize");
@@ -33144,7 +33144,7 @@ Retrieves stack limits within the NT runtime library; invoked by `ntdll!RtlDispa
 | 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetStackLimits");
@@ -33165,7 +33165,7 @@ Retrieves stack trace address within the NT runtime library; delegates to `ntdll
 | 0 | `value` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetStackTraceAddress");
@@ -33187,7 +33187,7 @@ Retrieves stack trace address ex within the NT runtime library; invoked by `ntdl
 | 1 | `valueSecondary` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGetStackTraceAddressEx");
@@ -33450,7 +33450,7 @@ Executes NT runtime library `guard synchronize restore pc` operation in `ntdll.d
 - **Signature:** `LONG_PTR RtlpGuardSynchronizeRestorePc()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpGuardSynchronizeRestorePc");
@@ -33590,7 +33590,7 @@ Executes NT runtime library `heap is protected` operation in `ntdll.dll`; invoke
 | 0 | `HeapHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target heap handle. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHeapIsProtected");
@@ -33945,7 +33945,7 @@ Executes NT runtime library `heap trk is heap valid callback` operation in `ntdl
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHeapTrkIsHeapValidCallback");
@@ -34134,7 +34134,7 @@ Executes NT runtime library `heap zero fast string` operation in `ntdll.dll`.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHeapZeroFastString");
@@ -34158,7 +34158,7 @@ Executes NT runtime library `hp affinity mgr update complete` operation in `ntdl
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpAffinityMgrUpdateComplete");
@@ -34184,7 +34184,7 @@ Executes NT runtime library `hp affinity mgr update process` operation in `ntdll
 | 4 | `bFlag` | `bool` | `in` | `1/1B` | Value parameter (`bool`) specifying flag. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpAffinityMgrUpdateProcess");
@@ -34263,7 +34263,7 @@ Executes NT runtime library `hp allocate heap backend` operation in `ntdll.dll`;
 | 3 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpAllocateHeapBackend");
@@ -34306,7 +34306,7 @@ Executes NT runtime library `hp app compat enable padding and lfh subsegment com
 - **Signature:** `LONG_PTR RtlpHpAppCompatEnablePaddingAndLFHSubsegmentCommit()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpAppCompatEnablePaddingAndLFHSubsegmentCommit");
@@ -34347,7 +34347,7 @@ Executes NT runtime library `hp custom va callbacks encoded comparison` operatio
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpCustomVaCallbacksEncodedComparison");
@@ -34364,7 +34364,7 @@ Executes NT runtime library `hp custom va callbacks registrar initialize` operat
 - **Signature:** `LONG_PTR RtlpHpCustomVaCallbacksRegistrarInitialize()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpCustomVaCallbacksRegistrarInitialize");
@@ -34463,7 +34463,7 @@ Executes NT runtime library `hp env acquire global lock shared contended` operat
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpEnvAcquireGlobalLockSharedContended");
@@ -34566,7 +34566,7 @@ Executes NT runtime library `hp env free va` operation in `ntdll.dll`; delegates
 | 4 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpEnvFreeVA");
@@ -34610,7 +34610,7 @@ Executes NT runtime library `hp env query va` operation in `ntdll.dll`; delegate
 | 3 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpEnvQueryVA");
@@ -34628,7 +34628,7 @@ Executes NT runtime library `hp env read thread heap context` operation in `ntdl
 - **Signature:** `LONG_PTR RtlpHpEnvReadThreadHeapContext()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpEnvReadThreadHeapContext");
@@ -34777,7 +34777,7 @@ Executes NT runtime library `hp extras report busy block` operation in `ntdll.dl
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpExtrasReportBusyBlock");
@@ -34825,7 +34825,7 @@ Executes NT runtime library `hp find image name in list` operation in `ntdll.dll
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpFindImageNameInList");
@@ -35235,7 +35235,7 @@ Executes NT runtime library `hp heap logging state sync` operation in `ntdll.dll
 | 0 | `Parameters` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target parameters. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpHeapLoggingStateSync");
@@ -35281,7 +35281,7 @@ Executes NT runtime library `hp heap report counters` operation in `ntdll.dll`; 
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpHeapReportCounters");
@@ -35303,7 +35303,7 @@ Executes NT runtime library `hp heap set interceptor` operation in `ntdll.dll`; 
 | 1 | `HeapInterceptorIndex` | `int` | `in, opt` | `4/4B` | Value parameter (`int`) specifying heap interceptor index. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpHeapSetInterceptor");
@@ -35379,7 +35379,7 @@ Executes NT runtime library `hp initialize perf policies` operation in `ntdll.dl
 | 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpInitializePerfPolicies");
@@ -35428,7 +35428,7 @@ Executes NT runtime library `hp large alloc get metadata` operation in `ntdll.dl
 | 1 | `Slow` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target slow. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLargeAllocGetMetadata");
@@ -35452,7 +35452,7 @@ Executes NT runtime library `hp large alloc report` operation in `ntdll.dll`; de
 | 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLargeAllocReport");
@@ -35697,7 +35697,7 @@ Executes NT runtime library `hp lfh block bitmap initialize` operation in `ntdll
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhBlockBitmapInitialize");
@@ -35821,7 +35821,7 @@ Executes NT runtime library `hp lfh bucket get slot info` operation in `ntdll.dl
 | 2 | `outputData` | `UINT16*` | `out` | `8/4B` | Pointer (`UINT16*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhBucketGetSlotInfo");
@@ -35869,7 +35869,7 @@ Executes NT runtime library `hp lfh bucket initialize` operation in `ntdll.dll`;
 | 1 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhBucketInitialize");
@@ -36020,7 +36020,7 @@ Executes NT runtime library `hp lfh context initialize` operation in `ntdll.dll`
 | 5 | `valueSecondary` | `SHORT` | `in` | `2/2B` | Value parameter (`SHORT`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhContextInitialize");
@@ -36090,7 +36090,7 @@ Executes NT runtime library `hp lfh context maximum extension` operation in `ntd
 | 0 | `ProcessorCount` | `unsigned int` | `in` | `4/4B` | Count or size value (`unsigned int`) specifying the extent of processor count. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhContextMaximumExtension");
@@ -36311,7 +36311,7 @@ Executes NT runtime library `hp lfh heat map query` operation in `ntdll.dll`; in
 | 2 | `byteBuffer` | `UCHAR*` | `inout` | `8/4B` | Pointer (`UCHAR*`) referencing byte buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhHeatMapQuery");
@@ -36336,7 +36336,7 @@ Executes NT runtime library `hp lfh heat map update` operation in `ntdll.dll`; i
 | 3 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhHeatMapUpdate");
@@ -36359,7 +36359,7 @@ Executes NT runtime library `hp lfh owner cleanup` operation in `ntdll.dll`; del
 | 1 | `byteBuffer` | `UCHAR*` | `inout` | `8/4B` | Pointer (`UCHAR*`) referencing byte buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhOwnerCleanup");
@@ -36694,7 +36694,7 @@ Executes NT runtime library `hp lfh slot active subsegment reset` operation in `
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSlotActiveSubsegmentReset");
@@ -36745,7 +36745,7 @@ Executes NT runtime library `hp lfh slot initialize` operation in `ntdll.dll`; i
 | 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSlotInitialize");
@@ -36793,7 +36793,7 @@ Executes NT runtime library `hp lfh subsegment compute commit unit` operation in
 | 1 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSubsegmentComputeCommitUnit");
@@ -36817,7 +36817,7 @@ Executes NT runtime library `hp lfh subsegment construct commit state` operation
 | 3 | `outputData` | `UINT16*` | `out` | `8/4B` | Pointer (`UINT16*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSubsegmentConstructCommitState");
@@ -36838,7 +36838,7 @@ Executes NT runtime library `hp lfh subsegment count empty units` operation in `
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSubsegmentCountEmptyUnits");
@@ -36967,7 +36967,7 @@ Executes NT runtime library `hp lfh subsegment find empty units` operation in `n
 | 2 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSubsegmentFindEmptyUnits");
@@ -37051,7 +37051,7 @@ Executes NT runtime library `hp lfh subsegment initialize` operation in `ntdll.d
 | 6 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSubsegmentInitialize");
@@ -37076,7 +37076,7 @@ Executes NT runtime library `hp lfh subsegment prefetch` operation in `ntdll.dll
 | 3 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSubsegmentPrefetch");
@@ -37101,7 +37101,7 @@ Executes NT runtime library `hp lfh subsegment prefetch range` operation in `ntd
 | 3 | `valueExtra` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSubsegmentPrefetchRange");
@@ -37201,7 +37201,7 @@ Executes NT runtime library `hp lfh subsegment size block` operation in `ntdll.d
 | 3 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSubsegmentSizeBlock");
@@ -37225,7 +37225,7 @@ Executes NT runtime library `hp lfh subsegment size block internal` operation in
 | 3 | `bFlag` | `BOOL*` | `out, opt` | `8/4B` | Pointer (`BOOL*`) to caller-supplied storage receiving flag on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpLfhSubsegmentSizeBlockInternal");
@@ -37498,7 +37498,7 @@ Executes NT runtime library `hp per heap stack trace initialize` operation in `n
 | 2 | `outPointer` | `PVOID**` | `out` | `8/4B` | Address of a pointer variable (`PVOID**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpPerHeapStackTraceInitialize");
@@ -37828,7 +37828,7 @@ Executes NT runtime library `hp seg context initialize` operation in `ntdll.dll`
 | 8 | `valueAlt` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value alt. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpSegContextInitialize");
@@ -37951,7 +37951,7 @@ Executes NT runtime library `hp seg heap add segment` operation in `ntdll.dll`; 
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpSegHeapAddSegment");
@@ -38171,7 +38171,7 @@ Executes NT runtime library `hp seg mgr apply large page policy` operation in `n
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpSegMgrApplyLargePagePolicy");
@@ -38540,7 +38540,7 @@ Executes NT runtime library `hp seg page range compute large page cost` operatio
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpSegPageRangeComputeLargePageCost");
@@ -38563,7 +38563,7 @@ Executes NT runtime library `hp seg page range count committed pages` operation 
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpSegPageRangeCountCommittedPages");
@@ -38612,7 +38612,7 @@ Executes NT runtime library `hp seg page range split` operation in `ntdll.dll`; 
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpSegPageRangeSplit");
@@ -38688,7 +38688,7 @@ Executes NT runtime library `hp seg report busy block` operation in `ntdll.dll`;
 | 4 | `bFlag` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying flag. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpSegReportBusyBlock");
@@ -38711,7 +38711,7 @@ Executes NT runtime library `hp seg report page range` operation in `ntdll.dll`;
 | 1 | `inputValue64` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying input value64 input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpSegReportPageRange");
@@ -38735,7 +38735,7 @@ Executes NT runtime library `hp seg report segment` operation in `ntdll.dll`; de
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpSegReportSegment");
@@ -39131,7 +39131,7 @@ Executes NT runtime library `hp stack logging enabled` operation in `ntdll.dll`;
 | 0 | `Src` | `PRTL_CRITICAL_SECTION*` | `in, opt` | `8/4B` | Pointer (`PRTL_CRITICAL_SECTION*`) referencing src storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpStackLoggingEnabled");
@@ -39204,7 +39204,7 @@ Executes NT runtime library `hp stack trace alloc find mapping` operation in `nt
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpStackTraceAllocFindMapping");
@@ -39604,7 +39604,7 @@ Executes NT runtime library `hp tag context find free tag` operation in `ntdll.d
 - **Signature:** `LONG_PTR RtlpHpTagContextFindFreeTag()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpTagContextFindFreeTag");
@@ -39627,7 +39627,7 @@ Executes NT runtime library `hp tag context find mapping` operation in `ntdll.dl
 | 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpTagContextFindMapping");
@@ -39798,7 +39798,7 @@ Executes NT runtime library `hp taggable heap` operation in `ntdll.dll`; invoked
 | 0 | `Src` | `PVOID*` | `in` | `8/4B` | Pointer (`PVOID*`) referencing src storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpTaggableHeap");
@@ -40077,7 +40077,7 @@ Executes NT runtime library `hp va mgr ctx allocator find` operation in `ntdll.d
 | 3 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVaMgrCtxAllocatorFind");
@@ -40200,7 +40200,7 @@ Executes NT runtime library `hp va mgr ctx initialize` operation in `ntdll.dll`;
 | 0 | `Dst` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for dst. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVaMgrCtxInitialize");
@@ -40275,7 +40275,7 @@ Executes NT runtime library `hp va mgr free` operation in `ntdll.dll`; delegates
 | 1 | `prtlBalancedNode` | `PRTL_BALANCED_NODE` | `in` | `8/4B` | Pointer (`PRTL_BALANCED_NODE`) referencing prtl balanced node storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVaMgrFree");
@@ -40321,7 +40321,7 @@ Executes NT runtime library `hp va mgr range coalesce` operation in `ntdll.dll`;
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVaMgrRangeCoalesce");
@@ -40492,7 +40492,7 @@ Executes NT runtime library `hp va mgr range split` operation in `ntdll.dll`; in
 | 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVaMgrRangeSplit");
@@ -40536,7 +40536,7 @@ Executes NT runtime library `hp vs calculate affinity slot count` operation in `
 | 0 | `ProcessorCount` | `unsigned int` | `in` | `4/4B` | Count or size value (`unsigned int`) specifying the extent of processor count. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsCalculateAffinitySlotCount");
@@ -40559,7 +40559,7 @@ Executes NT runtime library `hp vs chunk align split` operation in `ntdll.dll`; 
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsChunkAlignSplit");
@@ -40610,7 +40610,7 @@ Executes NT runtime library `hp vs chunk set extra present` operation in `ntdll.
 | 1 | `Slow` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target slow. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsChunkSetExtraPresent");
@@ -40633,7 +40633,7 @@ Executes NT runtime library `hp vs chunk set unused bytes` operation in `ntdll.d
 | 2 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsChunkSetUnusedBytes");
@@ -40657,7 +40657,7 @@ Executes NT runtime library `hp vs chunk size` operation in `ntdll.dll`; invoked
 | 3 | `bFlag` | `BOOL*` | `out, opt` | `8/4B` | Pointer (`BOOL*`) to caller-supplied storage receiving flag on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsChunkSize");
@@ -40764,7 +40764,7 @@ Executes NT runtime library `hp vs context allocate finalize` operation in `ntdl
 | 3 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsContextAllocateFinalize");
@@ -40832,7 +40832,7 @@ Executes NT runtime library `hp vs context get slot info` operation in `ntdll.dl
 | 1 | `outputData` | `UINT16*` | `out` | `8/4B` | Pointer (`UINT16*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsContextGetSlotInfo");
@@ -40913,7 +40913,7 @@ Executes NT runtime library `hp vs context initialize` operation in `ntdll.dll`;
 | 7 | `m128` | `__m128*` | `in` | `8/4B` | Pointer (`__m128*`) referencing m128 storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsContextInitialize");
@@ -40986,7 +40986,7 @@ Executes NT runtime library `hp vs free chunk insert` operation in `ntdll.dll`; 
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsFreeChunkInsert");
@@ -41011,7 +41011,7 @@ Executes NT runtime library `hp vs free chunk remove` operation in `ntdll.dll`; 
 | 3 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsFreeChunkRemove");
@@ -41035,7 +41035,7 @@ Executes NT runtime library `hp vs slot add subsegment` operation in `ntdll.dll`
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsSlotAddSubsegment");
@@ -41209,7 +41209,7 @@ Executes NT runtime library `hp vs subsegment cleanup` operation in `ntdll.dll`;
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsSubsegmentCleanup");
@@ -41283,7 +41283,7 @@ Executes NT runtime library `hp vs subsegment free` operation in `ntdll.dll`; in
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsSubsegmentFree");
@@ -41310,7 +41310,7 @@ Executes NT runtime library `hp vs subsegment walk` operation in `ntdll.dll`; de
 | 5 | `bFlag` | `BOOL*` | `in` | `8/4B` | Pointer (`BOOL*`) referencing flag storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpHpVsSubsegmentWalk");
@@ -41412,7 +41412,7 @@ Executes NT runtime library `image nt header` operation in `ntdll.dll`; invoked 
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpImageNtHeader");
@@ -41784,7 +41784,7 @@ Initializes legacy dos device path state within the NT runtime library; invoked 
 | 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInitializeLegacyDosDevicePathState");
@@ -41806,7 +41806,7 @@ Initializes lfh bitmap data within the NT runtime library; invoked by `ntdll!Rtl
 | 0 | `pValue` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying value input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInitializeLfhBitmapData");
@@ -41824,7 +41824,7 @@ Initializes lfh random data array within the NT runtime library; invoked by `ntd
 - **Signature:** `LONG_PTR RtlpInitializeLfhRandomDataArray()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInitializeLfhRandomDataArray");
@@ -41847,7 +41847,7 @@ Initializes low frag heap within the NT runtime library; invoked by `ntdll!RtlpC
 | 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInitializeLowFragHeap");
@@ -41890,7 +41890,7 @@ Initializes map within the NT runtime library; invoked by `ntdll!RtlpInitializeL
 | 1 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInitializeMap");
@@ -41931,7 +41931,7 @@ Initializes second level dir within the NT runtime library; invoked by `ntdll!Rt
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInitializeSecondLevelDir");
@@ -42022,7 +42022,7 @@ Initializes thread activation context stack within the NT runtime library; invok
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInitializeThreadActivationContextStack");
@@ -42190,7 +42190,7 @@ Inserts inverted function table entry within the NT runtime library; delegates t
 | 4 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInsertInvertedFunctionTableEntry");
@@ -42285,7 +42285,7 @@ Executes NT runtime library `interlocked flush s list` operation in `ntdll.dll`;
 | 0 | `ListHead` | `LONGLONG*` | `in` | `8/4B` | Pointer (`LONGLONG*`) referencing list head storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInterlockedFlushSList");
@@ -42308,7 +42308,7 @@ Executes NT runtime library `interlocked push entry s list` operation in `ntdll.
 | 1 | `ListEntry` | `PSLIST_ENTRY` | `inout` | `8/4B` | Pointer (`PSLIST_ENTRY`) referencing list entry storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInterlockedPushEntrySList");
@@ -42329,7 +42329,7 @@ Invalidates path cache within the NT runtime library; invoked by `ntdll!RtlpSign
 | 0 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpInvalidatePathCache");
@@ -42424,7 +42424,7 @@ Tests whether attribute ace in sacl within the NT runtime library; delegates to 
 | 3 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpIsAttributeAceInSacl");
@@ -42441,7 +42441,7 @@ Tests whether continuation context machine frame entry within the NT runtime lib
 - **Signature:** `LONG_PTR RtlpIsContinuationContextMachineFrameEntry()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpIsContinuationContextMachineFrameEntry");
@@ -42674,7 +42674,7 @@ Tests whether utf8 process within the NT runtime library; invoked by `ntdll!Comp
 - **Signature:** `LONG_PTR RtlpIsUtf8Process()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpIsUtf8Process");
@@ -42697,7 +42697,7 @@ Executes NT runtime library `lang name in multi sz string` operation in `ntdll.d
 | 1 | `String2` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string2. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpLangNameInMultiSzString");
@@ -42952,7 +42952,7 @@ Locates module section in locked section list within the NT runtime library; inv
 | 0 | `Address` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for address. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpLocateModuleSectionInLockedSectionList");
@@ -42974,7 +42974,7 @@ Locates related blocks within the NT runtime library; invoked by `ntdll!RtlpHpHe
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpLocateRelatedBlocks");
@@ -42995,7 +42995,7 @@ Locates x state chunk within the NT runtime library; invoked by `ntdll!RtlGetExt
 | 0 | `ContextEx` | `PCONTEXT_EX` | `in, opt` | `8/4B` | Read-only pointer (`PCONTEXT_EX`) supplying context ex input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpLocateXStateChunk");
@@ -43110,7 +43110,7 @@ Logs exception handler within the NT runtime library; invoked by `ntdll!RtlpCall
 | 3 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpLogExceptionHandler");
@@ -43835,7 +43835,7 @@ Build 26340 `NT runtime library` constant-return stub for `lookup function entry
 - **Signature:** `LONG_PTR RtlpLookupFunctionEntryForStackWalks$filt$0()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpLookupFunctionEntryForStackWalks$filt$0");
@@ -44043,7 +44043,7 @@ Constructs xpress callback within the NT runtime library; invoked by `ntdll!RtlC
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpMakeXpressCallback");
@@ -44112,7 +44112,7 @@ Merges context x state within the NT runtime library; invoked by `ntdll!RtlCaptu
 | 1 | `RDX` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying rdx. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpMergeContextXState");
@@ -44826,7 +44826,7 @@ Executes NT runtime library `mui reg get lang info index` operation in `ntdll.dl
 | 1 | `charBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for char buffer. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpMuiRegGetLangInfoIndex");
@@ -44929,7 +44929,7 @@ Executes NT runtime library `mui reg get or add string to pool` operation in `nt
 | 3 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpMuiRegGetOrAddStringToPool");
@@ -45355,7 +45355,7 @@ Executes NT runtime library `nls get lcid index` operation in `ntdll.dll`; invok
 | 0 | `Lcid` | `LCID` | `in` | `4/4B` | Value parameter (`LCID`) specifying lcid. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpNlsGetLcidIndex");
@@ -45376,7 +45376,7 @@ Executes NT runtime library `nls get name index` operation in `ntdll.dll`; invok
 | 0 | `String2` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpNlsGetNameIndex");
@@ -45417,7 +45417,7 @@ Executes NT runtime library `not owner critical section$filt$0` operation in `nt
 - **Signature:** `LONG_PTR RtlpNotOwnerCriticalSection$filt$0()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpNotOwnerCriticalSection$filt$0");
@@ -45740,7 +45740,7 @@ Executes NT runtime library `populate context` operation in `ntdll.dll`; invoked
 | 2 | `Signature` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying signature. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpPopulateContext");
@@ -45834,7 +45834,7 @@ Executes NT runtime library `possible deadlock$filt$0` operation in `ntdll.dll`.
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpPossibleDeadlock$filt$0");
@@ -46645,7 +46645,7 @@ Queries physical memory policy within the NT runtime library; delegates to `ntdl
 | 0 | `outValue` | `int*` | `out` | `8/4B` | Pointer (`int*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpQueryPhysicalMemoryPolicy");
@@ -46898,7 +46898,7 @@ Queries time zone key name routine within the NT runtime library; delegates to `
 | 5 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpQueryTimeZoneKeyNameRoutine");
@@ -47219,7 +47219,7 @@ Executes NT runtime library `reg tzi format to tzi` operation in `ntdll.dll`; in
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpRegTziFormatToTzi");
@@ -47356,7 +47356,7 @@ Removes arch disallowed x state features within the NT runtime library; invoked 
 | 1 | `uLONG64` | `ULONG64*` | `in` | `8/4B` | Pointer (`ULONG64*`) referencing long64 storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpRemoveArchDisallowedXStateFeatures");
@@ -47380,7 +47380,7 @@ Removes inverted function table entry within the NT runtime library; delegates t
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpRemoveInvertedFunctionTableEntry");
@@ -47912,7 +47912,7 @@ Updates or configures heap walk entry overhead bytes within the NT runtime libra
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpSetHeapWalkEntryOverheadBytes");
@@ -48292,7 +48292,7 @@ Executes NT runtime library `stack db entry is equal` operation in `ntdll.dll`; 
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpStackDbEntryIsEqual");
@@ -48314,7 +48314,7 @@ Executes NT runtime library `stack db ref count increment` operation in `ntdll.d
 | 0 | `outValue` | `INT32*` | `out` | `8/4B` | Pointer (`INT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpStackDbRefCountIncrement");
@@ -48337,7 +48337,7 @@ Executes NT runtime library `stack db segment comparitor` operation in `ntdll.dl
 | 1 | `outValue` | `unsigned int*` | `out` | `8/4B` | Pointer (`unsigned int*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpStackDbSegmentComparitor");
@@ -48408,7 +48408,7 @@ Executes NT runtime library `stack trace database heap enum` operation in `ntdll
 | 1 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpStackTraceDatabaseHeapEnum");
@@ -48714,7 +48714,7 @@ Synchronizes heap logging state callback within the NT runtime library; delegate
 | 0 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpSynchronizeHeapLoggingStateCallback");
@@ -48856,7 +48856,7 @@ Executes NT runtime library `target compare` operation in `ntdll.dll`.
 | 2 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpTargetCompare");
@@ -48878,7 +48878,7 @@ Executes NT runtime library `time fields to time no leap seconds` operation in `
 | 1 | `SystemTime` | `PLARGE_INTEGER` | `in` | `8/4B` | Pointer (`PLARGE_INTEGER`) referencing system time storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpTimeFieldsToTimeNoLeapSeconds");
@@ -48900,7 +48900,7 @@ Executes NT runtime library `time to time fields no leap seconds` operation in `
 | 1 | `TimeFields` | `TIME_FIELDS*` | `in` | `8/4B` | Pointer (`TIME_FIELDS*`) referencing time fields storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpTimeToTimeFieldsNoLeapSeconds");
@@ -49807,7 +49807,7 @@ Records trace telemetry for database internal find within the NT runtime library
 | 3 | `TraceBlock` | `PRTL_TRACE_BLOCK*` | `out, opt` | `8/4B` | Pointer (`PRTL_TRACE_BLOCK*`) to caller-supplied storage receiving trace block on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpTraceDatabaseInternalFind");
@@ -49858,7 +49858,7 @@ Executes NT runtime library `tree double rotate nodes` operation in `ntdll.dll`;
 | 3 | `bFlag` | `bool` | `in` | `1/1B` | Value parameter (`bool`) specifying flag. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpTreeDoubleRotateNodes");
@@ -50039,7 +50039,7 @@ Unwinds handler within the NT runtime library. In `ntdll.dll`, it accepts 4 para
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpUnwindHandler");
@@ -50161,7 +50161,7 @@ Updates heap rates within the NT runtime library; invoked by `ntdll!RtlpAllocate
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpUpdateHeapRates");
@@ -50182,7 +50182,7 @@ Updates heap watermarks within the NT runtime library; invoked by `ntdll!RtlpAll
 | 0 | `Src` | `PVOID*` | `in` | `8/4B` | Pointer (`PVOID*`) referencing src storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpUpdateHeapWatermarks");
@@ -50232,7 +50232,7 @@ Updates tag entry within the NT runtime library; invoked by `ntdll!RtlpAllocateH
 | 4 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpUpdateTagEntry");
@@ -50254,7 +50254,7 @@ Updates ucr index insert within the NT runtime library; invoked by `ntdll!RtlpIn
 | 1 | `pebLdrData` | `_PEB_LDR_DATA*` | `inout` | `8/4B` | Pointer (`_PEB_LDR_DATA*`) referencing peb ldr data storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpUpdateUCRIndexInsert");
@@ -50276,7 +50276,7 @@ Updates ucr index remove within the NT runtime library; invoked by `ntdll!RtlpRe
 | 1 | `pValue` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying value input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpUpdateUCRIndexRemove");
@@ -50297,7 +50297,7 @@ Executes NT runtime library `valid access filter ace` operation in `ntdll.dll`; 
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpValidAccessFilterAce");
@@ -50362,7 +50362,7 @@ Executes NT runtime library `valid compound ace` operation in `ntdll.dll`; invok
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpValidCompoundAce");
@@ -50407,7 +50407,7 @@ Executes NT runtime library `valid known ace` operation in `ntdll.dll`; invoked 
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpValidKnownAce");
@@ -50454,7 +50454,7 @@ Executes NT runtime library `valid mandatory app ace` operation in `ntdll.dll`; 
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpValidMandatoryAppAce");
@@ -50475,7 +50475,7 @@ Executes NT runtime library `valid object ace` operation in `ntdll.dll`; invoked
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpValidObjectAce");
@@ -50573,7 +50573,7 @@ Validates ascii std3 and length within the NT runtime library; delegates to `ntd
 | 3 | `valueSecondary` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpValidateAsciiStd3AndLength");
@@ -50745,7 +50745,7 @@ Validates lfh block within the NT runtime library; invoked by `ntdll!RtlFreeHeap
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpValidateLFHBlock");
@@ -50792,7 +50792,7 @@ Validates range within the NT runtime library; delegates to `ntdll!RtlSetBits` (
 | 4 | `BitMapHeader` | `RTL_BITMAP*` | `in` | `8/4B` | Pointer (`RTL_BITMAP*`) referencing bit map header storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpValidateRange");
@@ -50841,7 +50841,7 @@ Validates sid buffer within the NT runtime library; delegates to `ntdll!RtlLengt
 | 1 | `flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpValidateSidBuffer");
@@ -50890,7 +50890,7 @@ Executes NT runtime library `ver get condition mask` operation in `ntdll.dll`; i
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpVerGetConditionMask");
@@ -50911,7 +50911,7 @@ Executes NT runtime library `virtual pop shadow stack` operation in `ntdll.dll`;
 | 0 | `ContextRecord` | `PCONTEXT` | `in, opt` | `8/4B` | Read-only pointer (`PCONTEXT`) supplying context record input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpVirtualPopShadowStack");
@@ -50928,7 +50928,7 @@ Waits on could deadlock within the NT runtime library; invoked by `ntdll!RtlpAcq
 - **Signature:** `LONG_PTR RtlpWaitCouldDeadlock()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpWaitCouldDeadlock");
@@ -51227,7 +51227,7 @@ Build 26340 `NT runtime library` constant-return stub for `walk frame chain$filt
 - **Signature:** `LONG_PTR RtlpWalkFrameChain$filt$0()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpWalkFrameChain$filt$0");
@@ -51325,7 +51325,7 @@ Walks low frag heap segment within the NT runtime library; invoked by `ntdll!Rtl
 | 2 | `status` | `NTSTATUS*` | `out` | `8/4B` | Pointer (`NTSTATUS*`) to caller-supplied storage receiving status on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpWalkLowFragHeapSegment");
@@ -51366,7 +51366,7 @@ Executes NT runtime library `wnf calculate retry time` operation in `ntdll.dll`;
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpWnfCalculateRetryTime");
@@ -51631,7 +51631,7 @@ Executes NT runtime library `wnf set retry timer` operation in `ntdll.dll`; dele
 | 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpWnfSetRetryTimer");
@@ -51970,7 +51970,7 @@ Zero-fills block from offset within the NT runtime library; invoked by `ntdll!Rt
 | 2 | `byteCount` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of byte count. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("RtlpZeroBlockFromOffset");
@@ -52121,7 +52121,7 @@ Executes NtWnf `sb get context details by id` operation in `ntdll.dll`; invoked 
 | 1 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SbGetContextDetailsById");
@@ -52138,7 +52138,7 @@ Executes NtWnf `sb get current switch context` operation in `ntdll.dll`; invoked
 - **Signature:** `LONG_PTR SbGetCurrentSwitchContext()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SbGetCurrentSwitchContext");
@@ -52234,7 +52234,7 @@ Looks up the target Side-by-side activation state or object; delegates to `ntdll
 | 1 | `wideBuffer` | `USHORT*` | `inout` | `8/4B` | Pointer (`USHORT*`) referencing wide buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SbpLookup");
@@ -52259,7 +52259,7 @@ Parses func name within the Side-by-side activation; delegates to `ntdll!StringC
 | 3 | `pszDest` | `wchar_t*` | `out, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dest. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SbpParseFuncName");
@@ -52386,7 +52386,7 @@ Executes Service Control Manager `rsa32 compat md4 export and wipe` operation in
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScRsa32Compat_Md4ExportAndWipe");
@@ -52409,7 +52409,7 @@ Executes Service Control Manager `rsa32 compat md5 export and wipe` operation in
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScRsa32Compat_Md5ExportAndWipe");
@@ -52432,7 +52432,7 @@ Executes Service Control Manager `an hex format` operation in `ntdll.dll`; invok
 | 2 | `pwszInput` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz input. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScanHexFormat");
@@ -52449,7 +52449,7 @@ Executes Service Control Manager `p cfg dispatch user call target` operation in 
 - **Signature:** `LONG_PTR ScpCfgDispatchUserCallTarget()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgDispatchUserCallTarget");
@@ -52466,7 +52466,7 @@ Executes Service Control Manager `p cfg dispatch user call target es` operation 
 - **Signature:** `LONG_PTR ScpCfgDispatchUserCallTargetES()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgDispatchUserCallTargetES");
@@ -52483,7 +52483,7 @@ Executes Service Control Manager `p cfg dispatch user call target es es` operati
 - **Signature:** `LONG_PTR ScpCfgDispatchUserCallTargetES_ES()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgDispatchUserCallTargetES_ES");
@@ -52499,7 +52499,7 @@ Executes Service Control Manager `p cfg dispatch user call target es fptr` opera
 - **Signature:** `LONG_PTR ScpCfgDispatchUserCallTargetES_Fptr()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgDispatchUserCallTargetES_Fptr");
@@ -52515,7 +52515,7 @@ Executes Service Control Manager `p cfg dispatch user call target es nop` operat
 - **Signature:** `LONG_PTR ScpCfgDispatchUserCallTargetES_Nop()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgDispatchUserCallTargetES_Nop");
@@ -52532,7 +52532,7 @@ Executes Service Control Manager `p cfg dispatch user call target es` operation 
 - **Signature:** `LONG_PTR ScpCfgDispatchUserCallTarget_ES()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgDispatchUserCallTarget_ES");
@@ -52548,7 +52548,7 @@ Executes Service Control Manager `p cfg dispatch user call target fptr` operatio
 - **Signature:** `LONG_PTR ScpCfgDispatchUserCallTarget_Fptr()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgDispatchUserCallTarget_Fptr");
@@ -52564,7 +52564,7 @@ Executes Service Control Manager `p cfg dispatch user call target nop` operation
 - **Signature:** `LONG_PTR ScpCfgDispatchUserCallTarget_Nop()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgDispatchUserCallTarget_Nop");
@@ -52580,7 +52580,7 @@ Executes Service Control Manager `p cfg end` operation in `ntdll.dll`.
 - **Signature:** `VOID ScpCfgEnd()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgEnd");
@@ -52596,7 +52596,7 @@ Executes Service Control Manager `p cfg end es` operation in `ntdll.dll`.
 - **Signature:** `VOID ScpCfgEnd_ES()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgEnd_ES");
@@ -52612,7 +52612,7 @@ Executes Service Control Manager `p cfg end fptr` operation in `ntdll.dll`.
 - **Signature:** `VOID ScpCfgEnd_Fptr()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgEnd_Fptr");
@@ -52628,7 +52628,7 @@ Executes Service Control Manager `p cfg end nop` operation in `ntdll.dll`.
 - **Signature:** `VOID ScpCfgEnd_Nop()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgEnd_Nop");
@@ -52645,7 +52645,7 @@ Executes Service Control Manager `p cfg handle invalid call target` operation in
 - **Signature:** `LONG_PTR ScpCfgHandleInvalidCallTarget()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgHandleInvalidCallTarget");
@@ -52662,7 +52662,7 @@ Executes Service Control Manager `p cfg handle invalid call target es` operation
 - **Signature:** `LONG_PTR ScpCfgHandleInvalidCallTarget_ES()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgHandleInvalidCallTarget_ES");
@@ -52678,7 +52678,7 @@ Executes Service Control Manager `p cfg handle invalid call target fptr` operati
 - **Signature:** `LONG_PTR ScpCfgHandleInvalidCallTarget_Fptr()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgHandleInvalidCallTarget_Fptr");
@@ -52694,7 +52694,7 @@ Executes Service Control Manager `p cfg handle invalid call target nop` operatio
 - **Signature:** `LONG_PTR ScpCfgHandleInvalidCallTarget_Nop()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgHandleInvalidCallTarget_Nop");
@@ -52710,7 +52710,7 @@ Executes Service Control Manager `p cfg header` operation in `ntdll.dll`.
 - **Signature:** `VOID ScpCfgHeader()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgHeader");
@@ -52726,7 +52726,7 @@ Executes Service Control Manager `p cfg header es` operation in `ntdll.dll`.
 - **Signature:** `VOID ScpCfgHeader_ES()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgHeader_ES");
@@ -52742,7 +52742,7 @@ Executes Service Control Manager `p cfg header fptr` operation in `ntdll.dll`.
 - **Signature:** `VOID ScpCfgHeader_Fptr()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgHeader_Fptr");
@@ -52758,7 +52758,7 @@ Executes Service Control Manager `p cfg header nop` operation in `ntdll.dll`.
 - **Signature:** `VOID ScpCfgHeader_Nop()`
 
 - **Returns:** Returns `VOID`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgHeader_Nop");
@@ -52859,7 +52859,7 @@ Executes Service Control Manager `p cfg validate user call target` operation in 
 | 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgValidateUserCallTarget");
@@ -52880,7 +52880,7 @@ Executes Service Control Manager `p cfg validate user call target es` operation 
 | 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgValidateUserCallTargetES");
@@ -52901,7 +52901,7 @@ Executes Service Control Manager `p cfg validate user call target es es` operati
 | 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgValidateUserCallTargetES_ES");
@@ -52917,7 +52917,7 @@ Executes Service Control Manager `p cfg validate user call target es fptr` opera
 - **Signature:** `LONG_PTR ScpCfgValidateUserCallTargetES_Fptr()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgValidateUserCallTargetES_Fptr");
@@ -52933,7 +52933,7 @@ Executes Service Control Manager `p cfg validate user call target es nop` operat
 - **Signature:** `LONG_PTR ScpCfgValidateUserCallTargetES_Nop()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgValidateUserCallTargetES_Nop");
@@ -52954,7 +52954,7 @@ Executes Service Control Manager `p cfg validate user call target es` operation 
 | 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgValidateUserCallTarget_ES");
@@ -52970,7 +52970,7 @@ Executes Service Control Manager `p cfg validate user call target fptr` operatio
 - **Signature:** `LONG_PTR ScpCfgValidateUserCallTarget_Fptr()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgValidateUserCallTarget_Fptr");
@@ -52986,7 +52986,7 @@ Executes Service Control Manager `p cfg validate user call target nop` operation
 - **Signature:** `LONG_PTR ScpCfgValidateUserCallTarget_Nop()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ScpCfgValidateUserCallTarget_Nop");
@@ -53239,7 +53239,7 @@ Swaps splay links within the NtExportsMisc; invoked by `ntdll!RtlDelete`, `ntdll
 | 1 | `Links` | `PRTL_SPLAY_LINKS` | `in` | `8/4B` | Pointer (`PRTL_SPLAY_LINKS`) referencing links storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SwapSplayLinks");
@@ -53278,7 +53278,7 @@ Executes NtExportsMisc `switched rtl get version win blue` operation in `ntdll.d
 - **Signature:** `LONG_PTR SwitchedRtlGetVersion_WinBLUE()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SwitchedRtlGetVersion_WinBLUE");
@@ -53393,7 +53393,7 @@ Executes DbgHelp symbol engine `crypt md4 append blocks` operation in `ntdll.dll
 | 3 | `outValue64` | `ULONGLONG*` | `out` | `8/4B` | Pointer (`ULONGLONG*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SymCryptMd4AppendBlocks");
@@ -53413,7 +53413,7 @@ Executes DbgHelp symbol engine `crypt md4 init` operation in `ntdll.dll`.
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SymCryptMd4Init");
@@ -53458,7 +53458,7 @@ Executes DbgHelp symbol engine `crypt md4 state copy` operation in `ntdll.dll`.
 | 1 | `oWORDSecondary` | `_OWORD*` | `in` | `8/4B` | Pointer (`_OWORD*`) referencing o word secondary storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SymCryptMd4StateCopy");
@@ -53505,7 +53505,7 @@ Executes DbgHelp symbol engine `crypt md5 append blocks` operation in `ntdll.dll
 | 3 | `outValue64` | `ULONGLONG*` | `out` | `8/4B` | Pointer (`ULONGLONG*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SymCryptMd5AppendBlocks");
@@ -53525,7 +53525,7 @@ Executes DbgHelp symbol engine `crypt md5 init` operation in `ntdll.dll`.
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SymCryptMd5Init");
@@ -53598,7 +53598,7 @@ Executes DbgHelp symbol engine `crypt sha1 append blocks` operation in `ntdll.dl
 | 3 | `outValue64` | `ULONGLONG*` | `out` | `8/4B` | Pointer (`ULONGLONG*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SymCryptSha1AppendBlocks");
@@ -53664,7 +53664,7 @@ Executes DbgHelp symbol engine `crypt sha1 state copy` operation in `ntdll.dll`.
 | 1 | `oWORDSecondary` | `_OWORD*` | `in` | `8/4B` | Pointer (`_OWORD*`) referencing o word secondary storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SymCryptSha1StateCopy");
@@ -53738,7 +53738,7 @@ Executes DbgHelp symbol engine `crypt sha256 append blocks ul1` operation in `nt
 | 3 | `outValue64` | `ULONGLONG*` | `out` | `8/4B` | Pointer (`ULONGLONG*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SymCryptSha256AppendBlocks_ul1");
@@ -53759,7 +53759,7 @@ Executes DbgHelp symbol engine `crypt sha256 init` operation in `ntdll.dll`; inv
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SymCryptSha256Init");
@@ -53805,7 +53805,7 @@ Executes DbgHelp symbol engine `crypt wipe asm` operation in `ntdll.dll`; invoke
 | 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("SymCryptWipeAsm");
@@ -53827,7 +53827,7 @@ Executes NtExportsMisc `telemetry coverage check table for coverage internal` op
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TelemetryCoverageCheckTableForCoverageInternal");
@@ -53897,7 +53897,7 @@ Allocates io completion$fin$0 within the NT thread pool; delegates to `ntdll!Tpp
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TpAllocIoCompletion$fin$0");
@@ -54350,7 +54350,7 @@ Executes NT thread pool `simple try post$fin$0` operation in `ntdll.dll`; delega
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TpSimpleTryPost$fin$0");
@@ -54520,7 +54520,7 @@ Allocates alpc completion$fin$0 within the NT thread pool; delegates to `ntdll!T
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TppAllocAlpcCompletion$fin$0");
@@ -54684,7 +54684,7 @@ Executes NT thread pool `are node workers steady state` operation in `ntdll.dll`
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TppAreNodeWorkersSteadyState");
@@ -54754,7 +54754,7 @@ Executes NT thread pool `callback check thread before callback` operation in `nt
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TppCallbackCheckThreadBeforeCallback");
@@ -55220,7 +55220,7 @@ Completes thread data within the NT thread pool; invoked by `ntdll!RtlpTpIoCallb
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TppCompleteThreadData");
@@ -55893,7 +55893,7 @@ Enqueues timer within the NT thread pool; invoked by `ntdll!TppSingleTimerExpira
 | 1 | `BaseAddress` | `INT32*` | `in` | `8/4B` | Pointer (`INT32*`) referencing base address storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TppEnqueueTimer");
@@ -56530,7 +56530,7 @@ Executes NT thread pool `ph extract min` operation in `ntdll.dll`; invoked by `n
 | 0 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TppPHExtractMin");
@@ -57153,7 +57153,7 @@ Starts thread data within the NT thread pool; invoked by `ntdll!TppJobpExecuteCa
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TppStartThreadData");
@@ -57342,7 +57342,7 @@ Validates cleanup group member within the NT thread pool; invoked by `ntdll!TppA
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("TppValidateCleanupGroupMember");
@@ -58282,7 +58282,7 @@ Executes USER window manager `diagnostic provider callback` operation in `ntdll.
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("UserDiagnosticProviderCallback");
@@ -58325,7 +58325,7 @@ Validates std3 range within the NtExportsMisc; invoked by `ntdll!punycode_decode
 | 0 | `value` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("ValidateStd3Range");
@@ -58749,7 +58749,7 @@ Executes NtWnf `werp path tail` operation in `ntdll.dll`; invoked by `ntdll!Werp
 | 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("WerpPathTail");
@@ -58871,7 +58871,7 @@ Executes NtExportsMisc `xp10 bit copy` operation in `ntdll.dll`; delegates to `n
 | 4 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10BitCopy");
@@ -58955,7 +58955,7 @@ Executes NtExportsMisc `xp10 build huffman decode table` operation in `ntdll.dll
 | 8 | `outPointerSecondary` | `USHORT**` | `out` | `8/4B` | Address of a pointer variable (`USHORT**`) that receives the returned out pointer secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10BuildHuffmanDecodeTable");
@@ -58981,7 +58981,7 @@ Executes NtExportsMisc `xp10 build huffman encodings` operation in `ntdll.dll`; 
 | 4 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10BuildHuffmanEncodings");
@@ -59158,7 +59158,7 @@ Executes NtExportsMisc `xp10 execute lz77 pass min match len3` operation in `ntd
 | 5 | `outValue64` | `size_t*` | `out` | `8/4B` | Pointer (`size_t*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10ExecuteLz77PassMinMatchLen3");
@@ -59184,7 +59184,7 @@ Executes NtExportsMisc `xp10 execute lz77 pass min match len4` operation in `ntd
 | 5 | `outValue64` | `size_t*` | `out` | `8/4B` | Pointer (`size_t*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10ExecuteLz77PassMinMatchLen4");
@@ -59286,7 +59286,7 @@ Executes NtExportsMisc `xp10 scattered bit buffer read bytes` operation in `ntdl
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10ScatteredBitBufferReadBytes");
@@ -59308,7 +59308,7 @@ Executes NtExportsMisc `xp10 scattered byte seek back` operation in `ntdll.dll`;
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10ScatteredByteSeekBack");
@@ -59332,7 +59332,7 @@ Executes NtExportsMisc `xp10 scattered copy` operation in `ntdll.dll`; delegates
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10ScatteredCopy");
@@ -59356,7 +59356,7 @@ Executes NtExportsMisc `xp10 scattered copy bits` operation in `ntdll.dll`; dele
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10ScatteredCopyBits");
@@ -59380,7 +59380,7 @@ Executes NtExportsMisc `xp10 scattered copy from previous` operation in `ntdll.d
 | 2 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10ScatteredCopyFromPrevious");
@@ -59401,7 +59401,7 @@ Executes NtExportsMisc `xp10 scattered next buffer` operation in `ntdll.dll`; in
 | 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10ScatteredNextBuffer");
@@ -59425,7 +59425,7 @@ Executes NtExportsMisc `xp10 scattered read bytes` operation in `ntdll.dll`; del
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10ScatteredReadBytes");
@@ -59450,7 +59450,7 @@ Executes NtExportsMisc `xp10 sort huffman symbols` operation in `ntdll.dll`; inv
 | 4 | `valueExtra` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("Xp10SortHuffmanSymbols");
@@ -59538,7 +59538,7 @@ Executes NtExportsMisc `xpress build huffman encodings` operation in `ntdll.dll`
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("XpressBuildHuffmanEncodings");
@@ -59563,7 +59563,7 @@ Executes NtExportsMisc `xpress do huffman pass` operation in `ntdll.dll`; invoke
 | 4 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("XpressDoHuffmanPass");
@@ -59890,7 +59890,7 @@ Executes NtCrt `nlg notify` operation in `ntdll.dll`; delegates to `ntdll!__NLG_
 - **Signature:** `LONG_PTR _NLG_Notify()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_NLG_Notify");
@@ -60356,7 +60356,7 @@ Executes NtCrt `ft token increment` operation in `ntdll.dll`; invoked by `ntdll!
 - **Signature:** `LONG_PTR __FT_token_increment()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__FT_token_increment");
@@ -60444,7 +60444,7 @@ Executes NtCrt `nlg dispatch2` operation in `ntdll.dll`; invoked by `ntdll!_NLG_
 - **Signature:** `LONG_PTR __NLG_Dispatch2()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__NLG_Dispatch2");
@@ -60461,7 +60461,7 @@ Executes NtCrt `nlg return2` operation in `ntdll.dll`; invoked by `ntdll!__C_spe
 - **Signature:** `LONG_PTR __NLG_Return2()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__NLG_Return2");
@@ -60482,7 +60482,7 @@ Executes NtCrt `entry from strcat in strcpy` operation in `ntdll.dll`.
 | 1 | `Source` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying source. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("___entry_from_strcat_in_strcpy");
@@ -60505,7 +60505,7 @@ Executes NtCrt `ascii memicmp` operation in `ntdll.dll`; invoked by `ntdll!_memi
 | 2 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__ascii_memicmp");
@@ -60527,7 +60527,7 @@ Executes NtCrt `ascii stricmp` operation in `ntdll.dll`; invoked by `ntdll!_stri
 | 1 | `Str2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying str2. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__ascii_stricmp");
@@ -60550,7 +60550,7 @@ Executes NtCrt `ascii strnicmp` operation in `ntdll.dll`; invoked by `ntdll!_str
 | 2 | `MaxCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of max count. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__ascii_strnicmp");
@@ -60568,7 +60568,7 @@ Executes NtCrt `cpu features init` operation in `ntdll.dll`; delegates to `ntdll
 - **Signature:** `LONG_PTR __cpu_features_init()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__cpu_features_init");
@@ -60589,7 +60589,7 @@ Executes NtCrt `except validate context record` operation in `ntdll.dll`; invoke
 | 0 | `ContextRecord` | `struct _CONTEXT*` | `in, opt` | `8/4B` | Pointer (`struct _CONTEXT*`) referencing context record storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__except_validate_context_record");
@@ -60610,7 +60610,7 @@ Executes NtCrt `except validate jump buffer` operation in `ntdll.dll`; invoked b
 | 0 | `Buf` | `jmp_buf` | `in` | `4/4B` | Value parameter (`jmp_buf`) specifying buf. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__except_validate_jump_buffer");
@@ -60661,7 +60661,7 @@ Executes NtCrt `ft has proxy` operation in `ntdll.dll`; invoked by `ntdll!RtlNot
 | 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__ft_has_proxy");
@@ -60683,7 +60683,7 @@ Executes NtCrt `ft marker array lower bound` operation in `ntdll.dll`; invoked b
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__ft_marker_array_lower_bound");
@@ -60829,7 +60829,7 @@ Executes NtCrt `memset repmovs` operation in `ntdll.dll`. In `ntdll.dll`, it acc
 | 2 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__memset_repmovs");
@@ -60851,7 +60851,7 @@ Executes NtCrt `memset spec alt` operation in `ntdll.dll`. In `ntdll.dll`, it ac
 | 2 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__memset_spec_alt");
@@ -60873,7 +60873,7 @@ Executes NtCrt `memset spec alt repmovs` operation in `ntdll.dll`. In `ntdll.dll
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__memset_spec_alt_repmovs");
@@ -60895,7 +60895,7 @@ Executes NtCrt `memset spec avx` operation in `ntdll.dll`. In `ntdll.dll`, it ac
 | 2 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__memset_spec_avx");
@@ -60917,7 +60917,7 @@ Executes NtCrt `memset spec avx ermsb` operation in `ntdll.dll`. In `ntdll.dll`,
 | 2 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__memset_spec_avx_ermsb");
@@ -60939,7 +60939,7 @@ Executes NtCrt `memset spec avx ermsb repmovsb` operation in `ntdll.dll`.
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__memset_spec_avx_ermsb_repmovsb");
@@ -60961,7 +60961,7 @@ Executes NtCrt `memset spec ermsb` operation in `ntdll.dll`. In `ntdll.dll`, it 
 | 2 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__memset_spec_ermsb");
@@ -60983,7 +60983,7 @@ Executes NtCrt `memset spec ermsb repmovsb` operation in `ntdll.dll`.
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__memset_spec_ermsb_repmovsb");
@@ -61005,7 +61005,7 @@ Executes NtCrt `memset spec plain` operation in `ntdll.dll`. In `ntdll.dll`, it 
 | 2 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__memset_spec_plain");
@@ -61022,7 +61022,7 @@ Executes NtCrt `pctype func` operation in `ntdll.dll`; invoked by `ntdll!__iscsy
 - **Signature:** `LONG_PTR __pctype_func()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("__pctype_func");
@@ -61186,7 +61186,7 @@ Executes NtCrt `call matherr` operation in `ntdll.dll`; delegates to `ntdll!_ctr
 | 6 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_call_matherr");
@@ -61204,7 +61204,7 @@ Executes NtCrt `clrfp` operation in `ntdll.dll`; delegates to `ntdll!_get_fpsr`,
 - **Signature:** `LONG_PTR _clrfp()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_clrfp");
@@ -61227,7 +61227,7 @@ Executes NtCrt `control87` operation in `ntdll.dll`; delegates to `ntdll!_get_fp
 | 1 | `Mask` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying mask. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_control87");
@@ -61270,7 +61270,7 @@ Executes NtCrt `controlfp` operation in `ntdll.dll`; delegates to `ntdll!_contro
 | 1 | `Mask` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying mask. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_controlfp");
@@ -61293,7 +61293,7 @@ Executes NtCrt `ctrlfp` operation in `ntdll.dll`; delegates to `ntdll!_get_fpsr`
 | 1 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_ctrlfp");
@@ -61315,7 +61315,7 @@ Executes NtCrt `decomp` operation in `ntdll.dll`; invoked by `ntdll!_handle_exc`
 | 1 | `outValue` | `int*` | `out` | `8/4B` | Pointer (`int*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_decomp");
@@ -61365,7 +61365,7 @@ Executes NtCrt `exception enabled` operation in `ntdll.dll`; delegates to `ntdll
 | 1 | `valueSecondary` | `SHORT` | `in` | `2/2B` | Value parameter (`SHORT`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_exception_enabled");
@@ -61382,7 +61382,7 @@ Executes NtCrt `fclrf` operation in `ntdll.dll`; invoked by `ntdll!_clrfp`.
 - **Signature:** `LONG_PTR _fclrf()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_fclrf");
@@ -61426,7 +61426,7 @@ Build 26340 `NtCrt` constant-return stub for `filbuf` in `ntdll.dll`: returns `-
 | 0 | `File` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing file storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_filbuf");
@@ -61447,7 +61447,7 @@ Build 26340 `NtCrt` constant-return stub for `filbuf s` in `ntdll.dll`: returns 
 | 0 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_filbuf_s");
@@ -61469,7 +61469,7 @@ Build 26340 `NtCrt` constant-return stub for `flsbuf` in `ntdll.dll`: returns `-
 | 1 | `File` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing file storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_flsbuf");
@@ -61491,7 +61491,7 @@ Build 26340 `NtCrt` constant-return stub for `flsbuf s` in `ntdll.dll`: returns 
 | 1 | `stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_flsbuf_s");
@@ -61513,7 +61513,7 @@ Build 26340 `NtCrt` constant-return stub for `flswbuf` in `ntdll.dll`: returns `
 | 1 | `File` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing file storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_flswbuf");
@@ -61557,7 +61557,7 @@ Executes NtCrt `frnd` operation in `ntdll.dll`. In `ntdll.dll`, it accepts 1 par
 | 0 | `result` | `double` | `in` | `8/8B` | IEEE-754 floating-point operand (`double`) for result. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_frnd");
@@ -61574,7 +61574,7 @@ Executes NtCrt `get fpsr` operation in `ntdll.dll`; invoked by `ntdll!_clrfp`, `
 - **Signature:** `LONG_PTR _get_fpsr()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_get_fpsr");
@@ -61591,7 +61591,7 @@ Executes NtCrt `get printf count output` operation in `ntdll.dll`; invoked by `n
 - **Signature:** `LONG_PTR _get_printf_count_output()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_get_printf_count_output");
@@ -61612,7 +61612,7 @@ Executes NtCrt `getbuf` operation in `ntdll.dll`; invoked by `ntdll!_ungetc_nolo
 | 0 | `File` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing file storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_getbuf");
@@ -61634,7 +61634,7 @@ Executes NtCrt `guard check icall` operation in `ntdll.dll`; delegates to `ntdll
 | 0 | `Target` | `uintptr_t` | `in` | `4/4B` | Value parameter (`uintptr_t`) specifying target. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_guard_check_icall");
@@ -61652,7 +61652,7 @@ Executes NtCrt `guard check icall$thunk$15021643654165956172` operation in `ntdl
 - **Signature:** `LONG_PTR _guard_check_icall$thunk$15021643654165956172()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_guard_check_icall$thunk$15021643654165956172");
@@ -61669,7 +61669,7 @@ Executes NtCrt `guard dispatch icall` operation in `ntdll.dll`; invoked by `ntdl
 - **Signature:** `LONG_PTR _guard_dispatch_icall()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_guard_dispatch_icall");
@@ -61686,7 +61686,7 @@ Executes NtCrt `guard dispatch icall$thunk$10345483385596137414` operation in `n
 - **Signature:** `LONG_PTR _guard_dispatch_icall$thunk$10345483385596137414()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_guard_dispatch_icall$thunk$10345483385596137414");
@@ -61703,7 +61703,7 @@ Executes NtCrt `guard dispatch icall nop` operation in `ntdll.dll`; invoked by `
 - **Signature:** `LONG_PTR _guard_dispatch_icall_nop()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_guard_dispatch_icall_nop");
@@ -61719,7 +61719,7 @@ Executes NtCrt `guard xfg dispatch icall nop` operation in `ntdll.dll`.
 - **Signature:** `LONG_PTR _guard_xfg_dispatch_icall_nop()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_guard_xfg_dispatch_icall_nop");
@@ -61774,7 +61774,7 @@ Executes NtCrt `handle exc` operation in `ntdll.dll`; delegates to `ntdll!_set_s
 | 2 | `valueSecondary` | `SHORT` | `in` | `2/2B` | Value parameter (`SHORT`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_handle_exc");
@@ -61798,7 +61798,7 @@ Executes NtCrt `handle qnan1` operation in `ntdll.dll`; delegates to `ntdll!_uma
 | 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_handle_qnan1");
@@ -61820,7 +61820,7 @@ Executes NtCrt `inc` operation in `ntdll.dll`; delegates to `ntdll!_filbuf` (bui
 | 0 | `File` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing file storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_inc");
@@ -61842,7 +61842,7 @@ Executes NtCrt `inc 1351 c4` operation in `ntdll.dll`; delegates to `ntdll!_filb
 | 0 | `Stream` | `FILE*` | `in` | `8/4B` | Pointer (`FILE*`) referencing stream storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_inc_1351C4");
@@ -61934,7 +61934,7 @@ Executes NtCrt `iswctype l` operation in `ntdll.dll`; invoked by `ntdll!wcstoxlX
 | 2 | `Locale` | `_locale_t` | `in` | `4/4B` | Value parameter (`_locale_t`) specifying locale. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_iswctype_l");
@@ -61955,7 +61955,7 @@ Build 26340 `NtCrt` constant-return stub for `matherr` in `ntdll.dll`: returns `
 | 0 | `Except` | `struct _exception*` | `in` | `8/4B` | Pointer (`struct _exception*`) referencing except storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_matherr");
@@ -62183,7 +62183,7 @@ Executes NtCrt `set errno from matherr` operation in `ntdll.dll`; delegates to `
 | 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_set_errno_from_matherr");
@@ -62204,7 +62204,7 @@ Executes NtCrt `set fpsr` operation in `ntdll.dll`; invoked by `ntdll!_control87
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_set_fpsr");
@@ -62226,7 +62226,7 @@ Executes NtCrt `set statfp` operation in `ntdll.dll`; delegates to `ntdll!_get_f
 | 0 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_set_statfp");
@@ -62330,7 +62330,7 @@ Executes NtCrt `sptype` operation in `ntdll.dll`; invoked by `ntdll!fabs`.
 | 0 | `operand` | `double` | `in` | `8/8B` | IEEE-754 floating-point operand (`double`) for operand. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_sptype");
@@ -62348,7 +62348,7 @@ Executes NtCrt `statfp` operation in `ntdll.dll`; delegates to `ntdll!_get_fpsr`
 - **Signature:** `LONG_PTR _statfp()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_statfp");
@@ -62447,7 +62447,7 @@ Executes NtCrt `tlg create1 sz char` operation in `ntdll.dll`; invoked by `ntdll
 | 1 | `outputData` | `$0CC1A67DEE470F48D57DEB8E1FA61940*` | `out` | `8/4B` | Pointer (`$0CC1A67DEE470F48D57DEB8E1FA61940*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_tlgCreate1Sz_char");
@@ -62469,7 +62469,7 @@ Executes NtCrt `tlg create1 sz wchar t` operation in `ntdll.dll`; invoked by `nt
 | 1 | `Buffer` | `UINT16*` | `inout, opt` | `8/4B` | Pointer (`UINT16*`) referencing buffer storage. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_tlgCreate1Sz_wchar_t");
@@ -62485,7 +62485,7 @@ Executes NtCrt `tlg define provider annotation  tlg ldrp mui resource loader tra
 - **Signature:** `LONG_PTR _tlgDefineProvider_annotation__TlgLdrpMuiResourceLoaderTraceLoggingProviderProv()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_tlgDefineProvider_annotation__TlgLdrpMuiResourceLoaderTraceLoggingProviderProv");
@@ -62512,7 +62512,7 @@ Executes NtCrt `tlg enable callback` operation in `ntdll.dll`; invoked by `ntdll
 | 6 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_tlgEnableCallback");
@@ -62534,7 +62534,7 @@ Executes NtCrt `tlg keyword on` operation in `ntdll.dll`; invoked by `ntdll!EtwD
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_tlgKeywordOn");
@@ -62613,7 +62613,7 @@ Executes NtCrt `tr stored block` operation in `ntdll.dll`; delegates to `ntdll!b
 | 3 | `value` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_tr_stored_block");
@@ -62640,7 +62640,7 @@ Executes NtCrt `umatherr` operation in `ntdll.dll`; delegates to `ntdll!_ctrlfp`
 | 5 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_umatherr");
@@ -62835,7 +62835,7 @@ Executes NtCrt `wchartodigit` operation in `ntdll.dll`; invoked by `ntdll!wcstox
 | 0 | `value` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("_wchartodigit");
@@ -63004,7 +63004,7 @@ Executes NtExportsMisc `adapt` operation in `ntdll.dll`; invoked by `ntdll!punyc
 | 2 | `valueExtra` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("adapt");
@@ -63026,7 +63026,7 @@ Executes NtExportsMisc `adler32 simd` operation in `ntdll.dll`. In `ntdll.dll`, 
 | 2 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("adler32_simd_");
@@ -63049,7 +63049,7 @@ Executes NtExportsMisc `adler32 z` operation in `ntdll.dll`; invoked by `ntdll!d
 | 2 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("adler32_z");
@@ -63070,7 +63070,7 @@ Executes NtExportsMisc `bi flush` operation in `ntdll.dll`; invoked by `ntdll!fl
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("bi_flush");
@@ -63091,7 +63091,7 @@ Executes NtExportsMisc `bi windup` operation in `ntdll.dll`; invoked by `ntdll!_
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("bi_windup");
@@ -63138,7 +63138,7 @@ Executes NtExportsMisc `chunkcopy core` operation in `ntdll.dll`; invoked by `nt
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("chunkcopy_core");
@@ -63162,7 +63162,7 @@ Executes NtExportsMisc `chunkset core` operation in `ntdll.dll`; delegates to `n
 | 2 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("chunkset_core");
@@ -63186,7 +63186,7 @@ Executes NtExportsMisc `chunkset core 15 b804` operation in `ntdll.dll`; delegat
 | 2 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("chunkset_core_15B804");
@@ -63209,7 +63209,7 @@ Executes NtExportsMisc `chunkunroll relaxed` operation in `ntdll.dll`; invoked b
 | 2 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("chunkunroll_relaxed");
@@ -63232,7 +63232,7 @@ Executes NtExportsMisc `compress block` operation in `ntdll.dll`; invoked by `nt
 | 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("compress_block");
@@ -63254,7 +63254,7 @@ Executes NtExportsMisc `cos piby4` operation in `ntdll.dll`; invoked by `ntdll!c
 | 1 | `operandSecondary` | `double` | `in` | `8/8B` | IEEE-754 floating-point operand (`double`) for operand secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("cos_piby4");
@@ -63278,7 +63278,7 @@ Executes NtExportsMisc `crc32` operation in `ntdll.dll`; delegates to `ntdll!crc
 | 2 | `Length` | `unsigned int` | `in` | `4/4B` | Count or size value (`unsigned int`) specifying the extent of length. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("crc32");
@@ -63295,7 +63295,7 @@ Executes NtExportsMisc `crc32 avx512 simd` operation in `ntdll.dll`; invoked by 
 - **Signature:** `LONG_PTR crc32_avx512_simd_()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("crc32_avx512_simd_");
@@ -63318,7 +63318,7 @@ Executes NtExportsMisc `crc32 sse42 simd` operation in `ntdll.dll`; invoked by `
 | 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("crc32_sse42_simd_");
@@ -63342,7 +63342,7 @@ Executes NtExportsMisc `crc32 z` operation in `ntdll.dll`; delegates to `ntdll!c
 | 2 | `Length` | `ULONGLONG` | `in` | `8/8B` | Count or size value (`ULONGLONG`) specifying the extent of length. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("crc32_z");
@@ -63363,7 +63363,7 @@ Executes NtExportsMisc `crc word` operation in `ntdll.dll`; invoked by `ntdll!cr
 | 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("crc_word");
@@ -63408,7 +63408,7 @@ Executes NtExportsMisc `deflate reset` operation in `ntdll.dll`; delegates to `n
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("deflateReset");
@@ -63430,7 +63430,7 @@ Executes NtExportsMisc `deflate reset keep` operation in `ntdll.dll`; delegates 
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("deflateResetKeep");
@@ -63451,7 +63451,7 @@ Executes NtExportsMisc `deflate state check` operation in `ntdll.dll`; invoked b
 | 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("deflateStateCheck");
@@ -63566,7 +63566,7 @@ Executes NtExportsMisc `deflate stored` operation in `ntdll.dll`; delegates to `
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("deflate_stored");
@@ -63587,7 +63587,7 @@ Executes NtExportsMisc `detect data type` operation in `ntdll.dll`; invoked by `
 | 0 | `outputData` | `UINT16*` | `out` | `8/4B` | Pointer (`UINT16*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("detect_data_type");
@@ -63609,7 +63609,7 @@ Executes NtExportsMisc `fill window` operation in `ntdll.dll`; delegates to `ntd
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("fill_window");
@@ -63631,7 +63631,7 @@ Executes NtExportsMisc `flush pending` operation in `ntdll.dll`; delegates to `n
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("flush_pending");
@@ -63653,7 +63653,7 @@ Executes NtExportsMisc `gen bitlen` operation in `ntdll.dll`; invoked by `ntdll!
 | 1 | `pValue` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying value input data. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("gen_bitlen");
@@ -63722,7 +63722,7 @@ Executes NtExportsMisc `inflate reset` operation in `ntdll.dll`; delegates to `n
 | 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("inflateReset");
@@ -63745,7 +63745,7 @@ Executes NtExportsMisc `inflate reset2` operation in `ntdll.dll`; delegates to `
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("inflateReset2");
@@ -63767,7 +63767,7 @@ Executes NtExportsMisc `inflate reset keep` operation in `ntdll.dll`; delegates 
 | 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("inflateResetKeep");
@@ -63788,7 +63788,7 @@ Executes NtExportsMisc `inflate state check` operation in `ntdll.dll`; invoked b
 | 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("inflateStateCheck");
@@ -63811,7 +63811,7 @@ Executes NtExportsMisc `inflate fast chunk` operation in `ntdll.dll`; delegates 
 | 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("inflate_fast_chunk_");
@@ -63860,7 +63860,7 @@ Executes NtExportsMisc `init block` operation in `ntdll.dll`; invoked by `ntdll!
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("init_block");
@@ -63882,7 +63882,7 @@ Executes NtExportsMisc `is state compatible` operation in `ntdll.dll`; invoked b
 | 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("isStateCompatible");
@@ -63903,7 +63903,7 @@ Executes NtCrt `isleadbyte` operation in `ntdll.dll`; invoked by `ntdll!ReadStri
 | 0 | `C` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying c. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("isleadbyte");
@@ -63925,7 +63925,7 @@ Executes NtExportsMisc `lm init` operation in `ntdll.dll`; invoked by `ntdll!def
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("lm_init");
@@ -63947,7 +63947,7 @@ Executes NtExportsMisc `longest match` operation in `ntdll.dll`; invoked by `ntd
 | 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("longest_match");
@@ -63994,7 +63994,7 @@ Executes NtCrt `memset` operation in `ntdll.dll`; invoked by `ntdll!memset`.
 | 2 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("memset");
@@ -64017,7 +64017,7 @@ Executes NtExportsMisc `pqdownheap` operation in `ntdll.dll`; invoked by `ntdll!
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("pqdownheap");
@@ -64093,7 +64093,7 @@ Executes NtExportsMisc `read buf` operation in `ntdll.dll`; delegates to `ntdll!
 | 2 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("read_buf");
@@ -64116,7 +64116,7 @@ Executes NtExportsMisc `scan tree` operation in `ntdll.dll`; invoked by `ntdll!_
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("scan_tree");
@@ -64133,7 +64133,7 @@ Executes NtExportsMisc `select search dict function` operation in `ntdll.dll`; i
 - **Signature:** `LONG_PTR select_searchDict_function()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("select_searchDict_function");
@@ -64158,7 +64158,7 @@ Executes NtExportsMisc `send all trees` operation in `ntdll.dll`; delegates to `
 | 3 | `valueExtra` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("send_all_trees");
@@ -64181,7 +64181,7 @@ Executes NtExportsMisc `send tree` operation in `ntdll.dll`; invoked by `ntdll!s
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("send_tree");
@@ -64198,7 +64198,7 @@ Executes NtExportsMisc `setjmp` operation in `ntdll.dll`; delegates to `ntdll!_s
 - **Signature:** `LONG_PTR setjmp()`
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("setjmp");
@@ -64220,7 +64220,7 @@ Executes NtExportsMisc `sin piby4` operation in `ntdll.dll`; invoked by `ntdll!c
 | 1 | `operandSecondary` | `double` | `in` | `8/8B` | IEEE-754 floating-point operand (`double`) for operand secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("sin_piby4");
@@ -64241,7 +64241,7 @@ Executes NtExportsMisc `slide hash` operation in `ntdll.dll`; invoked by `ntdll!
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("slide_hash");
@@ -64446,7 +64446,7 @@ Executes NtExportsMisc `tan piby4` operation in `ntdll.dll`; invoked by `ntdll!t
 | 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("tan_piby4");
@@ -64470,7 +64470,7 @@ Executes NtExportsMisc `updatewindow` operation in `ntdll.dll`; delegates to `nt
 | 2 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("updatewindow");
@@ -64702,7 +64702,7 @@ Executes NtExportsMisc `wil details are dependencies enabled` operation in `ntdl
 | 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("wil_details_AreDependenciesEnabled");
@@ -64727,7 +64727,7 @@ Executes NtExportsMisc `wil details feature reporting increment opportunity in c
 | 3 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("wil_details_FeatureReporting_IncrementOpportunityInCache");
@@ -64752,7 +64752,7 @@ Executes NtExportsMisc `wil details feature reporting increment usage in cache` 
 | 3 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("wil_details_FeatureReporting_IncrementUsageInCache");
@@ -64779,7 +64779,7 @@ Executes NtExportsMisc `wil details feature reporting record usage in cache` ope
 | 4 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("wil_details_FeatureReporting_RecordUsageInCache");
@@ -64891,7 +64891,7 @@ Executes NtExportsMisc `wil details feature state cache try enable device usage 
 | 2 | `outPointer` | `INT32**` | `out` | `8/4B` | Address of a pointer variable (`INT32**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("wil_details_FeatureStateCache_TryEnableDeviceUsageFastPath");
@@ -64962,7 +64962,7 @@ Executes NtExportsMisc `wil details map reporting kind` operation in `ntdll.dll`
 | 1 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("wil_details_MapReportingKind");
@@ -64986,7 +64986,7 @@ Executes NtExportsMisc `write char` operation in `ntdll.dll`; delegates to `ntdl
 | 2 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("write_char");
@@ -65035,7 +65035,7 @@ Executes NtExportsMisc `write char 134 d88` operation in `ntdll.dll`; delegates 
 | 2 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("write_char_134D88");
@@ -65058,7 +65058,7 @@ Executes NtExportsMisc `write char 136594` operation in `ntdll.dll`; invoked by 
 | 2 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("write_char_136594");
@@ -65083,7 +65083,7 @@ Executes NtExportsMisc `write multi char` operation in `ntdll.dll`; delegates to
 | 3 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("write_multi_char");
@@ -65108,7 +65108,7 @@ Executes NtExportsMisc `write multi char 12 f9 dc` operation in `ntdll.dll`; del
 | 3 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("write_multi_char_12F9DC");
@@ -65133,7 +65133,7 @@ Executes NtExportsMisc `write multi char 134 dd8` operation in `ntdll.dll`; dele
 | 3 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("write_multi_char_134DD8");
@@ -65158,7 +65158,7 @@ Executes NtExportsMisc `write string` operation in `ntdll.dll`; delegates to `nt
 | 3 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("write_string");
@@ -65183,7 +65183,7 @@ Executes NtExportsMisc `write string 12 fa34` operation in `ntdll.dll`; delegate
 | 3 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("write_string_12FA34");
@@ -65208,7 +65208,7 @@ Executes NtExportsMisc `write string 134 e30` operation in `ntdll.dll`; delegate
 | 3 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("write_string_134E30");
@@ -65232,7 +65232,7 @@ Executes NtExportsMisc `x64toa` operation in `ntdll.dll`; invoked by `ntdll!_i64
 | 3 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("x64toa");
@@ -65283,7 +65283,7 @@ Executes NtExportsMisc `x64tow` operation in `ntdll.dll`; invoked by `ntdll!_i64
 | 3 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("x64tow");
@@ -65334,7 +65334,7 @@ Executes NtExportsMisc `xtoa` operation in `ntdll.dll`; invoked by `ntdll!_ltoa`
 | 3 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("xtoa");
@@ -65385,7 +65385,7 @@ Executes NtExportsMisc `xtow` operation in `ntdll.dll`; invoked by `ntdll!_ltow`
 | 3 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** Returns `LONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 // Non-exported ntdll.dll internal routine (cataloged in Include/Native/NtDllInternals.h)
 const auto* ir = CbNt::Native::Builds::Win11_26340_10032::FindNtdllInternalByName("xtow");

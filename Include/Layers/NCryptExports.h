@@ -4,9 +4,19 @@
 /// @file NCryptExports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for ncrypt.dll.
 /// @note CNG key storage & cryptographic provider router.
-///       Total exports: 162 | Typed wrappers: 162/162 (100.0%: 162 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 158 | Data: 0 | Untyped: 0 | Forwarded: 60 | Undocumented: 162 | Added in 26340: 6.
+///       Total exports: 162 | Typed wrappers: 162/162 (100.0%: 162 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 158 | Data: 0 | Untyped: 0 | Forwarded: 60 | Undocumented: 121 | Added in 26340: 6.
 
 #include "LayerCommon.h"
+
+// The standalone SDK also ships a C++ header named bcrypt.h. Load it
+// outside wincrypt.h's C linkage block if it precedes the Windows SDK.
+#include <bcrypt.h>
+#if !defined(__BCRYPT_H__)
+#include <../shared/bcrypt.h>
+#endif
+#include <wincrypt.h>
+#include <ncrypt.h>
+#include <ncryptprotect.h>
 
 #include <array>
 #include <cstddef>
@@ -16,6 +26,10 @@
 
 namespace CbNt::Layers::NCrypt
 {
+// Sslprovider.h names these objects. No layout is assumed here.
+struct NCRYPT_SSL_CIPHER_SUITE;
+struct NCRYPT_SSL_CIPHER_LENGTHS;
+
 inline constexpr const wchar_t* ModuleName = L"ncrypt.dll";
 inline constexpr std::string_view ModuleId = "ncrypt";
 inline constexpr std::size_t kExportCount = 162U;
@@ -27,7 +41,7 @@ inline constexpr std::size_t kDataExportCount = 0U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 60U;
-inline constexpr std::size_t kUndocumentedCount = 162U;
+inline constexpr std::size_t kUndocumentedCount = 121U;
 inline constexpr std::size_t kAddedIn26340Count = 6U;
 
 inline constexpr std::array<ExportDescriptor, 162U> kExports{{
@@ -95,10 +109,10 @@ inline constexpr std::array<ExportDescriptor, 162U> kExports{{
     ExportDescriptor{ "GetKeyStorageInterface", 62U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::DecompOracleVerified, 12, false },
     ExportDescriptor{ "GetSChannelInterface", 63U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::DecompOracleVerified, 12, false },
     ExportDescriptor{ "NCryptCloseKeyProtector", 64U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
-    ExportDescriptor{ "NCryptCloseProtectionDescriptor", 65U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NCryptCloseProtectionDescriptor", 65U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "NCryptCreateClaim", 66U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "NCryptCreatePersistedKey", 67U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "NCryptCreateProtectionDescriptor", 68U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "NCryptCreateProtectionDescriptor", 68U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "NCryptDecapsulate", 69U, ExportKind::Function, DocStatus::Undocumented, 26340U, 7, true, "", "General", AbiSource::SdkHeaderNoWow, -1, false },
     ExportDescriptor{ "NCryptDecrypt", 70U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "NCryptDeleteKey", 71U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
@@ -114,7 +128,7 @@ inline constexpr std::array<ExportDescriptor, 162U> kExports{{
     ExportDescriptor{ "NCryptFreeBuffer", 81U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "NCryptFreeObject", 82U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "NCryptGetProperty", 83U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
-    ExportDescriptor{ "NCryptGetProtectionDescriptorInfo", 84U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "NCryptGetProtectionDescriptorInfo", 84U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "NCryptImportKey", 85U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "NCryptIsAlgSupported", 86U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "NCryptIsKeyHandle", 87U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
@@ -124,42 +138,42 @@ inline constexpr std::array<ExportDescriptor, 162U> kExports{{
     ExportDescriptor{ "NCryptOpenKeyProtector", 91U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "NCryptOpenStorageProvider", 92U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "NCryptProtectKey", 93U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::CrossDllOracleVerified, 32, false },
-    ExportDescriptor{ "NCryptProtectSecret", 94U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
+    ExportDescriptor{ "NCryptProtectSecret", 94U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "NCryptQueryProtectionDescriptorName", 95U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
     ExportDescriptor{ "NCryptRegisterProtectionDescriptorName", 96U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "NCryptSecretAgreement", 97U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "NCryptSetAuditingInterface", 98U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
     ExportDescriptor{ "NCryptSetProperty", 99U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "NCryptSignHash", 100U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
-    ExportDescriptor{ "NCryptStreamClose", 101U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
-    ExportDescriptor{ "NCryptStreamOpenToProtect", 102U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
-    ExportDescriptor{ "NCryptStreamOpenToUnprotect", 103U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NCryptStreamOpenToUnprotectEx", 104U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "NCryptStreamUpdate", 105U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NCryptStreamClose", 101U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "NCryptStreamOpenToProtect", 102U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
+    ExportDescriptor{ "NCryptStreamOpenToUnprotect", 103U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NCryptStreamOpenToUnprotectEx", 104U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "NCryptStreamUpdate", 105U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "NCryptTranslateHandle", 106U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "NCryptUnprotectKey", 107U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "NCryptUnprotectSecret", 108U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::CrossDllOracleVerified, 32, false },
+    ExportDescriptor{ "NCryptUnprotectSecret", 108U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::CrossDllOracleVerified, 32, false },
     ExportDescriptor{ "NCryptVerifyClaim", 109U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::SdkOracleVerified, 32, false },
     ExportDescriptor{ "NCryptVerifySignature", 110U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::SdkOracleVerified, 28, false },
-    ExportDescriptor{ "SslChangeNotify", 111U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
+    ExportDescriptor{ "SslChangeNotify", 111U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::DecompOracleVerified, 8, false },
     ExportDescriptor{ "SslCombineKeys", 112U, ExportKind::Function, DocStatus::Undocumented, 26340U, 6, true, "", "General", AbiSource::DecompOracleVerified, -1, false },
-    ExportDescriptor{ "SslComputeClientAuthHash", 113U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::ManualOracleVerified, 32, false },
-    ExportDescriptor{ "SslComputeEapKeyBlock", 114U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::ManualOracleVerified, 32, false },
-    ExportDescriptor{ "SslComputeFinishedHash", 115U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 24, false },
+    ExportDescriptor{ "SslComputeClientAuthHash", 113U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::ManualOracleVerified, 32, false },
+    ExportDescriptor{ "SslComputeEapKeyBlock", 114U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::ManualOracleVerified, 32, false },
+    ExportDescriptor{ "SslComputeFinishedHash", 115U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 24, false },
     ExportDescriptor{ "SslComputeSessionHash", 116U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
-    ExportDescriptor{ "SslCreateClientAuthHash", 117U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "SslCreateEphemeralKey", 118U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::CrossDllOracleVerified, 36, false },
-    ExportDescriptor{ "SslCreateHandshakeHash", 119U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "SslDecrementProviderReferenceCount", 120U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
-    ExportDescriptor{ "SslDecryptPacket", 121U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::ManualOracleVerified, 40, false },
+    ExportDescriptor{ "SslCreateClientAuthHash", 117U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "SslCreateEphemeralKey", 118U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::CrossDllOracleVerified, 36, false },
+    ExportDescriptor{ "SslCreateHandshakeHash", 119U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "SslDecrementProviderReferenceCount", 120U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::ManualOracleVerified, 4, false },
+    ExportDescriptor{ "SslDecryptPacket", 121U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::ManualOracleVerified, 40, false },
     ExportDescriptor{ "SslDeriveSessionTicketKey", 122U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::CrossDllOracleVerified, 32, false },
     ExportDescriptor{ "SslDuplicateTranscriptHash", 123U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, 16, false },
-    ExportDescriptor{ "SslEncryptPacket", 124U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::ManualOracleVerified, 44, false },
-    ExportDescriptor{ "SslEnumCipherSuites", 125U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
+    ExportDescriptor{ "SslEncryptPacket", 124U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "General", AbiSource::ManualOracleVerified, 44, false },
+    ExportDescriptor{ "SslEnumCipherSuites", 125U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "SslEnumCipherSuitesEx", 126U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "SslEnumEccCurves", 127U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, 16, false },
     ExportDescriptor{ "SslEnumGroups", 128U, ExportKind::Function, DocStatus::Undocumented, 26340U, 4, true, "", "General", AbiSource::ManualOracleVerified, -1, false },
-    ExportDescriptor{ "SslEnumProtocolProviders", 129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "SslEnumProtocolProviders", 129U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "SslExpandBinderKey", 130U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
     ExportDescriptor{ "SslExpandExporterMasterKey", 131U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
     ExportDescriptor{ "SslExpandNextGenTrafficKey", 132U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
@@ -167,32 +181,32 @@ inline constexpr std::array<ExportDescriptor, 162U> kExports{{
     ExportDescriptor{ "SslExpandResumptionMasterKey", 134U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
     ExportDescriptor{ "SslExpandTrafficKeys", 135U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "SslExpandWriteKey", 136U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "SslExportKey", 137U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
-    ExportDescriptor{ "SslExportKeyingMaterial", 138U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::ManualOracleVerified, 40, false },
+    ExportDescriptor{ "SslExportKey", 137U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
+    ExportDescriptor{ "SslExportKeyingMaterial", 138U, ExportKind::Function, DocStatus::Documented, 26100U, 10, true, "", "General", AbiSource::ManualOracleVerified, 40, false },
     ExportDescriptor{ "SslExtractEarlyKey", 139U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "SslExtractHandshakeKey", 140U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "SslExtractMasterKey", 141U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "SslFreeBuffer", 142U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "SslFreeObject", 143U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
-    ExportDescriptor{ "SslGenerateMasterKey", 144U, ExportKind::Function, DocStatus::Undocumented, 26100U, 11, true, "", "General", AbiSource::CrossDllOracleVerified, 44, false },
+    ExportDescriptor{ "SslFreeBuffer", 142U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "SslFreeObject", 143U, ExportKind::Function, DocStatus::Documented, 26100U, 2, true, "", "General", AbiSource::CrossDllOracleVerified, 8, false },
+    ExportDescriptor{ "SslGenerateMasterKey", 144U, ExportKind::Function, DocStatus::Documented, 26100U, 11, true, "", "General", AbiSource::CrossDllOracleVerified, 44, false },
     ExportDescriptor{ "SslGeneratePreMasterKey", 145U, ExportKind::Function, DocStatus::Undocumented, 26100U, 10, true, "", "General", AbiSource::CrossDllOracleVerified, 40, false },
-    ExportDescriptor{ "SslGenerateSessionKeys", 146U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "SslGetCipherSuitePRFHashAlgorithm", 147U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 24, false },
-    ExportDescriptor{ "SslGetKeyProperty", 148U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
-    ExportDescriptor{ "SslGetProviderProperty", 149U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "SslGenerateSessionKeys", 146U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "SslGetCipherSuitePRFHashAlgorithm", 147U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::ManualOracleVerified, 24, false },
+    ExportDescriptor{ "SslGetKeyProperty", 148U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
+    ExportDescriptor{ "SslGetProviderProperty", 149U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
     ExportDescriptor{ "SslGetSessionTicketProtectionHeaderSize", 150U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::ManualOracleVerified, 16, false },
-    ExportDescriptor{ "SslHashHandshake", 151U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
-    ExportDescriptor{ "SslImportKey", 152U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "SslImportMasterKey", 153U, ExportKind::Function, DocStatus::Undocumented, 26100U, 9, true, "", "General", AbiSource::CrossDllOracleVerified, 36, false },
-    ExportDescriptor{ "SslIncrementProviderReferenceCount", 154U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
-    ExportDescriptor{ "SslLookupCipherLengths", 155U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
-    ExportDescriptor{ "SslLookupCipherSuiteInfo", 156U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
-    ExportDescriptor{ "SslOpenPrivateKey", 157U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
-    ExportDescriptor{ "SslOpenProvider", 158U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
+    ExportDescriptor{ "SslHashHandshake", 151U, ExportKind::Function, DocStatus::Documented, 26100U, 5, true, "", "General", AbiSource::ManualOracleVerified, 20, false },
+    ExportDescriptor{ "SslImportKey", 152U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "SslImportMasterKey", 153U, ExportKind::Function, DocStatus::Documented, 26100U, 9, true, "", "General", AbiSource::CrossDllOracleVerified, 36, false },
+    ExportDescriptor{ "SslIncrementProviderReferenceCount", 154U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::CrossDllOracleVerified, 4, false },
+    ExportDescriptor{ "SslLookupCipherLengths", 155U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
+    ExportDescriptor{ "SslLookupCipherSuiteInfo", 156U, ExportKind::Function, DocStatus::Documented, 26100U, 6, true, "", "General", AbiSource::CrossDllOracleVerified, 24, false },
+    ExportDescriptor{ "SslOpenPrivateKey", 157U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::CrossDllOracleVerified, 16, false },
+    ExportDescriptor{ "SslOpenProvider", 158U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::CrossDllOracleVerified, 12, false },
     ExportDescriptor{ "SslProtectSessionTicket", 159U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
-    ExportDescriptor{ "SslSignHash", 160U, ExportKind::Function, DocStatus::Undocumented, 26100U, 8, true, "", "General", AbiSource::ManualOracleVerified, 32, false },
+    ExportDescriptor{ "SslSignHash", 160U, ExportKind::Function, DocStatus::Documented, 26100U, 8, true, "", "General", AbiSource::ManualOracleVerified, 32, false },
     ExportDescriptor{ "SslUnprotectSessionTicket", 161U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
-    ExportDescriptor{ "SslVerifySignature", 162U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
+    ExportDescriptor{ "SslVerifySignature", 162U, ExportKind::Function, DocStatus::Documented, 26100U, 7, true, "", "General", AbiSource::ManualOracleVerified, 28, false },
 }};
 
 /// @brief Dynamic wrapper for `BCryptAddContextFunction` (ord=1 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B | fwd=BCRYPT.BCryptAddContextFunction).
@@ -1220,14 +1234,14 @@ using TFnNCryptCloseKeyProtector = std::int32_t(CBNT_WINAPI*)(void* keyProtector
     }
     return (*fn)(keyProtector);
 }
-/// @brief Dynamic wrapper for `NCryptCloseProtectionDescriptor` (ord=65 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnNCryptCloseProtectionDescriptor = std::int32_t(CBNT_WINAPI*)(void* hDescriptor);
+/// @brief Releases a protection descriptor previously created or returned while decrypting. A successful close ends the descriptor's lifetime. (ord=65 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B)
+using TFnNCryptCloseProtectionDescriptor = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_DESCRIPTOR_HANDLE hDescriptor);
 [[nodiscard]] inline std::expected<TFnNCryptCloseProtectionDescriptor, LoadError> ResolveNCryptCloseProtectionDescriptor() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptCloseProtectionDescriptor>(s_cache, ModuleName, "NCryptCloseProtectionDescriptor");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptCloseProtectionDescriptor(void* hDescriptor) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeNCryptCloseProtectionDescriptor(NCRYPT_DESCRIPTOR_HANDLE hDescriptor) noexcept
 {
     const auto fn = ResolveNCryptCloseProtectionDescriptor();
     if (!fn)
@@ -1268,14 +1282,14 @@ using TFnNCryptCreatePersistedKey = std::int32_t(CBNT_WINAPI*)(std::uintptr_t hP
     }
     return (*fn)(hProvider, phKey, pszAlgId, pszKeyName, dwLegacyKeySpec, dwFlags);
 }
-/// @brief Dynamic wrapper for `NCryptCreateProtectionDescriptor` (ord=68 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnNCryptCreateProtectionDescriptor = std::int32_t(CBNT_WINAPI*)(const wchar_t* pwszDescriptorString, std::uint32_t dwFlags, void* phDescriptor);
+/// @brief Parses a recipient rule or looks up a named rule and returns a protection descriptor for subsequent protection operations. (ord=68 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B)
+using TFnNCryptCreateProtectionDescriptor = SECURITY_STATUS(CBNT_WINAPI*)(LPCWSTR pwszDescriptorString, DWORD dwFlags, NCRYPT_DESCRIPTOR_HANDLE* phDescriptor);
 [[nodiscard]] inline std::expected<TFnNCryptCreateProtectionDescriptor, LoadError> ResolveNCryptCreateProtectionDescriptor() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptCreateProtectionDescriptor>(s_cache, ModuleName, "NCryptCreateProtectionDescriptor");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptCreateProtectionDescriptor(const wchar_t* pwszDescriptorString, std::uint32_t dwFlags, void* phDescriptor) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeNCryptCreateProtectionDescriptor(LPCWSTR pwszDescriptorString, DWORD dwFlags, NCRYPT_DESCRIPTOR_HANDLE* phDescriptor) noexcept
 {
     const auto fn = ResolveNCryptCreateProtectionDescriptor();
     if (!fn)
@@ -1524,14 +1538,14 @@ using TFnNCryptGetProperty = std::int32_t(CBNT_WINAPI*)(std::uintptr_t hObject, 
     }
     return (*fn)(hObject, pszProperty, pbOutput, cbOutput, pcbResult, dwFlags);
 }
-/// @brief Dynamic wrapper for `NCryptGetProtectionDescriptorInfo` (ord=84 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnNCryptGetProtectionDescriptorInfo = std::int32_t(CBNT_WINAPI*)(void* hDescriptor, const void* pMemPara, std::uint32_t dwInfoType, void** ppvInfo);
+/// @brief Reads the requested representation of a protection rule. For descriptor strings it returns an allocated, null-terminated wide string. (ord=84 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B)
+using TFnNCryptGetProtectionDescriptorInfo = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_DESCRIPTOR_HANDLE hDescriptor, const NCRYPT_ALLOC_PARA* pMemPara, DWORD dwInfoType, void** ppvInfo);
 [[nodiscard]] inline std::expected<TFnNCryptGetProtectionDescriptorInfo, LoadError> ResolveNCryptGetProtectionDescriptorInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptGetProtectionDescriptorInfo>(s_cache, ModuleName, "NCryptGetProtectionDescriptorInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptGetProtectionDescriptorInfo(void* hDescriptor, const void* pMemPara, std::uint32_t dwInfoType, void** ppvInfo) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeNCryptGetProtectionDescriptorInfo(NCRYPT_DESCRIPTOR_HANDLE hDescriptor, const NCRYPT_ALLOC_PARA* pMemPara, DWORD dwInfoType, void** ppvInfo) noexcept
 {
     const auto fn = ResolveNCryptGetProtectionDescriptorInfo();
     if (!fn)
@@ -1684,14 +1698,14 @@ using TFnNCryptProtectKey = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t contextVa
     }
     return (*fn)(contextValue, outWideText, outputBytes, flags, pMemPara, hWnd, contextValue2, dwFlags);
 }
-/// @brief Dynamic wrapper for `NCryptProtectSecret` (ord=94 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnNCryptProtectSecret = std::int32_t(CBNT_WINAPI*)(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, std::uint8_t** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob);
+/// @brief Protects the input bytes for the recipients described by the rule and allocates the encoded result. (ord=94 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B)
+using TFnNCryptProtectSecret = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_DESCRIPTOR_HANDLE hDescriptor, DWORD dwFlags, const BYTE* pbData, ULONG cbData, const NCRYPT_ALLOC_PARA* pMemPara, HWND hWnd, BYTE** ppbProtectedBlob, ULONG* pcbProtectedBlob);
 [[nodiscard]] inline std::expected<TFnNCryptProtectSecret, LoadError> ResolveNCryptProtectSecret() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptProtectSecret>(s_cache, ModuleName, "NCryptProtectSecret");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptProtectSecret(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, std::uint8_t** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeNCryptProtectSecret(NCRYPT_DESCRIPTOR_HANDLE hDescriptor, DWORD dwFlags, const BYTE* pbData, ULONG cbData, const NCRYPT_ALLOC_PARA* pMemPara, HWND hWnd, BYTE** ppbProtectedBlob, ULONG* pcbProtectedBlob) noexcept
 {
     const auto fn = ResolveNCryptProtectSecret();
     if (!fn)
@@ -1796,14 +1810,14 @@ using TFnNCryptSignHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t hKey, void* 
     }
     return (*fn)(hKey, pPaddingInfo, pbHashValue, cbHashValue, pbSignature, cbSignature, pcbResult, dwFlags);
 }
-/// @brief Dynamic wrapper for `NCryptStreamClose` (ord=101 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnNCryptStreamClose = std::int32_t(CBNT_WINAPI*)(void* hStream);
+/// @brief Disposes of a protection or unprotection stream and its buffered state. Send the final update before closing when output is required. (ord=101 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B)
+using TFnNCryptStreamClose = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_STREAM_HANDLE hStream);
 [[nodiscard]] inline std::expected<TFnNCryptStreamClose, LoadError> ResolveNCryptStreamClose() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptStreamClose>(s_cache, ModuleName, "NCryptStreamClose");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptStreamClose(void* hStream) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeNCryptStreamClose(NCRYPT_STREAM_HANDLE hStream) noexcept
 {
     const auto fn = ResolveNCryptStreamClose();
     if (!fn)
@@ -1812,14 +1826,14 @@ using TFnNCryptStreamClose = std::int32_t(CBNT_WINAPI*)(void* hStream);
     }
     return (*fn)(hStream);
 }
-/// @brief Dynamic wrapper for `NCryptStreamOpenToProtect` (ord=102 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnNCryptStreamOpenToProtect = std::int32_t(CBNT_WINAPI*)(void* hDescriptor, std::uint32_t dwFlags, HWND hWnd, void* pStreamInfo, void* phStream);
+/// @brief Opens a stream that protects successive input blocks and sends the encoded output to the supplied callback. (ord=102 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B)
+using TFnNCryptStreamOpenToProtect = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_DESCRIPTOR_HANDLE hDescriptor, DWORD dwFlags, HWND hWnd, NCRYPT_PROTECT_STREAM_INFO* pStreamInfo, NCRYPT_STREAM_HANDLE* phStream);
 [[nodiscard]] inline std::expected<TFnNCryptStreamOpenToProtect, LoadError> ResolveNCryptStreamOpenToProtect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptStreamOpenToProtect>(s_cache, ModuleName, "NCryptStreamOpenToProtect");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptStreamOpenToProtect(void* hDescriptor, std::uint32_t dwFlags, HWND hWnd, void* pStreamInfo, void* phStream) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeNCryptStreamOpenToProtect(NCRYPT_DESCRIPTOR_HANDLE hDescriptor, DWORD dwFlags, HWND hWnd, NCRYPT_PROTECT_STREAM_INFO* pStreamInfo, NCRYPT_STREAM_HANDLE* phStream) noexcept
 {
     const auto fn = ResolveNCryptStreamOpenToProtect();
     if (!fn)
@@ -1828,14 +1842,14 @@ using TFnNCryptStreamOpenToProtect = std::int32_t(CBNT_WINAPI*)(void* hDescripto
     }
     return (*fn)(hDescriptor, dwFlags, hWnd, pStreamInfo, phStream);
 }
-/// @brief Dynamic wrapper for `NCryptStreamOpenToUnprotect` (ord=103 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnNCryptStreamOpenToUnprotect = std::int32_t(CBNT_WINAPI*)(void* pStreamInfo, std::uint32_t dwFlags, HWND hWnd, void* phStream);
+/// @brief Opens a stream that delivers recovered bytes to the caller's output callback. (ord=103 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B)
+using TFnNCryptStreamOpenToUnprotect = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROTECT_STREAM_INFO* pStreamInfo, DWORD dwFlags, HWND hWnd, NCRYPT_STREAM_HANDLE* phStream);
 [[nodiscard]] inline std::expected<TFnNCryptStreamOpenToUnprotect, LoadError> ResolveNCryptStreamOpenToUnprotect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptStreamOpenToUnprotect>(s_cache, ModuleName, "NCryptStreamOpenToUnprotect");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptStreamOpenToUnprotect(void* pStreamInfo, std::uint32_t dwFlags, HWND hWnd, void* phStream) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeNCryptStreamOpenToUnprotect(NCRYPT_PROTECT_STREAM_INFO* pStreamInfo, DWORD dwFlags, HWND hWnd, NCRYPT_STREAM_HANDLE* phStream) noexcept
 {
     const auto fn = ResolveNCryptStreamOpenToUnprotect();
     if (!fn)
@@ -1844,14 +1858,14 @@ using TFnNCryptStreamOpenToUnprotect = std::int32_t(CBNT_WINAPI*)(void* pStreamI
     }
     return (*fn)(pStreamInfo, dwFlags, hWnd, phStream);
 }
-/// @brief Dynamic wrapper for `NCryptStreamOpenToUnprotectEx` (ord=104 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnNCryptStreamOpenToUnprotectEx = std::int32_t(CBNT_WINAPI*)(void* pStreamInfo, std::uint32_t dwFlags, HWND hWnd, void* phStream);
+/// @brief Opens a stream that delivers recovered bytes to the caller's extended callback together with the protection descriptor. (ord=104 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B)
+using TFnNCryptStreamOpenToUnprotectEx = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROTECT_STREAM_INFO_EX* pStreamInfo, DWORD dwFlags, HWND hWnd, NCRYPT_STREAM_HANDLE* phStream);
 [[nodiscard]] inline std::expected<TFnNCryptStreamOpenToUnprotectEx, LoadError> ResolveNCryptStreamOpenToUnprotectEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptStreamOpenToUnprotectEx>(s_cache, ModuleName, "NCryptStreamOpenToUnprotectEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptStreamOpenToUnprotectEx(void* pStreamInfo, std::uint32_t dwFlags, HWND hWnd, void* phStream) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeNCryptStreamOpenToUnprotectEx(NCRYPT_PROTECT_STREAM_INFO_EX* pStreamInfo, DWORD dwFlags, HWND hWnd, NCRYPT_STREAM_HANDLE* phStream) noexcept
 {
     const auto fn = ResolveNCryptStreamOpenToUnprotectEx();
     if (!fn)
@@ -1860,14 +1874,14 @@ using TFnNCryptStreamOpenToUnprotectEx = std::int32_t(CBNT_WINAPI*)(void* pStrea
     }
     return (*fn)(pStreamInfo, dwFlags, hWnd, phStream);
 }
-/// @brief Dynamic wrapper for `NCryptStreamUpdate` (ord=105 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnNCryptStreamUpdate = std::int32_t(CBNT_WINAPI*)(void* hStream, const std::uint8_t* pbData, std::size_t cbData, std::int32_t fFinal);
+/// @brief Processes a chunk on an open stream and delivers available output to the registered callback. A final update finishes the message. (ord=105 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B)
+using TFnNCryptStreamUpdate = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_STREAM_HANDLE hStream, const BYTE* pbData, SIZE_T cbData, BOOL fFinal);
 [[nodiscard]] inline std::expected<TFnNCryptStreamUpdate, LoadError> ResolveNCryptStreamUpdate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptStreamUpdate>(s_cache, ModuleName, "NCryptStreamUpdate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptStreamUpdate(void* hStream, const std::uint8_t* pbData, std::size_t cbData, std::int32_t fFinal) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeNCryptStreamUpdate(NCRYPT_STREAM_HANDLE hStream, const BYTE* pbData, SIZE_T cbData, BOOL fFinal) noexcept
 {
     const auto fn = ResolveNCryptStreamUpdate();
     if (!fn)
@@ -1908,14 +1922,14 @@ using TFnNCryptUnprotectKey = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t context
     }
     return (*fn)(contextValue, contextValue2, context, window, contextValue3, contextValue4, value);
 }
-/// @brief Dynamic wrapper for `NCryptUnprotectSecret` (ord=108 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=32B).
-using TFnNCryptUnprotectSecret = std::int32_t(CBNT_WINAPI*)(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, std::uint8_t** ppbData, std::uint32_t* pcbData);
+/// @brief Reads the protection rule from an encoded blob and, when requested, recovers the original bytes for an authorized recipient. (ord=108 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=32B)
+using TFnNCryptUnprotectSecret = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_DESCRIPTOR_HANDLE* phDescriptor, DWORD dwFlags, const BYTE* pbProtectedBlob, ULONG cbProtectedBlob, const NCRYPT_ALLOC_PARA* pMemPara, HWND hWnd, BYTE** ppbData, ULONG* pcbData);
 [[nodiscard]] inline std::expected<TFnNCryptUnprotectSecret, LoadError> ResolveNCryptUnprotectSecret() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptUnprotectSecret>(s_cache, ModuleName, "NCryptUnprotectSecret");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptUnprotectSecret(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, std::uint8_t** ppbData, std::uint32_t* pcbData) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeNCryptUnprotectSecret(NCRYPT_DESCRIPTOR_HANDLE* phDescriptor, DWORD dwFlags, const BYTE* pbProtectedBlob, ULONG cbProtectedBlob, const NCRYPT_ALLOC_PARA* pMemPara, HWND hWnd, BYTE** ppbData, ULONG* pcbData) noexcept
 {
     const auto fn = ResolveNCryptUnprotectSecret();
     if (!fn)
@@ -1956,21 +1970,21 @@ using TFnNCryptVerifySignature = std::int32_t(CBNT_WINAPI*)(std::uintptr_t hKey,
     }
     return (*fn)(hKey, pPaddingInfo, pbHashValue, cbHashValue, pbSignature, cbSignature, dwFlags);
 }
-/// @brief ICF-folded constant-return/no-op stub verified by SysWOW64 ret 8 & Build 26340 body. (ord=111 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=8B)
-using TFnSslChangeNotify = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2);
+/// @brief Accepts an event and a flags word for a provider change notification. The inspected implementation returns NTE_NOT_SUPPORTED immediately, even for a valid event. No notification is registered. (ord=111 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=8B)
+using TFnSslChangeNotify = SECURITY_STATUS(CBNT_WINAPI*)(HANDLE hEvent, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslChangeNotify, LoadError> ResolveSslChangeNotify() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslChangeNotify>(s_cache, ModuleName, "SslChangeNotify");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslChangeNotify(std::uintptr_t unused1, std::uintptr_t unused2) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslChangeNotify(HANDLE hEvent, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslChangeNotify();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(unused1, unused2);
+    return (*fn)(hEvent, dwFlags);
 }
 /// @brief Exact x86 ABI verified via OneCore.Lib:_SslCombineKeys@24. Exact-width types verified against SysWOW64 ret 24 & Build 26340 decomp (Rule-0). (ord=112 | minBuild=26340 | abi=decomp_oracle_verified)
 using TFnSslCombineKeys = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint16_t wordValue, std::uintptr_t contextValue, std::uintptr_t contextValue2, void* context, std::int32_t value);
@@ -1988,53 +2002,53 @@ using TFnSslCombineKeys = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, st
     }
     return (*fn)(outValue, wordValue, contextValue, contextValue2, context, value);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslcomputeclientauthhash.md (32B stdcall). (ord=113 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=32B)
-using TFnSslComputeClientAuthHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uintptr_t handshakeHash, const wchar_t* algId, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags);
+/// @brief Finishes a client authentication hash using the accumulated handshake transcript, the specified master key and hash algorithm. The result byte count describes the output, not the input transcript. (ord=113 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=32B)
+using TFnSslComputeClientAuthHash = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, NCRYPT_HASH_HANDLE hHandshakeHash, LPCWSTR pszAlgId, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslComputeClientAuthHash, LoadError> ResolveSslComputeClientAuthHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslComputeClientAuthHash>(s_cache, ModuleName, "SslComputeClientAuthHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslComputeClientAuthHash(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uintptr_t handshakeHash, const wchar_t* algId, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslComputeClientAuthHash(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, NCRYPT_HASH_HANDLE hHandshakeHash, LPCWSTR pszAlgId, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslComputeClientAuthHash();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, masterKey, handshakeHash, algId, output, outputBytes, resultBytes, flags);
+    return (*fn)(hSslProvider, hMasterKey, hHandshakeHash, pszAlgId, pbOutput, cbOutput, pcbResult, dwFlags);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslcomputeeapkeyblock.md (32B stdcall). (ord=114 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=32B)
-using TFnSslComputeEapKeyBlock = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uint8_t* randoms, std::uint32_t randomsBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags);
+/// @brief Requests the EAP key block for an established master key and supplied random values. The caller supplies the output capacity and receives the result length separately. (ord=114 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=32B)
+using TFnSslComputeEapKeyBlock = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, PBYTE pbRandoms, DWORD cbRandoms, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslComputeEapKeyBlock, LoadError> ResolveSslComputeEapKeyBlock() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslComputeEapKeyBlock>(s_cache, ModuleName, "SslComputeEapKeyBlock");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslComputeEapKeyBlock(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uint8_t* randoms, std::uint32_t randomsBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslComputeEapKeyBlock(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, PBYTE pbRandoms, DWORD cbRandoms, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslComputeEapKeyBlock();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, masterKey, randoms, randomsBytes, output, outputBytes, resultBytes, flags);
+    return (*fn)(hSslProvider, hMasterKey, pbRandoms, cbRandoms, pbOutput, cbOutput, pcbResult, dwFlags);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslcomputefinishedhash.md (24B stdcall). (ord=115 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=24B)
-using TFnSslComputeFinishedHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uintptr_t handshakeHash, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t flags);
+/// @brief Computes the verification bytes for a Finished message from a handshake hash and a master key. The flags distinguish the endpoint whose transcript is being checked. (ord=115 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=24B)
+using TFnSslComputeFinishedHash = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, NCRYPT_HASH_HANDLE hHandshakeHash, PBYTE pbOutput, DWORD cbOutput, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslComputeFinishedHash, LoadError> ResolveSslComputeFinishedHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslComputeFinishedHash>(s_cache, ModuleName, "SslComputeFinishedHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslComputeFinishedHash(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uintptr_t handshakeHash, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslComputeFinishedHash(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, NCRYPT_HASH_HANDLE hHandshakeHash, PBYTE pbOutput, DWORD cbOutput, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslComputeFinishedHash();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, masterKey, handshakeHash, output, outputBytes, flags);
+    return (*fn)(hSslProvider, hMasterKey, hHandshakeHash, pbOutput, cbOutput, dwFlags);
 }
 /// @brief CNG SSL provider vtable dispatch + SysWOW64 ret 0x1C (28B stdcall). (ord=116 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=28B)
 using TFnSslComputeSessionHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uintptr_t handshakeHash, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags);
@@ -2052,85 +2066,85 @@ using TFnSslComputeSessionHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslPr
     }
     return (*fn)(sslProvider, masterKey, handshakeHash, output, outputBytes, resultBytes, flags);
 }
-/// @brief Dynamic wrapper for `SslCreateClientAuthHash` (ord=117 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
-using TFnSslCreateClientAuthHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::int32_t value);
+/// @brief Creates a hash object for client authentication. The protocol, cipher suite and algorithm identifier determine the transcript hash. Release a successful handle with SslFreeObject. (ord=117 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B)
+using TFnSslCreateClientAuthHash = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_HASH_HANDLE* phHandshakeHash, DWORD dwProtocol, DWORD dwCipherSuite, LPCWSTR pszHashAlgId, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslCreateClientAuthHash, LoadError> ResolveSslCreateClientAuthHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslCreateClientAuthHash>(s_cache, ModuleName, "SslCreateClientAuthHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslCreateClientAuthHash(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslCreateClientAuthHash(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_HASH_HANDLE* phHandshakeHash, DWORD dwProtocol, DWORD dwCipherSuite, LPCWSTR pszHashAlgId, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslCreateClientAuthHash();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(contextValue, outQword, contextValue2, flags, contextValue3, value);
+    return (*fn)(hSslProvider, phHandshakeHash, dwProtocol, dwCipherSuite, pszHashAlgId, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslCreateEphemeralKey` (ord=118 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=36B).
-using TFnSslCreateEphemeralKey = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::uint8_t* outputBytes, std::int32_t value, std::uintptr_t contextValue3, std::int32_t value2, std::int32_t value3);
+/// @brief Requests an ephemeral key for a protocol and cipher suite. The requested key type, bit length and provider parameters must be compatible. The caller owns the returned key handle. (ord=118 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=36B)
+using TFnSslCreateEphemeralKey = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE* phEphemeralKey, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, DWORD dwKeyBitLen, PBYTE pbParams, DWORD cbParams, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslCreateEphemeralKey, LoadError> ResolveSslCreateEphemeralKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslCreateEphemeralKey>(s_cache, ModuleName, "SslCreateEphemeralKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslCreateEphemeralKey(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::uint8_t* outputBytes, std::int32_t value, std::uintptr_t contextValue3, std::int32_t value2, std::int32_t value3) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslCreateEphemeralKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE* phEphemeralKey, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, DWORD dwKeyBitLen, PBYTE pbParams, DWORD cbParams, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslCreateEphemeralKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(contextValue, outQword, contextValue2, flags, outputBytes, value, contextValue3, value2, value3);
+    return (*fn)(hSslProvider, phEphemeralKey, dwProtocol, dwCipherSuite, dwKeyType, dwKeyBitLen, pbParams, cbParams, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslCreateHandshakeHash` (ord=119 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
-using TFnSslCreateHandshakeHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::int32_t value);
+/// @brief Starts a transcript for the selected protocol and cipher suite. Pass the returned handle to SslHashHandshake to record messages and to SslFreeObject when the transcript is no longer needed. (ord=119 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B)
+using TFnSslCreateHandshakeHash = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_HASH_HANDLE* phHandshakeHash, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslCreateHandshakeHash, LoadError> ResolveSslCreateHandshakeHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslCreateHandshakeHash>(s_cache, ModuleName, "SslCreateHandshakeHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslCreateHandshakeHash(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslCreateHandshakeHash(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_HASH_HANDLE* phHandshakeHash, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslCreateHandshakeHash();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(contextValue, outQword, contextValue2, flags, value);
+    return (*fn)(hSslProvider, phHandshakeHash, dwProtocol, dwCipherSuite, dwFlags);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/ssldecrementproviderreferencecount.md (4B stdcall). (ord=120 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=4B)
-using TFnSslDecrementProviderReferenceCount = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider);
+/// @brief Drops one reference acquired on a protocol provider. Balance each successful increment and keep the original provider handle alive until all users have finished. (ord=120 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=4B)
+using TFnSslDecrementProviderReferenceCount = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider);
 [[nodiscard]] inline std::expected<TFnSslDecrementProviderReferenceCount, LoadError> ResolveSslDecrementProviderReferenceCount() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslDecrementProviderReferenceCount>(s_cache, ModuleName, "SslDecrementProviderReferenceCount");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslDecrementProviderReferenceCount(std::uintptr_t sslProvider) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslDecrementProviderReferenceCount(NCRYPT_PROV_HANDLE hSslProvider) noexcept
 {
     const auto fn = ResolveSslDecrementProviderReferenceCount();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider);
+    return (*fn)(hSslProvider);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/ssldecryptpacket.md (40B stdcall with 8B ULONGLONG sequenceNumber). (ord=121 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=40B)
-using TFnSslDecryptPacket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t key, const std::uint8_t* input, std::uint32_t inputBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint64_t sequenceNumber, std::uint32_t flags);
+/// @brief Processes one incoming protocol record with the read key and sequence number. The output count describes the recovered record bytes. Treat the output as invalid on a failing status. (ord=121 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=40B)
+using TFnSslDecryptPacket = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, PBYTE* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslDecryptPacket, LoadError> ResolveSslDecryptPacket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslDecryptPacket>(s_cache, ModuleName, "SslDecryptPacket");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslDecryptPacket(std::uintptr_t sslProvider, std::uintptr_t key, const std::uint8_t* input, std::uint32_t inputBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint64_t sequenceNumber, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslDecryptPacket(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, PBYTE* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslDecryptPacket();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, key, input, inputBytes, output, outputBytes, resultBytes, sequenceNumber, flags);
+    return (*fn)(hSslProvider, hKey, pbInput, cbInput, pbOutput, cbOutput, pcbResult, sequenceNumber, dwFlags);
 }
 /// @brief Dynamic wrapper for `SslDeriveSessionTicketKey` (ord=122 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=32B).
 using TFnSslDeriveSessionTicketKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t flags, std::uintptr_t contextValue, std::uint32_t flags2, std::uintptr_t contextValue2, std::int32_t value, void* context, std::int32_t value2);
@@ -2164,37 +2178,37 @@ using TFnSslDuplicateTranscriptHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t 
     }
     return (*fn)(sslProvider, sourceHash, outDuplicateHash, flags);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslencryptpacket.md (44B stdcall with 8B ULONGLONG sequenceNumber). (ord=124 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=44B)
-using TFnSslEncryptPacket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t key, const std::uint8_t* input, std::uint32_t inputBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint64_t sequenceNumber, std::uint32_t contentType, std::uint32_t flags);
+/// @brief Produces one protocol record for the supplied write key, content type and sequence number. The result count includes the record data written by the provider. (ord=124 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=44B)
+using TFnSslEncryptPacket = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, PBYTE* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwContentType, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslEncryptPacket, LoadError> ResolveSslEncryptPacket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslEncryptPacket>(s_cache, ModuleName, "SslEncryptPacket");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslEncryptPacket(std::uintptr_t sslProvider, std::uintptr_t key, const std::uint8_t* input, std::uint32_t inputBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint64_t sequenceNumber, std::uint32_t contentType, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslEncryptPacket(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, PBYTE* pbInput, DWORD cbInput, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, ULONGLONG sequenceNumber, DWORD dwContentType, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslEncryptPacket();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, key, input, inputBytes, output, outputBytes, resultBytes, sequenceNumber, contentType, flags);
+    return (*fn)(hSslProvider, hKey, pbInput, cbInput, pbOutput, cbOutput, pcbResult, sequenceNumber, dwContentType, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslEnumCipherSuites` (ord=125 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
-using TFnSslEnumCipherSuites = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uintptr_t contextValue, std::uint64_t* outQword, std::uint64_t* outQword2, std::int32_t value);
+/// @brief Advances a provider's list of cipher suites. A null enumeration state starts the list. Keep the state between calls and release the returned suite and state with SslFreeBuffer. (ord=125 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B)
+using TFnSslEnumCipherSuites = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, NCRYPT_SSL_CIPHER_SUITE** ppCipherSuite, PVOID* ppEnumState, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslEnumCipherSuites, LoadError> ResolveSslEnumCipherSuites() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslEnumCipherSuites>(s_cache, ModuleName, "SslEnumCipherSuites");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslEnumCipherSuites(std::uint32_t* outValue, std::uintptr_t contextValue, std::uint64_t* outQword, std::uint64_t* outQword2, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslEnumCipherSuites(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, NCRYPT_SSL_CIPHER_SUITE** ppCipherSuite, PVOID* ppEnumState, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslEnumCipherSuites();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, contextValue, outQword, outQword2, value);
+    return (*fn)(hSslProvider, hPrivateKey, ppCipherSuite, ppEnumState, dwFlags);
 }
 /// @brief Dynamic wrapper for `SslEnumCipherSuitesEx` (ord=126 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
 using TFnSslEnumCipherSuitesEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uintptr_t contextValue, std::uint64_t* outQword, std::uint64_t* outQword2, std::int32_t value);
@@ -2244,21 +2258,21 @@ using TFnSslEnumGroups = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, 
     }
     return (*fn)(sslProvider, outGroups, outGroupCount, flags);
 }
-/// @brief Dynamic wrapper for `SslEnumProtocolProviders` (ord=129 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnSslEnumProtocolProviders = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, void* context, std::int32_t value);
+/// @brief Enumerates installed protocol providers and returns the element count and a provider-allocated array of names. Release the array once with SslFreeBuffer. (ord=129 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B)
+using TFnSslEnumProtocolProviders = SECURITY_STATUS(CBNT_WINAPI*)(DWORD* pdwProviderCount, NCryptProviderName** ppProviderList, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslEnumProtocolProviders, LoadError> ResolveSslEnumProtocolProviders() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslEnumProtocolProviders>(s_cache, ModuleName, "SslEnumProtocolProviders");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslEnumProtocolProviders(std::uint32_t* outValue, void* context, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslEnumProtocolProviders(DWORD* pdwProviderCount, NCryptProviderName** ppProviderList, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslEnumProtocolProviders();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, context, value);
+    return (*fn)(pdwProviderCount, ppProviderList, dwFlags);
 }
 /// @brief Dynamic wrapper for `SslExpandBinderKey` (ord=130 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
 using TFnSslExpandBinderKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value);
@@ -2372,37 +2386,37 @@ using TFnSslExpandWriteKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue,
     }
     return (*fn)(outValue, outValue2, outQword, contextValue, value);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslexportkey.md (28B stdcall). (ord=137 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=28B)
-using TFnSslExportKey = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t key, const wchar_t* blobType, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags);
+/// @brief Asks the protocol provider for a key blob in the requested format. The result length supports a capacity query before allocating the destination. (ord=137 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=28B)
+using TFnSslExportKey = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, LPCWSTR pszBlobType, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslExportKey, LoadError> ResolveSslExportKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExportKey>(s_cache, ModuleName, "SslExportKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExportKey(std::uintptr_t sslProvider, std::uintptr_t key, const wchar_t* blobType, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslExportKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hKey, LPCWSTR pszBlobType, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslExportKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, key, blobType, output, outputBytes, resultBytes, flags);
+    return (*fn)(hSslProvider, hKey, pszBlobType, pbOutput, cbOutput, pcbResult, dwFlags);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslexportkeyingmaterial.md (40B stdcall). (ord=138 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=40B)
-using TFnSslExportKeyingMaterial = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t masterKey, const char* label, std::uint8_t* randoms, std::uint32_t randomsBytes, std::uint8_t* contextValue, std::uint16_t contextValueBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t flags);
+/// @brief Requests protocol-specific output for a session using the label, random values and optional context. The requested output size is expressed in bytes. (ord=138 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=40B)
+using TFnSslExportKeyingMaterial = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, PCHAR sLabel, PBYTE pbRandoms, DWORD cbRandoms, PBYTE pbContextValue, WORD cbContextValue, PBYTE pbOutput, DWORD cbOutput, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslExportKeyingMaterial, LoadError> ResolveSslExportKeyingMaterial() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslExportKeyingMaterial>(s_cache, ModuleName, "SslExportKeyingMaterial");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslExportKeyingMaterial(std::uintptr_t sslProvider, std::uintptr_t masterKey, const char* label, std::uint8_t* randoms, std::uint32_t randomsBytes, std::uint8_t* contextValue, std::uint16_t contextValueBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslExportKeyingMaterial(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, PCHAR sLabel, PBYTE pbRandoms, DWORD cbRandoms, PBYTE pbContextValue, WORD cbContextValue, PBYTE pbOutput, DWORD cbOutput, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslExportKeyingMaterial();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, masterKey, label, randoms, randomsBytes, contextValue, contextValueBytes, output, outputBytes, flags);
+    return (*fn)(hSslProvider, hMasterKey, sLabel, pbRandoms, cbRandoms, pbContextValue, cbContextValue, pbOutput, cbOutput, dwFlags);
 }
 /// @brief Dynamic wrapper for `SslExtractEarlyKey` (ord=139 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
 using TFnSslExtractEarlyKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue, std::int32_t value);
@@ -2452,53 +2466,53 @@ using TFnSslExtractMasterKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValu
     }
     return (*fn)(outValue, outValue2, outQword, contextValue, value);
 }
-/// @brief Dynamic wrapper for `SslFreeBuffer` (ord=142 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnSslFreeBuffer = std::int32_t(CBNT_WINAPI*)(void* baseAddress);
+/// @brief Releases memory that the protocol provider allocated for an enumeration or property query. A pointer must come from the matching provider API. It cannot be reused after a successful release. (ord=142 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B)
+using TFnSslFreeBuffer = SECURITY_STATUS(CBNT_WINAPI*)(PVOID pvInput);
 [[nodiscard]] inline std::expected<TFnSslFreeBuffer, LoadError> ResolveSslFreeBuffer() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslFreeBuffer>(s_cache, ModuleName, "SslFreeBuffer");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslFreeBuffer(void* baseAddress) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslFreeBuffer(PVOID pvInput) noexcept
 {
     const auto fn = ResolveSslFreeBuffer();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(baseAddress);
+    return (*fn)(pvInput);
 }
-/// @brief Dynamic wrapper for `SslFreeObject` (ord=143 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnSslFreeObject = std::int32_t(CBNT_WINAPI*)(std::int32_t* baseAddress, std::uintptr_t contextValue);
+/// @brief Releases a handle returned by a protocol provider, including a provider, key or transcript hash. A successful release ends the caller's ownership of that handle. (ord=143 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B)
+using TFnSslFreeObject = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_HANDLE hObject, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslFreeObject, LoadError> ResolveSslFreeObject() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslFreeObject>(s_cache, ModuleName, "SslFreeObject");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslFreeObject(std::int32_t* baseAddress, std::uintptr_t contextValue) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslFreeObject(NCRYPT_HANDLE hObject, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslFreeObject();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(baseAddress, contextValue);
+    return (*fn)(hObject, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslGenerateMasterKey` (ord=144 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=44B).
-using TFnSslGenerateMasterKey = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uint32_t* outValue, std::uintptr_t contextValue2, void* context, std::uint8_t* outputBytes, std::int32_t value, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value2, std::uintptr_t contextValue5, std::int32_t value3);
+/// @brief Asks a protocol provider to create the session master key from the supplied protocol, suite and key parameters. It returns a handle separately from any output message bytes. (ord=144 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=44B)
+using TFnSslGenerateMasterKey = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, NCRYPT_KEY_HANDLE hPublicKey, NCRYPT_KEY_HANDLE* phMasterKey, DWORD dwProtocol, DWORD dwCipherSuite, PNCryptBufferDesc pParameterList, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslGenerateMasterKey, LoadError> ResolveSslGenerateMasterKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslGenerateMasterKey>(s_cache, ModuleName, "SslGenerateMasterKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslGenerateMasterKey(std::uintptr_t contextValue, std::uint32_t* outValue, std::uintptr_t contextValue2, void* context, std::uint8_t* outputBytes, std::int32_t value, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value2, std::uintptr_t contextValue5, std::int32_t value3) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslGenerateMasterKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, NCRYPT_KEY_HANDLE hPublicKey, NCRYPT_KEY_HANDLE* phMasterKey, DWORD dwProtocol, DWORD dwCipherSuite, PNCryptBufferDesc pParameterList, PBYTE pbOutput, DWORD cbOutput, DWORD* pcbResult, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslGenerateMasterKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(contextValue, outValue, contextValue2, context, outputBytes, value, contextValue3, contextValue4, value2, contextValue5, value3);
+    return (*fn)(hSslProvider, hPrivateKey, hPublicKey, phMasterKey, dwProtocol, dwCipherSuite, pParameterList, pbOutput, cbOutput, pcbResult, dwFlags);
 }
 /// @brief Dynamic wrapper for `SslGeneratePreMasterKey` (ord=145 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=40B).
 using TFnSslGeneratePreMasterKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::uintptr_t contextValue4, std::int32_t value2);
@@ -2516,69 +2530,69 @@ using TFnSslGeneratePreMasterKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* out
     }
     return (*fn)(outValue, contextValue, context, flags, outputBytes, contextValue2, contextValue3, value, contextValue4, value2);
 }
-/// @brief Dynamic wrapper for `SslGenerateSessionKeys` (ord=146 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
-using TFnSslGenerateSessionKeys = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, void* context2, std::uintptr_t contextValue2, std::int32_t value);
+/// @brief Creates the pair of session handles associated with a master key and protocol parameters. The read and write handles have distinct roles and both require cleanup. (ord=146 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B)
+using TFnSslGenerateSessionKeys = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, NCRYPT_KEY_HANDLE* phReadKey, NCRYPT_KEY_HANDLE* phWriteKey, PNCryptBufferDesc pParameterList, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslGenerateSessionKeys, LoadError> ResolveSslGenerateSessionKeys() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslGenerateSessionKeys>(s_cache, ModuleName, "SslGenerateSessionKeys");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslGenerateSessionKeys(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, void* context2, std::uintptr_t contextValue2, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslGenerateSessionKeys(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hMasterKey, NCRYPT_KEY_HANDLE* phReadKey, NCRYPT_KEY_HANDLE* phWriteKey, PNCryptBufferDesc pParameterList, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslGenerateSessionKeys();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, contextValue, context, context2, contextValue2, value);
+    return (*fn)(hSslProvider, hMasterKey, phReadKey, phWriteKey, pParameterList, dwFlags);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslgetciphersuiteprfhashalgorithm.md (24B stdcall). (ord=147 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=24B)
-using TFnSslGetCipherSuitePRFHashAlgorithm = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uint32_t protocol, std::uint32_t cipherSuite, std::uint32_t keyType, wchar_t* prfHashName, std::uint32_t flags);
+/// @brief Returns the Unicode algorithm identifier used by the cipher suite's pseudorandom function. The protocol and key type participate in the lookup. (ord=147 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=24B)
+using TFnSslGetCipherSuitePRFHashAlgorithm = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, WCHAR* szPRFHash, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslGetCipherSuitePRFHashAlgorithm, LoadError> ResolveSslGetCipherSuitePRFHashAlgorithm() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslGetCipherSuitePRFHashAlgorithm>(s_cache, ModuleName, "SslGetCipherSuitePRFHashAlgorithm");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslGetCipherSuitePRFHashAlgorithm(std::uintptr_t sslProvider, std::uint32_t protocol, std::uint32_t cipherSuite, std::uint32_t keyType, wchar_t* prfHashName, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslGetCipherSuitePRFHashAlgorithm(NCRYPT_PROV_HANDLE hSslProvider, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, WCHAR* szPRFHash, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslGetCipherSuitePRFHashAlgorithm();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, protocol, cipherSuite, keyType, prfHashName, flags);
+    return (*fn)(hSslProvider, dwProtocol, dwCipherSuite, dwKeyType, szPRFHash, dwFlags);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslgetkeyproperty.md (20B stdcall). (ord=148 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=20B)
-using TFnSslGetKeyProperty = std::int32_t(CBNT_WINAPI*)(std::uintptr_t key, const wchar_t* propertyName, std::uint8_t** outProperty, std::uint32_t* outPropertyBytes, std::uint32_t flags);
+/// @brief Reads a named property of a protocol key. The property name selects the result format and the size output reports its length in bytes. (ord=148 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=20B)
+using TFnSslGetKeyProperty = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_KEY_HANDLE hKey, LPCWSTR pszProperty, PBYTE ppbOutput, DWORD* pcbOutput, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslGetKeyProperty, LoadError> ResolveSslGetKeyProperty() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslGetKeyProperty>(s_cache, ModuleName, "SslGetKeyProperty");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslGetKeyProperty(std::uintptr_t key, const wchar_t* propertyName, std::uint8_t** outProperty, std::uint32_t* outPropertyBytes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslGetKeyProperty(NCRYPT_KEY_HANDLE hKey, LPCWSTR pszProperty, PBYTE ppbOutput, DWORD* pcbOutput, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslGetKeyProperty();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(key, propertyName, outProperty, outPropertyBytes, flags);
+    return (*fn)(hKey, pszProperty, ppbOutput, pcbOutput, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslGetProviderProperty` (ord=149 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
-using TFnSslGetProviderProperty = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int64_t* outInt64, std::int32_t value);
+/// @brief Looks up a property on a provider handle. Properties that return a sequence use the enumeration state to continue from the previous result. (ord=149 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B)
+using TFnSslGetProviderProperty = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, LPCWSTR pszProperty, PBYTE ppbOutput, DWORD* pcbOutput, PVOID* ppEnumState, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslGetProviderProperty, LoadError> ResolveSslGetProviderProperty() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslGetProviderProperty>(s_cache, ModuleName, "SslGetProviderProperty");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslGetProviderProperty(std::uint32_t* outValue, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int64_t* outInt64, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslGetProviderProperty(NCRYPT_PROV_HANDLE hSslProvider, LPCWSTR pszProperty, PBYTE ppbOutput, DWORD* pcbOutput, PVOID* ppEnumState, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslGetProviderProperty();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, contextValue, contextValue2, contextValue3, outInt64, value);
+    return (*fn)(hSslProvider, pszProperty, ppbOutput, pcbOutput, ppEnumState, dwFlags);
 }
 /// @brief CNG SSL provider vtable[48] dispatch (16B stdcall). (ord=150 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=16B)
 using TFnSslGetSessionTicketProtectionHeaderSize = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t key, std::uint32_t* outHeaderBytes, std::uint32_t flags);
@@ -2596,133 +2610,133 @@ using TFnSslGetSessionTicketProtectionHeaderSize = std::int32_t(CBNT_WINAPI*)(st
     }
     return (*fn)(sslProvider, key, outHeaderBytes, flags);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslhashhandshake.md (20B stdcall). (ord=151 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=20B)
-using TFnSslHashHandshake = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t handshakeHash, const std::uint8_t* input, std::uint32_t inputBytes, std::uint32_t flags);
+/// @brief Adds the specified number of message bytes to a handshake hash. Repeated successful calls extend the same transcript in call order. (ord=151 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=20B)
+using TFnSslHashHandshake = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_HASH_HANDLE hHandshakeHash, PBYTE pbInput, DWORD cbInput, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslHashHandshake, LoadError> ResolveSslHashHandshake() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslHashHandshake>(s_cache, ModuleName, "SslHashHandshake");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslHashHandshake(std::uintptr_t sslProvider, std::uintptr_t handshakeHash, const std::uint8_t* input, std::uint32_t inputBytes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslHashHandshake(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_HASH_HANDLE hHandshakeHash, PBYTE pbInput, DWORD cbInput, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslHashHandshake();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, handshakeHash, input, inputBytes, flags);
+    return (*fn)(hSslProvider, hHandshakeHash, pbInput, cbInput, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslImportKey` (ord=152 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
-using TFnSslImportKey = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint8_t* outputBytes, std::int32_t value);
+/// @brief Creates a provider key object from an input blob in a named format. The caller keeps ownership of the input bytes and releases the returned handle with SslFreeObject. (ord=152 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B)
+using TFnSslImportKey = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE* phKey, LPCWSTR pszBlobType, PBYTE pbKeyBlob, DWORD cbKeyBlob, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslImportKey, LoadError> ResolveSslImportKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslImportKey>(s_cache, ModuleName, "SslImportKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslImportKey(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint8_t* outputBytes, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslImportKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE* phKey, LPCWSTR pszBlobType, PBYTE pbKeyBlob, DWORD cbKeyBlob, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslImportKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(contextValue, outQword, contextValue2, contextValue3, outputBytes, value);
+    return (*fn)(hSslProvider, phKey, pszBlobType, pbKeyBlob, cbKeyBlob, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslImportMasterKey` (ord=153 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=36B).
-using TFnSslImportMasterKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::int32_t value2);
+/// @brief Imports a protocol master key using the provider, private key, selected suite and encrypted input. A successful call returns a separate master-key handle. (ord=153 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=36B)
+using TFnSslImportMasterKey = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, NCRYPT_KEY_HANDLE* phMasterKey, DWORD dwProtocol, DWORD dwCipherSuite, PNCryptBufferDesc pParameterList, PBYTE pbEncryptedKey, DWORD cbEncryptedKey, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslImportMasterKey, LoadError> ResolveSslImportMasterKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslImportMasterKey>(s_cache, ModuleName, "SslImportMasterKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslImportMasterKey(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::int32_t value2) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslImportMasterKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, NCRYPT_KEY_HANDLE* phMasterKey, DWORD dwProtocol, DWORD dwCipherSuite, PNCryptBufferDesc pParameterList, PBYTE pbEncryptedKey, DWORD cbEncryptedKey, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslImportMasterKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, contextValue, context, flags, outputBytes, contextValue2, contextValue3, value, value2);
+    return (*fn)(hSslProvider, hPrivateKey, phMasterKey, dwProtocol, dwCipherSuite, pParameterList, pbEncryptedKey, cbEncryptedKey, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslIncrementProviderReferenceCount` (ord=154 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnSslIncrementProviderReferenceCount = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue);
+/// @brief Retains an open provider across another use. Match a successful call with SslDecrementProviderReferenceCount before releasing the original handle. (ord=154 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B)
+using TFnSslIncrementProviderReferenceCount = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider);
 [[nodiscard]] inline std::expected<TFnSslIncrementProviderReferenceCount, LoadError> ResolveSslIncrementProviderReferenceCount() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslIncrementProviderReferenceCount>(s_cache, ModuleName, "SslIncrementProviderReferenceCount");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslIncrementProviderReferenceCount(std::uint32_t* outValue) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslIncrementProviderReferenceCount(NCRYPT_PROV_HANDLE hSslProvider) noexcept
 {
     const auto fn = ResolveSslIncrementProviderReferenceCount();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue);
+    return (*fn)(hSslProvider);
 }
-/// @brief Dynamic wrapper for `SslLookupCipherLengths` (ord=155 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFnSslLookupCipherLengths = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uint32_t flags, std::int32_t value);
+/// @brief Looks up the record sizes associated with a protocol, cipher suite and key type. The caller supplies storage and its byte length for the result structure. (ord=155 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B)
+using TFnSslLookupCipherLengths = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, NCRYPT_SSL_CIPHER_LENGTHS* pCipherLengths, DWORD cbCipherLengths, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslLookupCipherLengths, LoadError> ResolveSslLookupCipherLengths() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslLookupCipherLengths>(s_cache, ModuleName, "SslLookupCipherLengths");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslLookupCipherLengths(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uint32_t flags, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslLookupCipherLengths(NCRYPT_PROV_HANDLE hSslProvider, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, NCRYPT_SSL_CIPHER_LENGTHS* pCipherLengths, DWORD cbCipherLengths, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslLookupCipherLengths();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(contextValue, contextValue2, contextValue3, contextValue4, contextValue5, flags, value);
+    return (*fn)(hSslProvider, dwProtocol, dwCipherSuite, dwKeyType, pCipherLengths, cbCipherLengths, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslLookupCipherSuiteInfo` (ord=156 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
-using TFnSslLookupCipherSuiteInfo = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::int32_t value);
+/// @brief Writes the provider's description of the selected protocol, cipher suite and key type into caller-owned storage. This lookup does not advance an enumeration. (ord=156 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B)
+using TFnSslLookupCipherSuiteInfo = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, NCRYPT_SSL_CIPHER_SUITE* pCipherSuite, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslLookupCipherSuiteInfo, LoadError> ResolveSslLookupCipherSuiteInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslLookupCipherSuiteInfo>(s_cache, ModuleName, "SslLookupCipherSuiteInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslLookupCipherSuiteInfo(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslLookupCipherSuiteInfo(NCRYPT_PROV_HANDLE hSslProvider, DWORD dwProtocol, DWORD dwCipherSuite, DWORD dwKeyType, NCRYPT_SSL_CIPHER_SUITE* pCipherSuite, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslLookupCipherSuiteInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(contextValue, contextValue2, contextValue3, contextValue4, contextValue5, value);
+    return (*fn)(hSslProvider, dwProtocol, dwCipherSuite, dwKeyType, pCipherSuite, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslOpenPrivateKey` (ord=157 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnSslOpenPrivateKey = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, void* context, std::uintptr_t contextValue, std::uint32_t flags);
+/// @brief Opens the private key associated with a supplied certificate context through the selected provider. The certificate is borrowed and the resulting handle belongs to the caller. (ord=157 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B)
+using TFnSslOpenPrivateKey = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE* phPrivateKey, PCCERT_CONTEXT pCertContext, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslOpenPrivateKey, LoadError> ResolveSslOpenPrivateKey() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslOpenPrivateKey>(s_cache, ModuleName, "SslOpenPrivateKey");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslOpenPrivateKey(std::uint32_t* outValue, void* context, std::uintptr_t contextValue, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslOpenPrivateKey(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE* phPrivateKey, PCCERT_CONTEXT pCertContext, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslOpenPrivateKey();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, context, contextValue, flags);
+    return (*fn)(hSslProvider, phPrivateKey, pCertContext, dwFlags);
 }
-/// @brief Dynamic wrapper for `SslOpenProvider` (ord=158 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnSslOpenProvider = std::int32_t(CBNT_WINAPI*)(void** outPointer, const wchar_t* pszProvider, std::uintptr_t contextValue);
+/// @brief Opens the named protocol provider. On success, the output holds a reference to the provider and must eventually be released with SslFreeObject. The reserved flags must be zero. (ord=158 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B)
+using TFnSslOpenProvider = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE* phSslProvider, LPCWSTR pszProviderName, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslOpenProvider, LoadError> ResolveSslOpenProvider() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslOpenProvider>(s_cache, ModuleName, "SslOpenProvider");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslOpenProvider(void** outPointer, const wchar_t* pszProvider, std::uintptr_t contextValue) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslOpenProvider(NCRYPT_PROV_HANDLE* phSslProvider, LPCWSTR pszProviderName, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslOpenProvider();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outPointer, pszProvider, contextValue);
+    return (*fn)(phSslProvider, pszProviderName, dwFlags);
 }
 /// @brief CNG SSL provider vtable[49] dispatch (28B stdcall). (ord=159 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=28B)
 using TFnSslProtectSessionTicket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t key, const std::uint8_t* input, std::uint32_t inputBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes);
@@ -2740,21 +2754,21 @@ using TFnSslProtectSessionTicket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t ssl
     }
     return (*fn)(sslProvider, key, input, inputBytes, output, outputBytes, resultBytes);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslsignhash.md (32B stdcall). (ord=160 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=32B)
-using TFnSslSignHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t privateKey, const std::uint8_t* hashValue, std::uint32_t hashValueBytes, std::uint8_t* signature, std::uint32_t signatureBytes, std::uint32_t* resultBytes, std::uint32_t flags);
+/// @brief Asks the provider to sign an existing hash value. The input length describes the digest and the separate result length describes the signature. (ord=160 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=32B)
+using TFnSslSignHash = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, PBYTE pbHashValue, DWORD cbHashValue, PBYTE pbSignature, DWORD cbSignature, DWORD* pcbResult, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslSignHash, LoadError> ResolveSslSignHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslSignHash>(s_cache, ModuleName, "SslSignHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslSignHash(std::uintptr_t sslProvider, std::uintptr_t privateKey, const std::uint8_t* hashValue, std::uint32_t hashValueBytes, std::uint8_t* signature, std::uint32_t signatureBytes, std::uint32_t* resultBytes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslSignHash(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPrivateKey, PBYTE pbHashValue, DWORD cbHashValue, PBYTE pbSignature, DWORD cbSignature, DWORD* pcbResult, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslSignHash();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, privateKey, hashValue, hashValueBytes, signature, signatureBytes, resultBytes, flags);
+    return (*fn)(hSslProvider, hPrivateKey, pbHashValue, cbHashValue, pbSignature, cbSignature, pcbResult, dwFlags);
 }
 /// @brief CNG SSL provider vtable[50] dispatch (28B stdcall). (ord=161 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=28B)
 using TFnSslUnprotectSessionTicket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t key, const std::uint8_t* input, std::uint32_t inputBytes, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes);
@@ -2772,21 +2786,21 @@ using TFnSslUnprotectSessionTicket = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s
     }
     return (*fn)(sslProvider, key, input, inputBytes, output, outputBytes, resultBytes);
 }
-/// @brief Official MicrosoftDocs/win32 SecCNG/sslverifysignature.md (28B stdcall). (ord=162 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=28B)
-using TFnSslVerifySignature = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t publicKey, const std::uint8_t* hashValue, std::uint32_t hashValueBytes, const std::uint8_t* signature, std::uint32_t signatureBytes, std::uint32_t flags);
+/// @brief Checks the supplied signature over an existing digest with the supplied public key. Success is reported by the returned status and no output buffer is needed. (ord=162 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=28B)
+using TFnSslVerifySignature = SECURITY_STATUS(CBNT_WINAPI*)(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPublicKey, PBYTE pbHashValue, DWORD cbHashValue, PBYTE pbSignature, DWORD cbSignature, DWORD dwFlags);
 [[nodiscard]] inline std::expected<TFnSslVerifySignature, LoadError> ResolveSslVerifySignature() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslVerifySignature>(s_cache, ModuleName, "SslVerifySignature");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslVerifySignature(std::uintptr_t sslProvider, std::uintptr_t publicKey, const std::uint8_t* hashValue, std::uint32_t hashValueBytes, const std::uint8_t* signature, std::uint32_t signatureBytes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<SECURITY_STATUS, LoadError> InvokeSslVerifySignature(NCRYPT_PROV_HANDLE hSslProvider, NCRYPT_KEY_HANDLE hPublicKey, PBYTE pbHashValue, DWORD cbHashValue, PBYTE pbSignature, DWORD cbSignature, DWORD dwFlags) noexcept
 {
     const auto fn = ResolveSslVerifySignature();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, publicKey, hashValue, hashValueBytes, signature, signatureBytes, flags);
+    return (*fn)(hSslProvider, hPublicKey, pbHashValue, cbHashValue, pbSignature, cbSignature, dwFlags);
 }
 } // namespace CbNt::Layers::NCrypt
 // clang-format on

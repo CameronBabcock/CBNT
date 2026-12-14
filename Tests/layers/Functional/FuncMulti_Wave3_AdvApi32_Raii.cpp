@@ -790,7 +790,7 @@ TEST(FuncMulti_Wave3_AdvApi32_Raii, SecurityAclSdAndAuditClosure)
             "LsaGetAppliedCAPIDs[empty_local_us]");
         if (capIds != nullptr)
         {
-            ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(capIds), "LsaFreeMemory[capIds]");
+            CbNt::Testing::ExpectValEq(ADV::InvokeLsaFreeMemory(capIds), 0, "LsaFreeMemory[capIds]");
         }
 
         std::uint32_t arsoUser = 99U;

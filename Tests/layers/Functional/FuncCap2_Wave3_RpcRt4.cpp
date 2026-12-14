@@ -244,22 +244,22 @@ int ChildWave3RpcServerAndGlobals()
     RPC_IF_ID ifId{};
     if (RPC::InvokeRpcIfInqId(&ifSpec, &ifId).value_or(-1) != 0) return 13;
 
-    void* bindVec = nullptr;
+    RPC_BINDING_VECTOR* bindVec = nullptr;
     if (RPC::InvokeRpcServerInqBindings(&bindVec).value_or(-1) == 0 && bindVec != nullptr)
     {
         childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcBindingVectorFree(&bindVec), "InvokeRpcBindingVectorFree");
     }
-    void* bindVec2 = nullptr;
+    RPC_BINDING_VECTOR* bindVec2 = nullptr;
     if (RPC::InvokeRpcServerInqBindings(&bindVec2).value_or(-1) == 0 && bindVec2 != nullptr)
     {
         childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcBindingVectorFree(&bindVec2), "InvokeRpcBindingVectorFree_2");
     }
-    void* bindVecEx = nullptr;
+    RPC_BINDING_VECTOR* bindVecEx = nullptr;
     if (RPC::InvokeRpcServerInqBindingsEx(nullptr, &bindVecEx).value_or(-1) == 0 && bindVecEx != nullptr)
     {
         childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcBindingVectorFree(&bindVecEx), "InvokeRpcBindingVectorFree");
     }
-    void* bindVecEx2 = nullptr;
+    RPC_BINDING_VECTOR* bindVecEx2 = nullptr;
     if (RPC::InvokeRpcServerInqBindingsEx(nullptr, &bindVecEx2).value_or(-1) == 0 && bindVecEx2 != nullptr)
     {
         childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcBindingVectorFree(&bindVecEx2), "InvokeRpcBindingVectorFree_Ex2");
@@ -286,43 +286,7 @@ int ChildWave3RpcServerAndGlobals()
         childVerify.VerifyEq(RPC::InvokeRpcServerUnregisterIf(&ifSpec, nullptr, 1U), 0ULL, "InvokeRpcServerUnregisterIf");
     }
 
-    // Real RpcServerInterfaceGroup lifecycle (CreateW/A -> Activate -> InqBindings -> Deactivate -> Close)
-    RPC_INTERFACE_TEMPLATEW ifTmplW{};
-    ifTmplW.IfSpec = &ifSpec;
-    RPC_ENDPOINT_TEMPLATEW epTmplW{};
-    std::wstring grpEpW = epW + L"_grp";
-    epTmplW.ProtSeq = u16(psW);
-    epTmplW.Endpoint = u16(grpEpW);
-    void* hGroupW = nullptr;
-    if (RPC::InvokeRpcServerInterfaceGroupCreateW(&ifTmplW, 1U, &epTmplW, 1U, 0U, nullptr, nullptr, &hGroupW).value_or(-1) == 0 && hGroupW != nullptr)
-    {
-        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcServerInterfaceGroupActivate(hGroupW), "InvokeRpcServerInterfaceGroupActivate");
-        void* grpBv = nullptr;
-        if (RPC::InvokeRpcServerInterfaceGroupInqBindings(hGroupW, &grpBv).value_or(-1) == 0 && grpBv != nullptr)
-        {
-            childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcBindingVectorFree(&grpBv), "InvokeRpcBindingVectorFree");
-        }
-        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcServerInterfaceGroupDeactivate(hGroupW, 1U), "InvokeRpcServerInterfaceGroupDeactivate");
-        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcServerInterfaceGroupClose(hGroupW), "InvokeRpcServerInterfaceGroupClose");
-    }
-    RPC_INTERFACE_TEMPLATEA ifTmplA{};
-    ifTmplA.IfSpec = &ifSpec;
-    RPC_ENDPOINT_TEMPLATEA epTmplA{};
-    std::string grpEpA = epA + "_grpa";
-    epTmplA.ProtSeq = u8(psA);
-    epTmplA.Endpoint = u8(grpEpA);
-    void* hGroupA = nullptr;
-    if (RPC::InvokeRpcServerInterfaceGroupCreateA(&ifTmplA, 1U, &epTmplA, 1U, 0U, nullptr, nullptr, &hGroupA).value_or(-1) == 0 && hGroupA != nullptr)
-    {
-        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcServerInterfaceGroupActivate(hGroupA), "InvokeRpcServerInterfaceGroupActivate_A");
-        void* grpBvA = nullptr;
-        if (RPC::InvokeRpcServerInterfaceGroupInqBindings(hGroupA, &grpBvA).value_or(-1) == 0 && grpBvA != nullptr)
-        {
-            childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcBindingVectorFree(&grpBvA), "InvokeRpcBindingVectorFree_GrpA");
-        }
-        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcServerInterfaceGroupDeactivate(hGroupA, 0U), "InvokeRpcServerInterfaceGroupDeactivate_A");
-        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcServerInterfaceGroupClose(hGroupA), "InvokeRpcServerInterfaceGroupClose");
-    }
+    // Private local group activation and cleanup run in Func_Arguments_LocalRpc.
 
     // AuthInfo registration + ServerStartService (live ncalrpc + invalid protseq boundary)
     childVerify.VerifyEq(RPC::InvokeRpcServerRegisterAuthInfoA(nullptr, 10U /*RPC_C_AUTHN_WINNT*/, nullptr, nullptr), 0ULL, "InvokeRpcServerRegisterAuthInfoA");
@@ -1373,7 +1337,7 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     std::uint16_t* staticStr = nullptr;
     if (RPC::InvokeI_RpcBindingToStaticStringBindingW(hBind, &staticStr).value_or(-1) == 0 && staticStr != nullptr)
     {
-        CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeW(&staticStr), "InvokeRpcStringFreeW");
+        CbNt::Testing::ExpectValEq(RPC::InvokeRpcStringFreeW(&staticStr), 0, "InvokeRpcStringFreeW");
     }
     EXPECT_EQ(RPC::InvokeRpcBindingUnbind(hBind).value_or(-1), 0);
     CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingFree(&hBind), 0ULL, "InvokeRpcBindingFree");
@@ -1723,12 +1687,12 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     if (RPC::InvokeRpcServerInqDefaultPrincNameA(10U, &defPrincA).value_or(-1) == 0 && defPrincA != nullptr)
     {
         auto* pA = static_cast<std::uint8_t*>(defPrincA);
-        CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeA(&pA), "InvokeRpcStringFreeA");
+        CbNt::Testing::ExpectValEq(RPC::InvokeRpcStringFreeA(&pA), 0, "InvokeRpcStringFreeA");
     }
     std::uint16_t* defPrincW = nullptr;
     if (RPC::InvokeRpcServerInqDefaultPrincNameW(10U, &defPrincW).value_or(-1) == 0 && defPrincW != nullptr)
     {
-        CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeW(&defPrincW), "InvokeRpcStringFreeW");
+        CbNt::Testing::ExpectValEq(RPC::InvokeRpcStringFreeW(&defPrincW), 0, "InvokeRpcStringFreeW");
     }
     EXPECT_NE(RPC::InvokeRpcServerSubscribeForNotification(nullptr, 0U, 0U, nullptr).value_or(0), 0);
     EXPECT_NE(RPC::InvokeRpcServerTestCancel(nullptr).value_or(0), 0);

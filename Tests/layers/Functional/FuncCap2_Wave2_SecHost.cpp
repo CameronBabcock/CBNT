@@ -106,12 +106,23 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
 {
     // A. Audit live query (EnumeratePerUserPolicy -> AuditFree if allocated)
     {
-        void* sidArray = nullptr;
-        const auto rAud = SH::InvokeAuditEnumeratePerUserPolicy(&sidArray);
-        ASSERT_TRUE(rAud.has_value());
-        if (sidArray != nullptr)
+        void* policyUsers = nullptr;
+        const auto enumerated = SH::InvokeAuditEnumeratePerUserPolicy(&policyUsers);
+        const DWORD enumerateError = ::GetLastError();
+        ASSERT_TRUE(enumerated);
+        if (*enumerated == FALSE)
         {
-            static_cast<void>(ADV::InvokeAuditFree(sidArray));
+            EXPECT_EQ(enumerateError, ERROR_ACCESS_DENIED);
+            EXPECT_EQ(policyUsers, nullptr);
+        }
+        else
+        {
+            EXPECT_EQ(*enumerated, TRUE);
+            ASSERT_NE(policyUsers, nullptr);
+        }
+        if (policyUsers != nullptr)
+        {
+            CbNt::Testing::ExpectVoidOk(ADV::InvokeAuditFree(policyUsers), "AuditFree[policy users]");
         }
     }
 

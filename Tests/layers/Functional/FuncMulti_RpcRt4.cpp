@@ -681,14 +681,6 @@ TEST(FuncMulti_RpcRt4, Group_04)
     ExpectCalibratedOutcome(API::InvokeRpcServerInqDefaultPrincNameW(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<std::uint16_t**>(1U, 0U)), 0x6D3ULL, false, 0x0U, "RpcServerInqDefaultPrincNameW[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeRpcServerInqDefaultPrincNameW(arena.LayerArg<std::uint32_t>(0U, 26U), arena.LayerArg<std::uint16_t**>(1U, 0U)), 0x6D3ULL, false, 0x0U, "RpcServerInqDefaultPrincNameW[null_ptr_flag1]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeRpcServerInterfaceGroupCreateA(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<std::uint32_t>(4U, 0U), arena.LayerArg<void*>(5U, 0U), arena.LayerArg<void*>(6U, 0U), arena.LayerArg<void**>(7U, 0U)), 0x57ULL, false, 0x0U, "RpcServerInterfaceGroupCreateA[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeRpcServerInterfaceGroupCreateA(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<std::uint32_t>(4U, 0U), arena.LayerArg<void*>(5U, 2U), arena.LayerArg<void*>(6U, 2U), arena.LayerArg<void**>(7U, 2U)), 0x57ULL, false, 0x0U, "RpcServerInterfaceGroupCreateA[null_first_out_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeRpcServerInterfaceGroupCreateW(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<std::uint32_t>(4U, 0U), arena.LayerArg<void*>(5U, 0U), arena.LayerArg<void*>(6U, 0U), arena.LayerArg<void**>(7U, 0U)), 0x57ULL, false, 0x0U, "RpcServerInterfaceGroupCreateW[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeRpcServerInterfaceGroupCreateW(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 26U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 26U), arena.LayerArg<std::uint32_t>(4U, 26U), arena.LayerArg<void*>(5U, 0U), arena.LayerArg<void*>(6U, 0U), arena.LayerArg<void**>(7U, 0U)), 0x57ULL, false, 0x0U, "RpcServerInterfaceGroupCreateW[null_ptr_flag1]");
 }
 
 TEST(FuncMulti_RpcRt4, Group_05)

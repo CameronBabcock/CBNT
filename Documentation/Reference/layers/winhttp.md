@@ -49,25 +49,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `3` | **RVA:** `0xAECD0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes WinHTTP client `private1` operation in `winhttp.dll`; delegates to `ucrtbase!memset`, `winhttp!GetProxyOptions`, `winhttp!WINHTTP_TO_PROXY_SCHEME`, `winhttp!ProxyResolveUrlCreate::WithComponents`.
+Evaluates a host, URL scheme and port against a WinHTTP proxy configuration. A successful result distinguishes hosts on the bypass list from hosts routed through the proxy. This internal entry is also known as WinHttpIsHostInProxyBypassList.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** A matching host writes TRUE. A valid host outside the list writes FALSE.
 - **Direct Callees:** `ucrtbase!memset`, `winhttp!GetProxyOptions`, `winhttp!WINHTTP_TO_PROXY_SCHEME`, `winhttp!ProxyResolveUrlCreate::WithComponents`, `winhttp!CreateProxyManagerResolverInstance`, `winhttp!WxGetProxyForUrl`, `winhttp!FreeProxyOptions`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!FreeProxyResolveUrl`
-- **Signature:** `std::int32_t CBNT_WINAPI Private1(void* session, void* context, std::uint32_t option, void* buffer, std::uint32_t bufferBytes)`
+- **Signature:** `DWORD CBNT_WINAPI Private1(const WINHTTP_PROXY_INFO* proxyInfo, PCWSTR hostName, INTERNET_SCHEME scheme, INTERNET_PORT port, BOOL* inBypassList)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `session` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing session storage. |
-| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `option` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option. |
-| 3 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
-| 4 | `bufferBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer bytes. |
+| 0 | `proxyInfo` | `const WINHTTP_PROXY_INFO*` | `in` | `8/4B` | Proxy access type, server name and bypass rules. The caller retains the strings. |
+| 1 | `hostName` | `PCWSTR` | `in` | `8/4B` | Null-terminated host name without the URL scheme. |
+| 2 | `scheme` | `INTERNET_SCHEME` | `in` | `4/4B` | URL scheme for the comparison, such as INTERNET_SCHEME_HTTP or INTERNET_SCHEME_HTTPS. |
+| 3 | `port` | `INTERNET_PORT` | `in` | `2/2B` | Destination port used when checking the rule. |
+| 4 | `inBypassList` | `BOOL*` | `out` | `8/4B` | Receives TRUE for a bypass rule match or FALSE for an unmatched host. Inspect it only after ERROR_SUCCESS. |
 
-- **Returns:** Returns `std::int32_t`.
-- **Possible Error / Status Codes:** `E_INVALIDARG`
+- **Returns:** ERROR_SUCCESS means the decision was written. The return code is independent of the Boolean decision. A missing configuration, host or result pointer returns ERROR_INVALID_PARAMETER.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::WinHttp::InvokePrivate1(nullptr, nullptr, 0U, nullptr, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+wchar_t proxy[] = L"proxy.example.invalid:8080";
+wchar_t host[] = L"direct.example.invalid";
+WINHTTP_PROXY_INFO cfg{WINHTTP_ACCESS_TYPE_NAMED_PROXY, proxy, host};
+BOOL bypass = FALSE;
+const auto result = CbNt::Layers::WinHttp::InvokePrivate1(&cfg, host, INTERNET_SCHEME_HTTP, 80, &bypass);
 ```
 
 ### `winhttp!SvchostPushServiceGlobals`
@@ -84,7 +87,7 @@ Executes WinHTTP client `svchost push service globals` operation in `winhttp.dll
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::WinHttp::InvokeSvchostPushServiceGlobals(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -176,7 +179,7 @@ The WinHttpCheckPlatform function determines whether the current platform is sup
 - **Signature:** `std::int32_t CBNT_WINAPI WinHttpCheckPlatform()`
 
 - **Returns:** The return value is TRUE if the platform is supported by Microsoft Windows HTTP Services (WinHTTP), or FALSE otherwise.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCheckPlatform();
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -249,7 +252,7 @@ Executes WinHTTP client `connection delete policy entries` operation in `winhttp
 | 1 | `policyEntryTag` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying policy entry tag. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionDeletePolicyEntries(nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -273,7 +276,7 @@ Executes WinHTTP client `connection delete policy entries by app sid` operation 
 | 2 | `pbAppSid` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb app sid storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionDeletePolicyEntriesByAppSid(nullptr, 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -296,7 +299,7 @@ Executes WinHTTP client `connection delete proxy info` operation in `winhttp.dll
 | 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionDeleteProxyInfo(L"", 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -318,7 +321,7 @@ Executes WinHTTP client `connection free name list` operation in `winhttp.dll`; 
 | 0 | `pNameList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing name list storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionFreeNameList(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -339,7 +342,7 @@ Executes WinHTTP client `connection free proxy info` operation in `winhttp.dll`;
 | 0 | `pProxyInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionFreeProxyInfo(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -360,7 +363,7 @@ Executes WinHTTP client `connection free proxy list` operation in `winhttp.dll`;
 | 0 | `pProxyList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy list storage. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionFreeProxyList(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -454,7 +457,7 @@ Executes WinHTTP client `connection only convert` operation in `winhttp.dll`; de
 | 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionOnlyConvert(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -480,7 +483,7 @@ Executes WinHTTP client `connection only receive` operation in `winhttp.dll`; de
 | 4 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t bytesReadVal{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionOnlyReceive(nullptr, nullptr, 0U, &bytesReadVal, 0ULL);
@@ -506,7 +509,7 @@ Executes WinHTTP client `connection only send` operation in `winhttp.dll`; deleg
 | 3 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionOnlySend(nullptr, nullptr, 0U, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -554,7 +557,7 @@ Executes WinHTTP client `connection set proxy info` operation in `winhttp.dll`; 
 | 2 | `pProxyInfo` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying proxy info input data. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionSetProxyInfo(L"", 0U, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -806,7 +809,7 @@ Frees the data retrieved from a previous call to WinHttpGetProxyResult .
 | 0 | `pProxyResult` | `void*` | `inout` | `8/4B` | A pointer to a WINHTTP_PROXY_RESULT structure retrieved from a previous call to WinHttpGetProxyResult . |
 
 - **Returns:** This function does not return a value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpFreeProxyResult(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -827,7 +830,7 @@ Releases proxy result ex within the WinHTTP client; delegates to `winhttp!FreePr
 | 0 | `pProxyResultEx` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving proxy result ex on output. |
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpFreeProxyResultEx(nullptr); !res.has_value()) { /* handle load error */ }
 ```
@@ -1045,7 +1048,7 @@ Retrieves proxy for url hvsi within the WinHTTP client; delegates to `winhttp!Wi
 | 8 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::int32_t outIntVal{};
 void* outPointerOut = nullptr;
@@ -1092,7 +1095,7 @@ Retrieves proxy result ex within the WinHTTP client; delegates to `winhttp!Inter
 | 1 | `pProxyResultEx` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving proxy result ex on output. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxyResultEx(nullptr, nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -1188,7 +1191,7 @@ Retrieves tunnel socket within the WinHTTP client; delegates to `winhttp!WinHttp
 | 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint64_t outQwordVal{};
 void* outPointerOut = nullptr;
@@ -1296,7 +1299,7 @@ Probes connectivity within the WinHTTP client; delegates to `winhttp!WinHttpProb
 | 5 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pwszUserNameBuf[64]{};
 wchar_t pwszPasswordBuf[64]{};
@@ -1323,7 +1326,7 @@ Executes WinHTTP client `protocol complete upgrade` operation in `winhttp.dll`; 
 | 1 | `dwContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpProtocolCompleteUpgrade(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
@@ -1348,7 +1351,7 @@ Executes WinHTTP client `protocol receive` operation in `winhttp.dll`; delegates
 | 4 | `pdwBytesRead` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving bytes read on output. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t pdwBytesReadVal{};
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpProtocolReceive(nullptr, 0ULL, nullptr, 0U, &pdwBytesReadVal);
@@ -1373,7 +1376,7 @@ Executes WinHTTP client `protocol send` operation in `winhttp.dll`; delegates to
 | 3 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer length. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpProtocolSend(nullptr, 0ULL, nullptr, 0U);
 if (res.has_value()) { /* consume *res */ }
@@ -1513,7 +1516,7 @@ Queries headers ex within the WinHTTP client; delegates to `winhttp!HttpQueryStr
 | 9 | `headersCount` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing headers count storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t indexVal{};
 std::uint32_t bufferLengthVal{};
@@ -1661,7 +1664,7 @@ Reads proxy settings hvsi within the WinHTTP client; delegates to `winhttp!WinHt
 | 7 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 std::uint32_t outValueVal{};
 std::int32_t outIntVal{};
@@ -1815,7 +1818,7 @@ Saves proxy credentials within the WinHTTP client; delegates to `winhttp!WinHttp
 | 3 | `pwszPassword` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pwsz password storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 wchar_t pszDestBuf[64]{};
 wchar_t pwszUserNameBuf[64]{};
@@ -1963,7 +1966,7 @@ Updates or configures secure legacy servers app compat within the WinHTTP client
 - **Signature:** `void CBNT_WINAPI WinHttpSetSecureLegacyServersAppCompat()`
 
 - **Returns:** None (`void`); does not return a status value.
-- **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
+- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
 ```cpp
 if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetSecureLegacyServersAppCompat(); !res.has_value()) { /* handle load error */ }
 ```
@@ -2086,7 +2089,7 @@ Unregisters proxy change notification within the WinHTTP client; delegates to `w
 | 0 | `hRegistration` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing registration storage. |
 
 - **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpUnregisterProxyChangeNotification(nullptr);
 if (res.has_value()) { /* consume *res */ }
@@ -2134,7 +2137,7 @@ The WinHttpWebSocketCompleteUpgrade function completes a WebSocket handshake sta
 | 1 | `pContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Type: DWORD_PTR Context to be associated with the new handle. |
 
 - **Returns:** Type: HINTERNET A new WebSocket handle. If NULL, call GetLastError to determine the cause of failure.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketCompleteUpgrade(nullptr, 0ULL);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }

@@ -485,7 +485,7 @@ TEST(Func_PositiveExpansion_ComShellNetCrypto, ComBaseAndOle32UserMarshalAndCont
     }
     else if (hs != nullptr)
     {
-        static_cast<void>(CB::InvokeWindowsDeleteString(hs));
+        ::CbNt::Testing::ExpectValEq(CB::InvokeWindowsDeleteString(hs), 0U, "WindowsDeleteString");
         hs = nullptr;
     }
 
@@ -855,14 +855,14 @@ TEST(Func_PositiveExpansion_ComShellNetCrypto, ShlwApiShell32DbgHelpCrypt32RpcDn
         "CR32::CertFindChainInStore[empty_store]");
     ExpectPtrNull(CR32::InvokeCertFindChainInStore(hMemStore, kX509AsnEncoding, 0U, 9999U, &findPara, nullptr),
         "CR32::CertFindChainInStore[bad_find_type]");
-    static_cast<void>(CR32::InvokeCertCloseStore(hMemStore, 0U));
+    ::CbNt::Testing::ExpectBoolTrue(CR32::InvokeCertCloseStore(hMemStore, 0U), "CertCloseStore");
 
     // 5. RpcRt4 Incremental Serialization Handles + NdrMapCommAndFaultStatus + RpcMgmtInqDefaultProtectLevel
     LocalRpcAllocState encState{};
     void* hMesEnc = nullptr;
     ExpectValEq(RPC::InvokeMesEncodeIncrementalHandleCreate(&encState, std::bit_cast<void*>(&LocalMesAlloc), std::bit_cast<void*>(&LocalMesWrite), &hMesEnc),
         0ULL, "RPC::MesEncodeIncrementalHandleCreate[valid]");
-    if (hMesEnc != nullptr) static_cast<void>(RPC::InvokeMesHandleFree(hMesEnc));
+    if (hMesEnc != nullptr) ::CbNt::Testing::ExpectValEq(RPC::InvokeMesHandleFree(hMesEnc), 0U, "MesHandleFree");
     void* hMesEncBad = nullptr;
     ExpectValNe(RPC::InvokeMesEncodeIncrementalHandleCreate(nullptr, nullptr, nullptr, &hMesEncBad),
         0ULL, "RPC::MesEncodeIncrementalHandleCreate[null_cb]");
@@ -870,7 +870,7 @@ TEST(Func_PositiveExpansion_ComShellNetCrypto, ShlwApiShell32DbgHelpCrypt32RpcDn
     void* hMesDec = nullptr;
     ExpectValEq(RPC::InvokeMesDecodeIncrementalHandleCreate(&encState, std::bit_cast<void*>(&LocalMesRead), &hMesDec),
         0ULL, "RPC::MesDecodeIncrementalHandleCreate[valid]");
-    if (hMesDec != nullptr) static_cast<void>(RPC::InvokeMesHandleFree(hMesDec));
+    if (hMesDec != nullptr) ::CbNt::Testing::ExpectValEq(RPC::InvokeMesHandleFree(hMesDec), 0U, "MesHandleFree");
     void* hMesDecBad = nullptr;
     ExpectValNe(RPC::InvokeMesDecodeIncrementalHandleCreate(nullptr, nullptr, &hMesDecBad),
         0ULL, "RPC::MesDecodeIncrementalHandleCreate[null_cb]");
@@ -924,6 +924,6 @@ TEST(Func_PositiveExpansion_ComShellNetCrypto, ShlwApiShell32DbgHelpCrypt32RpcDn
     EXPECT_TRUE(*rWscCat == 0U || static_cast<std::uint32_t>(*rWscCat) == 0xFFFFFFFFU);
     ExpectValNe(WS2::InvokeWSCGetApplicationCategoryEx(L"", 0U, L"", 0U, &lspCat, &wsErr, 0U),
         0ULL, "WS2::WSCGetApplicationCategoryEx[empty_path]");
-    static_cast<void>(WS2::InvokeWSACleanup());
+    ::CbNt::Testing::ExpectValEq(WS2::InvokeWSACleanup(), 0U, "WSACleanup");
 }
 } // namespace

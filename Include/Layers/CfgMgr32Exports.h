@@ -4,9 +4,11 @@
 /// @file CfgMgr32Exports.h
 /// @brief Complete Build 10.0.26340.10032 C++23 export catalog & oracle-verified dynamic resolvers for cfgmgr32.dll.
 /// @note PnP Configuration Manager device-tree API.
-///       Total exports: 283 | Typed wrappers: 283/283 (100.0%: 283 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 282 | Data: 0 | Untyped: 0 | Forwarded: 0 | Undocumented: 283 | Added in 26340: 0.
+///       Total exports: 283 | Typed wrappers: 283/283 (100.0%: 283 semantic + 0 guarded oracle slot-count) | SysWOW64 oracle-verified: 282 | Data: 0 | Untyped: 0 | Forwarded: 0 | Undocumented: 278 | Added in 26340: 0.
 
 #include "LayerCommon.h"
+
+#include <cfgmgr32.h>
 
 #include <array>
 #include <cstddef>
@@ -27,7 +29,7 @@ inline constexpr std::size_t kDataExportCount = 0U;
 inline constexpr std::size_t kRetiredForwarderCount = 0U;
 inline constexpr std::size_t kUntypedExportCount = 0U;
 inline constexpr std::size_t kForwardedCount = 0U;
-inline constexpr std::size_t kUndocumentedCount = 283U;
+inline constexpr std::size_t kUndocumentedCount = 278U;
 inline constexpr std::size_t kAddedIn26340Count = 0U;
 
 inline constexpr std::array<ExportDescriptor, 283U> kExports{{
@@ -92,7 +94,7 @@ inline constexpr std::array<ExportDescriptor, 283U> kExports{{
     ExportDescriptor{ "CM_First_Range", 59U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "CM_Free_Log_Conf", 60U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CM_Free_Log_Conf_Ex", 61U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Free_Log_Conf_Handle", 62U, ExportKind::Function, DocStatus::Undocumented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
+    ExportDescriptor{ "CM_Free_Log_Conf_Handle", 62U, ExportKind::Function, DocStatus::Documented, 26100U, 1, true, "", "General", AbiSource::SdkOracleVerified, 4, false },
     ExportDescriptor{ "CM_Free_Range_List", 63U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CM_Free_Res_Des", 64U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CM_Free_Res_Des_Ex", 65U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
@@ -160,8 +162,8 @@ inline constexpr std::array<ExportDescriptor, 283U> kExports{{
     ExportDescriptor{ "CM_Get_Device_Interface_Property_ExW", 127U, ExportKind::Function, DocStatus::Undocumented, 26100U, 7, true, "", "General", AbiSource::CrossDllOracleVerified, 28, false },
     ExportDescriptor{ "CM_Get_Device_Interface_Property_KeysW", 128U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CM_Get_Device_Interface_Property_Keys_ExW", 129U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::CrossDllOracleVerified, 20, false },
-    ExportDescriptor{ "CM_Get_First_Log_Conf", 130U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_First_Log_Conf_Ex", 131U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_First_Log_Conf", 130U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_First_Log_Conf_Ex", 131U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CM_Get_Global_State", 132U, ExportKind::Function, DocStatus::Undocumented, 26100U, 2, true, "", "General", AbiSource::SdkOracleVerified, 8, false },
     ExportDescriptor{ "CM_Get_Global_State_Ex", 133U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CM_Get_HW_Prof_FlagsA", 134U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
@@ -174,8 +176,8 @@ inline constexpr std::array<ExportDescriptor, 283U> kExports{{
     ExportDescriptor{ "CM_Get_Hardware_Profile_Info_ExW", 141U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CM_Get_Log_Conf_Priority", 142U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
     ExportDescriptor{ "CM_Get_Log_Conf_Priority_Ex", 143U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
-    ExportDescriptor{ "CM_Get_Next_Log_Conf", 144U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
-    ExportDescriptor{ "CM_Get_Next_Log_Conf_Ex", 145U, ExportKind::Function, DocStatus::Undocumented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
+    ExportDescriptor{ "CM_Get_Next_Log_Conf", 144U, ExportKind::Function, DocStatus::Documented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
+    ExportDescriptor{ "CM_Get_Next_Log_Conf_Ex", 145U, ExportKind::Function, DocStatus::Documented, 26100U, 4, true, "", "General", AbiSource::SdkOracleVerified, 16, false },
     ExportDescriptor{ "CM_Get_Next_Res_Des", 146U, ExportKind::Function, DocStatus::Undocumented, 26100U, 5, true, "", "General", AbiSource::SdkOracleVerified, 20, false },
     ExportDescriptor{ "CM_Get_Next_Res_Des_Ex", 147U, ExportKind::Function, DocStatus::Undocumented, 26100U, 6, true, "", "General", AbiSource::SdkOracleVerified, 24, false },
     ExportDescriptor{ "CM_Get_Parent", 148U, ExportKind::Function, DocStatus::Undocumented, 26100U, 3, true, "", "General", AbiSource::SdkOracleVerified, 12, false },
@@ -1292,14 +1294,14 @@ using TFnCM_Free_Log_Conf_Ex = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t lcLogC
     }
     return (*fn)(lcLogConfToBeFreed, ulFlags, hMachine);
 }
-/// @brief Dynamic wrapper for `CM_Free_Log_Conf_Handle` (ord=62 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnCM_Free_Log_Conf_Handle = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t lcLogConf);
+/// @brief Frees the process allocation that represents a logical configuration handle. This operation leaves the device's resource assignments in place. (ord=62 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B)
+using TFnCM_Free_Log_Conf_Handle = CONFIGRET(CBNT_WINAPI*)(LOG_CONF lcLogConf);
 [[nodiscard]] inline std::expected<TFnCM_Free_Log_Conf_Handle, LoadError> ResolveCM_Free_Log_Conf_Handle() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Free_Log_Conf_Handle>(s_cache, ModuleName, "CM_Free_Log_Conf_Handle");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Free_Log_Conf_Handle(std::uintptr_t lcLogConf) noexcept
+[[nodiscard]] inline std::expected<CONFIGRET, LoadError> InvokeCM_Free_Log_Conf_Handle(LOG_CONF lcLogConf) noexcept
 {
     const auto fn = ResolveCM_Free_Log_Conf_Handle();
     if (!fn)
@@ -2380,14 +2382,14 @@ using TFnCM_Get_Device_Interface_Property_Keys_ExW = std::uint32_t(CBNT_WINAPI*)
     }
     return (*fn)(pszDeviceInterface, propertyKeyArray, propertyKeyCount, ulFlags, hMachine);
 }
-/// @brief Dynamic wrapper for `CM_Get_First_Log_Conf` (ord=130 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCM_Get_First_Log_Conf = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t* plcLogConf, std::uint32_t dnDevInst, std::uint32_t ulFlags);
+/// @brief Finds the first resource configuration of the selected type on a device. Release any returned handle with CM_Free_Log_Conf_Handle. (ord=130 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B)
+using TFnCM_Get_First_Log_Conf = CONFIGRET(CBNT_WINAPI*)(PLOG_CONF plcLogConf, DEVINST dnDevInst, ULONG ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Get_First_Log_Conf, LoadError> ResolveCM_Get_First_Log_Conf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_First_Log_Conf>(s_cache, ModuleName, "CM_Get_First_Log_Conf");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_First_Log_Conf(std::uintptr_t* plcLogConf, std::uint32_t dnDevInst, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<CONFIGRET, LoadError> InvokeCM_Get_First_Log_Conf(PLOG_CONF plcLogConf, DEVINST dnDevInst, ULONG ulFlags) noexcept
 {
     const auto fn = ResolveCM_Get_First_Log_Conf();
     if (!fn)
@@ -2396,14 +2398,14 @@ using TFnCM_Get_First_Log_Conf = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t* plc
     }
     return (*fn)(plcLogConf, dnDevInst, ulFlags);
 }
-/// @brief Dynamic wrapper for `CM_Get_First_Log_Conf_Ex` (ord=131 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCM_Get_First_Log_Conf_Ex = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t* plcLogConf, std::uint32_t dnDevInst, std::uint32_t ulFlags, void* hMachine);
+/// @brief Finds the first resource configuration of the selected type on a device. Release any returned handle with CM_Free_Log_Conf_Handle. (ord=131 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B)
+using TFnCM_Get_First_Log_Conf_Ex = CONFIGRET(CBNT_WINAPI*)(PLOG_CONF plcLogConf, DEVINST dnDevInst, ULONG ulFlags, HMACHINE hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Get_First_Log_Conf_Ex, LoadError> ResolveCM_Get_First_Log_Conf_Ex() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_First_Log_Conf_Ex>(s_cache, ModuleName, "CM_Get_First_Log_Conf_Ex");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_First_Log_Conf_Ex(std::uintptr_t* plcLogConf, std::uint32_t dnDevInst, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<CONFIGRET, LoadError> InvokeCM_Get_First_Log_Conf_Ex(PLOG_CONF plcLogConf, DEVINST dnDevInst, ULONG ulFlags, HMACHINE hMachine) noexcept
 {
     const auto fn = ResolveCM_Get_First_Log_Conf_Ex();
     if (!fn)
@@ -2604,14 +2606,14 @@ using TFnCM_Get_Log_Conf_Priority_Ex = std::uint32_t(CBNT_WINAPI*)(std::uintptr_
     }
     return (*fn)(lcLogConf, pPriority, ulFlags, hMachine);
 }
-/// @brief Dynamic wrapper for `CM_Get_Next_Log_Conf` (ord=144 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCM_Get_Next_Log_Conf = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t* plcLogConf, std::uintptr_t lcLogConf, std::uint32_t ulFlags);
+/// @brief Advances from a logical configuration to the next configuration for the same device. Each returned handle must be released individually. (ord=144 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B)
+using TFnCM_Get_Next_Log_Conf = CONFIGRET(CBNT_WINAPI*)(PLOG_CONF plcLogConf, LOG_CONF lcLogConf, ULONG ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Get_Next_Log_Conf, LoadError> ResolveCM_Get_Next_Log_Conf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_Next_Log_Conf>(s_cache, ModuleName, "CM_Get_Next_Log_Conf");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Next_Log_Conf(std::uintptr_t* plcLogConf, std::uintptr_t lcLogConf, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<CONFIGRET, LoadError> InvokeCM_Get_Next_Log_Conf(PLOG_CONF plcLogConf, LOG_CONF lcLogConf, ULONG ulFlags) noexcept
 {
     const auto fn = ResolveCM_Get_Next_Log_Conf();
     if (!fn)
@@ -2620,14 +2622,14 @@ using TFnCM_Get_Next_Log_Conf = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t* plcL
     }
     return (*fn)(plcLogConf, lcLogConf, ulFlags);
 }
-/// @brief Dynamic wrapper for `CM_Get_Next_Log_Conf_Ex` (ord=145 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCM_Get_Next_Log_Conf_Ex = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t* plcLogConf, std::uintptr_t lcLogConf, std::uint32_t ulFlags, void* hMachine);
+/// @brief Advances from a logical configuration to the next configuration for the same device. Each returned handle must be released individually. (ord=145 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B)
+using TFnCM_Get_Next_Log_Conf_Ex = CONFIGRET(CBNT_WINAPI*)(PLOG_CONF plcLogConf, LOG_CONF lcLogConf, ULONG ulFlags, HMACHINE hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Get_Next_Log_Conf_Ex, LoadError> ResolveCM_Get_Next_Log_Conf_Ex() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_Next_Log_Conf_Ex>(s_cache, ModuleName, "CM_Get_Next_Log_Conf_Ex");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Next_Log_Conf_Ex(std::uintptr_t* plcLogConf, std::uintptr_t lcLogConf, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<CONFIGRET, LoadError> InvokeCM_Get_Next_Log_Conf_Ex(PLOG_CONF plcLogConf, LOG_CONF lcLogConf, ULONG ulFlags, HMACHINE hMachine) noexcept
 {
     const auto fn = ResolveCM_Get_Next_Log_Conf_Ex();
     if (!fn)

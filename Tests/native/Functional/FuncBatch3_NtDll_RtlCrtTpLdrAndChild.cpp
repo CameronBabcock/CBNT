@@ -231,7 +231,7 @@ TEST(Func_NtDll_RtlCrtTpLdr, RtlStringsHeapBitmapCompressionSyncSecurityTimeAndN
         // SID / ACL / SD round-trip
         std::array<std::uint8_t, SECURITY_MAX_SID_SIZE> sidBuf{}, sidCopy{};
         SID_IDENTIFIER_AUTHORITY auth = SECURITY_WORLD_SID_AUTHORITY;
-        ASSERT_TRUE(IsNtSuccess(InvokeRtlInitializeSid(std::bit_cast<ULongPtr>(sidBuf.data()), &auth, 1U).value()));
+        ASSERT_TRUE(IsNtSuccess(InvokeRtlInitializeSid(sidBuf.data(), &auth, 1U).value()));
         std::uint32_t zeroRid = 0U;
         std::memcpy(sidBuf.data() + 8U, &zeroRid, 4U);
         EXPECT_NE(InvokeRtlValidSid(sidBuf.data()).value(), 0U);
@@ -258,10 +258,12 @@ TEST(Func_NtDll_RtlCrtTpLdr, RtlStringsHeapBitmapCompressionSyncSecurityTimeAndN
         std::uint32_t secBack = 0U;
         EXPECT_NE(InvokeRtlTimeToSecondsSince1970(&ntTime, &secBack).value(), 0U);
         EXPECT_EQ(secBack, 1767225600U);
-        struct RtlTimeFields { std::int16_t y, mo, d, h, mi, s, ms, wd; };
         RtlTimeFields tf{};
-        CbNt::Testing::ExpectVoidAbiCall(InvokeRtlTimeToTimeFields(&ntTime, &tf), "InvokeRtlTimeToTimeFields");
-        EXPECT_EQ(tf.y, 2026); EXPECT_EQ(tf.mo, 1); EXPECT_EQ(tf.d, 1);
+        CbNt::Testing::ExpectVoidOk(InvokeRtlTimeToTimeFields(&ntTime, &tf), "InvokeRtlTimeToTimeFields");
+        EXPECT_EQ(tf.year, 2026);
+        EXPECT_EQ(tf.month, 1);
+        EXPECT_EQ(tf.day, 1);
+        EXPECT_EQ(tf.weekday, 4);
         LARGE_INTEGER backTime{};
         EXPECT_NE(InvokeRtlTimeFieldsToTime(&tf, &backTime).value(), 0U);
         EXPECT_EQ(backTime.QuadPart, ntTime.QuadPart);

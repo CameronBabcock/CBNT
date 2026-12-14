@@ -88,7 +88,13 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CoexistenceAndAbiTests.cpp" />
-    <ClCompile Include="NativeInstrumentedRoundTripTests.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_RtlSid.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_NativeIntegerText.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_RtlScheduling.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_RtlTables.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_TpAlpc.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_Variadic.cpp" />
+    <ClCompile Include="Functional\Func_NativeInstrumentedRoundTripTests.cpp" />
     <ClCompile Include="DeepEnumAndBoundsTests.cpp" />
     <ClCompile Include="ExportAndSyscallStubTests.cpp" />
     <ClCompile Include="NativeTestHarness.cpp" />

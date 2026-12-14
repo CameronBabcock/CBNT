@@ -52,7 +52,7 @@ Adds context function provider within the CNG cryptographic; delegates to `bcryp
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (check `>= 0` for success; negative `0xC000xxxx` values indicate failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptAddContextFunctionProvider(0, nullptr, 0, nullptr, nullptr, 0U);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1352,7 +1352,7 @@ Removes context function provider within the CNG cryptographic; delegates to `bc
 | 4 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
 
 - **Returns:** `NTSTATUS` (check `>= 0` for success; negative `0xC000xxxx` values indicate failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptRemoveContextFunctionProvider(0, nullptr, 0, nullptr, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
@@ -1561,7 +1561,7 @@ Unregisters provider within the CNG cryptographic; delegates to `bcrypt!IoPack_R
 | 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** `NTSTATUS` (check `>= 0` for success; negative `0xC000xxxx` values indicate failure).
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
 ```cpp
 const auto res = CbNt::Layers::BCrypt::InvokeBCryptUnregisterProvider(nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }

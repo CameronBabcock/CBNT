@@ -7,6 +7,7 @@
 #include "../Common/TestAutoUpdate.h"
 
 #include "../Common/TestFixtures.h"
+#include "../Common/ChildProbeCheck.h"
 
 #include <gtest/gtest.h>
 
@@ -126,6 +127,8 @@ public:
     {
         g_activeNativeSuite.store(info.test_suite_name(), std::memory_order_relaxed);
         g_activeNativeTest.store(info.name(), std::memory_order_relaxed);
+        EXPECT_TRUE(CbNt::Testing::ChildTransportReady(info.test_suite_name()))
+            << "Child transport handshake failed or a repeat launch leaked handles";
     }
 };
 
@@ -162,7 +165,7 @@ struct ParsedCliArgs
     switch (mode)
     {
     case NativeTestMode::Light:
-        return "Light_*";
+        return "Light_*:Func_Instrumented*";
     case NativeTestMode::Functional:
         return "Func_*:FuncMulti_*";
     case NativeTestMode::PerFunction:
@@ -561,7 +564,9 @@ int main(int argc, char** argv)
 {
     if (const int childRc = CbNt::Testing::MaybeDispatchChildProbe(argc, argv); childRc >= 0)
     {
-        return childRc;
+        // Registered workers may use the ordinary RAII helpers. Propagate
+        // any failed assertion, including those run by cleanup destructors.
+        return ::testing::Test::HasFailure() ? 126 : childRc;
     }
     ParsedCliArgs parsed = ParseCliArguments(argc, argv);
     if (parsed.showHelpModes)

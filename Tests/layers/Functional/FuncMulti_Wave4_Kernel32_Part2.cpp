@@ -258,7 +258,7 @@ public:
     {
         if (m_hf != HFILE_ERROR)
         {
-            static_cast<void>(K32::Invoke_lclose(m_hf));
+            ::CbNt::Testing::ExpectValEq(K32::Invoke_lclose(m_hf), 0U, "_lclose");
         }
         m_hf = next;
     }
@@ -282,7 +282,7 @@ public:
     {
         if (m_ptr != nullptr)
         {
-            static_cast<void>(K32::InvokeVirtualFreeEx(m_proc, m_ptr, 0U, MEM_RELEASE));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeVirtualFreeEx(m_proc, m_ptr, 0U, MEM_RELEASE), "VirtualFreeEx");
             m_ptr = nullptr;
         }
     }
@@ -338,7 +338,7 @@ public:
     {
         if (m_queue != nullptr)
         {
-            static_cast<void>(K32::InvokeDeleteTimerQueueEx(m_queue, INVALID_HANDLE_VALUE));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeDeleteTimerQueueEx(m_queue, INVALID_HANDLE_VALUE), "DeleteTimerQueueEx");
             m_queue = nullptr;
         }
     }
@@ -421,7 +421,7 @@ public:
     {
         if (m_mem != nullptr)
         {
-            static_cast<void>(K32::InvokeLocalFree(m_mem));
+            ::CbNt::Testing::ExpectPtrNull(K32::InvokeLocalFree(m_mem), "LocalFree");
             m_mem = nullptr;
         }
     }
@@ -766,7 +766,7 @@ int ChildW4K32P2ConsoleIo()
     }
 
     // 2. Allocate fresh isolated console for this child (never touches parent console)
-    static_cast<void>(K32::InvokeFreeConsole());
+    ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFreeConsole(), "FreeConsole");
     const auto rAlloc = K32::InvokeAllocConsole();
     const bool hasConsole = rAlloc.has_value() && *rAlloc != 0;
 
@@ -981,14 +981,14 @@ int ChildW4K32P2ConsoleIo()
         if (hConIn.Valid())
         {
             static_cast<void>(::FlushConsoleInputBuffer(inTarget));
-            static_cast<void>(K32::InvokeSetConsoleMode(inTarget, 0U));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeSetConsoleMode(inTarget, 0U), "SetConsoleMode");
 
             // 1. WriteConsoleInputA + ReadConsoleInputA
             const INPUT_RECORD inA = makeKeyRecA('K', 'K');
             v.VerifyBoolTrue(K32::InvokeWriteConsoleInputA(inTarget, &inA, 1U, &count), "WriteConsoleInputA[live]");
             v.VerifyCond(count == 1U, "WriteConsoleInputA[count_1]");
             std::uint32_t pending = 0U;
-            static_cast<void>(K32::InvokeGetNumberOfConsoleInputEvents(inTarget, &pending));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeGetNumberOfConsoleInputEvents(inTarget, &pending), "GetNumberOfConsoleInputEvents");
             INPUT_RECORD outRec{};
             std::uint32_t nRead = 0U;
             if (pending > 0U)
@@ -1003,7 +1003,7 @@ int ChildW4K32P2ConsoleIo()
             v.VerifyBoolTrue(K32::InvokeWriteConsoleInputW(inTarget, &inW, 1U, &count), "WriteConsoleInputW[live]");
             v.VerifyCond(count == 1U, "WriteConsoleInputW[count_1]");
             pending = 0U;
-            static_cast<void>(K32::InvokeGetNumberOfConsoleInputEvents(inTarget, &pending));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeGetNumberOfConsoleInputEvents(inTarget, &pending), "GetNumberOfConsoleInputEvents");
             if (pending > 0U)
             {
                 v.VerifyBoolTrue(K32::InvokeReadConsoleInputW(inTarget, &outRec, 1U, &nRead), "ReadConsoleInputW[live]");
@@ -1012,7 +1012,7 @@ int ChildW4K32P2ConsoleIo()
 
             // 3. ReadConsoleInputExA (with CONSOLE_READ_NOWAIT)
             count = 0U;
-            static_cast<void>(K32::InvokeWriteConsoleInputA(inTarget, &inA, 1U, &count));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeWriteConsoleInputA(inTarget, &inA, 1U, &count), "WriteConsoleInputA");
             VerifyBoolTrueOrNotFound(
                 v,
                 K32::InvokeReadConsoleInputExA(inTarget, &outRec, 1U, &nRead, kConsoleReadNoWait),
@@ -1020,7 +1020,7 @@ int ChildW4K32P2ConsoleIo()
 
             // 4. ReadConsoleInputExW (with CONSOLE_READ_NOWAIT)
             count = 0U;
-            static_cast<void>(K32::InvokeWriteConsoleInputW(inTarget, &inW, 1U, &count));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeWriteConsoleInputW(inTarget, &inW, 1U, &count), "WriteConsoleInputW");
             VerifyBoolTrueOrNotFound(
                 v,
                 K32::InvokeReadConsoleInputExW(inTarget, &outRec, 1U, &nRead, kConsoleReadNoWait),
@@ -1091,7 +1091,7 @@ int ChildW4K32P2ConsoleIo()
     hConOut.Reset();
     if (hasConsole)
     {
-        static_cast<void>(K32::InvokeFreeConsole());
+        ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFreeConsole(), "FreeConsole");
     }
     return v.ExitCode();
 }
@@ -1105,7 +1105,7 @@ int ChildW4K32P2ConsoleState()
 {
     ChildOutcomeTracker v;
 
-    static_cast<void>(K32::InvokeFreeConsole());
+    ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFreeConsole(), "FreeConsole");
     const auto rAlloc = K32::InvokeAllocConsole();
     const bool hasConsole = rAlloc.has_value() && *rAlloc != 0;
 
@@ -1138,11 +1138,11 @@ int ChildW4K32P2ConsoleState()
         v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleOutputCP(65001U), "SetConsoleOutputCP[utf8]");
         if (rOrigCp.has_value() && *rOrigCp != 0U)
         {
-            static_cast<void>(K32::InvokeSetConsoleCP(*rOrigCp));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeSetConsoleCP(*rOrigCp), "SetConsoleCP");
         }
         if (rOrigOutCp.has_value() && *rOrigOutCp != 0U)
         {
-            static_cast<void>(K32::InvokeSetConsoleOutputCP(*rOrigOutCp));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeSetConsoleOutputCP(*rOrigOutCp), "SetConsoleOutputCP");
         }
 
         CONSOLE_CURSOR_INFO cci{};
@@ -1153,7 +1153,7 @@ int ChildW4K32P2ConsoleState()
         v.VerifyBoolTrue(K32::InvokeSetConsoleTextAttribute(target, 0x07U), "SetConsoleTextAttribute[live]");
 
         std::uint32_t curMode = 0U;
-        static_cast<void>(K32::InvokeGetConsoleMode(target, &curMode));
+        ::CbNt::Testing::ExpectBoolTrue(K32::InvokeGetConsoleMode(target, &curMode), "GetConsoleMode");
         v.VerifyBoolTrue(K32::InvokeSetConsoleMode(target, curMode), "SetConsoleMode[restore_cur]");
 
         v.VerifyBoolTrue(K32::InvokeSetConsoleTitleA("CBNT_W4_K32_ConA"), "SetConsoleTitleA[live]");
@@ -1187,7 +1187,7 @@ int ChildW4K32P2ConsoleState()
 
         CONSOLE_HISTORY_INFO hi{};
         hi.cbSize = sizeof(hi);
-        static_cast<void>(K32::InvokeGetConsoleHistoryInfo(&hi));
+        ::CbNt::Testing::ExpectBoolTrue(K32::InvokeGetConsoleHistoryInfo(&hi), "GetConsoleHistoryInfo");
         v.VerifyNonZeroOrLastError(K32::InvokeSetConsoleHistoryInfo(&hi), "SetConsoleHistoryInfo[live]");
 
         COORD newDims{};
@@ -1197,7 +1197,7 @@ int ChildW4K32P2ConsoleState()
 
         CONSOLE_FONT_INFOEX cfi{};
         cfi.cbSize = sizeof(cfi);
-        static_cast<void>(K32::InvokeGetCurrentConsoleFontEx(target, FALSE, &cfi));
+        ::CbNt::Testing::ExpectBoolTrue(K32::InvokeGetCurrentConsoleFontEx(target, FALSE, &cfi), "GetCurrentConsoleFontEx");
         v.VerifyNonZeroOrLastError(
             K32::InvokeSetCurrentConsoleFontEx(target, FALSE, &cfi),
             "SetCurrentConsoleFontEx[live]");
@@ -1290,7 +1290,7 @@ int ChildW4K32P2ConsoleState()
     hOut.Reset();
     if (hasConsole)
     {
-        static_cast<void>(K32::InvokeFreeConsole());
+        ::CbNt::Testing::ExpectBoolTrue(K32::InvokeFreeConsole(), "FreeConsole");
     }
     return v.ExitCode();
 }
@@ -1331,7 +1331,7 @@ int ChildW4K32P2Wer()
             v.VerifyStatusZeroOrNeg(rDump, "WerRegisterAppLocalDump");
             if (*rDump >= 0)
             {
-                static_cast<void>(K32::InvokeWerUnregisterAppLocalDump());
+                ::CbNt::Testing::ExpectValEq(K32::InvokeWerUnregisterAppLocalDump(), 0U, "WerUnregisterAppLocalDump");
             }
         }
         else
@@ -1724,7 +1724,7 @@ int ChildW4K32P2ProcThreadEnv()
             "UnhandledExceptionFilter[custom_filter]");
         if (rPrevFilter.has_value())
         {
-            static_cast<void>(K32::InvokeSetUnhandledExceptionFilter(*rPrevFilter));
+            ::CbNt::Testing::ExpectValEq(K32::InvokeSetUnhandledExceptionFilter(*rPrevFilter), std::bit_cast<void*>(&ExecuteHandlerUef), "SetUnhandledExceptionFilter");
         }
         std::uint32_t dummyMode = 0U;
         v.VerifyBoolTrue(K32::InvokeSetThreadErrorMode(prevErrMode, &dummyMode), "SetThreadErrorMode[restore]");
@@ -1876,7 +1876,7 @@ int ChildW4K32P2ProcThreadEnv()
             v.VerifyNe(rUi0, 0U, "SetThreadUILanguage[query]");
             const auto rUiEn = K32::InvokeSetThreadUILanguage(0x0409U);
             v.VerifyNe(rUiEn, 0U, "SetThreadUILanguage[en_US]");
-            static_cast<void>(K32::InvokeSetThreadUILanguage(0U));
+            v.VerifyNe(K32::InvokeSetThreadUILanguage(0U), 0U, "SetThreadUILanguage[restore]");
         }
 
         // TerminateThread (isolated raw sleeper thread inside child worker)
@@ -2033,9 +2033,9 @@ int ChildW4K32P2Invalid16Bit()
 
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
     std::uint32_t oldMode = 0U;
-    static_cast<void>(K32::InvokeSetThreadErrorMode(
+    ::CbNt::Testing::ExpectBoolTrue(K32::InvokeSetThreadErrorMode(
         SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX,
-        &oldMode));
+        &oldMode), "SetThreadErrorMode");
     Fix::ScopedAutoCloseModalHook modalGuard;
 
     static constexpr wchar_t kFake16BitName[] = L"cbnt16.exe";
@@ -2115,7 +2115,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLeg
                 "WriteFileEx[live]");
             for (int i = 0; i < 20 && !g_writeExState.completed.load(std::memory_order_acquire); ++i)
             {
-                static_cast<void>(K32::InvokeSleepEx(100U, TRUE));
+                ::CbNt::Testing::ExpectValIn(K32::InvokeSleepEx(100U, TRUE), { 0U, WAIT_IO_COMPLETION }, "SleepEx");
             }
             EXPECT_TRUE(g_writeExState.completed.load(std::memory_order_acquire));
             EXPECT_EQ(g_writeExState.errorCode.load(std::memory_order_acquire), 0U);
@@ -2137,7 +2137,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, FileIoOverlappedScatterGatherLockSeekAndLeg
                 "ReadFileEx[live]");
             for (int i = 0; i < 20 && !g_readExState.completed.load(std::memory_order_acquire); ++i)
             {
-                static_cast<void>(K32::InvokeSleepEx(100U, TRUE));
+                ::CbNt::Testing::ExpectValIn(K32::InvokeSleepEx(100U, TRUE), { 0U, WAIT_IO_COMPLETION }, "SleepEx");
             }
             EXPECT_TRUE(g_readExState.completed.load(std::memory_order_acquire));
             EXPECT_EQ(g_readExState.errorCode.load(std::memory_order_acquire), 0U);
@@ -3023,7 +3023,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool
         {
             EXPECT_EQ(::WaitForSingleObject(doneEv.Get(), 5000U), WAIT_OBJECT_0);
             EXPECT_GE(tqCtx.fired.load(std::memory_order_acquire), 1U);
-            static_cast<void>(K32::InvokeDeleteTimerQueueTimer(tq.Get(), *rTqTimer, INVALID_HANDLE_VALUE));
+            ::CbNt::Testing::ExpectBoolTrue(K32::InvokeDeleteTimerQueueTimer(tq.Get(), *rTqTimer, INVALID_HANDLE_VALUE), "DeleteTimerQueueTimer");
         }
     }
 
@@ -3229,7 +3229,11 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, RuntimeStackUnwindVectoredHandlersXStateAnd
     // E. SetXStateFeaturesMask
     {
         std::uint32_t ctxLen = 0U;
-        static_cast<void>(K32::InvokeInitializeContext(nullptr, CONTEXT_ALL | CONTEXT_XSTATE, nullptr, &ctxLen));
+        ::SetLastError(ERROR_SUCCESS);
+        const auto contextQuery = K32::InvokeInitializeContext(nullptr, CONTEXT_ALL | CONTEXT_XSTATE, nullptr, &ctxLen);
+        const DWORD contextQueryError = ::GetLastError();
+        ::CbNt::Testing::ExpectBoolFalse(contextQuery, "InitializeContext");
+        EXPECT_EQ(contextQueryError, static_cast<DWORD>(ERROR_INSUFFICIENT_BUFFER));
         ASSERT_GT(ctxLen, 0U);
         std::vector<std::uint8_t> ctxStorage(ctxLen + 64U, 0U);
         CONTEXT* pCtx = nullptr;

@@ -159,11 +159,11 @@ using TFnABI_Get_tooltipStrings = const void*(__cdecl*)(const void* serverInfoBa
     return (*fn)(serverInfoBase);
 }
 
-/// @brief Read-only internal Win32u dispatch table data export at RVA 0xCE68 (NOT a callable function).
+/// @brief Read-only dispatch metadata. Only the initial four bytes have been established on the reference image.
 /// @note Ordinal 1555, RVA 0xCE68. Read-only symbol — do NOT invoke as a function.
-[[nodiscard]] inline std::expected<const ULongPtr*, NativeError> ResolvegDispatchTableValues() noexcept
+[[nodiscard]] inline std::expected<const std::uint8_t*, NativeError> ResolvegDispatchTableValues() noexcept
 {
-    return ResolveDataExport<const ULongPtr*>(ModuleNames::Win32u, "gDispatchTableValues");
+    return ResolveDataExport<const std::uint8_t*>(ModuleNames::Win32u, "gDispatchTableValues");
 }
 
 /// @brief Retired win32u.dll export `NtCompositionInputThread` (ordinal 10, RVA 0x1010).

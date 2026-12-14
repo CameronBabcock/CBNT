@@ -1,4 +1,4 @@
-/// @file LayerInstrumentedRoundTripTests.cpp
+/// @file Func_LayerInstrumentedRoundTripTests.cpp
 /// @brief Deep, multi-mode, byte-and-value-verified RAII round-trip GTests exercising ALL 20
 ///        intermediate user-mode DLL layers via `CbNt::Layers::<Dll>::Invoke*`,
 ///        isolated child-process termination/abort verification, and live Win32 enum
@@ -14,8 +14,8 @@
 #include <ws2tcpip.h>
 #include <winsvc.h>
 
-#include "../Common/EnumDriftDetector.h"
-#include "../Common/TestFixtures.h"
+#include "../../Common/EnumDriftDetector.h"
+#include "../../Common/TestFixtures.h"
 
 #include "Layers/WindowsLayers.h"
 
@@ -75,7 +75,7 @@ void CALLBACK TpWorkCallback(void*, void* const ctx, void*) noexcept
 // ---------------------------------------------------------------------------
 // 1. KernelBase & Kernel32 — ReadFile / WriteFile ALL 7 MODES + File Lifecycle
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_FileIo, ReadFileWriteFileAllModesAndExactBytes)
+TEST(Func_InstrumentedRoundTrip_FileIo, ReadFileWriteFileAllModesAndExactBytes)
 {
     ScopedTempDir dir{ L"cbnt_kb_fio" };
     ASSERT_TRUE(dir.Valid());
@@ -206,7 +206,7 @@ TEST(Light_RoundTrip_FileIo, ReadFileWriteFileAllModesAndExactBytes)
 // ---------------------------------------------------------------------------
 // 2. Pipes, Virtual Memory, Shared File Mapping, Heaps, Sync & Threadpool
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_CoreOs, PipesMemoryMappingHeapSyncAndThreadpool)
+TEST(Func_InstrumentedRoundTrip_CoreOs, PipesMemoryMappingHeapSyncAndThreadpool)
 {
     // Anonymous pipe write -> PeekNamedPipe -> ReadFile -> broken pipe check
     ScopedAnonPipe pipe{};
@@ -284,16 +284,16 @@ TEST(Light_RoundTrip_CoreOs, PipesMemoryMappingHeapSyncAndThreadpool)
     std::atomic<std::uint32_t> counter{ 0U };
     PTP_WORK const work = Kernel32::InvokeCreateThreadpoolWork(std::bit_cast<void*>(&TpWorkCallback), &counter, nullptr).value();
     ASSERT_NE(work, nullptr);
-    static_cast<void>(Kernel32::InvokeSubmitThreadpoolWork(work));
-    static_cast<void>(Kernel32::InvokeWaitForThreadpoolWorkCallbacks(work, 0));
-    static_cast<void>(Kernel32::InvokeCloseThreadpoolWork(work));
+    Kernel32::InvokeSubmitThreadpoolWork(work).value();
+    Kernel32::InvokeWaitForThreadpoolWorkCallbacks(work, 0).value();
+    Kernel32::InvokeCloseThreadpoolWork(work).value();
     EXPECT_EQ(counter.load(), 1U);
 }
 
 // ---------------------------------------------------------------------------
 // 3. Registry, Security, SIDs, SDDL & ETW (AdvApi32, SecHost, KernelBase)
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_SecurityReg, VolatileRegistrySidSddlPrivilegeAndEtw)
+TEST(Func_InstrumentedRoundTrip_SecurityReg, VolatileRegistrySidSddlPrivilegeAndEtw)
 {
     ScopedVolatileRegKey reg{ L"layer_reg" };
     ASSERT_TRUE(reg.Valid());
@@ -355,7 +355,7 @@ TEST(Light_RoundTrip_SecurityReg, VolatileRegistrySidSddlPrivilegeAndEtw)
 // ---------------------------------------------------------------------------
 // 4. Cryptography & PKI (BCrypt SHA-256 NIST + AES-256-GCM + NCrypt + Crypt32)
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_Crypto, BCryptSha256AesGcmNCryptAndCrypt32)
+TEST(Func_InstrumentedRoundTrip_Crypto, BCryptSha256AesGcmNCryptAndCrypt32)
 {
     // BCryptGenRandom produces non-zero entropy
     std::array<std::uint8_t, 32U> rng1{};
@@ -370,7 +370,7 @@ TEST(Light_RoundTrip_Crypto, BCryptSha256AesGcmNCryptAndCrypt32)
     std::array<std::uint8_t, 3U> abc{ 'a', 'b', 'c' };
     std::array<std::uint8_t, 32U> digest{};
     ASSERT_EQ(BCrypt::InvokeBCryptHash(hAlg, nullptr, 0U, abc.data(), 3U, digest.data(), 32U).value(), 0);
-    static_cast<void>(BCrypt::InvokeBCryptCloseAlgorithmProvider(hAlg, 0U));
+    EXPECT_EQ(BCrypt::InvokeBCryptCloseAlgorithmProvider(hAlg, 0U).value(), 0);
     constexpr std::array<std::uint8_t, 32U> kExpectedSha256{
         0xBA, 0x78, 0x16, 0xBF, 0x8F, 0x01, 0xCF, 0xEA, 0x41, 0x41, 0x40, 0xDE, 0x5D, 0xAE, 0x22, 0x23,
         0xB0, 0x03, 0x61, 0xA3, 0x96, 0x17, 0x7A, 0x9C, 0xB4, 0x10, 0xFF, 0x61, 0xF2, 0x00, 0x15, 0xAD
@@ -432,8 +432,8 @@ TEST(Light_RoundTrip_Crypto, BCryptSha256AesGcmNCryptAndCrypt32)
     tag[0] ^= 0x01U;
     const auto stBad = BCrypt::InvokeBCryptDecrypt(hKey, cipher.data(), 24U, &info, nullptr, 0U, dec.data(), 24U, &outLen, 0U).value();
     EXPECT_EQ(static_cast<std::uint32_t>(stBad), 0xC000A002UL);
-    static_cast<void>(BCrypt::InvokeBCryptDestroyKey(hKey));
-    static_cast<void>(BCrypt::InvokeBCryptCloseAlgorithmProvider(hAes, 0U));
+    EXPECT_EQ(BCrypt::InvokeBCryptDestroyKey(hKey).value(), 0);
+    EXPECT_EQ(BCrypt::InvokeBCryptCloseAlgorithmProvider(hAes, 0U).value(), 0);
 
     // NCrypt storage provider open / query / free
     std::uintptr_t hProv = 0U;
@@ -471,7 +471,7 @@ TEST(Light_RoundTrip_Crypto, BCryptSha256AesGcmNCryptAndCrypt32)
 // ---------------------------------------------------------------------------
 // 5. Networking, DNS & WinHTTP (Ws2_32 loopback UDP+TCP, DnsApi, WinHttp)
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_Network, Ws2LoopbackUdpTcpDnsAndWinHttp)
+TEST(Func_InstrumentedRoundTrip_Network, Ws2LoopbackUdpTcpDnsAndWinHttp)
 {
     WSADATA wsa{};
     ASSERT_EQ(Ws2_32::InvokeWSAStartup(0x0202U, &wsa).value(), 0);
@@ -506,8 +506,8 @@ TEST(Light_RoundTrip_Network, Ws2LoopbackUdpTcpDnsAndWinHttp)
     EXPECT_EQ(got, static_cast<std::int32_t>(kDgram.size()));
     EXPECT_EQ(std::string_view(rx.data(), static_cast<std::size_t>(got)), kDgram);
 
-    static_cast<void>(Ws2_32::Invokeclosesocket(sSend));
-    static_cast<void>(Ws2_32::Invokeclosesocket(sRecv));
+    EXPECT_EQ(Ws2_32::Invokeclosesocket(sSend).value(), 0);
+    EXPECT_EQ(Ws2_32::Invokeclosesocket(sRecv).value(), 0);
 
     // Loopback 127.0.0.1:0 TCP listen -> connect -> accept -> send -> recv exact bytes
     const SOCKET sLis = Ws2_32::Invokesocket(AF_INET, SOCK_STREAM, IPPROTO_TCP).value();
@@ -516,7 +516,7 @@ TEST(Light_RoundTrip_Network, Ws2LoopbackUdpTcpDnsAndWinHttp)
     ASSERT_NE(sCli, INVALID_SOCKET);
     sockaddr_in tcpAddr{};
     tcpAddr.sin_family = AF_INET;
-    static_cast<void>(Ws2_32::Invokeinet_pton(AF_INET, "127.0.0.1", &tcpAddr.sin_addr));
+    EXPECT_EQ(Ws2_32::Invokeinet_pton(AF_INET, "127.0.0.1", &tcpAddr.sin_addr).value(), 1);
     ASSERT_EQ(Ws2_32::Invokebind(sLis, &tcpAddr, static_cast<std::int32_t>(sizeof(tcpAddr))).value(), 0);
     std::int32_t tcpLen = static_cast<std::int32_t>(sizeof(tcpAddr));
     ASSERT_EQ(Ws2_32::Invokegetsockname(sLis, &tcpAddr, &tcpLen).value(), 0);
@@ -529,11 +529,11 @@ TEST(Light_RoundTrip_Network, Ws2LoopbackUdpTcpDnsAndWinHttp)
     std::array<char, 64U> trx{};
     const std::int32_t tgot = Ws2_32::Invokerecv(sSrv, trx.data(), 64, 0).value();
     EXPECT_EQ(std::string_view(trx.data(), static_cast<std::size_t>(tgot)), kStream);
-    static_cast<void>(Ws2_32::Invokeshutdown(sCli, SD_BOTH));
-    static_cast<void>(Ws2_32::Invokeclosesocket(sSrv));
-    static_cast<void>(Ws2_32::Invokeclosesocket(sCli));
-    static_cast<void>(Ws2_32::Invokeclosesocket(sLis));
-    static_cast<void>(Ws2_32::InvokeWSACleanup());
+    EXPECT_EQ(Ws2_32::Invokeshutdown(sCli, SD_BOTH).value(), 0);
+    EXPECT_EQ(Ws2_32::Invokeclosesocket(sSrv).value(), 0);
+    EXPECT_EQ(Ws2_32::Invokeclosesocket(sCli).value(), 0);
+    EXPECT_EQ(Ws2_32::Invokeclosesocket(sLis).value(), 0);
+    EXPECT_EQ(Ws2_32::InvokeWSACleanup().value(), 0);
 
     // DnsApi offline name validation & comparison (no DNS network query!)
     EXPECT_EQ(DnsApi::InvokeDnsValidateName_W(L"host.example.com", 0U).value(), 0U);
@@ -551,7 +551,7 @@ TEST(Light_RoundTrip_Network, Ws2LoopbackUdpTcpDnsAndWinHttp)
 // ---------------------------------------------------------------------------
 // 6. COM, WinRT & RPC (Ole32, ComBase, RpcRt4)
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_ComRpc, GuidHStringStreamAndRpcBinding)
+TEST(Func_InstrumentedRoundTrip_ComRpc, GuidHStringStreamAndRpcBinding)
 {
     // Ole32 / ComBase GUID <-> string round-trip
     GUID g1{};
@@ -589,7 +589,7 @@ TEST(Light_RoundTrip_ComRpc, GuidHStringStreamAndRpcBinding)
     ASSERT_EQ(RpcRt4::InvokeUuidFromStringW(uStr, &u2).value(), 0);
     std::int32_t st = 0;
     EXPECT_NE(RpcRt4::InvokeUuidEqual(&u1, &u2, &st).value(), 0);
-    static_cast<void>(RpcRt4::InvokeRpcStringFreeW(&uStr));
+    EXPECT_EQ(RpcRt4::InvokeRpcStringFreeW(&uStr).value(), 0);
 
     std::uint16_t* binding = nullptr;
     wchar_t protW[] = L"ncalrpc";
@@ -601,15 +601,15 @@ TEST(Light_RoundTrip_ComRpc, GuidHStringStreamAndRpcBinding)
     ASSERT_EQ(RpcRt4::InvokeRpcStringBindingParseW(binding, nullptr, &protSeq, nullptr, &ep, nullptr).value(), 0);
     EXPECT_EQ(std::wstring_view(std::bit_cast<const wchar_t*>(protSeq)), L"ncalrpc");
     EXPECT_EQ(std::wstring_view(std::bit_cast<const wchar_t*>(ep)), L"cbnt_ep");
-    static_cast<void>(RpcRt4::InvokeRpcStringFreeW(&protSeq));
-    static_cast<void>(RpcRt4::InvokeRpcStringFreeW(&ep));
-    static_cast<void>(RpcRt4::InvokeRpcStringFreeW(&binding));
+    EXPECT_EQ(RpcRt4::InvokeRpcStringFreeW(&protSeq).value(), 0);
+    EXPECT_EQ(RpcRt4::InvokeRpcStringFreeW(&ep).value(), 0);
+    EXPECT_EQ(RpcRt4::InvokeRpcStringFreeW(&binding).value(), 0);
 }
 
 // ---------------------------------------------------------------------------
 // 7. GUI & GDI (User32 HWND_MESSAGE + Gdi32Full DIB pixels & regions)
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_GuiGdi, MessageWindowTextPropsMessagesAndDibPixels)
+TEST(Func_InstrumentedRoundTrip_GuiGdi, MessageWindowTextPropsMessagesAndDibPixels)
 {
     ScopedMessageWindow wnd{ L"InitialTitle" };
     ASSERT_TRUE(wnd.Valid());
@@ -630,8 +630,8 @@ TEST(Light_RoundTrip_GuiGdi, MessageWindowTextPropsMessagesAndDibPixels)
 
     // Rect geometry
     RECT rc{};
-    static_cast<void>(User32::InvokeSetRect(&rc, 10, 20, 50, 80));
-    static_cast<void>(User32::InvokeOffsetRect(&rc, 5, -5));
+    EXPECT_NE(User32::InvokeSetRect(&rc, 10, 20, 50, 80).value(), 0);
+    EXPECT_NE(User32::InvokeOffsetRect(&rc, 5, -5).value(), 0);
     EXPECT_EQ(rc.left, 15);
     EXPECT_EQ(rc.top, 15);
     POINT ptIn{ 25, 30 };
@@ -641,7 +641,7 @@ TEST(Light_RoundTrip_GuiGdi, MessageWindowTextPropsMessagesAndDibPixels)
     ScopedMemoryDc dc{ 16, 16 };
     ASSERT_TRUE(dc.Valid());
     constexpr std::uint32_t kRgb = RGB(0xAA, 0xBB, 0xCC);
-    static_cast<void>(Gdi32Full::InvokeSetPixel(dc.Dc(), 3, 4, kRgb));
+    EXPECT_EQ(Gdi32Full::InvokeSetPixel(dc.Dc(), 3, 4, kRgb).value(), kRgb);
     EXPECT_EQ(Gdi32Full::InvokeGetPixel(dc.Dc(), 3, 4).value(), kRgb);
     // 32bpp DIB stores 0x00RRGGBB in memory!
     EXPECT_EQ(dc.Pixels()[4 * 16 + 3] & 0x00FFFFFFU, 0x00AABBCCU);
@@ -656,7 +656,7 @@ TEST(Light_RoundTrip_GuiGdi, MessageWindowTextPropsMessagesAndDibPixels)
 // ---------------------------------------------------------------------------
 // 8. Shell, Shlwapi, DbgHelp & CfgMgr32
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_ShellDbgCfg, ShlwapiShell32DbgHelpAndCfgMgr32)
+TEST(Func_InstrumentedRoundTrip_ShellDbgCfg, ShlwapiShell32DbgHelpAndCfgMgr32)
 {
     // ShlwApi string, path, URL, HashData
     EXPECT_EQ(ShlwApi::InvokeStrCmpLogicalW(L"file2.txt", L"file10.txt").value(), -1);
@@ -711,7 +711,7 @@ TEST(Light_RoundTrip_ShellDbgCfg, ShlwapiShell32DbgHelpAndCfgMgr32)
 // ---------------------------------------------------------------------------
 // 9. UcrtBase — stdio File Round-Trip, Heap, Sort/Search, Math & OneCore `_o_*`
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_UcrtBase, StdioFileSortMathAndOneCoreParity)
+TEST(Func_InstrumentedRoundTrip_UcrtBase, StdioFileSortMathAndOneCoreParity)
 {
     ScopedTempDir dir{ L"cbnt_crt" };
     ASSERT_TRUE(dir.Valid());
@@ -730,7 +730,7 @@ TEST(Light_RoundTrip_UcrtBase, StdioFileSortMathAndOneCoreParity)
 
     // qsort + bsearch via both base and OneCore `_o_*`
     std::array<std::uint32_t, 6U> nums{ 42U, 7U, 99U, 1U, 15U, 23U };
-    static_cast<void>(UcrtBase::Invoke_o_qsort(nums.data(), nums.size(), sizeof(std::uint32_t), std::bit_cast<void*>(&CompareU32Asc)));
+    UcrtBase::Invoke_o_qsort(nums.data(), nums.size(), sizeof(std::uint32_t), std::bit_cast<void*>(&CompareU32Asc)).value();
     constexpr std::array<std::uint32_t, 6U> kSorted{ 1U, 7U, 15U, 23U, 42U, 99U };
     EXPECT_EQ(nums, kSorted);
     const std::uint32_t needle = 23U;
@@ -744,7 +744,7 @@ TEST(Light_RoundTrip_UcrtBase, StdioFileSortMathAndOneCoreParity)
     EXPECT_EQ(UcrtBase::Invokememcpy_s(p, 32U, kData.data(), 16U).value(), 0);
     EXPECT_EQ(UcrtBase::Invokememcmp(p, kData.data(), 16U).value(), 0);
     // Negative mode: memcpy_s with destination smaller than source -> ERANGE (34)
-    static_cast<void>(UcrtBase::Invoke_o_free(p));
+    UcrtBase::Invoke_o_free(p).value();
 
     const double rt = UcrtBase::Invoke_o_sqrt(144.0).value();
     EXPECT_DOUBLE_EQ(rt, 12.0);
@@ -755,7 +755,7 @@ TEST(Light_RoundTrip_UcrtBase, StdioFileSortMathAndOneCoreParity)
 // ---------------------------------------------------------------------------
 // 10. Child-Process Isolated Termination, Exit, Abort & Failfast Checks
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_ChildIsolated, ExitTerminateAbortAndFailFast)
+TEST(Func_InstrumentedRoundTrip_ChildIsolated, ExitTerminateAbortAndFailFast)
 {
     struct Case
     {
@@ -794,7 +794,7 @@ TEST(Light_RoundTrip_ChildIsolated, ExitTerminateAbortAndFailFast)
 // ---------------------------------------------------------------------------
 // 11. Live Win32 Layer Enum Upper-Bound Drift Sweeps (5 Core Win32 Enums)
 // ---------------------------------------------------------------------------
-TEST(Light_LayerEnumDrift, SweepFiveWin32InfoClassUpperBounds)
+TEST(Func_InstrumentedLayerEnumDrift, SweepFiveWin32InfoClassUpperBounds)
 {
     ScopedTempDir dir{ L"cbnt_w32_enum" };
     ASSERT_TRUE(dir.Valid());
@@ -878,7 +878,7 @@ TEST(Light_LayerEnumDrift, SweepFiveWin32InfoClassUpperBounds)
 // ---------------------------------------------------------------------------
 // 12. Dual-Arch Proof of CryptImportPKCS8, UTF-8/UTF-16, File Ops, HMAC-SHA256 & ECDSA P-256
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_TextPathAndCryptoEx, TextPathFileOpsAndCryptoEx)
+TEST(Func_InstrumentedRoundTrip_TextPathAndCryptoEx, TextPathFileOpsAndCryptoEx)
 {
     // 1) Live dual-arch call to fixed crypt32!CryptImportPKCS8 (4 args, by-value CryptPkcs8ImportParams!)
     CryptPkcs8ImportParams pkcs8{};
@@ -965,8 +965,8 @@ TEST(Light_RoundTrip_TextPathAndCryptoEx, TextPathFileOpsAndCryptoEx)
     ASSERT_EQ(BCrypt::InvokeBCryptHashData(hHash, msg.data(), static_cast<std::uint32_t>(msg.size()), 0U).value(), 0);
     std::array<std::uint8_t, 32U> mac{};
     ASSERT_EQ(BCrypt::InvokeBCryptFinishHash(hHash, mac.data(), 32U, 0U).value(), 0);
-    static_cast<void>(BCrypt::InvokeBCryptDestroyHash(hHash));
-    static_cast<void>(BCrypt::InvokeBCryptCloseAlgorithmProvider(hHmacAlg, 0U));
+    EXPECT_EQ(BCrypt::InvokeBCryptDestroyHash(hHash).value(), 0);
+    EXPECT_EQ(BCrypt::InvokeBCryptCloseAlgorithmProvider(hHmacAlg, 0U).value(), 0);
     constexpr std::array<std::uint8_t, 32U> kExpectedMac{
         0x5BU, 0xDCU, 0xC1U, 0x46U, 0xBFU, 0x60U, 0x75U, 0x4EU,
         0x6AU, 0x04U, 0x24U, 0x26U, 0x08U, 0x95U, 0x75U, 0xC7U,
@@ -988,8 +988,8 @@ TEST(Light_RoundTrip_TextPathAndCryptoEx, TextPathFileOpsAndCryptoEx)
     EXPECT_EQ(BCrypt::InvokeBCryptVerifySignature(hEcKey, nullptr, mac.data(), 32U, sig.data(), sigLen, 0U).value(), 0);
     sig[0] ^= 0x01U;
     EXPECT_EQ(static_cast<std::uint32_t>(BCrypt::InvokeBCryptVerifySignature(hEcKey, nullptr, mac.data(), 32U, sig.data(), sigLen, 0U).value()), 0xC000A000U);
-    static_cast<void>(BCrypt::InvokeBCryptDestroyKey(hEcKey));
-    static_cast<void>(BCrypt::InvokeBCryptCloseAlgorithmProvider(hEcAlg, 0U));
+    EXPECT_EQ(BCrypt::InvokeBCryptDestroyKey(hEcKey).value(), 0);
+    EXPECT_EQ(BCrypt::InvokeBCryptCloseAlgorithmProvider(hEcAlg, 0U).value(), 0);
 
     // 6) ShlwApi path / URL / natural-sort / HashData verification
     const wchar_t* const ext = ShlwApi::InvokePathFindExtensionW(L"C:\\Windows\\System32\\ntdll.dll").value();
@@ -1010,7 +1010,7 @@ TEST(Light_RoundTrip_TextPathAndCryptoEx, TextPathFileOpsAndCryptoEx)
 // ---------------------------------------------------------------------------
 // 13. Extended Win32 Enum Upper-Bound Sweeps (+7 enums -> 12 Win32 enums, 45 total!)
 // ---------------------------------------------------------------------------
-TEST(Light_LayerEnumDrift, ExtendedWin32EnumUpperBounds)
+TEST(Func_InstrumentedLayerEnumDrift, ExtendedWin32EnumUpperBounds)
 {
     std::uint32_t total = 0U;
 
@@ -1100,7 +1100,7 @@ TEST(Light_LayerEnumDrift, ExtendedWin32EnumUpperBounds)
 // 14. Live OS Invariant Verification (Clock, PID/TID, Memory, Paths, Env, GUID/UUID, UCRT Time)
 //     Covers deterministic invariants for wall-clock & process-state exports without hardcoded host values.
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_InvariantsAndSystem, LiveOsClockPidMemEnvAndLocaleInvariants)
+TEST(Func_InstrumentedRoundTrip_InvariantsAndSystem, LiveOsClockPidMemEnvAndLocaleInvariants)
 {
     // Process / Thread / Heap / Module / StdHandle invariants
     const std::uint32_t pid = KernelBase::InvokeGetCurrentProcessId().value();
@@ -1111,7 +1111,7 @@ TEST(Light_RoundTrip_InvariantsAndSystem, LiveOsClockPidMemEnvAndLocaleInvariant
     EXPECT_NE(KernelBase::InvokeGetModuleHandleW(L"ntdll.dll").value(), nullptr);
     EXPECT_NE(KernelBase::InvokeGetCommandLineA().value(), nullptr);
     EXPECT_NE(KernelBase::InvokeGetCommandLineW().value(), nullptr);
-    static_cast<void>(KernelBase::InvokeGetStdHandle(STD_OUTPUT_HANDLE).value());
+    EXPECT_EQ(KernelBase::InvokeGetStdHandle(STD_OUTPUT_HANDLE).value(), ::GetStdHandle(STD_OUTPUT_HANDLE));
 
     std::array<wchar_t, MAX_PATH> modPath{};
     const std::uint32_t modLen = KernelBase::InvokeGetModuleFileNameW(nullptr, modPath.data(), MAX_PATH).value();
@@ -1119,12 +1119,16 @@ TEST(Light_RoundTrip_InvariantsAndSystem, LiveOsClockPidMemEnvAndLocaleInvariant
     EXPECT_LT(modLen, static_cast<std::uint32_t>(MAX_PATH));
 
     // Monotonic tick / QPC / SystemTime / FileTime exact round-trip
+    const std::uint64_t tickBefore = KernelBase::InvokeGetTickCount64().value();
     const std::uint32_t tick1 = KernelBase::InvokeGetTickCount().value();
     const std::uint64_t tick64_1 = KernelBase::InvokeGetTickCount64().value();
     const std::uint64_t tick64_2 = KernelBase::InvokeGetTickCount64().value();
     EXPECT_GT(tick64_1, 0ULL);
     EXPECT_GE(tick64_2, tick64_1);
-    static_cast<void>(tick1);
+    // Compare modulo 2^32 even if the low word rolled over during the calls.
+    EXPECT_GE(tick64_1, tickBefore);
+    const auto elapsed = tick1 - static_cast<std::uint32_t>(tickBefore);
+    EXPECT_LE(static_cast<std::uint64_t>(elapsed), tick64_1 - tickBefore);
 
     LARGE_INTEGER freq{};
     LARGE_INTEGER qpc1{};
@@ -1248,7 +1252,7 @@ TEST(Light_RoundTrip_InvariantsAndSystem, LiveOsClockPidMemEnvAndLocaleInvariant
 // ---------------------------------------------------------------------------
 // 15. Kernel32 / KernelBase Memory, Heaps, TLS/FLS, Atoms, Sync, Jobs & Filesystem Round-Trips
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_Kernel32AndSync, MemoryAtomsTlsFlsAndSyncRoundTrips)
+TEST(Func_InstrumentedRoundTrip_Kernel32AndSync, MemoryAtomsTlsFlsAndSyncRoundTrips)
 {
     // GlobalAlloc / GlobalLock / GlobalSize / GlobalUnlock / GlobalFree
     void* const hGlob = Kernel32::InvokeGlobalAlloc(GMEM_MOVEABLE | GMEM_ZEROINIT, 128U).value();
@@ -1258,7 +1262,11 @@ TEST(Light_RoundTrip_Kernel32AndSync, MemoryAtomsTlsFlsAndSyncRoundTrips)
     ASSERT_NE(pGlob, nullptr);
     std::memcpy(pGlob, "CBNT_GLOBAL_OK", 15U);
     EXPECT_EQ(std::memcmp(pGlob, "CBNT_GLOBAL_OK", 15U), 0);
-    static_cast<void>(Kernel32::InvokeGlobalUnlock(hGlob).value());
+    ::SetLastError(ERROR_SUCCESS);
+    const auto unlock = Kernel32::InvokeGlobalUnlock(hGlob).value();
+    const DWORD unlockError = ::GetLastError();
+    EXPECT_EQ(unlock, 0);
+    EXPECT_EQ(unlockError, ERROR_SUCCESS);
     EXPECT_EQ(Kernel32::InvokeGlobalFree(hGlob).value(), nullptr);
 
     // LocalAlloc / LocalSize / LocalFree
@@ -1315,11 +1323,15 @@ TEST(Light_RoundTrip_Kernel32AndSync, MemoryAtomsTlsFlsAndSyncRoundTrips)
     // CriticalSection + Event + Mutex + Semaphore + WaitableTimer + JobObject RAII round-trips
     CRITICAL_SECTION cs{};
     EXPECT_NE(Kernel32::InvokeInitializeCriticalSectionAndSpinCount(&cs, 100U).value(), 0);
-    static_cast<void>(Kernel32::InvokeEnterCriticalSection(&cs).value());
+    Kernel32::InvokeEnterCriticalSection(&cs).value();
+    EXPECT_EQ(cs.RecursionCount, 1L);
     EXPECT_NE(Kernel32::InvokeTryEnterCriticalSection(&cs).value(), 0);
-    static_cast<void>(Kernel32::InvokeLeaveCriticalSection(&cs).value());
-    static_cast<void>(Kernel32::InvokeLeaveCriticalSection(&cs).value());
-    static_cast<void>(Kernel32::InvokeDeleteCriticalSection(&cs).value());
+    EXPECT_EQ(cs.RecursionCount, 2L);
+    Kernel32::InvokeLeaveCriticalSection(&cs).value();
+    EXPECT_EQ(cs.RecursionCount, 1L);
+    Kernel32::InvokeLeaveCriticalSection(&cs).value();
+    EXPECT_EQ(cs.RecursionCount, 0L);
+    Kernel32::InvokeDeleteCriticalSection(&cs).value();
 
     const ScopedWinHandle hEvt{ KernelBase::InvokeCreateEventW(nullptr, 1, 0, nullptr).value() };
     ASSERT_TRUE(hEvt.Valid());
@@ -1387,7 +1399,7 @@ TEST(Light_RoundTrip_Kernel32AndSync, MemoryAtomsTlsFlsAndSyncRoundTrips)
 // ---------------------------------------------------------------------------
 // 16. User32 & Gdi32Full Geometry, Character, Menu, Regions, Brushes, Pens & DC State Round-Trips
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_User32Gdi32Deep, RectsMenusFontsPensBrushesRegionsAndDcState)
+TEST(Func_InstrumentedRoundTrip_User32Gdi32Deep, RectsMenusFontsPensBrushesRegionsAndDcState)
 {
     // User32 RECT arithmetic exact verification
     RECT r1{};
@@ -1414,7 +1426,7 @@ TEST(Light_RoundTrip_User32Gdi32Deep, RectsMenusFontsPensBrushesRegionsAndDcStat
     EXPECT_NE(User32::InvokePtInRect(&r1, POINT{ 25, 40 }).value(), 0);
     EXPECT_EQ(User32::InvokePtInRect(&r1, POINT{ 200, 200 }).value(), 0);
     RECT rSub{};
-    static_cast<void>(User32::InvokeSubtractRect(&rSub, &r1, &r2).value());
+    EXPECT_NE(User32::InvokeSubtractRect(&rSub, &r1, &r2).value(), 0);
 
     // User32 character & case functions
     std::array<wchar_t, 8U> wTxt{ L'a', L'b', L'C', L'9', L'\0' };
@@ -1476,7 +1488,7 @@ TEST(Light_RoundTrip_User32Gdi32Deep, RectsMenusFontsPensBrushesRegionsAndDcStat
     EXPECT_EQ(Gdi32Full::InvokeSetPixel(dc1.Dc(), 7, 7, 0x00FF8040U).value(), 0x00FF8040U);
     EXPECT_NE(Gdi32Full::InvokeBitBlt(dc2.Dc(), 0, 0, 16, 16, dc1.Dc(), 0, 0, SRCCOPY).value(), 0);
     EXPECT_EQ(Gdi32Full::InvokeGetPixel(dc2.Dc(), 7, 7).value(), 0x00FF8040U);
-    static_cast<void>(Gdi32Full::InvokeSelectObject(dc1.Dc(), oldBr).value());
+    EXPECT_EQ(Gdi32Full::InvokeSelectObject(dc1.Dc(), oldBr).value(), hBrush.Get());
     EXPECT_NE(Gdi32Full::InvokeRestoreDC(dc1.Dc(), saved).value(), 0);
     EXPECT_GT(Gdi32Full::InvokeGetDeviceCaps(dc1.Dc(), BITSPIXEL).value(), 0);
     EXPECT_NE(Gdi32Full::InvokeGetStockObject(WHITE_BRUSH).value(), nullptr);
@@ -1495,13 +1507,13 @@ TEST(Light_RoundTrip_User32Gdi32Deep, RectsMenusFontsPensBrushesRegionsAndDcStat
 // ---------------------------------------------------------------------------
 // 17. Deep UcrtBase, Crypt32, AdvApi32, SecHost, Ws2_32, DnsApi, WinHttp, ShlwApi, Shell32, DbgHelp & CfgMgr32 Round-Trips
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_UcrtCryptoComNetDeep, UcrtStringMathStdioCryptoCertComShlwApiShell)
+TEST(Func_InstrumentedRoundTrip_UcrtCryptoComNetDeep, UcrtStringMathStdioCryptoCertComShlwApiShell)
 {
     // UcrtBase string / memory / ctype / math / heap / path + _o_* parity
     std::array<char, 32U> mbuf{};
-    static_cast<void>(UcrtBase::Invokememset(mbuf.data(), 'X', 8U).value());
-    static_cast<void>(UcrtBase::Invokememcpy(mbuf.data() + 8U, "CBNT_MEM", 9U).value());
-    static_cast<void>(UcrtBase::Invokememmove(mbuf.data() + 2U, mbuf.data() + 8U, 9U).value());
+    EXPECT_EQ(UcrtBase::Invokememset(mbuf.data(), 'X', 8U).value(), mbuf.data());
+    EXPECT_EQ(UcrtBase::Invokememcpy(mbuf.data() + 8U, "CBNT_MEM", 9U).value(), mbuf.data() + 8U);
+    EXPECT_EQ(UcrtBase::Invokememmove(mbuf.data() + 2U, mbuf.data() + 8U, 9U).value(), mbuf.data() + 2U);
     EXPECT_EQ(UcrtBase::Invokememcmp(mbuf.data() + 2U, "CBNT_MEM", 8U).value(), 0);
     EXPECT_NE(UcrtBase::Invokememchr(mbuf.data(), 'M', 16U).value(), nullptr);
     EXPECT_EQ(UcrtBase::Invokestrlen("HelloCBNT").value(), 9U);
@@ -1653,7 +1665,7 @@ TEST(Light_RoundTrip_UcrtCryptoComNetDeep, UcrtStringMathStdioCryptoCertComShlwA
     EXPECT_NE(AdvApi32::InvokeGetSecurityDescriptorDacl(&sd, &daclPres, &daclPtr, &daclDef).value(), 0);
     EXPECT_EQ(daclPres, 1);
     EXPECT_EQ(daclPtr, pAcl);
-    static_cast<void>(AdvApi32::InvokeFreeSid(pSid).value());
+    EXPECT_EQ(AdvApi32::InvokeFreeSid(pSid).value(), nullptr);
 
     LUID privLuid{};
     EXPECT_NE(AdvApi32::InvokeLookupPrivilegeValueW(nullptr, L"SeChangeNotifyPrivilege", &privLuid).value(), 0);
@@ -1755,7 +1767,7 @@ TEST(Light_RoundTrip_UcrtCryptoComNetDeep, UcrtStringMathStdioCryptoCertComShlwA
 // ---------------------------------------------------------------------------
 // 18. Extended Child-Process Isolated Termination, Abort & FailFast Verification
 // ---------------------------------------------------------------------------
-TEST(Light_RoundTrip_ChildIsolatedEx, ExtendedTerminationAndFailFastSpecs)
+TEST(Func_InstrumentedRoundTrip_ChildIsolatedEx, ExtendedTerminationAndFailFastSpecs)
 {
     const auto rFailFast = RunSelfChildProbe("kernel32!RaiseFailFastException");
     ASSERT_TRUE(rFailFast.launched) << "launchError=" << rFailFast.launchError;
@@ -1783,7 +1795,7 @@ TEST(Light_RoundTrip_ChildIsolatedEx, ExtendedTerminationAndFailFastSpecs)
 // ---------------------------------------------------------------------------
 // 19. Deep Subsystem Win32 Enum Upper-Bound Sweeps (+10 more Win32 enums -> 22 Win32 total)
 // ---------------------------------------------------------------------------
-TEST(Light_LayerEnumDrift, DeepSubsystemWin32EnumBounds)
+TEST(Func_InstrumentedLayerEnumDrift, DeepSubsystemWin32EnumBounds)
 {
     // 13. WINHTTP_OPTION_* (WinHttpQueryOption, max documented = 160; probe above 200)
     {
@@ -1804,7 +1816,7 @@ TEST(Light_LayerEnumDrift, DeepSubsystemWin32EnumBounds)
             },
             hSess);
         EXPECT_EQ(s.probedCount, 6U);
-        static_cast<void>(WinHttp::InvokeWinHttpCloseHandle(hSess));
+        EXPECT_NE(WinHttp::InvokeWinHttpCloseHandle(hSess).value(), 0);
     }
 
     // 14. EXTENDED_NAME_FORMAT / COMPUTER_NAME_FORMAT already swept; sweep JOBOBJECTINFOCLASS via QueryInformationJobObject (max = 50)
@@ -1847,7 +1859,7 @@ TEST(Light_LayerEnumDrift, DeepSubsystemWin32EnumBounds)
             },
             hStore);
         EXPECT_EQ(s.probedCount, 6U);
-        static_cast<void>(Crypt32::InvokeCertCloseStore(hStore, 0U));
+        EXPECT_NE(Crypt32::InvokeCertCloseStore(hStore, 0U).value(), 0);
     }
 
     // 16. SYSNLS_FUNCTION / LCTYPE upper bound via GetLocaleInfoEx (max ~ 0x00000100; probe above 0x200)

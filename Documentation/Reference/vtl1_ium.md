@@ -1359,7 +1359,7 @@ The CryptMsgClose function closes a cryptographic message handle. At each call t
 | 0 | `hCryptMsg` | `void*` | `in` | `8/4B` | Handle of the cryptographic message to be closed. |
 
 - **Returns:** If the function succeeds, the function returns nonzero ( TRUE ). If the function fails, it returns zero ( FALSE ). For extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumcryptExports; // symbol: iumCryptMsgClose
@@ -1378,7 +1378,7 @@ The CryptMsgDuplicate function duplicates a cryptographic message handle by incr
 | 0 | `hCryptMsg` | `void*` | `in` | `8/4B` | Handle of the cryptographic message to be duplicated. Duplication is done by incrementing the reference count of the message. A copy of the message is not made. |
 
 - **Returns:** The returned handle is the same as the handle input. A copy of the message is not created. When you have finished using the duplicated message handle, decrease the reference count by calling the CryptMsgClose function.
-- **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
+- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
 ```cpp
 // VTL1 trustlet / SKCI catalog reference (`Include/Native/NtIum.h`)
 const auto& tbl = CbNt::Native::Ium::kIumcryptExports; // symbol: iumCryptMsgDuplicate

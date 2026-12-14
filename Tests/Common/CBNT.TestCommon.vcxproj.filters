@@ -9,6 +9,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ObservedData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="TestHelpers.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -18,7 +21,16 @@
     <ClInclude Include="SubsystemFixtures.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ChildProbeCheck.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IntegerTextChecks.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="TestFixtures.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TestAutoUpdate.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

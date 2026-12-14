@@ -780,8 +780,8 @@ using TFnRtlAdjustPrivilege = NtStatus(CBNT_NTAPI*)(
     return (*fn)(privilegeContext, enabled, parameter, outputPointer);
 }
 
-/// @brief Exported ntdll routine `RtlAllocateAndInitializeSid` (clean-room binary inference, ordinal 754, RVA 0xE0F40).
-/// @param identifierAuthority [in] Source type `PVOID`.
+/// @brief Exported ntdll routine `RtlAllocateAndInitializeSid` (manual-audited, ordinal 754, RVA 0xE0F40).
+/// @param identifierAuthority [in] Source type `PSID_IDENTIFIER_AUTHORITY`.
 /// @param subAuthorityCount [in] Source type `UCHAR`.
 /// @param subAuthority0 [in] Source type `ULONG`.
 /// @param subAuthority1 [in] Source type `ULONG`.
@@ -791,13 +791,13 @@ using TFnRtlAdjustPrivilege = NtStatus(CBNT_NTAPI*)(
 /// @param subAuthority5 [in] Source type `ULONG`.
 /// @param subAuthority6 [in] Source type `ULONG`.
 /// @param subAuthority7 [in] Source type `ULONG`.
-/// @param sid [out] Source type `PVOID`.
-/// @return `void*`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=44B, callconv=NTAPI).
+/// @param sid [out] Source type `PSID*`.
+/// @return `NtStatus`.
+/// @note Allocates a revision-one SID and copies the identifier authority and up to 8 subauthorities from the eight fixed argument slots. The output pointer receives the new SID only on success. Both x86 images have a 44-byte argument area.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`
 /// @note Win32 callers: `kernelbase!AllocateAndInitializeSid`
-using TFnRtlAllocateAndInitializeSid = void*(CBNT_NTAPI*)(
-    void* identifierAuthority,
+using TFnRtlAllocateAndInitializeSid = NtStatus(CBNT_NTAPI*)(
+    SID_IDENTIFIER_AUTHORITY* identifierAuthority,
     std::uint8_t subAuthorityCount,
     std::uint32_t subAuthority0,
     std::uint32_t subAuthority1,
@@ -807,15 +807,15 @@ using TFnRtlAllocateAndInitializeSid = void*(CBNT_NTAPI*)(
     std::uint32_t subAuthority5,
     std::uint32_t subAuthority6,
     std::uint32_t subAuthority7,
-    void* sid);
+    PSID* sid);
 /// @brief Dynamically resolves `RtlAllocateAndInitializeSid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlAllocateAndInitializeSid, NativeError> ResolveRtlAllocateAndInitializeSid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlAllocateAndInitializeSid>(s_cache, ModuleNames::NtDll, "RtlAllocateAndInitializeSid");
 }
-[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlAllocateAndInitializeSid(
-    void* identifierAuthority,
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlAllocateAndInitializeSid(
+    SID_IDENTIFIER_AUTHORITY* identifierAuthority,
     std::uint8_t subAuthorityCount,
     std::uint32_t subAuthority0,
     std::uint32_t subAuthority1,
@@ -825,7 +825,7 @@ using TFnRtlAllocateAndInitializeSid = void*(CBNT_NTAPI*)(
     std::uint32_t subAuthority5,
     std::uint32_t subAuthority6,
     std::uint32_t subAuthority7,
-    void* sid) noexcept
+    PSID* sid) noexcept
 {
     const auto fn = ResolveRtlAllocateAndInitializeSid();
     if (!fn)
@@ -835,36 +835,36 @@ using TFnRtlAllocateAndInitializeSid = void*(CBNT_NTAPI*)(
     return (*fn)(identifierAuthority, subAuthorityCount, subAuthority0, subAuthority1, subAuthority2, subAuthority3, subAuthority4, subAuthority5, subAuthority6, subAuthority7, sid);
 }
 
-/// @brief Exported ntdll routine `RtlAllocateAndInitializeSidEx` (clean-room binary inference, ordinal 755, RVA 0x13E1D0).
-/// @param inputBuffer [in] Source type `const ULONG*`.
-/// @param inputBufferLength [in] Source type `ULONG_PTR`.
-/// @param andInitializeSidData [in] Source type `ULONG_PTR`.
-/// @param outputPointer [out] Source type `PVOID`.
-/// @return `void*`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=16B, callconv=NTAPI).
-using TFnRtlAllocateAndInitializeSidEx = void*(CBNT_NTAPI*)(
-    const std::uint32_t* inputBuffer,
-    ULongPtr inputBufferLength,
-    ULongPtr andInitializeSidData,
-    void* outputPointer);
+/// @brief Exported ntdll routine `RtlAllocateAndInitializeSidEx` (manual-audited, ordinal 755, RVA 0x13E1D0).
+/// @param identifierAuthority [in] Source type `PSID_IDENTIFIER_AUTHORITY`.
+/// @param subAuthorityCount [in] Source type `UCHAR`.
+/// @param subAuthorities [in] Source type `PULONG`.
+/// @param sid [out] Source type `PSID*`.
+/// @return `NtStatus`.
+/// @note Allocates a revision-one SID and copies the identifier authority and up to 15 subauthorities from the supplied array. The output pointer receives the new SID only on success. Both x86 images have a 16-byte argument area.
+using TFnRtlAllocateAndInitializeSidEx = NtStatus(CBNT_NTAPI*)(
+    SID_IDENTIFIER_AUTHORITY* identifierAuthority,
+    std::uint8_t subAuthorityCount,
+    std::uint32_t* subAuthorities,
+    PSID* sid);
 /// @brief Dynamically resolves `RtlAllocateAndInitializeSidEx` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlAllocateAndInitializeSidEx, NativeError> ResolveRtlAllocateAndInitializeSidEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlAllocateAndInitializeSidEx>(s_cache, ModuleNames::NtDll, "RtlAllocateAndInitializeSidEx");
 }
-[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlAllocateAndInitializeSidEx(
-    const std::uint32_t* inputBuffer,
-    ULongPtr inputBufferLength,
-    ULongPtr andInitializeSidData,
-    void* outputPointer) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlAllocateAndInitializeSidEx(
+    SID_IDENTIFIER_AUTHORITY* identifierAuthority,
+    std::uint8_t subAuthorityCount,
+    std::uint32_t* subAuthorities,
+    PSID* sid) noexcept
 {
     const auto fn = ResolveRtlAllocateAndInitializeSidEx();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(inputBuffer, inputBufferLength, andInitializeSidData, outputPointer);
+    return (*fn)(identifierAuthority, subAuthorityCount, subAuthorities, sid);
 }
 
 /// @brief Exported ntdll routine `RtlCapabilityCheck` (clean-room binary inference, ordinal 788, RVA 0x8A7E0).
@@ -1293,20 +1293,20 @@ using TFnRtlEqualLuid = NtBoolean(CBNT_NTAPI*)(ULongPtr equalLuidData, ULongPtr 
     return (*fn)(equalLuidData, equalLuidData2);
 }
 
-/// @brief Exported ntdll routine `RtlEqualSid` (clean-room binary inference, ordinal 993, RVA 0xA9120).
+/// @brief Exported ntdll routine `RtlEqualSid` (manual-audited, ordinal 993, RVA 0xA9120).
 /// @param sid1 [in] Source type `PSID`.
 /// @param sid2 [in] Source type `PSID`.
 /// @return `NtBoolean`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
+/// @note Compares the two SIDs including their identifier authorities and all subauthorities. Two addresses may identify equal SIDs. Both x86 images have a 8-byte argument area.
 /// @note Win32 callers: `kernelbase!EqualSid`, `kernelbase!InternalLcidToName`
-using TFnRtlEqualSid = NtBoolean(CBNT_NTAPI*)(void* sid1, void* sid2);
+using TFnRtlEqualSid = NtBoolean(CBNT_NTAPI*)(PSID sid1, PSID sid2);
 /// @brief Dynamically resolves `RtlEqualSid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlEqualSid, NativeError> ResolveRtlEqualSid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlEqualSid>(s_cache, ModuleNames::NtDll, "RtlEqualSid");
 }
-[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlEqualSid(void* sid1, void* sid2) noexcept
+[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlEqualSid(PSID sid1, PSID sid2) noexcept
 {
     const auto fn = ResolveRtlEqualSid();
     if (!fn)
@@ -1382,19 +1382,19 @@ using TFnRtlFreeNonVolatileToken = std::uint32_t(CBNT_NTAPI*)(void* nvToken);
     return (*fn)(nvToken);
 }
 
-/// @brief Exported ntdll routine `RtlFreeSid` (clean-room binary inference, ordinal 1060, RVA 0xE76A0).
-/// @param sid [in,out] Source type `SID*`.
-/// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @brief Exported ntdll routine `RtlFreeSid` (manual-audited, ordinal 1060, RVA 0xE76A0).
+/// @param sid [in] Source type `PSID`.
+/// @return `void*`.
+/// @note Releases the heap storage owned by an allocated SID. The successful call invalidates the SID and all field addresses obtained from it. Both x86 images have a 4-byte argument area.
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`
-using TFnRtlFreeSid = NtStatus(CBNT_NTAPI*)(void* sid);
+using TFnRtlFreeSid = void*(CBNT_NTAPI*)(PSID sid);
 /// @brief Dynamically resolves `RtlFreeSid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlFreeSid, NativeError> ResolveRtlFreeSid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlFreeSid>(s_cache, ModuleNames::NtDll, "RtlFreeSid");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlFreeSid(void* sid) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlFreeSid(PSID sid) noexcept
 {
     const auto fn = ResolveRtlFreeSid();
     if (!fn)
@@ -1722,27 +1722,26 @@ using TFnRtlGetSecurityDescriptorRMControl = void(CBNT_NTAPI*)(void* securityDes
     return {};
 }
 
-/// @brief Exported ntdll routine `RtlIdentifierAuthoritySid` (clean-room binary inference, ordinal 1159, RVA 0xF1010).
-/// @param sid1 [in] Source type `PSID`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @brief Exported ntdll routine `RtlIdentifierAuthoritySid` (manual-audited, ordinal 1159, RVA 0xF1010).
+/// @param sid [in] Source type `PSID`.
+/// @return `SID_IDENTIFIER_AUTHORITY*`.
+/// @note Returns a borrowed address inside the supplied SID for the six-byte identifier authority. The referenced bytes belong to the SID and must never be freed separately. Both x86 images have a 4-byte argument area.
 /// @note Win32 callers: `kernelbase!EqualDomainSid`, `kernelbase!GetSidIdentifierAuthority`, `kernelbase!GetWindowsAccountDomainSid`, `kernelbase!IsWellKnownSid`
-using TFnRtlIdentifierAuthoritySid = void(CBNT_NTAPI*)(void* sid1);
+using TFnRtlIdentifierAuthoritySid = SID_IDENTIFIER_AUTHORITY*(CBNT_NTAPI*)(PSID sid);
 /// @brief Dynamically resolves `RtlIdentifierAuthoritySid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlIdentifierAuthoritySid, NativeError> ResolveRtlIdentifierAuthoritySid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlIdentifierAuthoritySid>(s_cache, ModuleNames::NtDll, "RtlIdentifierAuthoritySid");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlIdentifierAuthoritySid(void* sid1) noexcept
+[[nodiscard]] inline std::expected<SID_IDENTIFIER_AUTHORITY*, NativeError> InvokeRtlIdentifierAuthoritySid(PSID sid) noexcept
 {
     const auto fn = ResolveRtlIdentifierAuthoritySid();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(sid1);
-    return {};
+    return (*fn)(sid);
 }
 
 /// @brief Exported ntdll routine `RtlImpersonateSelf` (clean-room binary inference, ordinal 1168, RVA 0xF5400).
@@ -1799,21 +1798,27 @@ using TFnRtlImpersonateSelfEx = NtStatus(CBNT_NTAPI*)(
     return (*fn)(impersonationLevel, desiredAccess, outputPointer);
 }
 
-/// @brief Exported ntdll routine `RtlInitializeSid` (clean-room binary inference, ordinal 1206, RVA 0xCC9E0).
-/// @param sid [in] Source type `ULONG_PTR`.
-/// @param identifierAuthority [in] Source type `PVOID`.
+/// @brief Exported ntdll routine `RtlInitializeSid` (manual-audited, ordinal 1206, RVA 0xCC9E0).
+/// @param sid [out] Source type `PSID`.
+/// @param identifierAuthority [in] Source type `PSID_IDENTIFIER_AUTHORITY`.
 /// @param subAuthorityCount [in] Source type `UCHAR`.
 /// @return `NtStatus`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=12B, callconv=NTAPI).
+/// @note Writes the revision, subauthority count and identifier authority of a SID in caller-owned storage. The caller must supply the subauthority values separately. Both x86 images have a 12-byte argument area.
 /// @note Win32 callers: `kernelbase!GetWindowsAccountDomainSid`, `kernelbase!InitializeSid`
-using TFnRtlInitializeSid = NtStatus(CBNT_NTAPI*)(ULongPtr sid, void* identifierAuthority, std::uint8_t subAuthorityCount);
+using TFnRtlInitializeSid = NtStatus(CBNT_NTAPI*)(
+    PSID sid,
+    SID_IDENTIFIER_AUTHORITY* identifierAuthority,
+    std::uint8_t subAuthorityCount);
 /// @brief Dynamically resolves `RtlInitializeSid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlInitializeSid, NativeError> ResolveRtlInitializeSid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlInitializeSid>(s_cache, ModuleNames::NtDll, "RtlInitializeSid");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlInitializeSid(ULongPtr sid, void* identifierAuthority, std::uint8_t subAuthorityCount) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlInitializeSid(
+    PSID sid,
+    SID_IDENTIFIER_AUTHORITY* identifierAuthority,
+    std::uint8_t subAuthorityCount) noexcept
 {
     const auto fn = ResolveRtlInitializeSid();
     if (!fn)
@@ -1824,17 +1829,41 @@ using TFnRtlInitializeSid = NtStatus(CBNT_NTAPI*)(ULongPtr sid, void* identifier
 }
 
 /// @brief Exported ntdll routine `RtlInitializeSidEx` (manual-audited, ordinal 1207, RVA 0x89F90).
-/// @param sid [out] Source type `PSID`.
-/// @param identifierAuthority [in] Source type `PVOID`.
+/// @param sid [out] Source type `SID_BUFFER*`.
+/// @param identifierAuthority [in] Source type `PSID_IDENTIFIER_AUTHORITY`.
 /// @param subAuthorityCount [in] Source type `UCHAR`.
 /// @return `NtStatus`.
-/// @note Verified against wntdll.pdb S_PUB32 `_RtlInitializeSidEx` (variadic __cdecl).
-using TFnRtlInitializeSidEx = NtStatus(__cdecl*)(void* sid, void* identifierAuthority, std::uint8_t subAuthorityCount);
+/// @note Initializes a revision-one SID in caller storage. It copies the six authority bytes and fills each subauthority from the trailing arguments. Both x86 images use caller cleanup for the variable argument list.
+using TFnRtlInitializeSidEx = NtStatus(__cdecl*)(
+    SidBuffer* sid,
+    SID_IDENTIFIER_AUTHORITY* identifierAuthority,
+    std::uint8_t subAuthorityCount,
+    ...);
 /// @brief Dynamically resolves `RtlInitializeSidEx` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlInitializeSidEx, NativeError> ResolveRtlInitializeSidEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlInitializeSidEx>(s_cache, ModuleNames::NtDll, "RtlInitializeSidEx");
+}
+template<class... TArgs>
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlInitializeSidEx(
+    SidBuffer* sid,
+    SID_IDENTIFIER_AUTHORITY* identifierAuthority,
+    std::uint8_t subAuthorityCount,
+    TArgs... arguments) noexcept
+{
+    static_assert(((std::is_scalar_v<TArgs> || std::is_null_pointer_v<TArgs>) && ...));
+    static_assert((std::is_same_v<TArgs, std::uint32_t> && ...));
+    if (sizeof...(TArgs) != subAuthorityCount)
+    {
+        return std::unexpected{ NativeError{ NativeErrorCode::NtStatusFailure, static_cast<NtStatus>(0xC000000DU), 0U, "RtlInitializeSidEx" } };
+    }
+    const auto fn = ResolveRtlInitializeSidEx();
+    if (!fn)
+    {
+        return std::unexpected{ fn.error() };
+    }
+    return (*fn)(sid, identifierAuthority, subAuthorityCount, arguments...);
 }
 
 /// @brief Exported ntdll routine `RtlIsCapabilitySid` (clean-room binary inference, ordinal 1245, RVA 0x8CAA0).
@@ -1924,19 +1953,19 @@ using TFnRtlIsValidProcessTrustLabelSid = NtBoolean(CBNT_NTAPI*)(const std::uint
     return (*fn)(inputBytes);
 }
 
-/// @brief Exported ntdll routine `RtlLengthRequiredSid` (clean-room binary inference, ordinal 1288, RVA 0xCC7D0).
-/// @param subAuthorityCount [in] Source type `UCHAR`.
+/// @brief Exported ntdll routine `RtlLengthRequiredSid` (manual-audited, ordinal 1288, RVA 0xCC7D0).
+/// @param subAuthorityCount [in] Source type `ULONG`.
 /// @return `std::uint32_t`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @note Calculates the byte count for a SID with the requested number of subauthorities. A SID header occupies eight bytes and each subauthority adds four. Both x86 images have a 4-byte argument area.
 /// @note Win32 callers: `kernelbase!GetSidLengthRequired`, `kernelbase!GetWindowsAccountDomainSid`, `ntdll!RtlNormalizeSecurityDescriptor`
-using TFnRtlLengthRequiredSid = std::uint32_t(CBNT_NTAPI*)(std::uint8_t subAuthorityCount);
+using TFnRtlLengthRequiredSid = std::uint32_t(CBNT_NTAPI*)(std::uint32_t subAuthorityCount);
 /// @brief Dynamically resolves `RtlLengthRequiredSid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlLengthRequiredSid, NativeError> ResolveRtlLengthRequiredSid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlLengthRequiredSid>(s_cache, ModuleNames::NtDll, "RtlLengthRequiredSid");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeRtlLengthRequiredSid(std::uint8_t subAuthorityCount) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeRtlLengthRequiredSid(std::uint32_t subAuthorityCount) noexcept
 {
     const auto fn = ResolveRtlLengthRequiredSid();
     if (!fn)
@@ -1968,19 +1997,19 @@ using TFnRtlLengthSecurityDescriptor = std::uint32_t(CBNT_NTAPI*)(void* sd);
     return (*fn)(sd);
 }
 
-/// @brief Exported ntdll routine `RtlLengthSid` (clean-room binary inference, ordinal 1290, RVA 0xE3750).
+/// @brief Exported ntdll routine `RtlLengthSid` (manual-audited, ordinal 1290, RVA 0xE3750).
 /// @param sid [in] Source type `PSID`.
 /// @return `std::uint32_t`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @note Reads the count in an existing SID and calculates the length of its header and subauthorities. The length excludes trailing caller storage. Both x86 images have a 4-byte argument area.
 /// @note Win32 callers: `advapi32!AddConditionalAce`, `advapi32!ConvertStringSidToSidW`, `kernelbase!GetLengthSid`, `sechost!ConvertStringSidToSidW`, `sechost!LsaICLookupNames`, `wtsapi32!WTSQuerySessionInformationW`
-using TFnRtlLengthSid = std::uint32_t(CBNT_NTAPI*)(void* sid);
+using TFnRtlLengthSid = std::uint32_t(CBNT_NTAPI*)(PSID sid);
 /// @brief Dynamically resolves `RtlLengthSid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlLengthSid, NativeError> ResolveRtlLengthSid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlLengthSid>(s_cache, ModuleNames::NtDll, "RtlLengthSid");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeRtlLengthSid(void* sid) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, NativeError> InvokeRtlLengthSid(PSID sid) noexcept
 {
     const auto fn = ResolveRtlLengthSid();
     if (!fn)
@@ -2956,51 +2985,49 @@ using TFnRtlSidIsHigherLevel = NtStatus(CBNT_NTAPI*)(ULongPtr sid, ULongPtr sidI
     return (*fn)(sid, sidIsHigherLevelData, outputPointer);
 }
 
-/// @brief Exported ntdll routine `RtlSubAuthorityCountSid` (clean-room binary inference, ordinal 1562, RVA 0xEB5C0).
+/// @brief Exported ntdll routine `RtlSubAuthorityCountSid` (manual-audited, ordinal 1562, RVA 0xEB5C0).
 /// @param sid [in] Source type `PSID`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @return `std::uint8_t*`.
+/// @note Returns a borrowed address inside the supplied SID for the one-byte subauthority count. The referenced bytes belong to the SID and must never be freed separately. Both x86 images have a 4-byte argument area.
 /// @note Win32 callers: `advapi32!LsaLookupNames`, `kernelbase!EqualDomainSid`, `kernelbase!GetSidSubAuthorityCount`, `kernelbase!GetWindowsAccountDomainSid`, `kernelbase!IsWellKnownSid`, `sechost!LsaICLookupNames`
-using TFnRtlSubAuthorityCountSid = void(CBNT_NTAPI*)(void* sid);
+using TFnRtlSubAuthorityCountSid = std::uint8_t*(CBNT_NTAPI*)(PSID sid);
 /// @brief Dynamically resolves `RtlSubAuthorityCountSid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlSubAuthorityCountSid, NativeError> ResolveRtlSubAuthorityCountSid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlSubAuthorityCountSid>(s_cache, ModuleNames::NtDll, "RtlSubAuthorityCountSid");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlSubAuthorityCountSid(void* sid) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t*, NativeError> InvokeRtlSubAuthorityCountSid(PSID sid) noexcept
 {
     const auto fn = ResolveRtlSubAuthorityCountSid();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(sid);
-    return {};
+    return (*fn)(sid);
 }
 
-/// @brief Exported ntdll routine `RtlSubAuthoritySid` (clean-room binary inference, ordinal 1563, RVA 0xE80C0).
+/// @brief Exported ntdll routine `RtlSubAuthoritySid` (manual-audited, ordinal 1563, RVA 0xE80C0).
 /// @param sid [in] Source type `PSID`.
 /// @param subAuthority [in] Source type `ULONG`.
-/// @return `void`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
+/// @return `std::uint32_t*`.
+/// @note Returns a borrowed address inside the supplied SID for the indexed 32-bit subauthority. The referenced bytes belong to the SID and must never be freed separately. Both x86 images have a 8-byte argument area.
 /// @note Win32 callers: `advapi32!LsaLookupNames`, `kernelbase!EqualDomainSid`, `kernelbase!GetSidSubAuthority`, `kernelbase!GetWindowsAccountDomainSid`, `kernelbase!IsWellKnownSid`, `sechost!LsaICLookupNames`
-using TFnRtlSubAuthoritySid = void(CBNT_NTAPI*)(void* sid, std::uint32_t subAuthority);
+using TFnRtlSubAuthoritySid = std::uint32_t*(CBNT_NTAPI*)(PSID sid, std::uint32_t subAuthority);
 /// @brief Dynamically resolves `RtlSubAuthoritySid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlSubAuthoritySid, NativeError> ResolveRtlSubAuthoritySid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlSubAuthoritySid>(s_cache, ModuleNames::NtDll, "RtlSubAuthoritySid");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeRtlSubAuthoritySid(void* sid, std::uint32_t subAuthority) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t*, NativeError> InvokeRtlSubAuthoritySid(PSID sid, std::uint32_t subAuthority) noexcept
 {
     const auto fn = ResolveRtlSubAuthoritySid();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(sid, subAuthority);
-    return {};
+    return (*fn)(sid, subAuthority);
 }
 
 /// @brief Exported ntdll routine `RtlValidAcl` (clean-room binary inference, ordinal 1643, RVA 0x2BB10).
@@ -3077,26 +3104,26 @@ using TFnRtlValidSecurityDescriptor = NtBoolean(CBNT_NTAPI*)(void* securityDescr
     return (*fn)(securityDescriptor);
 }
 
-/// @brief Exported ntdll routine `RtlValidSid` (clean-room binary inference, ordinal 1647, RVA 0x2BAD0).
-/// @param emSid [in,out] Source type `PVOID`.
+/// @brief Exported ntdll routine `RtlValidSid` (manual-audited, ordinal 1647, RVA 0x2BAD0).
+/// @param sid [in] Source type `PSID`.
 /// @return `NtBoolean`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @note Checks the revision and subauthority count of a candidate SID. It does not determine whether the SID denotes an existing account. Both x86 images have a 4-byte argument area.
 /// @note Win32 callers: `advapi32!AddConditionalAce`, `kernelbase!EqualDomainSid`, `kernelbase!GetWindowsAccountDomainSid`, `kernelbase!IsValidSid`, `kernelbase!IsWellKnownSid`, `ntdll!RtlConvertSidToUnicodeString`
-using TFnRtlValidSid = NtBoolean(CBNT_NTAPI*)(void* emSid);
+using TFnRtlValidSid = NtBoolean(CBNT_NTAPI*)(PSID sid);
 /// @brief Dynamically resolves `RtlValidSid` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlValidSid, NativeError> ResolveRtlValidSid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlValidSid>(s_cache, ModuleNames::NtDll, "RtlValidSid");
 }
-[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlValidSid(void* emSid) noexcept
+[[nodiscard]] inline std::expected<NtBoolean, NativeError> InvokeRtlValidSid(PSID sid) noexcept
 {
     const auto fn = ResolveRtlValidSid();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(emSid);
+    return (*fn)(sid);
 }
 
 /// @brief Exported ntdll routine `RtlpConvertAbsoluteToRelativeSecurityAttribute` (clean-room binary inference, ordinal 1704, RVA 0x10DB90).

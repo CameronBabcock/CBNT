@@ -8676,14 +8676,14 @@ using TFnSHELL32_CLibraryDropTarget_CreateInstance = std::int32_t(CBNT_WINAPI*)(
     }
     return (*fn)(window, contextValue, riid, ppv);
 }
-/// @brief Exact x86 ABI verified via shell32.lib:_SHELL32_CLocationContextMenu_Create@16. Constant-return/SetLastError stub (reads 0 args; SysWOW64 ret 16). (ord=382 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
-using TFnSHELL32_CLocationContextMenu_Create = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
+/// @brief Build 26340 ignores the legacy input slots and returns E_NOTIMPL. (ord=382 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=16B)
+using TFnSHELL32_CLocationContextMenu_Create = HRESULT(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4);
 [[nodiscard]] inline std::expected<TFnSHELL32_CLocationContextMenu_Create, LoadError> ResolveSHELL32_CLocationContextMenu_Create() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSHELL32_CLocationContextMenu_Create>(s_cache, ModuleName, "SHELL32_CLocationContextMenu_Create");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHELL32_CLocationContextMenu_Create(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4) noexcept
+[[nodiscard]] inline std::expected<HRESULT, LoadError> InvokeSHELL32_CLocationContextMenu_Create(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4) noexcept
 {
     const auto fn = ResolveSHELL32_CLocationContextMenu_Create();
     if (!fn)

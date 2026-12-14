@@ -7,6 +7,7 @@
 #include <gtest/gtest.h>
 #include <OutcomeAssertions.h>
 
+#include <Layers/KernelBaseExports.h>
 #include <Layers/UcrtBaseExports.h>
 #include <SubsystemFixtures.h>
 #include <TestFixtures.h>
@@ -336,40 +337,90 @@ int ChildUcrtOUnderExit47()
     return 1;
 }
 
+template <class SetFlags>
+bool ConfigureAbort(const SetFlags setFlags)
+{
+    // Read without changing any bits, change just one, then suppress both
+    // diagnostics in this child. Each call returns the previous flags.
+    constexpr unsigned int mask = _WRITE_ABORT_MSG | _CALL_REPORTFAULT;
+    const auto initial = setFlags(0U, 0U);
+    if (!initial || (*initial & ~mask) != 0U) return false;
+    const auto previous = setFlags(_WRITE_ABORT_MSG, _WRITE_ABORT_MSG);
+    if (!previous || *previous != *initial) return false;
+    const auto modified = setFlags(0U, mask);
+    if (!modified || *modified != (*initial | _WRITE_ABORT_MSG)) return false;
+    const auto finalFlags = setFlags(0U, 0U);
+    return finalFlags && *finalFlags == 0U;
+}
+
 int ChildUcrtAbort()
 {
-    static_cast<void>(Invoke_set_abort_behavior(0U, 0x3U));
+    if (!ConfigureAbort(Invoke_set_abort_behavior)) return 115;
     static_cast<void>(Invokeabort());
     return 0;
 }
 
 int ChildUcrtOAbort()
 {
-    static_cast<void>(Invoke_o_set_abort_behavior(0U, 0x3U));
+    if (!ConfigureAbort(Invoke_o_set_abort_behavior)) return 116;
     static_cast<void>(Invoke_o_abort());
     return 0;
 }
 
 int ChildUcrtTerminate()
 {
-    static_cast<void>(Invoke_set_abort_behavior(0U, 0x3U));
-    static_cast<void>(Invokeset_terminate(std::bit_cast<void*>(&ChildCustomTerminate)));
+    if (!ConfigureAbort(Invoke_set_abort_behavior)) return 117;
+    const auto original = Invoke_get_terminate();
+    if (!original) return 118;
+    const auto handler = std::bit_cast<void*>(&ChildCustomTerminate);
+    const auto previous = Invokeset_terminate(handler);
+    if (!previous || *previous != *original) return 119;
+    const auto current = Invoke_get_terminate();
+    if (!current || *current != handler) return 120;
     static_cast<void>(Invoketerminate());
     return 1;
 }
 
-int ChildUcrtCexit()
+// The full cleanup routine runs global destructors, including Google Test's.
+// After it returns, read only the trivial callback state and report it directly
+// to the parent. Returning to the test runner would access torn-down globals.
+unsigned int g_cleanupOrder = 0U;
+void __cdecl RecordFirst() noexcept { g_cleanupOrder = 10U * g_cleanupOrder + 1U; }
+void __cdecl RecordSecond() noexcept { g_cleanupOrder = 10U * g_cleanupOrder + 2U; }
+
+template <bool Kernel, bool Reversed>
+int ChildCrtCleanup()
 {
-    static_cast<void>(Invoke_cexit());
-    static_cast<void>(Invoke_c_exit());
-    return 0;
+    const auto first = std::bit_cast<void*>(Reversed ? &RecordSecond : &RecordFirst);
+    const auto second = std::bit_cast<void*>(Reversed ? &RecordFirst : &RecordSecond);
+    const auto registerExit = [](void* callback)
+    {
+        if constexpr (Kernel) return KernelBase::Invokeatexit(callback);
+        else return Invoke_crt_atexit(callback);
+    };
+    const auto a = registerExit(first);
+    if (!a || *a != 0) return 121;
+    const auto b = registerExit(second);
+    if (!b || *b != 0 || g_cleanupOrder != 0U) return 122;
+    if constexpr (Kernel)
+    {
+        if (!KernelBase::Invoke_c_exit() || g_cleanupOrder != 0U) ::ExitProcess(123U);
+        if (!KernelBase::Invoke_cexit()) ::ExitProcess(124U);
+    }
+    else
+    {
+        if (!Invoke_c_exit() || g_cleanupOrder != 0U) ::ExitProcess(123U);
+        if (!Invoke_cexit()) ::ExitProcess(124U);
+    }
+    ::ExitProcess(g_cleanupOrder);
 }
 
 int ChildUcrtORaiseSigInt()
 {
-    static_cast<void>(Invoke_o_set_abort_behavior(0U, 0x3U));
-    static_cast<void>(Invoke_o_raise(SIGINT));
-    return 0;
+    if (!ConfigureAbort(Invoke_o_set_abort_behavior)) return 125;
+    const auto raised = Invoke_o_raise(SIGINT);
+    if (!raised) return 126;
+    return *raised == 0 ? 127 : 128;
 }
 
 int ChildUcrtExecvLive()
@@ -522,9 +573,9 @@ int ChildUcrtEnvCwdState()
         childVerify.VerifyEq(Invoke_callnewh(16U), 0ULL, "Invoke_callnewh");
         childVerify.VerifyEq(Invoke_o_callnewh(16U), 0ULL, "Invoke_o_callnewh");
         childVerify.VerifyNull(Invoke_o_set_new_handler(oldNh), "Invoke_o_set_new_handler");
-        void* oldIph = Invoke_set_invalid_parameter_handler(std::bit_cast<void*>(&ChildInvalidParamHandler)).value();
+        const auto oldIph = Invoke_set_invalid_parameter_handler(&ChildInvalidParamHandler).value();
         childVerify.VerifyNe(Invoke_o_set_invalid_parameter_handler(oldIph), 0ULL, "Invoke_o_set_invalid_parameter_handler");
-        void* oldTiph = Invoke_set_thread_local_invalid_parameter_handler(std::bit_cast<void*>(&ChildInvalidParamHandler)).value();
+        const auto oldTiph = Invoke_set_thread_local_invalid_parameter_handler(&ChildInvalidParamHandler).value();
         childVerify.VerifyNull(Invoke_o_set_thread_local_invalid_parameter_handler(oldTiph), "Invoke_o_set_thread_local_invalid_parameter_handler");
         void* oldPc = Invoke_set_purecall_handler(std::bit_cast<void*>(&ChildPurecallHandler)).value();
         childVerify.VerifyNe(Invoke_set_purecall_handler(oldPc), 0ULL, "Invoke_set_purecall_handler");
@@ -769,7 +820,10 @@ const ChildSpecRegistrar kRegOUnderExit47("ucrt_o__exit_47", &ChildUcrtOUnderExi
 const ChildSpecRegistrar kRegAbort("ucrt_abort", &ChildUcrtAbort);
 const ChildSpecRegistrar kRegOAbort("ucrt_o_abort", &ChildUcrtOAbort);
 const ChildSpecRegistrar kRegTerm("ucrt_terminate", &ChildUcrtTerminate);
-const ChildSpecRegistrar kRegCexit("ucrt_cexit", &ChildUcrtCexit);
+const ChildSpecRegistrar kRegCexit("ucrt_cexit", &ChildCrtCleanup<false, false>);
+const ChildSpecRegistrar kRegCexitReverse("ucrt_cexit_reverse", &ChildCrtCleanup<false, true>);
+const ChildSpecRegistrar kRegBaseCexit("kb_cexit", &ChildCrtCleanup<true, false>);
+const ChildSpecRegistrar kRegBaseCexitReverse("kb_cexit_reverse", &ChildCrtCleanup<true, true>);
 const ChildSpecRegistrar kRegORaise("ucrt_o_raise_sigint", &ChildUcrtORaiseSigInt);
 const ChildSpecRegistrar kRegExecvLive("ucrt_execv_live", &ChildUcrtExecvLive);
 const ChildSpecRegistrar kRegEnvCwd("ucrt_env_cwd_state", &ChildUcrtEnvCwdState);
@@ -1973,14 +2027,28 @@ TEST(Func_UcrtBase_IoTimeAndChild, ChildIsolatedEnvCwdLocaleHandlersThreadsSpawn
         const auto r6 = RunSelfChildProbe("ucrt_o__exit_47", 8000U);
         ASSERT_TRUE(r6.launched); EXPECT_EQ(r6.exitCode, 47U);
         const auto r7 = RunSelfChildProbe("ucrt_abort", 8000U);
-        ASSERT_TRUE(r7.launched); EXPECT_NE(r7.exitCode, 0U);
+        ASSERT_TRUE(r7.launched); ASSERT_FALSE(r7.timedOut); EXPECT_EQ(r7.exitCode, 3U);
         const auto r8 = RunSelfChildProbe("ucrt_o_abort", 8000U);
-        ASSERT_TRUE(r8.launched); EXPECT_NE(r8.exitCode, 0U);
+        ASSERT_TRUE(r8.launched); ASSERT_FALSE(r8.timedOut); EXPECT_EQ(r8.exitCode, 3U);
         const auto r9 = RunSelfChildProbe("ucrt_terminate", 8000U);
         ASSERT_TRUE(r9.launched); EXPECT_EQ(r9.exitCode, 48U);
-        const auto r10 = RunSelfChildProbe("ucrt_cexit", 8000U);
-        ASSERT_TRUE(r10.launched); EXPECT_EQ(r10.exitCode, 0U);
         const auto r11 = RunSelfChildProbe("ucrt_o_raise_sigint", 8000U);
         ASSERT_TRUE(r11.launched); EXPECT_EQ(r11.exitCode, 3U);
     }
+}
+
+TEST(Func_Arguments_CrtCleanup, QuickReturnPreservesCallbacksAndFullCleanupRunsInReverse)
+{
+    const auto check = [](const char* child, const unsigned int order)
+    {
+        SCOPED_TRACE(child);
+        const auto result = RunSelfChildProbe(child, 8000U);
+        ASSERT_TRUE(result.launched);
+        ASSERT_FALSE(result.timedOut);
+        EXPECT_EQ(result.exitCode, order) << result.output;
+    };
+    check("ucrt_cexit", 21U);
+    check("ucrt_cexit_reverse", 12U);
+    check("kb_cexit", 21U);
+    check("kb_cexit_reverse", 12U);
 }

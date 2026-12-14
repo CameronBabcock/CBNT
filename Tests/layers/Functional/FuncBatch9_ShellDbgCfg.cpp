@@ -812,7 +812,7 @@ TEST(Func_ShellDbgCfg, DbgHelpPeImagesSymbolsUndecorateDirectoryAndMiniDump)
     // 3. SymInitializeW -> SymFromAddr/SymFromName/SymGetModuleInfo64/SymEnumerateModules64 -> SymCleanup
     const HANDLE hProc = ::GetCurrentProcess();
     const std::uint32_t origOpts = DBG::InvokeSymGetOptions().value();
-    CbNt::Testing::ExpectVoidAbiCall(DBG::InvokeSymSetOptions(origOpts | 0x00000002U /* SYMOPT_UNDNAME */), "InvokeSymSetOptions");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymSetOptions(origOpts | 0x00000002U /* SYMOPT_UNDNAME */), origOpts | 0x00000002U, "InvokeSymSetOptions");
 
     ASSERT_NE(DBG::InvokeSymInitializeW(hProc, nullptr, TRUE).value(), 0);
 
@@ -870,7 +870,7 @@ TEST(Func_ShellDbgCfg, DbgHelpPeImagesSymbolsUndecorateDirectoryAndMiniDump)
     EXPECT_GT(modCountW, 0);
 
     EXPECT_NE(DBG::InvokeSymCleanup(hProc).value(), 0);
-    CbNt::Testing::ExpectVoidAbiCall(DBG::InvokeSymSetOptions(origOpts), "InvokeSymSetOptions");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymSetOptions(origOpts), origOpts, "InvokeSymSetOptions");
 
     // 4. MakeSureDirectoryPathExists + MiniDumpWriteDump verifying exact "MDMP" header signature
     {
